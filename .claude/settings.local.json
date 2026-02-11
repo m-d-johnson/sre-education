@@ -3,7 +3,16 @@
     "allow": [
       "Bash(python maker.py:*)",
       "Bash(python3:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(echo:*)",
+      "Bash(chmod:*)",
+      "Bash(git mv:*)",
+      "Bash(poetry install:*)",
+      "Bash(.venv/bin/runbook-maker:*)",
+      "Bash(.venv/bin/runbook-builder:*)",
+      "Bash(.venv/bin/python:*)",
+      "Bash(poetry lock:*)",
+      "Bash(poetry run pytest:*)"
     ]
   }
 }

@@ -4,21 +4,88 @@ A toolkit for assembling operational incident response runbooks. It provides a s
 
 Each generated runbook contains **core sections** that every runbook should have (scope, immediate actions, troubleshooting, resolution, contacts) and **optional sections** that you include or remove depending on the service (regulatory requirements, rollback procedures, disaster recovery, and so on).
 
-## Quick start
+## Installation
 
 ```
-python3 maker.py -t "Payment Service Outage" -f runbook-payment-outage.md
+pip install .
 ```
 
-This produces a single markdown file with all sections assembled, ready to edit. The template is populated with a fictional example service so you can see what good content looks like before replacing it with your own.
+Or with Poetry:
 
-## How it works
+```
+poetry install
+```
 
-The template is split across multiple files so that sections can be maintained independently. When you run `maker.py`, it reads the base template, discovers all optional section files, assembles them into a single document with a generated table of contents, and writes the result.
+To include the optional Datadog integration:
+
+```
+pip install ".[datadog]"
+# or
+poetry install -E datadog
+```
+
+After installation, two CLI commands are available: `runbook-maker` and `runbook-builder`. If you installed with Poetry, prefix commands with `poetry run` or activate the virtualenv first with `poetry shell`.
+
+## CLI usage
+
+### `runbook-maker`
+
+Non-interactive generator. Assembles a runbook with all optional sections included.
+
+```
+poetry run runbook-maker -t "Payment Service Outage" -f runbook-payment-outage.md
+```
+
+```
+Options:
+  -t, --title       Runbook title (prompts interactively if not provided)
+  -f, --filename    Output filename (prompts interactively if not provided)
+  -a, --author      Author name (defaults to the current OS user)
+  -o, --output-dir  Directory to write the runbook to (defaults to cwd)
+  -d, --datadog     Also create the runbook as a Datadog notebook via the API
+```
+
+The `--datadog` flag creates the runbook as a Datadog notebook in addition to the markdown file. This requires the `datadog` extra and Datadog API credentials configured in your environment.
+
+### `runbook-builder`
+
+Interactive terminal UI. Prompts for a title and filename, then presents a checklist of all 20 optional sections where you can select which ones to include. Validates the output before writing.
+
+```
+poetry run runbook-builder
+```
+
+```
+Options:
+  -o, --output-dir  Directory to write the runbook to (defaults to cwd)
+  -a, --author      Author name (defaults to the current OS user)
+```
+
+The checklist uses arrow keys to navigate, space to toggle sections, `A` to toggle all, and enter to confirm.
+
+## Library usage
+
+The package can also be imported directly for use in scripts and automation.
+
+```python
+from pathlib import Path
+from runbook import create_runbook
+
+path = create_runbook(
+    title="Payment Service Outage",
+    filename="runbook-payment-outage.md",
+    output_dir=Path("./runbooks"),
+    author="Jane Smith",
+)
+```
+
+See [API.md](API.md) for the full API reference with examples.
+
+## Template structure
 
 ### Core sections
 
-Every runbook includes these sections. They appear in the base template and cannot be removed without editing `templates/base.md` directly.
+Every runbook includes these sections. They live in the base template and cannot be removed without editing `runbook/templates/base.md` directly.
 
 | Section | Purpose |
 |---------|---------|
@@ -36,7 +103,7 @@ Every runbook includes these sections. They appear in the base template and cann
 
 ### Optional sections
 
-Optional sections live in individual files under `templates/sections/`. They are automatically discovered and included in every generated runbook. To remove a section from future runbooks, delete its file. To add a new section, create a new markdown file in the same directory.
+Optional sections live in individual files under `runbook/templates/sections/`. They are automatically discovered and included by `runbook-maker`, or selectively included via the `runbook-builder` checklist. To remove a section from future runbooks, delete its file. To add a new section, create a new markdown file in the same directory.
 
 | File | Section | Purpose |
 |------|---------|---------|
@@ -63,75 +130,44 @@ Optional sections live in individual files under `templates/sections/`. They are
 
 Numeric prefixes control the order sections appear in the assembled output. Gaps between numbers are intentional so that new sections can be inserted without renumbering existing files.
 
+## Testing
+
+```
+poetry run pytest
+```
+
+See [TESTING.md](TESTING.md) for details on what's covered and how to add tests.
+
 ## File structure
 
 ```
-maker.py                  — Runbook generator script
-templates/
-  base.md                 — YAML frontmatter, table of contents, and core sections
-  sections/
-    010-*.md .. 200-*.md  — One file per optional section
+pyproject.toml                — Project and dependency configuration
+runbook/
+  __init__.py                 — Public API
+  maker.py                    — Non-interactive runbook generator
+  builder.py                  — Interactive runbook builder with section selection
+  templates/
+    base.md                   — YAML frontmatter, table of contents, and core sections
+    sections/
+      010-*.md .. 200-*.md    — One file per optional section
+tests/
+  test_maker.py               — Tests for utilities, assembly, and creation
+  test_builder.py             — Tests for discovery, filtering, and validation
 ```
-
-## Scripts
-
-### `maker.py`
-
-Assembles a runbook from the template files and writes it to disk.
-
-```
-usage: maker.py [-h] [--output-dir DIR] [--author NAME] [--title TITLE]
-                [--filename FILE] [--datadog]
-
-Options:
-  -t, --title       Runbook title (prompts interactively if not provided)
-  -f, --filename    Output filename (prompts interactively if not provided)
-  -a, --author      Author name (defaults to the current OS user)
-  -o, --output-dir  Directory to write the runbook to (defaults to cwd)
-  -d, --datadog     Also create the runbook as a Datadog notebook via the API
-```
-
-The `--datadog` flag creates the runbook as a Datadog notebook in addition to the markdown file. This requires the `requests` library and Datadog API credentials configured in your environment.
 
 ## Customising the template
 
 **Edit existing content.** The base template and every section file contain example content for a fictional service. Replace this with real service details, contacts, and procedures.
 
-**Remove a section.** Delete its file from `templates/sections/`. The table of contents and assembled output will update automatically.
+**Remove a section.** Delete its file from `runbook/templates/sections/`. The table of contents and assembled output will update automatically.
 
-**Add a new section.** Create a new markdown file in `templates/sections/` starting with a `## Heading`. Use a numeric prefix to control where it appears in the output (e.g. `075-my-new-section.md`).
+**Add a new section.** Create a new markdown file in `runbook/templates/sections/` starting with a `## Heading`. Use a numeric prefix to control where it appears in the output (e.g. `075-my-new-section.md`).
 
-**Change core sections.** Edit `templates/base.md` directly. Core section TOC links are hardcoded in that file and will need to be updated manually if you rename or reorder them.
+**Change core sections.** Edit `runbook/templates/base.md` directly. Core section TOC links are hardcoded in that file and will need to be updated manually if you rename or reorder them.
 
 ## Contributing
 
-Contributions are welcome. Before submitting a pull request, please read the following guidelines.
-
-### No proprietary information
-
-This is a public repository. Do not include any proprietary information in your contributions. This means:
-
-- **No real company names, service names, or product names.** Use fictional examples. The existing template uses invented services like `sol`, `lux`, and `moon` -- follow the same approach.
-- **No real contact details.** Do not include real email addresses, phone numbers, Slack channels, or PagerDuty services. Use obvious placeholders (`support@example.com`, `+44 0000 000000`) or `[placeholder]` tokens.
-- **No real infrastructure details.** Do not reference real AWS accounts, Kubernetes clusters, database names, internal URLs, or API keys.
-- **No internal process details.** Keep procedures generic enough to be useful to any organisation. Do not describe workflows that are specific to your employer.
-- **No customer names.** The fictional customer list in the template exists to demonstrate the format. Do not replace it with real customers.
-
-If you are unsure whether something counts as proprietary, it probably does. Leave it out.
-
-### Template content
-
-- Example content should be realistic enough to be useful as a starting point but clearly fictional. Someone reading the template should immediately understand that the content needs to be replaced.
-- Each optional section file must start with a `## Heading` on the first line. No YAML frontmatter, no `---` separators.
-- Use a numeric prefix on section filenames to control ordering. Leave gaps in the numbering to make it easy to insert new sections later.
-- Keep placeholder tokens in a consistent format: `` `[description]` `` for values the user must fill in.
-
-### Code
-
-- `maker.py` has no dependencies beyond the Python standard library (the `--datadog` flag requires `requests`, but the core functionality does not).
-- Keep it that way. Do not add dependencies unless there is a strong reason.
-- Generated output should be valid markdown that renders correctly on GitHub.
-- If you change the assembly logic, verify that the output still matches expectations by generating a runbook and inspecting it.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
