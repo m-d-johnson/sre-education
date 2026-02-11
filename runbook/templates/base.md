@@ -14,21 +14,56 @@ template_variables: []
 
 ### Core Sections
 
-- [Service Dependency Overview](#service-dependency-overview)
 - [When To Use This Runbook](#when-to-use-this-runbook)
+- [Service Dependency Overview](#service-dependency-overview)
 - [Immediate Action](#immediate-action)
+- [Escalation Timeout Policy](#escalation-timeout-policy)
+- [Contacts](#contacts)
+- [Notifications](#notifications)
 - [Likely Causes](#likely-causes)
+- [Known Issues and Caveats](#known-issues-and-caveats)
+- [Related Links](#related-links)
 - [Troubleshooting](#troubleshooting)
+- [Feature Flags and Kill Switches](#feature-flags-and-kill-switches)
+- [Rollback Procedures](#rollback-procedures)
 - [Resolution](#resolution)
 - [Verification](#verification)
-- [Related Links](#related-links)
-- [Notifications](#notifications)
-- [Contacts](#contacts)
 - [Stakeholder Notifications](#stakeholder-notifications)
+- [Post-Incident Actions](#post-incident-actions)
+- [Access and Permissions](#access-and-permissions)
 
 ### Optional Sections
 
 {optional_toc}
+
+---
+
+## When To Use This Runbook
+
+This runbook covers cases where the sun has gone out and is no longer emitting light. Use this runbook when you receive alerts from the monitors listed below, or when users report an absence of visible light.
+
+### Services
+
+| Service | Description |
+|---------|-------------|
+| `sol`   | Core solar emission service |
+| `lux`   | Light delivery layer |
+| `sun`   | Public-facing light endpoint |
+| `shiny` | Reflective surface rendering |
+
+### Impact
+
+* All users depending on visible light will be impacted
+* 100% of user traffic will be impacted
+* Business impact: Nobody will be able to see where they're going
+
+### Expected Severity
+
+This is a **SEV1** if the `sol` service is fully down and no light is reaching users.
+
+Classify as **SEV2** if the `moon` fallback service is operational and providing partial light.
+
+Classify as **SEV3** if only some regions are affected (e.g. solar eclipse with limited geographic scope).
 
 ---
 
@@ -65,35 +100,6 @@ flowchart LR
 
 ---
 
-## When To Use This Runbook
-
-This runbook covers cases where the sun has gone out and is no longer emitting light. Use this runbook when you receive alerts from the monitors listed below, or when users report an absence of visible light.
-
-### Services
-
-| Service | Description |
-|---------|-------------|
-| `sol`   | Core solar emission service |
-| `lux`   | Light delivery layer |
-| `sun`   | Public-facing light endpoint |
-| `shiny` | Reflective surface rendering |
-
-### Impact
-
-* All users depending on visible light will be impacted
-* 100% of user traffic will be impacted
-* Business impact: Nobody will be able to see where they're going
-
-### Expected Severity
-
-This is a **SEV1** if the `sol` service is fully down and no light is reaching users.
-
-Classify as **SEV2** if the `moon` fallback service is operational and providing partial light.
-
-Classify as **SEV3** if only some regions are affected (e.g. solar eclipse with limited geographic scope).
-
----
-
 ## Immediate Action
 
 > **Do not wait for other engineers or managers to join you before you proceed to troubleshooting, mitigation, and repair.**
@@ -112,11 +118,80 @@ Once you have completed these steps, continue to Likely Causes and Troubleshooti
 
 ---
 
+## Escalation Timeout Policy
+
+If you are stuck, escalate. Do not spend hours troubleshooting alone.
+
+| Elapsed Time | Action |
+|-------------|--------|
+| 15 minutes | If you have not identified the likely cause, page a second engineer from the owning team |
+| 30 minutes | If the issue is not mitigated, escalate to the domain lead |
+| 60 minutes | If the issue is not resolved, escalate to engineering leadership |
+
+These are guidelines, not hard rules. Use your judgement. If the situation is clearly beyond your ability to resolve, escalate immediately regardless of elapsed time.
+
+---
+
+## Contacts
+
+These are the people and organisations you may need to reach during an incident involving this runbook.
+
+### Internal Teams
+
+| Team / Department | Contact Method | Notes |
+|-------------------|---------------|-------|
+| `sun` team (Planets domain) | Slack: `#team-sun` / PagerDuty: `Sun On-Call` | Primary owners of the `sol` service |
+| `moon` team (Planets domain) | Slack: `#team-moon` / PagerDuty: `Moon On-Call` | Owners of the `moon` fallback service |
+| Customer Care | Slack: `#customer-care-escalations` | Notify immediately if external users are impacted |
+| Infrastructure | Slack: `#infra-alerts` | For fuel tank and dependency issues |
+| Communications / PR | Slack: `#comms-escalations` / Email: `comms@example.com` | Required for any public-facing messaging |
+
+### Third-Party Support
+
+| Provider | Contact Method | Account / Reference | Notes |
+|----------|---------------|---------------------|-------|
+| Solar Fuel Supplies Ltd | Phone: `+44 0000 000000` / Email: `support@solarfuel.example.com` | Account: `SF-12345` | Emergency fuel delivery, 4-hour SLA |
+| Celestial Monitoring Corp | Support portal: `https://support.celestial.example.com` | Contract: `CM-67890` | Eclipse prediction and orbital data |
+| Cloud Hosting Provider | Phone: `+44 0000 000000` / Support portal: `https://support.cloud.example.com` | Account: `CH-11111` | Infrastructure hosting for `sol` and `lux` services |
+
+> **Keep this section up to date.** Outdated contact details during an incident cause delays. Review quarterly as a minimum.
+
+---
+
+## Notifications
+
+* Slack: `#oncall`, `#infra-alerts`
+* PagerDuty: `Auth Service`
+* Incident lead: @username
+* Stakeholder updates: `#status-updates`
+
+---
+
 ## Likely Causes
 
 * **Recent deploy or config change** — A bad configuration push to `jmc/sun` has altered the service's behaviour.
 * **Out of fuel** — The fuel tank has dropped below the minimum operating threshold.
 * **Solar eclipse** — A celestial body is obstructing the light path. This is a transient issue and will resolve on its own.
+
+---
+
+## Known Issues and Caveats
+
+Record anything that previous on-call engineers have learned the hard way about this service. This section should grow over time.
+
+* `[e.g. This service takes 10 minutes to fully restart even though the health check goes green after 2 minutes — do not assume it is still broken]`
+* `[e.g. The dashboard shows stale data for 5 minutes after a restart]`
+* `[e.g. The lux service must be restarted after sol — restarting them in the wrong order causes a cascading failure]`
+
+---
+
+## Related Links
+
+> **These links must be populated with working URLs before this runbook is considered complete.**
+
+* Dashboards: `[link]`
+* Alerts: `[link]`
+* Logs: `[link]`
 
 ---
 
@@ -154,6 +229,43 @@ If the root cause cannot be resolved immediately:
 
 ---
 
+## Feature Flags and Kill Switches
+
+Feature flags and kill switches that can be used to disable specific functionality without a full rollback or restart. These are often the fastest mitigation available.
+
+| Flag / Switch | Platform | What it Does | Safe to Toggle Mid-Incident? |
+|--------------|----------|-------------|------------------------------|
+| `[e.g. DISABLE_SOLAR_FLARE_PROCESSING]` | `[e.g. LaunchDarkly]` | `[e.g. Disables the solar flare processing pipeline]` | `[Yes/No — and why]` |
+| `[e.g. MOON_FALLBACK_ENABLED]` | `[e.g. LaunchDarkly]` | `[e.g. Routes light requests to the moon service]` | `[Yes/No]` |
+
+**How to toggle a feature flag:**
+
+1. `[Step 1 — e.g. Navigate to LaunchDarkly at this URL]`
+2. `[Step 2 — e.g. Select the production environment]`
+3. `[Step 3 — e.g. Toggle the flag and confirm]`
+
+**Things to be aware of:**
+
+* `[e.g. Flag changes take up to 30 seconds to propagate]`
+* `[e.g. Some flags require a service restart to take effect — these are marked in the table above]`
+
+---
+
+## Rollback Procedures
+
+Step-by-step instructions for rolling back changes to this service. Include all relevant systems — application code, infrastructure-as-code, database migrations, and feature flags.
+
+1. `[Step 1]`
+2. `[Step 2]`
+3. `[Step 3]`
+
+**Things to be aware of when rolling back this service:**
+
+* `[e.g. Database migrations for this service are not reversible — contact the database team before attempting a rollback]`
+* `[e.g. Feature flags are managed in LaunchDarkly — rolling back the deploy will not revert flag changes]`
+
+---
+
 ## Resolution
 
 ### If a config change is the cause
@@ -182,49 +294,6 @@ Confirm that the service has resumed normal operation before closing the inciden
 * Check the Datadog dashboard: `[link to dashboard]`
 * Look out of the window.
 * Confirm that related monitors have returned to a healthy state.
-
----
-
-## Related Links
-
-> **These links must be populated with working URLs before this runbook is considered complete.**
-
-* Dashboards: `[link]`
-* Alerts: `[link]`
-* Logs: `[link]`
-
----
-
-## Notifications
-
-* Slack: `#oncall`, `#infra-alerts`
-* PagerDuty: `Auth Service`
-* Incident lead: @username
-* Stakeholder updates: `#status-updates`
-
----
-
-## Contacts
-
-These are the people and organisations you may need to reach during an incident involving this runbook.
-
-### Internal Teams
-
-| Team / Department | Contact Method | Notes |
-|-------------------|---------------|-------|
-| `sun` team (Planets domain) | Slack: `#team-sun` / PagerDuty: `Sun On-Call` | Primary owners of the `sol` service |
-| `moon` team (Planets domain) | Slack: `#team-moon` / PagerDuty: `Moon On-Call` | Owners of the `moon` fallback service |
-| Customer Care | Slack: `#customer-care-escalations` | Notify immediately if external users are impacted |
-| Infrastructure | Slack: `#infra-alerts` | For fuel tank and dependency issues |
-| Communications / PR | Slack: `#comms-escalations` / Email: `comms@example.com` | Required for any public-facing messaging |
-
-### Third-Party Support
-
-| Provider | Contact Method | Account / Reference | Notes |
-|----------|---------------|---------------------|-------|
-| Solar Fuel Supplies Ltd | Phone: `+44 0000 000000` / Email: `support@solarfuel.example.com` | Account: `SF-12345` | Emergency fuel delivery, 4-hour SLA |
-| Celestial Monitoring Corp | Support portal: `https://support.celestial.example.com` | Contract: `CM-67890` | Eclipse prediction and orbital data |
-| Cloud Hosting Provider | Phone: `+44 0000 000000` / Support portal: `https://support.cloud.example.com` | Account: `CH-11111` | Infrastructure hosting for `sol` and `lux` services |
 
 ---
 
@@ -262,4 +331,33 @@ The following stakeholders **must** be notified when this runbook is activated. 
 | Data Protection Officer | Email: `dpo@example.com` | If there is any risk of data loss or breach as a result of the outage |
 | Regulatory Affairs | Email: `regulatory@example.com` | If the outage may trigger reporting obligations in any operating country |
 
-> **Keep this section up to date.** Outdated contact details during an incident cause delays. Review quarterly as a minimum.
+---
+
+## Post-Incident Actions
+
+Complete the following after the incident is resolved. The incident lead is responsible for ensuring these are done.
+
+- [ ] Schedule a post-mortem within 48 hours
+- [ ] Update this runbook with anything learned during the incident
+- [ ] File tickets for any temporary fixes that need permanent solutions
+- [ ] Confirm all stakeholder notifications were sent
+- [ ] Confirm all regulatory notifications were sent (if applicable)
+- [ ] Update the incident timeline in the incident management tool
+- [ ] Send a final resolution message to all notification channels
+
+---
+
+## Access and Permissions
+
+What access does the on-call engineer need to troubleshoot and resolve incidents involving this service? Verify you have this access before you need it.
+
+| System | What You Need | How to Get It | Notes |
+|--------|--------------|---------------|-------|
+| `[e.g. AWS eu-west-1]` | `[e.g. Read access to CloudWatch, EC2, ECS]` | `[e.g. Request via IT portal — role: SRE-ReadOnly]` | `[e.g. Approval takes up to 24 hours]` |
+| `[e.g. Kubernetes production]` | `[e.g. Namespace access to sol-production]` | `[e.g. kubectl config already distributed via onboarding]` | |
+| `[e.g. Datadog]` | `[e.g. Access to Sol dashboards and monitors]` | `[e.g. Granted by default to all engineering]` | |
+| `[e.g. GitHub]` | `[e.g. Read access to jmc/sun]` | `[e.g. Request via team lead]` | |
+| `[e.g. Database (production)]` | `[e.g. Read-only access to sol-db]` | `[e.g. Request via DBA team — Slack: #dba-requests]` | `[e.g. Write access requires separate approval and a very good reason]` |
+| `[e.g. VPN]` | `[e.g. Connected to JMC VPN]` | `[e.g. Follow VPN setup guide: link]` | `[e.g. Required for database and internal dashboard access]` |
+
+> If you discover during an incident that you do not have the access you need, escalate to your team lead immediately. Do not waste incident time waiting for access requests to be approved through normal channels.

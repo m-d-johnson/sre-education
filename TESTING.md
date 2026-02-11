@@ -45,7 +45,7 @@ tests/
 
 | Class | What it tests |
 |-------|---------------|
-| `TestDiscoverSections` | Returns all 20 sections, sorted order, correct types, first/last section identity |
+| `TestDiscoverSections` | Returns all 14 optional sections, sorted order, correct types, first/last section identity |
 | `TestAssembleFiltered` | Zero sections, one section, all sections, exclusion of unselected sections, TOC link correctness |
 | `TestFormatRunbook` | Placeholder replacement, UTC ISO 8601 timestamp, end-to-end pipeline |
 | `TestValidateOutput` | Valid runbooks pass, missing frontmatter fails, broken TOC links fail, empty sections warn |

@@ -40,9 +40,9 @@ class TestDiscoverSections:
         filenames = [path.name for path, _ in sections]
         assert filenames == sorted(filenames)
 
-    def test_finds_all_20_sections(self):
+    def test_finds_all_14_sections(self):
         sections = discover_sections()
-        assert len(sections) == 20
+        assert len(sections) == 14
 
     def test_first_section_is_regulatory(self):
         sections = discover_sections()

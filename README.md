@@ -2,7 +2,7 @@
 
 A toolkit for assembling operational incident response runbooks. It provides a structured markdown template with example content already filled in, so you can adapt it to your own services rather than starting from a blank page.
 
-Each generated runbook contains **core sections** that every runbook should have (scope, immediate actions, troubleshooting, resolution, contacts) and **optional sections** that you include or remove depending on the service (regulatory requirements, rollback procedures, disaster recovery, and so on).
+Each generated runbook contains **core sections** that every runbook should have (access, escalation, troubleshooting, rollback, resolution, post-incident actions, contacts) and **optional sections** that you include or remove depending on the service (regulatory requirements, disaster recovery, communication templates, and so on).
 
 ## Installation
 
@@ -49,7 +49,7 @@ The `--datadog` flag creates the runbook as a Datadog notebook in addition to th
 
 ### `runbook-builder`
 
-Interactive terminal UI. Prompts for a title and filename, then presents a checklist of all 20 optional sections where you can select which ones to include. Validates the output before writing.
+Interactive terminal UI. Prompts for a title and filename, then presents a checklist of optional sections where you can select which ones to include. Validates the output before writing.
 
 ```
 poetry run runbook-builder
@@ -89,17 +89,23 @@ Every runbook includes these sections. They live in the base template and cannot
 
 | Section | Purpose |
 |---------|---------|
-| Service Dependency Overview | Mermaid diagram showing upstream and downstream dependencies |
 | When To Use This Runbook | Scope, affected services, impact, and severity classification |
+| Service Dependency Overview | Mermaid diagram showing upstream and downstream dependencies |
 | Immediate Action | First steps to take before troubleshooting begins |
+| Escalation Timeout Policy | When to escalate based on elapsed time |
+| Contacts | Internal teams and third-party support contacts |
+| Notifications | Slack channels, PagerDuty services, and update channels |
 | Likely Causes | Common root causes for this type of incident |
+| Known Issues and Caveats | Tribal knowledge from previous on-call engineers |
+| Related Links | Dashboards, alerts, and log links |
 | Troubleshooting | Step-by-step diagnostic procedures |
+| Feature Flags and Kill Switches | Flags that can be toggled to mitigate without a deploy |
+| Rollback Procedures | Step-by-step rollback instructions and caveats |
 | Resolution | Fix instructions for each likely cause |
 | Verification | How to confirm the service has recovered |
-| Related Links | Dashboards, alerts, and log links |
-| Notifications | Slack channels, PagerDuty services, and update channels |
-| Contacts | Internal teams and third-party support contacts |
 | Stakeholder Notifications | Who must be notified: leadership, major customers, legal |
+| Post-Incident Actions | Checklist of tasks to complete after resolution |
+| Access and Permissions | Pre-incident checklist: what access is needed and how to get it |
 
 ### Optional sections
 
@@ -110,21 +116,15 @@ Optional sections live in individual files under `runbook/templates/sections/`. 
 | `010-regulatory-and-compliance-requirements.md` | Regulatory and Compliance Requirements | Regulator notification thresholds by country |
 | `020-data-impact-assessment.md` | Data Impact Assessment | Checklist for determining if the DPO needs to be notified |
 | `030-communication-templates.md` | Communication Templates | Pre-written messages for initial notification, updates, and resolution |
-| `040-rollback-procedures.md` | Rollback Procedures | Step-by-step rollback instructions and caveats |
-| `050-known-issues-and-caveats.md` | Known Issues and Caveats | Things previous on-call engineers learned the hard way |
-| `060-post-incident-actions.md` | Post-Incident Actions | Checklist of tasks to complete after resolution |
 | `070-service-dependencies.md` | Service Dependencies | Detailed upstream and downstream dependency tables |
-| `080-escalation-timeout-policy.md` | Escalation Timeout Policy | When to escalate based on elapsed time |
 | `090-scheduled-maintenance-window.md` | Scheduled Maintenance Window | Preferred maintenance windows by region |
 | `100-disaster-recovery-failover-procedures.md` | Disaster Recovery / Failover Procedures | DR strategy, failover steps, and fail-back instructions |
-| `110-feature-flags-and-kill-switches.md` | Feature Flags and Kill Switches | Flags that can be toggled to mitigate without a deploy |
 | `120-capacity-and-rate-limits.md` | Capacity and Rate Limits | Known resource limits and how to increase capacity |
 | `130-runbook-change-log.md` | Runbook Change Log | Record of changes to the runbook itself |
 | `140-customer-facing-status-page-guidance.md` | Customer-Facing Status Page Guidance | When and how to update the public status page |
 | `150-on-call-handover-notes.md` | On-Call Handover Notes | Structured handover template for shift changes during an incident |
 | `160-testing-and-validation-procedures.md` | Testing and Validation Procedures | How to verify the runbook is still accurate |
 | `170-architecture-overview.md` | Architecture Overview | High-level description of the service for unfamiliar engineers |
-| `180-access-and-permissions.md` | Access and Permissions | What access is needed and how to get it |
 | `190-related-runbooks.md` | Related Runbooks | Links to other runbooks that may be relevant |
 | `200-glossary.md` | Glossary | Definitions of terms used in the runbook |
 
