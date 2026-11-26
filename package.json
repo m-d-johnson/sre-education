@@ -7,9 +7,13 @@
   },
   "scripts": {
     "dev": "slidev slo-intro.md --open",
+    "dev:60": "slidev slo-intro-60.md --open",
     "build": "slidev build slo-intro.md --out dist",
+    "build:60": "slidev build slo-intro-60.md --out dist-60",
     "serve": "python3 -m http.server -d dist 8767",
-    "export": "slidev export slo-intro.md --with-clicks"
+    "serve:60": "python3 -m http.server -d dist-60 8768",
+    "export": "slidev export slo-intro.md --with-clicks",
+    "export:60": "slidev export slo-intro-60.md --with-clicks --output slo-intro-60.pdf"
   },
   "dependencies": {
     "@slidev/cli": "^53.1.0",

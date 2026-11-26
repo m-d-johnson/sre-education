@@ -1,7 +1,8 @@
 # Reliability you can measure: SLOs at Acme
 
-A 47-slide talk that introduces SLIs, SLOs and error budgets to Acme engineers, engineering
-managers and product managers who don't know SRE. It does three things:
+A talk that introduces SLIs, SLOs and error budgets to Acme software engineers and engineering
+managers who don't know SRE. It comes in two versions: the full 47-slide deck for a 90-minute
+session, and a 30-slide selection for a 60-minute one. It does three things:
 
 1. **Explains** the ideas in plain language, with Netflix as a familiar example.
 2. **Sells** them: why they matter to Acme's customers, and what each role gets out of them.
@@ -17,8 +18,8 @@ notes on every slide.
 
 ## Presenting it?
 
-Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md) first. It covers preparation, timing (a
-60-minute version and a 30-minute cut), section-by-section notes, a live AI demo with a fallback,
+Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md) first. It covers preparation, timing for
+the 90-minute and 60-minute versions, section-by-section notes, a live AI demo with a fallback,
 answers to likely questions, and follow-up after the session.
 
 ## Quick start
@@ -27,14 +28,18 @@ You need [Node.js](https://nodejs.org) 22.22 or later.
 
 ```bash
 npm install
-npm run dev        # live preview with hot reload, opens in your browser
+npm run dev        # the full 90-minute deck: live preview with hot reload
+npm run dev:60     # the 60-minute version
 ```
 
 To build a static copy and serve it:
 
 ```bash
-npm run build      # writes dist/
+npm run build      # 90-minute deck, writes dist/
 npm run serve      # http://localhost:8767 (needs Python 3)
+
+npm run build:60   # 60-minute version, writes dist-60/
+npm run serve:60   # http://localhost:8768
 ```
 
 The build is a web app: serve `dist/` over HTTP rather than opening `index.html` from disk.
@@ -44,7 +49,8 @@ To export a PDF (with every click step as its own page):
 
 ```bash
 npm i -D playwright-chromium   # once
-npm run export
+npm run export      # 90-minute deck
+npm run export:60   # 60-minute version
 ```
 
 ### Presenting keys
@@ -68,6 +74,9 @@ npm run export
 | 3 · How to do it | 25–43 | The Acme toolkit; an AI walkthrough; 8 steps from user journey to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
 | Close | 44–47 | The ask of each team, four things to remember, further reading, Q&A |
 
+Slide numbers here and in the other documents are the full deck's. The 60-minute version keeps
+30 of these slides; the presenter guide lists which, with their numbers in that version.
+
 Two rules the talk makes a point of:
 
 - **AI drafts; you decide.** The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
@@ -79,7 +88,8 @@ Two rules the talk makes a point of:
 ## Repository layout
 
 ```
-slo-intro.md            the deck: all slides and speaker notes
+slo-intro.md            the full deck (90 minutes): all slides and speaker notes
+slo-intro-60.md         the 60-minute version: a list of slides taken from slo-intro.md
 components/
   BudgetCalculator.vue  live error-budget calculator (slide 15)
   BurnDown.vue          animated error-budget burn-down chart (slide 14)
@@ -102,7 +112,9 @@ package.json            Slidev and npm scripts
   steps use the `{1-4|8|…}` syntax after the language name.
 - Components in `components/` are available on every slide without importing:
   `<BudgetCalculator />`, `<BurnDown />`, `<AiTip tool="Acme AI skill" prompt="…" />`.
-- To hide a slide without deleting it (for the 30-minute cut), add `hide: true` to its front matter.
+- The 60-minute version has no slides of its own. `slo-intro-60.md` lists which slides to take
+  from `slo-intro.md` (`src: ./slo-intro.md#1-12`). **If you add, remove or reorder slides, update
+  that list** and the table in the presenter guide.
 - **After changing slides, update the slide numbers** in `PRESENTER-GUIDE.md` and
   `LAUNCH-TODO.md`. Both refer to slides by number.
 - Check every changed slide in the browser with all its clicks revealed: Slidev doesn't warn when

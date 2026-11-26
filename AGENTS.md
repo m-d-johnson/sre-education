@@ -5,15 +5,16 @@ Instructions for AI coding agents working on this repository. Humans: start with
 
 ## What this is
 
-A [Slidev](https://sli.dev) talk that introduces SLIs, SLOs and error budgets to Acme engineers
-who don't know SRE. It sells the idea, teaches it, and points teams to Acme's tools: the Acme
+A [Slidev](https://sli.dev) talk that introduces SLIs, SLOs and error budgets to Acme software
+engineers and engineering managers who don't know SRE. It sells the idea, teaches it, and points teams to Acme's tools: the Acme
 AI skill, the Datadog MCP, the Backstage SLO generator, the SLO policy on the Acme wiki and each
 domain's SRE. The deck, the presenter guide and the launch TODO list are written to stay in step
 with each other.
 
 | File | What it is |
 |---|---|
-| `slo-intro.md` | The deck: every slide and its speaker notes |
+| `slo-intro.md` | The full deck (90 minutes): every slide and its speaker notes |
+| `slo-intro-60.md` | The 60-minute version: no content, only `src:` ranges that pick slides from `slo-intro.md` |
 | `components/*.vue` | `BudgetCalculator`, `BurnDown`, `AiTip`; usable on any slide without importing |
 | `public/slo-worksheet.md` | Worksheet linked from the deck; served next to `index.html` as `slo-worksheet.md` |
 | `PRESENTER-GUIDE.md` | How to deliver the talk; refers to slides **by number** |
@@ -29,8 +30,11 @@ npm run serve        # serve dist/ at http://localhost:8767
 npm run export       # PDF; needs playwright-chromium installed first
 ```
 
-There are no tests. **A change is done when `npm run build` succeeds and you've looked at every
-slide you changed in a browser, with all its clicks revealed.**
+Each has a `:60` twin for the 60-minute version (`npm run build:60` writes `dist-60/`,
+`npm run serve:60` serves it at http://localhost:8768).
+
+There are no tests. **A change is done when `npm run build` and `npm run build:60` succeed and
+you've looked at every slide you changed in a browser, with all its clicks revealed.**
 
 ## Rules
 
@@ -41,25 +45,31 @@ slide you changed in a browser, with all its clicks revealed.**
    awk '/^```/{c=!c} !c && /^# /{n++; print n, substr($0,3)}' slo-intro.md
    ```
    This counts each slide's `# ` heading, so every slide must have exactly one `# ` heading.
-2. **Keep the three documents consistent.** A change to what the deck says (a tool, a rule, a
+   Slide numbers in the documents are always the full deck's.
+2. **Keep the 60-minute version in sync.** `slo-intro-60.md` picks slides from `slo-intro.md` by
+   number. If you add, remove or reorder slides, update its `src:` ranges, and the table in
+   `PRESENTER-GUIDE.md` that maps them to the 60-minute numbers. Never put slide content in
+   `slo-intro-60.md`. Speaker notes are shared by both versions, so don't write slide numbers or
+   "the next slide" in them: refer to slides by name.
+3. **Keep the three documents consistent.** A change to what the deck says (a tool, a rule, a
    target, an example) usually needs the same change in the presenter guide, the worksheet and
    possibly the TODO list.
-3. **Don't invent Acme facts.** Acme's internal tools, policies, services and numbers come
+4. **Don't invent Acme facts.** Acme's internal tools, policies, services and numbers come
    from the maintainers. If you need an example, make it obviously illustrative, say so on the
    slide or in the notes, and add a TODO to replace it. The same goes for other companies: the
    Netflix targets are labelled illustrative.
-4. **Keep the deck's two messages intact:**
+5. **Keep the deck's two messages intact:**
    - *AI drafts; you decide.* The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
      Acme's format) helps with almost every step; the team owns the result; the domain SRE
      reviews it.
    - *Everything ends up in Pulumi.* Prototyping SLOs in Datadog is fine, but every SLO and alert
      must be managed with Pulumi, and the prototype deleted. Never present a hand-made SLO or a
      UI click-path as the finished article.
-5. **Known limits to keep stating:** synthetic tests can't run from inside Acme's Kubernetes
+6. **Known limits to keep stating:** synthetic tests can't run from inside Acme's Kubernetes
    clusters yet (the SREs are working on it). Don't promise a date.
-6. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide).
+7. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide).
    Presenters rely on them. Update them when the slide changes.
-7. **Don't commit build output** (`dist/`, PDFs) or `node_modules/`.
+8. **Don't commit build output** (`dist/`, PDFs) or `node_modules/`.
 
 ## Writing style
 
@@ -92,8 +102,9 @@ slide you changed in a browser, with all its clicks revealed.**
 
 ## Before you finish a change
 
-- [ ] `npm run build` succeeds.
+- [ ] `npm run build` and `npm run build:60` succeed.
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
-- [ ] Slide numbers in `PRESENTER-GUIDE.md` and `LAUNCH-TODO.md` still correct.
+- [ ] Slide numbers in `PRESENTER-GUIDE.md` and `LAUNCH-TODO.md` still correct, and the
+      `src:` ranges in `slo-intro-60.md`.
 - [ ] Speaker notes, presenter guide and worksheet updated if the message changed.
 - [ ] Anything illustrative is labelled, with a TODO entry to replace it.

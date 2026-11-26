@@ -190,7 +190,7 @@ Keep SLA out of the main story. People conflate them, and SLA brings legal and b
 <!--
 Why a ratio? Because it's comparable across services, it doesn't change meaning when traffic doubles, and 100% always means perfect.
 
-"Valid" is where most of the subtlety lives. We'll come back to it in the how-to section.
+"Valid" is where most of the subtlety lives. The how-to section and the worksheet come back to it.
 -->
 
 ---
@@ -341,7 +341,7 @@ It pays for deploys, experiments, migrations and the incidents you can't avoid.<
 </div>
 
 <!--
-This is where the error budget gets its proper introduction. Slide 7 only named it.
+This is where the error budget gets its proper introduction. The three-terms slide only named it.
 
 Analogy: a mobile data allowance. You don't aim to use zero data; you use it for things you value, keep an eye on how fast it's going, and change your behaviour when it's running low.
 
@@ -442,7 +442,7 @@ layout: section
 <!--
 Change of gear: Part 1 was what SLOs are, Part 2 is what's in it for the people in the room.
 
-If product managers are here, tell them this part is mostly for them.
+Engineers get fewer pages and a licence to ship. Engineering managers get a rule for the features-versus-reliability argument.
 -->
 
 ---
@@ -528,7 +528,7 @@ One number per service that says **"is it good enough?"**, comparable across tea
 </div>
 
 <!--
-Tailor this to who's in the room. Everyone gets something:
+The room is engineers and engineering managers, so spend the time on the top row. The bottom row is what you can offer product and leadership when you ask for their support:
 
 On-call: less noise. Engineers: permission. Product: a way to weigh reliability. Leadership: visibility.
 
@@ -606,7 +606,7 @@ Notice the green box: SLOs also protect you from <b>over-investing</b> in reliab
 </div>
 
 <!--
-This is the slide for product managers. The error budget isn't an SRE tool for blocking releases. Most of the time it says "go faster".
+This is the slide for engineering managers: it's the rule you take to your product manager. The error budget isn't an SRE tool for blocking releases. Most of the time it says "go faster".
 
 The decision is made by the policy, not by whoever argues loudest during an incident.
 -->
@@ -806,7 +806,7 @@ This is the most important slide for adoption. The message: you don't need to be
 
 Stress "AI drafts, you decide": the team owns the SLO. Check the numbers the AI gives you in Datadog, and have your domain SRE review the result.
 
-Better still: replace this slide with a live demo on a real service from the audience.
+Better still, if you have the 90-minute slot: replace this slide with a live demo on a real service from the audience.
 -->
 
 ---
@@ -829,7 +829,7 @@ Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your
 </div>
 
 <!--
-Each step gets its own slide from here. There's a worksheet at the end that walks through the same steps.
+The next slides go into the steps. There's a worksheet at the end that walks through all eight.
 -->
 
 ---
@@ -1396,7 +1396,7 @@ layout: end
 # Questions?
 
 <!--
-Go back to the prompts slide (42) and leave it up while you take questions.
+Go back to the prompts slide and leave it up while you take questions.
 
 If you don't know an answer, say so and follow up afterwards. Send SLO-design questions to the domain SRE.
 -->

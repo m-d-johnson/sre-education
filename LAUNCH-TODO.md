@@ -2,7 +2,7 @@
 
 What the deck (`slo-intro.md`), worksheet (`public/slo-worksheet.md`) and presenter guide
 (`PRESENTER-GUIDE.md`) still need before the first real delivery. Slide numbers refer to the
-current 47-slide deck.
+current 47-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its slides from it.
 
 ## Must do before launch
 
@@ -96,7 +96,9 @@ current 47-slide deck.
       `npx slidev export slo-intro.md`. Export with clicks expanded.
 - [ ] **Hosting:** publish the built deck somewhere internal (e.g. Backstage TechDocs or
       internal static hosting), so `localhost` isn't needed.
-- [ ] **Dry run** with at least one domain SRE and one product manager. Time it.
+- [ ] **Dry run** of both versions with at least one domain SRE and one engineering manager.
+      Time each section: the 90-minute and 60-minute timings in the presenter guide are
+      estimates, not measured. Correct them afterwards.
 - [ ] **A worked Acme example:** one real service taken through all 8 steps with the tools,
       as a backup slide or an appendix. It's the most convincing thing you can show.
 - [ ] **Feedback form** linked from the last slide.

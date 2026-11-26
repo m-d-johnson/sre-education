@@ -1,12 +1,14 @@
 # Presenter guide: "Reliability you can measure"
 
-For anyone delivering the SLI/SLO session (`slo-intro.md`) to an Acme team.
+For anyone delivering the SLI/SLO session to an Acme team. There are two versions: the full
+deck for a **90-minute** slot (`slo-intro.md`) and a shorter one for a **60-minute** slot
+(`slo-intro-60.md`). Slide numbers in this guide are the full deck's, unless it says otherwise.
 Before your first delivery, read this end to end and do one dry run. Check
 [`LAUNCH-TODO.md`](LAUNCH-TODO.md): until it's done, some slides still carry placeholder examples.
 
 ## What the session is for
 
-**Audience:** engineers, engineering managers and product managers who don't know SRE.
+**Audience:** software engineers and engineering managers who don't know SRE.
 You don't need to be an SRE to present it.
 
 **By the end, people should:**
@@ -37,7 +39,8 @@ number we agreed on before anything broke.
       Acme"): for example, last month's quote error rate, or an incident customers noticed.
 - [ ] Check the links on slides 26 and 46 work for the audience: AI skill, Backstage
       template, wiki policy, Datadog MCP setup.
-- [ ] Ask the team's product manager to attend. Slides 21 and 39 are for them.
+- [ ] Tell the engineering managers that slides 21 and 39 are theirs: the error budget policy
+      is what they'll agree with their product manager afterwards.
 
 **On the day**
 
@@ -50,9 +53,12 @@ number we agreed on before anything broke.
 
 ```bash
 npm install        # first time only
-npm run build      # builds dist/
+npm run build      # the 90-minute deck, builds dist/
 npm run serve      # http://localhost:8767
 ```
+
+For the 60-minute version, use `npm run build:60` and `npm run serve:60`
+(http://localhost:8768).
 
 | Key | What it does |
 |---|---|
@@ -66,29 +72,84 @@ npm run serve      # http://localhost:8767
 Most slides reveal content one click at a time. If you jump around, check that everything has
 appeared before you talk about it. Every slide has speaker notes: use presenter mode.
 
-For a dev server with live editing: `npm run dev`.
+For a dev server with live editing: `npm run dev` (or `npm run dev:60`).
 
 ## Timing
 
-The full deck runs to about **60 minutes** including Q&A. Spend the time on Part 3 and the
-AI demo, not on definitions.
+Pick the version that fits your slot. Both include 10 minutes of Q&A. The minutes are estimates
+from the amount of material, not from a rehearsal: time your dry run and adjust.
+
+### The 90-minute version (`slo-intro.md`, 47 slides)
 
 | Section | Slides | Minutes | Key message |
 |---|---|---|---|
-| Hook | 1–4 | 5 | We have no shared answer to "is it reliable?" |
-| Part 1 · What they are | 5–16 | 15 | SLI = good ÷ valid; 100% is the wrong target; the budget is there to spend |
-| Part 2 · Why it's worth it | 17–24 | 12 | Fewer pages, faster shipping, funded reliability work; objections answered |
-| Part 3 · How to do it | 25–43 | 20 | **The tools do the heavy lifting**; 8 steps; AI drafts, you decide |
-| Close | 44–47 | 8 | The ask, four things to remember, Q&A |
+| Hook | 1–4 | 6 | We have no shared answer to "is it reliable?" |
+| Part 1 · What they are | 5–16 | 20 | SLI = good ÷ valid; 100% is the wrong target; the budget is there to spend |
+| Part 2 · Why it's worth it | 17–24 | 14 | Fewer pages, faster shipping, funded reliability work; objections answered |
+| Part 3 · How to do it | 25–43 | 36 | **The tools do the heavy lifting**; 8 steps; AI drafts, you decide |
+| Close | 44–46 | 4 | The ask, four things to remember |
+| Q&A | 47 | 10 | |
 
-**For a 30-minute version**, hide slides by adding `hide: true` to their front matter:
+Check the clock at the start of each part: you should reach Part 2 at about 0:26, Part 3 at
+0:40 and the ask at 1:16.
 
-- 8, 13 and 14 (ratio detail, the "43 minutes" slide and the burn-down), and 20–23: keep one
-  "why" slide.
-- 31–32 and 35–38: steps 2 and 5–6 detail. The cheat sheet on slide 42 covers them.
+- Part 3 is 19 slides in 36 minutes: under 2 minutes each. Don't read the tables or the code
+  aloud.
+- **If you do the live AI demo** (below), keep it to 5 minutes and skip slides 27, 36 and 38:
+  the demo shows the same conversation and code.
+- **If you're running late,** skip slides 13, 14, 23 and 41 as you go (press `o` and jump).
+  Never cut the ask (44) or Q&A.
 
-Keep the hook, the Netflix slide (10), the Acme slide (18), objections (24), the AI slides
-(26–27), the process (28), the prompts (42) and the ask (44).
+### The 60-minute version (`slo-intro-60.md`, 30 slides)
+
+| Section | 60-min slides | Full-deck slides | Minutes |
+|---|---|---|---|
+| Hook | 1–4 | 1–4 | 5 |
+| Part 1 · What they are | 5–12 | 5–12 | 14 |
+| Part 2 · Why it's worth it | 13–17 | 17, 18, 20, 21, 24 | 8 |
+| Part 3 · How to do it | 18–26 | 25–28, 35, 37, 39, 42, 43 | 18 |
+| Close | 27–29 | 44–46 | 4 |
+| Q&A | 30 | 47 | 10 |
+
+That leaves a minute spare. You should reach Part 2 at about 0:19, Part 3 at 0:27 and the ask
+at 0:45.
+
+What it leaves out, and what to say instead:
+
+- **The "43 minutes" slide, the burn-down, the calculator and "different targets" (13–16).**
+  Slide 12 already gives the budget in requests and minutes. Say once that less critical
+  journeys get looser targets.
+- **Three of the "why" slides (19, 22, 23).** Mention on slide 21 that the budget is also the
+  evidence that gets reliability work prioritised.
+- **The detail of steps 1–4, 6 and 8 (29–34, 36, 38, 40) and common mistakes (41).** The process
+  slide (28), the prompts (42) and the worksheet cover them. Tell people the full deck and the
+  worksheet have the detail.
+
+To keep to time in this version:
+
+- **No live demo.** Use the AI conversation slide, and offer the demo as a follow-up.
+- **Slide 3:** one show of hands for the whole list, not one per line.
+- **Slide 10, Netflix:** have the room guess one or two rows, not all six.
+- **Objections:** click through them; don't ask the room for more until Q&A.
+- **Burn-rate alerts:** explain the table, skip the query.
+
+Slide by slide, the 60-minute version is:
+
+| 60-min | Full deck | Slide |
+|---|---|---|
+| 1–12 | 1–12 | Title to "The gap below 100% is your error budget" |
+| 13 | 17 | Part 2 |
+| 14 | 18 | Why this matters at Acme |
+| 15 | 20 | Fewer, better pages |
+| 16 | 21 | It ends the "features vs. reliability" argument |
+| 17 | 24 | "But…" |
+| 18–21 | 25–28 | Part 3, the toolkit, the AI conversation, the whole process |
+| 22 | 35 | Step 5 · Prototype, then put it in Pulumi |
+| 23 | 37 | Step 6 · Alert on burn rate |
+| 24 | 39 | Step 7 · Write the error budget policy |
+| 25 | 42 | Prompts to get you started |
+| 26 | 43 | Your SLO on one page |
+| 27–30 | 44–47 | The ask, four things to remember, further reading, questions |
 
 ## Section by section
 
@@ -121,9 +182,10 @@ Keep the hook, the Netflix slide (10), the Acme slide (18), objections (24), the
 
 - **Slide 18:** make it concrete with the real number you pulled. This slide is why *Acme*
   cares, not why Google does.
-- **Slide 19:** tailor it to the room: on-call, engineers, product, leadership.
-- **Slide 21:** the slide for product managers. Point out the green box: SLOs also stop us
-  over-investing in reliability.
+- **Slide 19:** spend the time on on-call and engineers. Product and leadership are what the
+  room can offer others when asking for support.
+- **Slide 21:** the slide for engineering managers: it's the rule they take to their product
+  manager. Point out the green box: SLOs also stop us over-investing in reliability.
 - **Slide 24, objections:** ask for objections **before** clicking through. On "we'll be
   blamed", be explicit, and get leadership in the room to back you: an SLO is not a
   performance review. If SLOs become a stick, teams set them too low to be useful.
@@ -151,9 +213,10 @@ this out alone.**
 - **Slide 44, the ask:** say the deadline out loud, and say who to go to for help (domain SRE).
 - **Slide 45:** read the four lines slowly. The fourth is the AI message.
 
-## The live AI demo (recommended, 5–8 minutes)
+## The live AI demo (90-minute version only, 5 minutes)
 
-Do it on slide 27, using a real service owned by someone in the room. Ask that person first.
+Do it in place of slide 27, and skip the code slides (36 and 38) afterwards. Use a real service
+owned by someone in the room, and ask that person first.
 
 1. **Acme AI skill:** "I own `<service>`. Help me choose SLIs and an SLO for it." Let the room
    react to the suggested journeys and SLIs. Ask the owner: "Is that what your users care about?"

@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run build:60
       - name: Every slide has one heading and speaker notes
         run: |
           slides=$(awk '/^```/{c=!c} !c && /^# /{n++} END{print n}' slo-intro.md)
