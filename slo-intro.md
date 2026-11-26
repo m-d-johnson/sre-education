@@ -1,0 +1,1402 @@
+---
+theme: default
+title: "Reliability You Can Measure: SLOs at Acme"
+routerMode: hash
+transition: slide-left
+mdc: true
+layout: cover
+---
+
+# Reliability you can measure
+
+SLIs, SLOs and error budgets for Acme engineering: what they are,<br>
+why they're worth it, and how AI tools help you set one up for your service in an afternoon
+
+<!--
+Goal for this session: by the end, everyone can explain an SLO to a colleague, believes it's worth doing, and could draft one for their own service this week.
+
+Tell them up front: there is an ask at the end. Better they hear it now than feel ambushed.
+-->
+
+---
+layout: center
+---
+
+# Quick question
+
+<div class="text-4xl mt-8">Is <span class="text-orange-400 font-bold">your service</span> reliable?</div>
+
+<v-click>
+
+<div class="mt-12 grid grid-cols-2 gap-4 text-xl opacity-80">
+  <div>"Seems fine"</div>
+  <div>"No alerts this week"</div>
+  <div>"We had that incident on Tuesday"</div>
+  <div>"Support haven't complained"</div>
+</div>
+
+</v-click>
+
+<!--
+Ask the room, and actually wait for answers. Ask two or three people about the same service.
+
+Click to show the typical answers. Point out that every answer is a feeling or an anecdote, and different people give different answers about the same service. Nobody is wrong, we just have no shared definition of "reliable".
+-->
+
+---
+
+# Sound familiar?
+
+<v-clicks>
+
+- 🔔 **Paged at 3 a.m.** for high CPU, while every customer was perfectly happy
+- 📞 **Hearing about an outage from customers** before any dashboard turned red
+- ⚖️ **The same argument every sprint:** "ship the feature" versus "fix the flaky stuff"
+- 🤷 **After an incident:** "How bad was it?" and nobody can answer with a number
+- 📉 **Reliability work that never gets prioritised**, because "it's a bit flaky" doesn't beat a feature on a roadmap
+
+</v-clicks>
+
+<!--
+Pause on each one. Ask for a show of hands: who's had this in the last month?
+
+This is the problem slide. Everything after this is the fix. If people nod here, you've already got half the buy-in.
+-->
+
+---
+layout: statement
+---
+
+# SLOs turn "is it reliable enough?" from an opinion into a number
+
+<div class="mt-6 opacity-70">and a number we agreed on before anything broke</div>
+
+<!--
+This is the one sentence to remember. If they forget everything else, this is the point.
+
+"Agreed before anything broke" matters: arguments during an incident are emotional. A number agreed on a calm Tuesday is not.
+-->
+
+---
+layout: section
+---
+
+# Part 1
+## What they are, in plain English
+
+<!--
+Signpost the session: three parts. What SLOs are, why they're worth your time, and how to set one up.
+
+Part 1 is vocabulary only. Nobody needs to know any SRE to follow it.
+-->
+
+---
+
+# You already use SLOs: you just call them promises
+
+<div class="grid grid-cols-2 gap-10 mt-6">
+<div>
+
+### 🚆 A train operator
+
+Doesn't promise every train is on time. It promises:
+
+<div class="text-xl mt-4 p-4 border-l-4 border-blue-500">"<b>95%</b> of trains arrive <b>within 5 minutes</b> of schedule, <b>each month</b>"</div>
+
+</div>
+<div v-click>
+
+### 🚗 Our quote flow
+
+Shouldn't promise every quote succeeds. It should promise:
+
+<div class="text-xl mt-4 p-4 border-l-4 border-green-500">"<b>99.9%</b> of quote requests <b>return a price</b>, measured over <b>30 days</b>"</div>
+
+</div>
+</div>
+
+<div v-click class="mt-8 text-lg">
+Both name <b>what's measured</b>, <b>how good is good enough</b>, and <b>over what period</b>. That's all an SLO is.
+</div>
+
+<!--
+The train analogy works because everyone accepts it. Nobody expects 100% punctuality, and nobody thinks a train operator is "failing" because one train was late.
+
+The three parts (measurement, target, period) map directly onto SLI, target, window on the next slide.
+-->
+
+---
+
+# Three terms, that's all
+
+<div class="grid grid-cols-3 gap-6 mt-8">
+
+<div v-click class="p-5 rounded-lg border-2 border-blue-500">
+
+### SLI
+**Service Level Indicator**
+
+A measurement of what users experience
+
+<div class="mt-3 opacity-70 text-sm">"% of quote requests that returned a price"</div>
+</div>
+
+<div v-click class="p-5 rounded-lg border-2 border-green-500">
+
+### SLO
+**Service Level Objective**
+
+The target for that measurement, over a window
+
+<div class="mt-3 opacity-70 text-sm">"99.9%, over 30 days"</div>
+</div>
+
+<div v-click class="p-5 rounded-lg border-2 border-orange-500">
+
+### Error budget
+**What's left: 100% − SLO**
+
+How much failure we can afford. More on this shortly
+
+<div class="mt-3 opacity-70 text-sm">"0.1%: about 43 minutes a month"</div>
+</div>
+
+</div>
+
+<div v-click class="mt-8 text-sm opacity-70">
+You may also hear <b>SLA</b>: a contract with customers, with penalties. It's a business document, set looser than the SLO. Today is about SLOs, which are our own internal goal.
+</div>
+
+<!--
+Keep SLA out of the main story. People conflate them, and SLA brings legal and blame baggage. An SLO is internal, owned by the team, and missing it triggers a conversation, not a refund.
+-->
+
+---
+
+# An SLI is a ratio: good events ÷ valid events
+
+<div class="text-center text-3xl mt-10">
+
+<span class="text-blue-500 font-bold">999,200</span> quotes returned ÷ <span class="text-green-500 font-bold">1,000,000</span> quote requests = <span class="text-orange-500 font-bold">99.92%</span>
+
+</div>
+
+<div class="grid grid-cols-3 gap-6 mt-14 text-center">
+<div v-click><b class="text-blue-500">Good</b><br>succeeded, and fast enough</div>
+<div v-click><b class="text-green-500">Valid</b><br>everything that counts<br><span class="text-sm opacity-70">(not health checks or bots)</span></div>
+<div v-click><b class="text-orange-500">The SLI</b><br>always between 0 and 100%</div>
+</div>
+
+<!--
+Why a ratio? Because it's comparable across services, it doesn't change meaning when traffic doubles, and 100% always means perfect.
+
+"Valid" is where most of the subtlety lives. We'll come back to it in the how-to section.
+-->
+
+---
+
+# Measure what users feel, not what machines feel
+
+<div class="grid grid-cols-2 gap-10 mt-6">
+<div>
+
+### ❌ Not an SLI
+
+- CPU at 90%
+- A pod restarted
+- Queue depth is high
+- Disk is 80% full
+
+<div class="mt-4 opacity-70">Useful for debugging. But users can't feel any of these directly.</div>
+
+</div>
+<div v-click>
+
+### ✅ An SLI
+
+- The film started without buffering
+- The home screen loaded in under 2 seconds
+- The customer got their quote
+- Renewal notices went out on time
+
+<div class="mt-4 opacity-70">Each is something a user would notice and complain about.</div>
+
+</div>
+</div>
+
+<div v-click class="mt-8 text-xl text-center">
+Test: <i>"If this number got worse, would a user notice?"</i> If not, it's not an SLI.
+</div>
+
+<!--
+This is the mindset shift. Most of our monitoring today is cause-based: CPU, memory, restarts. SLIs are symptom-based: did the user get what they came for?
+
+A server at 90% CPU serving every request quickly is fine. A server at 10% CPU returning errors is not.
+-->
+
+---
+
+# Example: what would you measure at Netflix?
+
+<div class="text-sm">
+
+| Journey | A "good" event | Kind of SLI |
+|---|---|---|
+| <span v-click="1">🏠 Browsing</span> | <span v-click="1">The home screen loads in under 2 seconds</span> | <span v-click="1">Latency</span> |
+| <span v-click="2">▶️ Watching</span> | <span v-click="2">Playback starts quickly and never stops to buffer</span> | <span v-click="2">Latency + quality</span> |
+| <span v-click="3">🔑 Logging in</span> | <span v-click="3">Login succeeds first time</span> | <span v-click="3">Availability</span> |
+| <span v-click="4">🎯 Recommendations</span> | <span v-click="4">Personalised rows shown, not the generic fallback</span> | <span v-click="4">Quality</span> |
+| <span v-click="5">📧 Marketing emails</span> | <span v-click="5">The campaign goes out by its scheduled time</span> | <span v-click="5">Completion</span> |
+| <span v-click="6">💳 Payments</span> | <span v-click="6">The monthly charge goes through</span> | <span v-click="6">Correctness</span> |
+
+</div>
+
+<div v-click="7" class="mt-4">
+Not all of these are requests and errors. Some measure <b>quality</b>, <b>timeliness</b> or <b>money</b>. <span class="opacity-60 text-sm">(Illustrative, not Netflix's real SLOs.)</span>
+</div>
+
+<!--
+Ask the room to guess the good event for each before you click. Everyone has used Netflix, so everyone has an opinion on buffering.
+
+Points to draw out:
+- Buffering is the one users hate most, and it's invisible to "was there a 5xx?" monitoring.
+- Recommendations: when personalisation fails, Netflix can show a generic row instead. The page still works, just less well. That's a quality SLI: degraded, not down.
+- Marketing emails: nobody is paged at 3 a.m. for an email that's an hour late. It still deserves an SLI, with a loose target.
+- Payments: a card the bank declines isn't our failure, so it's not a valid event. Defining "valid" carefully matters.
+-->
+
+---
+
+# Why not just aim for 100%?
+
+<div class="grid grid-cols-2 gap-10">
+<div>
+
+<v-clicks>
+
+- **It's impossible.** Networks, clouds and dependencies all fail sometimes
+- **Users can't tell.** Their own Wi-Fi and phone are less reliable than 99.99%
+- **Each extra nine costs ~10× more** effort, redundancy and process
+- **It freezes change.** If no failure is allowed, every deploy is a threat
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+| Target | Downtime allowed per 30 days |
+|---|---|
+| 99% | 7 h 12 min |
+| 99.9% | 43 min |
+| 99.99% | 4 min 19 s |
+| 99.999% | 26 s |
+
+<div class="text-sm opacity-70 mt-2">At 99.999%, one slow rollback uses up the month.</div>
+
+</div>
+</div>
+
+<!--
+The key reframe: 100% isn't a high bar, it's the wrong bar. The right target is "reliable enough that users are happy, and no more", because everything beyond that is effort we could spend on features.
+
+The 99.999% row usually gets a laugh. Nobody's on-call process can react within 26 seconds.
+-->
+
+---
+
+# The gap below 100% is your error budget
+
+<div class="mt-6">
+<div class="flex h-14 rounded-lg overflow-hidden text-white font-bold">
+  <div class="flex items-center justify-center bg-green-600" style="width:80%">SLO: 99.9% of quote requests must succeed</div>
+  <div class="flex items-center justify-center bg-orange-500" style="width:20%">0.1% may fail</div>
+</div>
+<div class="flex justify-between text-xs opacity-60 mt-1"><span>0%</span><span>not to scale</span><span>100%</span></div>
+</div>
+
+<div class="grid grid-cols-3 gap-6 mt-8">
+<div v-click>
+
+### 🔢 In requests
+**1,000** of every 1,000,000 quote requests may fail
+
+</div>
+<div v-click>
+
+### ⏱️ In time
+About **43 minutes** of full outage in 30 days
+
+</div>
+<div v-click>
+
+### 💰 As a budget
+Every failure **spends** some of it. As old failures leave the 30-day window, it **refills**
+
+</div>
+</div>
+
+<div v-click class="mt-8 text-lg text-center">
+It pays for deploys, experiments, migrations and the incidents you can't avoid.<br>
+<b>When it's gone, the SLO is missed</b>, and the team slows down to fix reliability.
+</div>
+
+<!--
+This is where the error budget gets its proper introduction. Slide 7 only named it.
+
+Analogy: a mobile data allowance. You don't aim to use zero data; you use it for things you value, keep an eye on how fast it's going, and change your behaviour when it's running low.
+
+Stress that failure here means anything that misses the SLI: errors, but also responses that were too slow.
+
+Don't go into policies yet: Part 2 shows what teams do as the budget runs low.
+-->
+
+---
+layout: fact
+---
+
+# 43 minutes
+
+The error budget for 99.9% over 30 days.<br>
+**Not a failure allowance to feel guilty about: a resource to spend.**
+
+<!--
+This is the most important reframe in the deck. The error budget is permission to fail. It's what lets us deploy on a Friday, run an experiment, or do a risky migration, as long as we've got budget left.
+-->
+
+---
+
+# Spending the budget: one month of quotes (illustrative)
+
+<BurnDown />
+
+<div class="text-sm opacity-80 mt-2">
+A line steeper than the dashed one means we're spending faster than we can afford.
+<span v-click>Here, two incidents used most of the budget, but we finished the month with 10% left: <b>SLO met</b>.</span>
+</div>
+
+<!--
+Walk through it: we start the month with 100% of the budget. Background errors nibble away slowly. The bad deploy on day 12 takes 42% in one go. The vehicle-data provider outage on day 22 takes another 21%.
+
+Ask: on day 13, with 58% left and 18 days to go, should we ship the big risky migration? That's exactly the decision the error budget helps you make.
+-->
+
+---
+
+# Try it: what does your target actually mean?
+
+<div class="mt-6">
+<BudgetCalculator />
+</div>
+
+<!--
+Live demo. Click through 99%, 99.9%, 99.99%. Ask the room to guess the 99.99% budget before you click.
+
+Then put in a real request volume for one of our services. Seeing "you can afford 1,000 failures this month" makes it concrete.
+-->
+
+---
+
+# Different journeys deserve different targets
+
+<div class="grid grid-cols-2 gap-10 mt-4">
+<div>
+
+### Back at Netflix <span class="text-sm opacity-60">(illustrative)</span>
+
+<div class="text-sm">
+
+| Journey | Target | Why |
+|---|---|---|
+| Login | **99.95%** | Nothing works without it |
+| Playback | **99.9%** | The core product |
+| Payments | **99.9%** | Failures get retried |
+| Personal rows | **99%** | There's a fallback |
+| Emails on time | **95%** | Late hurts nobody |
+
+</div>
+
+</div>
+<div v-click>
+
+### Same idea at Acme
+
+- Reporting a **claim** after an accident deserves a tighter target than a **renewal reminder** email
+- A **quote** on a comparison site has to beat the site's timeout, or we're simply not in the results
+- Ask: **how much does a failure here hurt the customer?** That sets the target, not how important the team feels
+
+</div>
+</div>
+
+
+<!--
+The common instinct is to give everything the same high target. Netflix shows why that's wrong: the right target depends on how much a failure hurts, and on whether there's a fallback.
+-->
+
+---
+layout: section
+---
+
+# Part 2
+## Why this is worth your time
+
+<!--
+Change of gear: Part 1 was what SLOs are, Part 2 is what's in it for the people in the room.
+
+If product managers are here, tell them this part is mostly for them.
+-->
+
+---
+
+# Why this matters at Acme
+
+<div class="grid grid-cols-2 gap-x-10 gap-y-6 mt-6">
+
+<div v-click>
+
+### 💬 Getting a quote
+If a quote fails or is slow, on our site or on a comparison site, the customer doesn't wait. **They pick another insurer.**
+
+</div>
+
+<div v-click>
+
+### 🚨 Reporting a claim
+Customers come to us at a stressful moment, often just after an accident. **Reliability here is trust.**
+
+</div>
+
+<div v-click>
+
+### 💳 Buying and renewing
+This is where revenue happens. Every error becomes a lost sale or **a call to customer care**.
+
+</div>
+
+<div v-click>
+
+### 📄 Documents and the app
+A customer at the roadside needs their policy documents **now**, not after a retry.
+
+</div>
+
+</div>
+
+<div v-click class="mt-8 text-xl text-center">
+Customers judge us on these moments, not on our CPU graphs. <b>SLOs measure the moments.</b>
+</div>
+
+<!--
+This is the "why us" slide. Make it concrete with your own team's journey and, if you can, a real number from Datadog: quote error rate last month, or an incident customers noticed.
+
+The examples are illustrative: swap in the journeys your audience owns.
+-->
+
+---
+
+# What changes when you have SLOs
+
+<div class="grid grid-cols-2 gap-x-10 gap-y-6 mt-6">
+
+<div v-click>
+
+### 😴 On-call
+Get paged when **users are hurting**, not when CPU spikes. Fewer pages, and every one matters.
+
+</div>
+
+<div v-click>
+
+### 🚀 Engineers
+A clear licence to ship. **Budget left? Move fast.** No more guessing whether it's safe.
+
+</div>
+
+<div v-click>
+
+### 📋 Product
+Reliability becomes **data in prioritisation**, side by side with features, not a vague worry.
+
+</div>
+
+<div v-click>
+
+### 📈 Leadership
+One number per service that says **"is it good enough?"**, comparable across teams.
+
+</div>
+
+</div>
+
+<!--
+Tailor this to who's in the room. Everyone gets something:
+
+On-call: less noise. Engineers: permission. Product: a way to weigh reliability. Leadership: visibility.
+
+Nobody here is being asked to do something only for someone else's benefit.
+-->
+
+---
+
+# 1. Fewer, better pages
+
+<div class="grid grid-cols-2 gap-10 mt-6">
+<div>
+
+### Today
+- Alert on CPU, memory, restarts, queue depth…
+- Dozens of alerts, most need no action
+- The real outage hides in the noise
+- On-call learns to ignore pages
+
+</div>
+<div v-click>
+
+### With SLOs
+- Alert on **how fast we're spending the error budget**
+- Fast burn → page now. Slow burn → ticket for the morning
+- No burn → **no page**, even if CPU is at 95%
+- Every page means users are affected
+
+</div>
+</div>
+
+<div v-click class="mt-8 text-lg text-center">
+The old cause-based alerts don't disappear: they become <b>dashboards for debugging</b>, not reasons to wake someone up.
+</div>
+
+<!--
+This is usually the strongest selling point for engineers. Burn-rate alerting is covered properly in Part 3.
+
+Reassure: we're not deleting monitoring. We're changing what's allowed to wake people up.
+-->
+
+---
+
+# 2. It ends the "features vs. reliability" argument
+
+<div class="mt-6 text-lg">
+
+The error budget gives both sides the same rule, **agreed in advance**:
+
+</div>
+
+<div class="grid grid-cols-3 gap-6 mt-8">
+<div v-click class="p-5 rounded-lg bg-green-500 bg-opacity-15">
+
+### 🟢 Budget left
+Ship features. Take risks. Run experiments. **Reliability is good enough: don't gold-plate it.**
+
+</div>
+<div v-click class="p-5 rounded-lg bg-yellow-500 bg-opacity-15">
+
+### 🟡 Budget running low
+Slow down risky changes. Prioritise the fixes that would have stopped recent incidents.
+
+</div>
+<div v-click class="p-5 rounded-lg bg-red-500 bg-opacity-15">
+
+### 🔴 Budget spent
+Pause non-urgent releases. Reliability work comes first **until the budget recovers**.
+
+</div>
+</div>
+
+<div v-click class="mt-8 text-center opacity-80">
+Notice the green box: SLOs also protect you from <b>over-investing</b> in reliability.
+</div>
+
+<!--
+This is the slide for product managers. The error budget isn't an SRE tool for blocking releases. Most of the time it says "go faster".
+
+The decision is made by the policy, not by whoever argues loudest during an incident.
+-->
+
+---
+
+# 3. Reliability work gets funded
+
+<div class="grid grid-cols-2 gap-10 mt-10">
+<div>
+
+### Without SLOs
+
+<div class="text-xl mt-4 p-4 border-l-4 border-gray-500">"The database is a bit flaky. We should probably look at it at some point."</div>
+
+<div class="mt-4 opacity-70">Loses to every feature, every time.</div>
+
+</div>
+<div v-click>
+
+### With SLOs
+
+<div class="text-xl mt-4 p-4 border-l-4 border-green-500">"Timeouts from the vehicle-data lookup used <b>60% of the quote flow's error budget</b> this quarter. Caching the lookups is two sprints."</div>
+
+<div class="mt-4 opacity-70">A specific cost, a specific fix. That's a decision product can make.</div>
+
+</div>
+</div>
+
+<!--
+This is why engineers should want SLOs, even if they're cynical about process. It's the evidence that gets your tech debt prioritised.
+-->
+
+---
+
+# 4. A shared language between teams
+
+<div class="mt-6">
+
+```mermaid {scale: 0.75}
+flowchart LR
+  U((Customers)) --> Q["Quote flow<br>SLO 99.9%"]
+  A["Comparison sites"] --> Q
+  Q --> P["Pricing<br>SLO 99.95%"]
+  Q --> V["Vehicle data<br>third party"]
+  P --> D[("Database<br>SLO 99.99%")]
+```
+
+</div>
+
+<v-clicks>
+
+- Your SLO is a **promise to the teams that depend on you**
+- Their SLOs tell you **what you can realistically promise** yourself
+- Incidents get triaged by impact on SLOs, not by who shouts loudest
+
+</v-clicks>
+
+<!--
+Internal services have users too: other teams. An SLO lets the quote team know what to expect from pricing, and design for it.
+
+Third parties like a vehicle-data provider: you can't set their SLO, but you can measure them as an SLI and design around them with caching and fallbacks.
+
+Rule of thumb: a service can't be more reliable than the things it depends on, without extra work like retries or caching. We'll do the maths in Part 3.
+-->
+
+---
+
+# "But…"
+
+<div class="text-sm">
+
+| You might be thinking | The honest answer |
+|---|---|
+| <span v-click="1">"This is more work."</span> | <span v-click="1">One SLO per service to start. The Acme AI skill suggests the SLIs, checks Datadog and writes the Pulumi. An afternoon, not a project.</span> |
+| <span v-click="2">"We'll be blamed when we miss it."</span> | <span v-click="2">An SLO is not a performance review. Missing it triggers a conversation about priorities, not about people.</span> |
+| <span v-click="3">"We already have monitoring."</span> | <span v-click="3">Monitoring says <i>something changed</i>. An SLO says <i>whether it matters to users</i>.</span> |
+| <span v-click="4">"My service is internal / a batch job."</span> | <span v-click="4">Internal teams are users too. Batch jobs get freshness and completion SLIs.</span> |
+| <span v-click="5">"What if we pick the wrong number?"</span> | <span v-click="5">You will, at first. That's expected: your domain SRE can sanity-check it, and you review it monthly.</span> |
+| <span v-click="6">"Our service doesn't export the metrics we'd need."</span> | <span v-click="6">Common, and fixable: an AI skill can tell you what to change in the service so it emits them.</span> |
+| <span v-click="6">"I don't know where to start."</span> | <span v-click="6">Ask the Acme AI skill: it suggests journeys, SLIs and targets for your service. Your domain SRE checks the result.</span> |
+
+</div>
+
+<style>
+td, th { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
+</style>
+
+<!--
+Ask the room for other objections before clicking through. Anything not on this list, write down and answer honestly, or follow up afterwards.
+
+The blame one is the most important. Say it explicitly, and make sure leadership in the room backs it: if SLOs become a stick, people will set them too low to be useful.
+-->
+
+---
+layout: section
+---
+
+# Part 3
+## How to set one up for your service
+
+<!--
+This is where adoption is won or lost. Say up front: you won't do this alone, and you won't write the code by hand.
+
+Spend the time you saved on definitions here.
+-->
+
+---
+
+# You won't be doing this alone
+
+<div class="grid grid-cols-3 gap-4 mt-2 text-sm">
+
+<div v-click class="px-4 py-3 rounded-lg border-2 border-blue-500">
+
+<div class="text-lg font-bold mb-1">🤖 Acme AI skill</div>
+Your starting point for almost everything: suggests SLIs and targets, checks your real data through the Datadog MCP, and writes the Pulumi in our format.
+
+<div class="opacity-60 mt-1">Every step</div>
+</div>
+
+<div v-click class="px-4 py-3 rounded-lg border-2 border-blue-500">
+
+<div class="text-lg font-bold mb-1">🐶 Datadog MCP</div>
+The AI skill uses it to read your metrics and history. Also for <b>prototyping</b> an SLO before it goes into Pulumi.
+
+<div class="opacity-60 mt-1">Steps 2–5</div>
+</div>
+
+<div v-click class="px-4 py-3 rounded-lg border-2 border-green-500">
+
+<div class="text-lg font-bold mb-1">🧱 Backstage SLO generator</div>
+Generates the Pulumi boilerplate for your SLO and its alerts, if you prefer a form.
+
+<div class="opacity-60 mt-1">Steps 5–6</div>
+</div>
+
+<div v-click class="px-4 py-3 rounded-lg border-2 border-orange-500">
+
+<div class="text-lg font-bold mb-1">📜 SLO policy on the Acme wiki</div>
+Acme's rules for SLOs and error budgets. Your team's policy builds on it.
+
+<div class="opacity-60 mt-1">Step 7</div>
+</div>
+
+<div v-click class="px-4 py-3 rounded-lg border-2 border-orange-500">
+
+<div class="text-lg font-bold mb-1">🧑‍🔧 Your domain SRE</div>
+Advice on formulating your SLIs and SLOs, and a second opinion on the target.
+
+<div class="opacity-60 mt-1">Any step</div>
+</div>
+
+</div>
+
+<!--
+This is the slide that turns "sounds like a lot of work" into "I can do this". Name each domain's SRE out loud if you can.
+
+Before presenting: add links to the AI skill, the Backstage template and the wiki policy, or put them in the meeting chat.
+-->
+
+---
+
+# Let AI do the heavy lifting
+
+<div class="flex flex-col gap-3 mt-2 text-sm">
+
+<div v-click class="self-end max-w-xl px-4 py-2 rounded-lg bg-blue-600 text-white">
+I own <b>quote-api</b>. Help me choose SLIs and an SLO for it.
+</div>
+
+<div v-click class="self-start max-w-2xl px-4 py-2 rounded-lg border border-purple-400">
+<b class="text-purple-400">🤖 Acme AI skill</b> · The key journey is <b>a customer getting a quote</b>, on our site and on comparison sites. Start with <b>availability</b> (non-5xx quote responses) and <b>latency</b> (answered within the comparison sites' timeout). Exclude health checks and invalid requests.
+</div>
+
+<div v-click class="self-end max-w-xl px-4 py-2 rounded-lg bg-blue-600 text-white">
+How are we doing on those today?
+</div>
+
+<div v-click class="self-start max-w-2xl px-4 py-2 rounded-lg border border-purple-400">
+<b class="text-purple-400">🤖 Acme AI skill, using the Datadog MCP</b> · Over the last 90 days, about <b>99.96%</b> of quote requests were non-5xx. The worst days line up with timeouts from the vehicle-data lookup. A <b>99.9%</b> target over 30 days leaves you a 43-minute budget.
+</div>
+
+<div v-click class="self-end max-w-xl px-4 py-2 rounded-lg bg-blue-600 text-white">
+Great. Now generate the code.
+</div>
+
+</div>
+
+<div v-click class="mt-4 text-center">
+🤖 The AI skill writes the Pulumi in our format, and 🧑‍🔧 <b>your domain SRE</b> reviews it. <b>AI drafts; you decide.</b>
+<div class="text-xs opacity-60 mt-1">Illustrative conversation and numbers.</div>
+</div>
+
+<!--
+This is the most important slide for adoption. The message: you don't need to become an SRE expert to do this. The tools do the legwork; you bring knowledge of your users.
+
+Stress "AI drafts, you decide": the team owns the SLO. Check the numbers the AI gives you in Datadog, and have your domain SRE review the result.
+
+Better still: replace this slide with a live demo on a real service from the audience.
+-->
+
+---
+
+# The whole process on one slide
+
+<div class="grid grid-cols-4 gap-4 mt-8 text-lg">
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 1</div><b>Pick a user journey</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 2</div><b>Choose the SLI</b><div class="text-xs opacity-70 mt-1">AI skill</div></div>
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 3</div><b>Measure today</b><div class="text-xs opacity-70 mt-1">AI skill, via Datadog MCP</div></div>
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 4</div><b>Set the target</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
+<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 5</div><b>Prototype, then Pulumi</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
+<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 6</div><b>Add burn-rate alerts</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
+<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 7</div><b>Agree the policy</b><div class="text-xs opacity-70 mt-1">wiki policy</div></div>
+<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 8</div><b>Review monthly ↺</b><div class="text-xs opacity-70 mt-1">domain SRE</div></div>
+</div>
+
+<div class="mt-6 text-center opacity-80">
+Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your product manager. Step 8 is 15 minutes a month.
+</div>
+
+<!--
+Each step gets its own slide from here. There's a worksheet at the end that walks through the same steps.
+-->
+
+---
+
+# Step 1 · Pick one user journey
+
+Start with what users **do**, not with your architecture.
+
+<div class="grid grid-cols-2 gap-10 mt-6">
+<div>
+
+### Ask your team
+
+<v-clicks>
+
+1. Who uses this service? (Customers? Another team?)
+2. What are they trying to get done?
+3. When it breaks, **what do they notice**?
+4. Which journey would hurt most if it broke?
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+### Good journeys
+
+- A customer **gets a quote**
+- A customer **buys or renews a policy**
+- A customer **reports a claim**
+- A **comparison site** gets our price in time
+- An engineer **deploys** through the pipeline
+
+<div class="mt-4 opacity-70 text-sm">Start with <b>one</b>. Add more later.</div>
+
+
+
+</div>
+</div>
+
+<AiTip v-click tool="Acme AI skill" prompt="I own quote-api. Who uses it, and which journeys matter most to them?" />
+
+<!--
+The common mistake is starting with "we should have an SLO for every endpoint". Start with the single most important thing your users do.
+-->
+
+---
+
+# Step 2 · Choose the SLI
+
+Pick by **what kind of thing your service is**:
+
+<div class="text-sm">
+
+| If your service… | Measure | Example SLI |
+|---|---|---|
+| Answers requests | **Availability** | % of quote requests without a 5xx |
+| | **Latency** | % of comparison-site quotes answered within their timeout |
+| Moves or processes data | **Freshness** | % of prices calculated with current tariffs |
+| | **Correctness** | % of new policies accepted by the national insurance database |
+| Runs scheduled jobs | **Completion** | % of renewal notices sent before their deadline |
+| Stores things | **Durability** | % of policy documents readable when requested |
+
+</div>
+
+<div class="mt-4 opacity-80">Most request-driven services want <b>availability + latency</b>. One or two SLIs per journey is plenty.</div>
+
+<!--
+People ask "which one should I pick?" Use this table. If in doubt, availability on its own is a perfectly good first SLO.
+-->
+
+---
+
+# Step 2 · Measure as close to the user as you can
+
+The closer to the user you measure, the more honest the SLI.
+
+| Source in Datadog | Pros | Cons |
+|---|---|---|
+| **Synthetics** | Sees exactly what users see | Samples, doesn't count real traffic |
+| **Load balancer metrics** | Counts every real request | Can't see inside the app |
+| **APM traces** (`trace.*.hits` / `.errors`) | Rich, per-endpoint, already there | Misses failures before the app |
+| **Logs** | Flexible | Easy to miss events, slower |
+
+<div class="text-sm mt-2">Start with APM if you have it. 🤖 <b>No suitable metric?</b> An AI skill can tell you what your service needs to emit.</div>
+<div class="text-sm mt-1">⚠️ Synthetic tests can't run from inside our Kubernetes clusters yet. The SREs are working on it.</div>
+
+<!--
+The closer to the user, the more honest the SLI. If the load balancer returns 503 because every pod crashed, the app's own metrics see nothing at all, and your SLI says 100%.
+-->
+
+---
+
+# Step 2 · Define "good" and "valid" precisely
+
+Worked example: **quote availability and latency**
+
+<div class="grid grid-cols-2 gap-8 mt-4">
+<div>
+
+### ✅ Good
+- Response is **not 5xx**
+- **And** the price came back in under **2 seconds**
+
+### ⚪ Valid
+- All quote requests…
+- **minus** health checks and load tests
+- **minus** 4xx: the client sent a bad request
+
+</div>
+<div v-click>
+
+### ⚠️ Watch out for
+
+- **429 Too Many Requests** is a 4xx, but *we* refused the user: count it as **bad**
+- A **fast error** isn't good: errors must count even when quick
+- **Timeouts** may never reach your app logs: another reason to measure at the edge
+
+</div>
+</div>
+
+<AiTip v-click tool="Acme AI skill" prompt="Draft good and valid event definitions for quote-api's availability SLI. Which edge cases should I exclude?" />
+
+<!--
+This is where SLIs quietly go wrong. Write the definitions down in plain English first, then translate to a Datadog query.
+-->
+
+---
+
+# Step 3 · Measure today, before you set a target
+
+<div class="grid grid-cols-2 gap-10 mt-4">
+<div>
+
+<v-clicks>
+
+- Ask the **Acme AI skill**: it queries Datadog for you through the MCP
+- Look at the last **30–90 days**
+- Write down what it **actually** was, and when it dipped
+- Ask: **did users complain during those dips?**
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+### What the answer tells you
+
+- **Dips matched complaints?** Your SLI is good
+- **Users complained but the SLI was fine?** It's measuring the wrong thing
+- **The SLI dipped but nobody noticed?** The target can be looser than you think
+
+</div>
+</div>
+
+<AiTip v-click tool="Acme AI skill" prompt="Using Datadog, what was the 5xx rate for quote-api over the last 90 days, and which days were worst?" />
+
+<!--
+Example prompt: "Using Datadog, what was the 5xx rate for quote-api over the last 90 days, and when were the worst days?"
+
+Never set a target without data. Teams that pick a target first almost always pick 99.99% and then spend every month in the red, which teaches everyone to ignore it.
+-->
+
+---
+
+# Step 4 · Set the target
+
+<div class="grid grid-cols-2 gap-10 mt-4">
+<div>
+
+### Rules of thumb
+
+<v-clicks>
+
+- Start **slightly below** what you achieve today
+- Ask **what users would notice**, not what sounds impressive
+- Use a **30-day rolling window**: long enough to be stable, short enough to matter
+- **Tighten later** if it's too easy. Loosening is harder politically
+- Ask your **domain SRE** for a second opinion
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+### Your dependencies cap you
+
+If the quote flow calls three services, each at 99.9%:
+
+<div class="text-2xl mt-4 text-center">
+99.9% × 99.9% × 99.9% ≈ <b class="text-red-500">99.7%</b>
+</div>
+
+<div class="mt-4 opacity-80 text-sm">You can't promise 99.99% on top of them without extra work: retries, caching, fallbacks.</div>
+
+</div>
+</div>
+
+<AiTip v-click tool="Acme AI skill" prompt="Suggest an SLO target for quote-api from its last 90 days, and check it against its dependencies." />
+
+<!--
+If today you're at 99.95%, a 99.9% SLO is a great starting point. You'll meet it most months, and when you don't, it'll be because something genuinely went wrong.
+-->
+
+---
+
+# Step 5 · Prototype, then put it in Pulumi
+
+<div class="grid grid-cols-2 gap-8 mt-2">
+<div>
+
+### 1 · Prototype
+- Ask the AI skill to create a **prototype SLO** in Datadog through the MCP
+- Watch it for a week: does it dip when users felt pain?
+- Adjust the SLI or target until the team agrees
+
+</div>
+<div v-click>
+
+### 2 · Make it Pulumi <span class="text-sm text-green-500">required</span>
+- **Every SLO and alert in Datadog must be managed with Pulumi**
+- The AI skill writes it in our format, or use the Backstage generator
+- Review it like any change, merge, then **delete the prototype**
+
+</div>
+</div>
+
+<div v-click class="text-sm mt-4">
+
+| SLO type | Use it for | Example |
+|---|---|---|
+| **Metric-based** | Counting good ÷ total events (most SLIs) | APM hits minus errors ÷ hits |
+| **Time slice** | Latency, measured per minute | % of minutes where p95 latency < 500 ms |
+| **Monitor-based** | Uptime from an existing monitor | An existing uptime check |
+
+</div>
+
+<!--
+The rule is simple: prototype as much as you like, but nothing hand-made stays in Datadog. Once the team has decided, the SLO and its alerts live in Pulumi, with review and history like any other change.
+
+Metric-based covers most cases. Time slice is the easy way to do a latency SLO when you only have a percentile metric rather than a count of fast requests. Use a 30-day window and tag it with service: and team:.
+-->
+
+---
+
+# Step 5 · The final version, in Pulumi
+
+```python {3-4|9|10-13|14|15|all}{lines:false}
+import pulumi_datadog as datadog
+
+hits = "sum:trace.http.request.hits{service:quote-api}.as_count()"
+errors = "sum:trace.http.request.errors{service:quote-api}.as_count()"
+
+quote_slo = datadog.ServiceLevelObjective(
+    "quote-availability",
+    name="Quote availability",
+    type="metric",
+    query=datadog.ServiceLevelObjectiveQueryArgs(
+        numerator=f"{hits} - {errors}",  # good
+        denominator=hits,                # valid
+    ),
+    thresholds=[datadog.ServiceLevelObjectiveThresholdArgs(timeframe="30d", target=99.9)],
+    tags=["service:quote-api", "team:quotes"],
+)
+```
+
+<div class="text-sm opacity-80">You don't write this by hand: <b>the AI skill</b> (or the Backstage generator) produces it in our format. Good = hits minus errors; valid = all hits. Service, team and span names are examples: the span name (<code>trace.http.request</code>) depends on your language and framework, so check your service's APM page.</div>
+
+<!--
+Click through: the metric queries, the type, good over valid as numerator and denominator, target and window, then tags, then the whole thing.
+
+Put it in the same Pulumi stack as the service's other Datadog resources, so the SLO gets code review and history like everything else.
+-->
+
+---
+
+# Step 6 · Alert on burn rate
+
+**Burn rate** = how fast we're spending the budget. At **1×** it runs out exactly at the end of the window.
+
+| Burn rate | Budget gone in | Datadog windows | What to do |
+|---|---|---|---|
+| **14.4×** | ~2 days | 1 h long, 5 min short | 🚨 **Page**: users are hurting now |
+| **6×** | 5 days | 6 h long, 30 min short | 🚨 **Page**: a serious ongoing problem |
+| Budget **75% used** | | 30-day window | 🎫 **Ticket**: look at it this week |
+
+<v-click>
+
+Datadog monitor of type `slo alert`:
+
+```text
+burn_rate("<slo_id>").over("30d").long_window("1h").short_window("5m") > 14.4
+```
+
+</v-click>
+
+<div v-click class="text-sm opacity-80 mt-2">
+Both windows must be burning fast: the long one proves it's real, the short one lets the alert clear soon after it's fixed.
+</div>
+
+<!--
+This is the payoff for on-call: two pages and a ticket per SLO, replacing a pile of cause-based alerts.
+
+Datadog burn-rate long windows max out at 48 hours, which is why slow burns use the error budget alert instead.
+-->
+
+---
+
+# Step 6 · Both burn-rate alerts in Pulumi
+
+```python {3-6|8-18|13-16|all}{lines:false}
+import pulumi
+
+burn_alerts = [
+    ("fast", 14.4, "1h", "5m"),
+    ("slow", 6, "6h", "30m"),
+]
+
+for name, rate, long, short in burn_alerts:
+    datadog.Monitor(
+        f"quote-{name}-burn",
+        name=f"Quote SLO: {name} burn ({rate}×)",
+        type="slo alert",
+        query=pulumi.Output.concat(
+            'burn_rate("', quote_slo.id, '").over("30d")',
+            f'.long_window("{long}").short_window("{short}") > {rate}',
+        ),
+        message=f"Quote error budget burning {rate}× too fast. @oncall-quotes",
+    )
+```
+
+<div class="text-sm opacity-80">
+Alerts must be in Pulumi too. A real programming language pays off here: one loop gives every SLO the same pair of alerts, and the SLO's ID is wired in for you. <code>@oncall-quotes</code> stands in for your team's real notification handle.
+</div>
+
+<!--
+Click through: the alert definitions as data, the loop, then the query built from the SLO's ID.
+
+Teams with several SLOs can wrap the SLO and its alerts in one function or ComponentResource, so every new SLO comes with alerting by default.
+-->
+
+---
+
+# Step 7 · Write the error budget policy
+
+Start from Acme's **SLO policy on the Acme wiki**, then agree your team's version with your product manager **before** you need it. For example:
+
+<div class="grid grid-cols-2 gap-8 mt-4 text-sm">
+<div>
+
+| Budget used | We will… |
+|---|---|
+| **< 50%** | Ship as normal |
+| **50–75%** | Review recent incidents at stand-up; extra care with risky changes |
+| **75–100%** | Only low-risk releases; top reliability fix goes into this sprint |
+| **> 100%** | Pause feature releases; reliability work until back under budget |
+
+</div>
+<div>
+
+### Also agree
+
+- **Who decides** when it's 75%? (A name, not "the team")
+- **Exceptions:** security fixes and the fix itself always ship
+- **One-off incidents:** a single huge outage can be discussed, not automatically freeze everything
+- **Where it lives:** linked from the SLO's description in Datadog
+
+</div>
+</div>
+
+<AiTip v-click tool="Acme AI skill" prompt="Help me draft our team's error budget policy, based on the SLO policy on the Acme wiki." />
+
+<!--
+Without a policy, an SLO is just a dashboard. The policy is what turns the number into decisions.
+
+Keep it to one page. It needs sign-off from product, otherwise it won't hold when there's a deadline.
+-->
+
+---
+
+# Step 8 · Review it monthly
+
+Fifteen minutes, every month, with the team and product:
+
+<v-clicks>
+
+- **Did we meet it?** If not, what used the budget?
+- **Did users complain while it was green?** The SLI is measuring the wrong thing
+- **Were we paged while users were fine?** The alerts need tuning
+- **Is it always easily met?** Consider tightening, or relaxing effort elsewhere
+- **Is it never met?** Either the target's unrealistic, or reliability needs real investment
+
+</v-clicks>
+
+<AiTip v-click tool="Acme AI skill" prompt="Using Datadog, summarise quote-api's SLO for last month: did we meet it, and what used the error budget?" />
+
+<!--
+The review is what keeps the SLO honest. Put it in the calendar on the day you create the SLO, otherwise it won't happen.
+-->
+
+---
+
+# Common mistakes
+
+<div class="grid grid-cols-2 gap-x-10 gap-y-4 mt-6">
+
+<div v-click>❌ <b>Too many SLOs</b><br><span class="opacity-70">20 SLOs means none of them matter. Start with one or two.</span></div>
+<div v-click>❌ <b>Targets of 99.99% "because it sounds good"</b><br><span class="opacity-70">Always red, so everyone learns to ignore it.</span></div>
+<div v-click>❌ <b>Leaving hand-made SLOs in Datadog</b><br><span class="opacity-70">Prototypes are fine; the final SLO and alerts must be in Pulumi.</span></div>
+<div v-click>❌ <b>No error budget policy</b><br><span class="opacity-70">A number with no consequence is just another dashboard.</span></div>
+<div v-click>❌ <b>Using it to blame people</b><br><span class="opacity-70">Targets get set too low to be useful, and trust goes.</span></div>
+<div v-click>❌ <b>Set and forget</b><br><span class="opacity-70">Services change. Review monthly.</span></div>
+
+</div>
+
+<!--
+Go through these quickly: each one has already come up in the steps. Ask the room which one they think their team is most at risk of.
+
+The Pulumi one is Acme's rule: prototypes are fine, hand-made SLOs and alerts left behind in Datadog are not.
+-->
+
+---
+
+# Prompts to get you started
+
+<div class="text-sm">
+
+| Step | Ask the Acme AI skill… |
+|---|---|
+| 1 · Journey | "Who uses my service, and which journeys matter most to them?" |
+| 2 · SLI | "Suggest SLIs for this journey, with good and valid event definitions." |
+| 2 · Metrics | "Which metrics does my service send for this? If none, what should we add?" |
+| 3–4 · Target | "Using Datadog, how has this SLI done over 90 days, and what target do you suggest?" |
+| 5 · Prototype | "Create a prototype of this SLO in Datadog so we can watch it for a week." |
+| 5–6 · Pulumi | "Write the Pulumi for this SLO and its burn-rate alerts." |
+| 7 · Policy | "Draft our error budget policy from the SLO policy on the Acme wiki." |
+| 8 · Review | "Did we meet our SLO last month? What used the budget?" |
+
+</div>
+
+<div class="mt-3 text-center">It uses the Datadog MCP for you. Then take the draft to <b>your domain SRE</b>. <b>AI drafts; you decide.</b></div>
+
+<style>
+td, th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+</style>
+
+<!--
+Leave this slide up during Q&A, or share it in the meeting chat. It's also in the worksheet.
+-->
+
+---
+
+# Your SLO on one page
+
+<div class="grid grid-cols-2 gap-6 mt-2 text-sm">
+
+<div class="p-4 rounded-lg border border-gray-400">
+
+**Service:** ________________ **Team:** ____________
+
+**User journey:** _______________________________
+
+**SLI, good events:** ___________________________
+
+**SLI, valid events:** ___________________________
+
+**Measured from:** APM / LB / Logs
+
+</div>
+
+<div class="p-4 rounded-lg border border-gray-400">
+
+**Last 30 days, actual:** ________ %
+
+**Target:** ________ % over **30** days
+
+**Error budget:** ________ min / ________ requests
+
+**Alerts:** 14.4× page · 6× page · 75% ticket
+
+**Policy agreed with:** _______________ **Review:** monthly
+
+</div>
+
+</div>
+
+<div class="mt-6 text-center">
+📄 Download the full worksheet: <a href="slo-worksheet.md" target="_blank">slo-worksheet.md</a>
+</div>
+
+<!--
+Hand this out, or put the worksheet link in the meeting chat. If there's time, do one live with the room for a real service.
+-->
+
+---
+
+# What we're asking of each team
+
+<div class="mt-6 text-xl">
+
+<v-clicks>
+
+1. **Pick one** critical user journey for your service
+2. **Draft one SLO** with the worksheet and the Acme AI skill
+3. **Prototype it, then put it in Pulumi** with the AI skill, including the two burn-rate alerts
+4. **Agree an error budget policy** with your product manager, based on the one on the Acme wiki
+5. **Review it** after the first month, and share what you learned
+
+</v-clicks>
+
+</div>
+
+<div v-click class="mt-10 opacity-80">
+You're not on your own: the <b>AI skill</b>, the <b>Datadog MCP</b> and the <b>Backstage generator</b> do the legwork, and <b>your domain SRE</b> can help you formulate your SLIs and SLOs.
+</div>
+
+<!--
+Be explicit about the ask and about the support. Set a date that suits your organisation, and say it out loud.
+
+Volunteer teams first: one success story sells it to the rest far better than this deck can.
+-->
+
+---
+layout: center
+class: text-center
+---
+
+# Four things to remember
+
+<div class="text-2xl mt-10 flex flex-col gap-6">
+<div v-click>📏 <b>Measure what users feel</b>, as a ratio of good to valid events</div>
+<div v-click>🎯 <b>100% is the wrong target.</b> Aim for "good enough", and spend the rest</div>
+<div v-click>💰 <b>The error budget decides</b>: ship when there's budget, fix when there isn't</div>
+<div v-click>🤖 <b>You don't start from a blank page</b>: the AI skill, the Datadog MCP, Backstage and your domain SRE are there to help</div>
+</div>
+
+<!--
+Read the four lines slowly, one click each. Don't add to them.
+
+The fourth is the AI message: AI drafts; you decide.
+-->
+
+---
+
+# Further reading
+
+- **Acme SLO policy** on the Acme wiki: the rules for SLOs and error budgets at Acme
+- [Google SRE book, ch. 4: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): the original explanation
+- [SRE Workbook: Implementing SLOs](https://sre.google/workbook/implementing-slos/): practical, with worked examples
+- [SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/): where 14.4× and 6× come from
+- [Datadog: Service Level Objectives](https://docs.datadoghq.com/service_management/service_level_objectives/)
+- [Datadog: SLO burn rate alerts](https://docs.datadoghq.com/service_management/service_level_objectives/burn_rate/)
+
+<!--
+Don't read these out. Point at the first one: the SLO policy on the Acme wiki is the place to start, and it's the source of truth for Acme's rules.
+
+If someone asks where 14.4× and 6× come from, it's the SRE Workbook chapter on alerting.
+-->
+
+---
+layout: end
+---
+
+# Questions?
+
+<!--
+Go back to the prompts slide (42) and leave it up while you take questions.
+
+If you don't know an answer, say so and follow up afterwards. Send SLO-design questions to the domain SRE.
+-->

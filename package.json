@@ -1,0 +1,18 @@
+{
+  "name": "slo-intro-deck",
+  "description": "Slidev talk introducing SLIs, SLOs and error budgets",
+  "private": true,
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "slidev slo-intro.md --open",
+    "build": "slidev build slo-intro.md --out dist",
+    "serve": "python3 -m http.server -d dist 8767",
+    "export": "slidev export slo-intro.md --with-clicks"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}

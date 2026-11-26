@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build and export output
+dist/
+dist-*/
+*.pdf
+
+# Slidev and Vite caches
+.slidev/
+.vite/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local environment
+.env
+.env.*

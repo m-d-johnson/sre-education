@@ -1,0 +1,99 @@
+# AGENTS.md
+
+Instructions for AI coding agents working on this repository. Humans: start with
+[`README.md`](README.md).
+
+## What this is
+
+A [Slidev](https://sli.dev) talk that introduces SLIs, SLOs and error budgets to Acme engineers
+who don't know SRE. It sells the idea, teaches it, and points teams to Acme's tools: the Acme
+AI skill, the Datadog MCP, the Backstage SLO generator, the SLO policy on the Acme wiki and each
+domain's SRE. The deck, the presenter guide and the launch TODO list are written to stay in step
+with each other.
+
+| File | What it is |
+|---|---|
+| `slo-intro.md` | The deck: every slide and its speaker notes |
+| `components/*.vue` | `BudgetCalculator`, `BurnDown`, `AiTip`; usable on any slide without importing |
+| `public/slo-worksheet.md` | Worksheet linked from the deck; served next to `index.html` as `slo-worksheet.md` |
+| `PRESENTER-GUIDE.md` | How to deliver the talk; refers to slides **by number** |
+| `LAUNCH-TODO.md` | What's left before launch; refers to slides **by number** |
+
+## Commands
+
+```bash
+npm install          # Node.js 22.22 or later
+npm run dev          # live preview with hot reload
+npm run build        # static build to dist/
+npm run serve        # serve dist/ at http://localhost:8767
+npm run export       # PDF; needs playwright-chromium installed first
+```
+
+There are no tests. **A change is done when `npm run build` succeeds and you've looked at every
+slide you changed in a browser, with all its clicks revealed.**
+
+## Rules
+
+1. **Keep slide numbers in sync.** `PRESENTER-GUIDE.md` and `LAUNCH-TODO.md` refer to slides by
+   number. If you add, remove or reorder slides, update every reference in both files, and the
+   slide count in `README.md` and `LAUNCH-TODO.md`. List the slides in order with:
+   ```bash
+   awk '/^```/{c=!c} !c && /^# /{n++; print n, substr($0,3)}' slo-intro.md
+   ```
+   This counts each slide's `# ` heading, so every slide must have exactly one `# ` heading.
+2. **Keep the three documents consistent.** A change to what the deck says (a tool, a rule, a
+   target, an example) usually needs the same change in the presenter guide, the worksheet and
+   possibly the TODO list.
+3. **Don't invent Acme facts.** Acme's internal tools, policies, services and numbers come
+   from the maintainers. If you need an example, make it obviously illustrative, say so on the
+   slide or in the notes, and add a TODO to replace it. The same goes for other companies: the
+   Netflix targets are labelled illustrative.
+4. **Keep the deck's two messages intact:**
+   - *AI drafts; you decide.* The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
+     Acme's format) helps with almost every step; the team owns the result; the domain SRE
+     reviews it.
+   - *Everything ends up in Pulumi.* Prototyping SLOs in Datadog is fine, but every SLO and alert
+     must be managed with Pulumi, and the prototype deleted. Never present a hand-made SLO or a
+     UI click-path as the finished article.
+5. **Known limits to keep stating:** synthetic tests can't run from inside Acme's Kubernetes
+   clusters yet (the SREs are working on it). Don't promise a date.
+6. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide).
+   Presenters rely on them. Update them when the slide changes.
+7. **Don't commit build output** (`dist/`, PDFs) or `node_modules/`.
+
+## Writing style
+
+- Audience: people who don't know SRE. Plain words, short sentences, no unexplained jargon.
+- British English (prioritise, colour, behaviour).
+- Sentence case for titles. Numbers as digits, units spelled out where it helps ("43 minutes").
+- One idea per slide. If a slide needs a scroll, it needs splitting.
+
+## Slidev gotchas found the hard way
+
+- **Content overflowing the slide is silent.** Slidev clips anything below the footer area
+  without a warning. Check each changed slide with all clicks shown. Usual fixes:
+  - wrap a table in `<div class="text-sm">`;
+  - add a slide-scoped `<style>` that cuts table padding (see slides 24 and 42);
+  - shorten text, or split the slide.
+- **Check a slide with every click revealed:** open `http://localhost:8767/#/<n>?clicks=<k>`,
+  then reload the page. The hash route alone doesn't re-render a slide you've already visited.
+- **Quote the YAML `title`** if it contains a colon, or the build fails with
+  "Nested mappings are not allowed in compact mappings".
+- **Avoid `v-mark`.** In the static build its highlights were drawn in the wrong place, like
+  strikethroughs or offset boxes. Use coloured text (`text-orange-500 font-bold`) instead.
+- **Mermaid diagrams overflow sideways** when they have more than about 5 nodes in a row. Keep
+  them small with `{scale: 0.75}`, or use an HTML grid of cards (see the process slide).
+- **Long code lines are cut off,** not wrapped. Keep code under about 100 characters per line:
+  use variables or `locals` to shorten queries.
+- **Click-highlighted code ends on its last step.** End the highlight sequence with `all`
+  (`{3-4|9|…|all}`), or the code stays dimmed after the last click.
+- The router uses hash mode (`routerMode: hash`), so the built `dist/` can be served from any
+  static host. It still has to be served over HTTP, not opened from disk.
+
+## Before you finish a change
+
+- [ ] `npm run build` succeeds.
+- [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
+- [ ] Slide numbers in `PRESENTER-GUIDE.md` and `LAUNCH-TODO.md` still correct.
+- [ ] Speaker notes, presenter guide and worksheet updated if the message changed.
+- [ ] Anything illustrative is labelled, with a TODO entry to replace it.

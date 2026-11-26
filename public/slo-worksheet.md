@@ -1,0 +1,96 @@
+# SLO worksheet
+
+Fill one in for each SLO. Most services need one or two to start.
+Steps match the "Reliability you can measure" deck.
+
+**Help at Acme:** start with the Acme AI skill. It suggests SLIs and targets, reads your
+metrics and history through the Datadog MCP, writes the Pulumi in our format, and can tell you
+what metrics to add if your service doesn't emit them. The Backstage SLO generator is an
+alternative for the code. The SLO policy on the Acme wiki sets the rules, and your domain SRE can
+help you formulate your SLIs and SLOs.
+
+**The rule:** prototype in Datadog as much as you like, but every SLO and alert must end up
+managed with Pulumi. Delete the prototype once the Pulumi version is merged.
+
+## Prompts to get you started
+
+Ask the Acme AI skill. AI drafts; you decide: check the numbers and take the draft to your
+domain SRE.
+
+| Step | Example prompt |
+|---|---|
+| 1 | "Who uses my service, and which journeys matter most to them?" |
+| 2 | "Suggest SLIs for this journey, with good and valid event definitions." |
+| 2 | "Which metrics does my service send for this? If none, what should we add?" |
+| 3–4 | "Using Datadog, how has this SLI done over 90 days, and what target do you suggest?" |
+| 5 | "Create a prototype of this SLO in Datadog so we can watch it for a week." |
+| 5–6 | "Write the Pulumi for this SLO and its burn-rate alerts." |
+| 7 | "Draft our error budget policy from the SLO policy on the Acme wiki." |
+| 8 | "Did we meet our SLO last month? What used the budget?" |
+
+## 1. The user journey
+
+- **Service:**
+- **Team / owner:**
+- **Who uses it?** (customers, another team, an internal tool)
+- **What are they trying to do?**
+- **When it breaks, what do they notice?**
+
+## 2. The SLI
+
+- **Type:** availability / latency / freshness / correctness / completion / durability
+- **Good events, in plain English:** (e.g. "quote requests that returned a price, non-5xx, in under 2 s")
+- **Valid events, in plain English:** (e.g. "all quote requests except health checks and 4xx other than 429")
+- **Measured from:** APM / load balancer / logs (synthetic tests can't run from inside our Kubernetes clusters yet)
+- **Metric missing?** What the AI skill says the service needs to emit:
+- **Datadog query, good:**
+- **Datadog query, valid:**
+
+## 3. Today's performance
+
+- **Last 30 days:** ____ %
+- **Last 90 days:** ____ %
+- **Worst dips, and did users complain?**
+
+## 4. The target
+
+- **Target:** ____ %  (slightly below today's performance)
+- **Window:** 7 / **30** / 90 days
+- **Dependencies and their SLOs:** (your target can't beat their combined reliability)
+- **Error budget:** ____ minutes / ____ failed requests per window
+
+## 5. In Datadog
+
+- **SLO type:** metric-based / time slice / monitor-based
+- **Tags:** `service:` `team:`
+- **Prototype in Datadog (optional):** link:
+- **Pulumi PR (required):**
+- **Prototype deleted after merge:** yes / no
+- **SLO link:**
+
+## 6. Alerts
+
+| Monitor | Condition | Notifies |
+|---|---|---|
+| Fast burn | burn rate > 14.4×, 1 h long / 5 min short window | page: |
+| Slow burn | burn rate > 6×, 6 h long / 30 min short window | page: |
+| Budget | error budget > 75% used | ticket: |
+
+## 7. Error budget policy
+
+| Budget used | We will… |
+|---|---|
+| (start from the SLO policy on the Acme wiki) | |
+| < 50% | Ship as normal |
+| 50–75% | |
+| 75–100% | |
+| > 100% | |
+
+- **Who decides at 75%?** (a name)
+- **Exceptions:** (security fixes, the fix itself)
+- **Agreed with (product):**  **Date:**
+
+## 8. Review
+
+- **Monthly review booked for:**
+- Questions each month: Did we meet it? What used the budget? Did users complain while it was green? Were we paged while users were fine? Too easy or too hard?

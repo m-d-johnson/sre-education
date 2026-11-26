@@ -1,0 +1,130 @@
+# Reliability you can measure: SLOs at Acme
+
+A 47-slide talk that introduces SLIs, SLOs and error budgets to Acme engineers, engineering
+managers and product managers who don't know SRE. It does three things:
+
+1. **Explains** the ideas in plain language, with Netflix as a familiar example.
+2. **Sells** them: why they matter to Acme's customers, and what each role gets out of them.
+3. **Equips** teams to set up their own SLOs, leaning on the tools Acme already has: the
+   Acme AI skill, the Datadog MCP, the Backstage SLO generator, the SLO policy on the Acme wiki
+   and each domain's SRE.
+
+The deck is built with [Slidev](https://sli.dev): Markdown slides, Vue components, presenter
+notes on every slide.
+
+> **Status: not ready to present yet.** Some slides still use illustrative examples and
+> placeholder names. See [`LAUNCH-TODO.md`](LAUNCH-TODO.md) for what's left.
+
+## Presenting it?
+
+Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md) first. It covers preparation, timing (a
+60-minute version and a 30-minute cut), section-by-section notes, a live AI demo with a fallback,
+answers to likely questions, and follow-up after the session.
+
+## Quick start
+
+You need [Node.js](https://nodejs.org) 22.22 or later.
+
+```bash
+npm install
+npm run dev        # live preview with hot reload, opens in your browser
+```
+
+To build a static copy and serve it:
+
+```bash
+npm run build      # writes dist/
+npm run serve      # http://localhost:8767 (needs Python 3)
+```
+
+The build is a web app: serve `dist/` over HTTP rather than opening `index.html` from disk.
+Any static host will do.
+
+To export a PDF (with every click step as its own page):
+
+```bash
+npm i -D playwright-chromium   # once
+npm run export
+```
+
+### Presenting keys
+
+| Key | Action |
+|---|---|
+| `→` / `space` | Next click or slide |
+| `←` | Back |
+| `p` | Presenter mode: notes, next slide, timer |
+| `o` | Overview of all slides |
+| `d` | Toggle dark and light mode |
+| `f` | Fullscreen |
+
+## What's in the talk
+
+| Part | Slides | What it covers |
+|---|---|---|
+| Hook | 1–4 | "Is your service reliable?" and the pain everyone recognises |
+| 1 · What they are | 5–16 | SLI = good ÷ valid events; Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; different targets for different journeys |
+| 2 · Why it's worth it | 17–24 | Why it matters at Acme; fewer and better pages; ending the features-versus-reliability argument; getting reliability work funded; objections answered |
+| 3 · How to do it | 25–43 | The Acme toolkit; an AI walkthrough; 8 steps from user journey to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
+| Close | 44–47 | The ask of each team, four things to remember, further reading, Q&A |
+
+Two rules the talk makes a point of:
+
+- **AI drafts; you decide.** The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
+  our format) can help with almost every step. The team owns the result, and their domain SRE
+  reviews it.
+- **Everything ends up in Pulumi.** Prototype SLOs in Datadog as much as you like, but every SLO
+  and alert must be managed with Pulumi, and the prototype deleted.
+
+## Repository layout
+
+```
+slo-intro.md            the deck: all slides and speaker notes
+components/
+  BudgetCalculator.vue  live error-budget calculator (slide 15)
+  BurnDown.vue          animated error-budget burn-down chart (slide 14)
+  AiTip.vue             the 🤖 example-prompt callouts on the how-to steps
+public/
+  slo-worksheet.md      worksheet teams fill in for each SLO; linked from slide 43
+PRESENTER-GUIDE.md      how to deliver the talk
+LAUNCH-TODO.md          what's left before the first real delivery
+AGENTS.md               instructions for AI coding agents working on this repo
+package.json            Slidev and npm scripts
+```
+
+## Editing the deck
+
+- Slides live in `slo-intro.md`, separated by `---`. A slide's settings (such as
+  `layout: section`) go in a small front-matter block after the separator.
+- Speaker notes are the HTML comment (`<!-- … -->`) at the end of each slide. Keep them up to date:
+  presenters rely on them.
+- Click-by-click reveals use `<v-click>`, `<v-clicks>` and `v-click` attributes. Code highlighting
+  steps use the `{1-4|8|…}` syntax after the language name.
+- Components in `components/` are available on every slide without importing:
+  `<BudgetCalculator />`, `<BurnDown />`, `<AiTip tool="Acme AI skill" prompt="…" />`.
+- To hide a slide without deleting it (for the 30-minute cut), add `hide: true` to its front matter.
+- **After changing slides, update the slide numbers** in `PRESENTER-GUIDE.md` and
+  `LAUNCH-TODO.md`. Both refer to slides by number.
+- Check every changed slide in the browser with all its clicks revealed: Slidev doesn't warn when
+  content runs off the bottom of a slide.
+
+## Examples and accuracy
+
+- **Netflix** examples and targets are illustrative, not Netflix's real SLOs. The slides say so.
+- **Acme** service names (`quote-api`, `team:quotes`, `@oncall-quotes`), the vehicle-data
+  provider and the numbers on the burn-down and AI conversation slides are placeholders. Replace
+  them with real ones before launch (see `LAUNCH-TODO.md`).
+- The **Pulumi code** on slides 36 and 38 was checked against the `pulumi_datadog` Python package's
+  API but hasn't been run against a Datadog account. Replace it with real output from the AI
+  skill or the Backstage generator.
+- The error budget policy thresholds on slide 39 are an example. The
+  **SLO policy on the Acme wiki** is the source of truth; make sure the deck agrees with it.
+
+## Further reading
+
+- [Google SRE book, ch. 4: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
+- [SRE Workbook: Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+- [SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
+- [Datadog: Service Level Objectives](https://docs.datadoghq.com/service_management/service_level_objectives/)
+- [Datadog: SLO burn rate alerts](https://docs.datadoghq.com/service_management/service_level_objectives/burn_rate/)
+- [Slidev documentation](https://sli.dev)
