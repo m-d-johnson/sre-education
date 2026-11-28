@@ -13,12 +13,12 @@ layout: cover
 
 # Graceful degradation
 
-Degrading gracefully under too much load, and stopping one failure from becoming many.
+What overload looks like, shedding load, and retries and timeouts that help instead of hurt.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Session goal: by the end, people can recognise overload, shed load and degrade gracefully, retry safely with backoff and budgets, and use timeouts and deadlines properly.
 
-Session goal: by the end, people can recognise what overload looks like; shed load and degrade gracefully; retry safely, with backoff and budgets; use timeouts and deadlines properly.
+This session is for software engineers who build and run services.
 -->
 
 ---
@@ -35,9 +35,7 @@ Session goal: by the end, people can recognise what overload looks like; shed lo
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 -->
 
 ---
@@ -48,11 +46,11 @@ Read the objectives out. Come back to them in the recap.
 
 | | Minutes |
 |---|---|
-| The quote rush | 5 |
+| Traffic triples | 5 |
 | Part 1 · What overload looks like | 10 |
 | Part 2 · Shedding and degrading | 10 |
 | Part 3 · Retries done right | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,27 +58,27 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you": domain SREs can help plan a load test or review a service's limits, if asked.
 -->
 
 ---
 
-# The quote rush
+# Traffic triples
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Predict">Traffic to your service triples in five minutes. It has no limits on what it accepts. What happens?</Activity>
 
-- Ask: what happens to your service when traffic triples in five minutes? TODO (maintainers): an Acme traffic peak example
+<div class="grid grid-cols-3 gap-3 mt-4 text-sm">
+<Card title="A third of users get errors" icon="i-carbon-user-multiple" tone="muted" />
+<Card title="Everyone gets slow" icon="i-carbon-time" tone="muted" />
+<Card title="Everyone gets slow, then everyone gets errors" icon="i-carbon-warning-alt" tone="muted" />
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">Usually the last. <b>A service that accepts everything can end up serving nobody.</b></div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Take a vote. Many pick the first, which is what we'd want: serve what we can, reject the rest. Without limits, the service tries to serve everything, slows down for everyone, runs out of memory or threads, and fails for everyone.
 
-Five minutes. Get the room talking before teaching anything.
+TODO (maintainers): an Acme traffic peak example, such as a busy renewal period, if there is one.
 -->
 
 ---
@@ -93,41 +91,56 @@ part: "Part 1 · What overload looks like"
 ## What overload looks like
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the signs, and planning for it.
 -->
 
 ---
 
 # Signs of overload
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click eyebrow="First" title="Latency climbs" icon="i-carbon-time">Requests wait in queues.</Card>
+<Card v-click eyebrow="Then" title="Resources run out" icon="i-carbon-meter">Memory, threads, connections.</Card>
+<Card v-click eyebrow="Finally" title="Errors" icon="i-carbon-warning-alt" tone="danger">For everyone, not just the extra traffic.</Card>
+</div>
 
-- Latency climbs, then errors follow
-- Queues grow; memory and threads run out
-- Measure capacity in useful work, not requests per second
-
-</Placeholder>
+<Callout v-click kind="tip">Measure capacity in useful work, like CPU per request, not just requests per second. Requests aren't all the same size.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Latency is the early warning: it climbs before errors appear. That's why latency SLIs and saturation dashboards matter.
+
+The tip is from chapter 21 of the SRE book: "queries per second" hides that some requests cost far more than others. Measuring by resources, like CPU, gives a truer picture of capacity.
 -->
 
 ---
 
 # Planning for it
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Know your limits from load tests
-- Per-customer limits and quotas
-- Prefer rejecting some requests to failing all of them
+<v-clicks>
 
-</Placeholder>
+- **Know your limits:** load test to find them
+- **Limits per client:** one busy caller can't take everything
+- **Reject some** rather than fail all
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="2" kind="pairs">Do you know how much traffic your service can take before it slows down? How do you know?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Most teams don't know their limit until they hit it. A load test, even a rough one, tells you where it is.
+
+Per-client limits protect everyone from one misbehaving caller, often another internal service with a bug.
+
+In the activity, the honest answer is often "we'd find out in production".
 -->
 
 ---
@@ -140,41 +153,58 @@ part: "Part 2 · Shedding and degrading"
 ## Shedding and degrading
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: rejecting load early, and serving something cheaper.
 -->
 
 ---
 
 # Load shedding
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Reject early" icon="i-carbon-close-outline">Before doing expensive work, with a clear "try later" error.</Card>
+<Card v-click title="Prioritise" icon="i-carbon-flag">Buying a policy matters more than a background refresh.</Card>
+<Card v-click title="Clients back off too" icon="i-carbon-arrow-down">When the server says "too busy", clients slow down.</Card>
+</div>
 
-- Reject early, cheaply, with a clear error
-- Prioritise important requests
-- Client-side throttling
-
-</Placeholder>
+<Callout v-click kind="key">Rejecting a request cheaply is far better than accepting it and failing slowly.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Chapter 21 of the SRE book: a rejected request costs little; a request that waits, times out and is retried costs a lot. Shed load at the front door.
+
+Prioritising means knowing which requests matter most. The example is illustrative: decide with your product manager.
+
+Client-side throttling, from the same chapter: clients track how often their requests are rejected, and start rejecting locally before even sending.
 -->
 
 ---
 
 # Graceful degradation
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Serve a cheaper or partial answer
-- Turn off non-essential features under load
-- Test that the degraded mode works
+<v-clicks>
 
-</Placeholder>
+- **A cheaper answer:** cached prices, fewer results
+- **Turn off extras:** recommendations, non-essential widgets
+- **Test the degraded mode,** or it won't work when needed
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="3" kind="pairs">Under heavy load, what could your service turn off or simplify, and still be useful?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Graceful degradation means users get something useful instead of an error. The examples are illustrative.
+
+A degraded mode that's never used is a degraded mode that doesn't work. Test it, or turn it on briefly in a game day.
+
+In the activity, push pairs to be specific: which feature, and what users would see instead.
 -->
 
 ---
@@ -187,41 +217,56 @@ part: "Part 3 · Retries done right"
 ## Retries done right
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: retries that don't make overload worse, and deadlines.
 -->
 
 ---
 
 # Retries
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Exponential backoff with jitter
-- Retry budgets limit the extra load
-- Retry at one layer only
+<v-clicks>
 
-</Placeholder>
+- **Back off, with jitter:** wait longer each time, randomly
+- **Limit them:** a few per request, and a budget overall
+- **Retry at one layer only**
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="3" kind="solo" title="Work it out">Three layers of services. Each tries a call up to 4 times. One request at the top fails all the way down. How many calls hit the bottom?</Activity>
+
+<div v-click class="mt-3 text-sm">4 × 4 × 4 = <b>64</b>. Retries at every layer multiply.</div>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Jitter spreads retries out, so clients don't all retry at the same moment. Without it, retries arrive in waves.
+
+The worked example is from chapter 22 of the SRE book: retries at several layers multiply the load on the bottom layer, exactly when it's struggling. Google suggests a retry budget, such as retries making up no more than about 10% of requests from a client. Attribute these figures to Google.
 -->
 
 ---
 
 # Deadlines
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="A timeout on every call" icon="i-carbon-time">No call waits forever.</Card>
+<Card v-click title="Pass deadlines down" icon="i-carbon-flow">If the caller has 2 seconds left, so do you.</Card>
+<Card v-click title="Stop when they give up" icon="i-carbon-stop-outline">Don't finish work nobody will read.</Card>
+</div>
 
-- Set timeouts on every call
-- Pass deadlines down the call chain
-- Don't work on requests whose caller has given up
-
-</Placeholder>
+<Callout v-click kind="tip">Many HTTP clients have no timeout by default. Check yours.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Chapter 22 of the SRE book: deadlines should travel with the request, so every service knows how long it has left. Work on a request whose caller has already timed out is wasted, and it takes capacity from requests that could still succeed.
+
+The tip is a common surprise: many HTTP and database clients wait forever, or for minutes, unless told otherwise.
 -->
 
 ---
@@ -230,31 +275,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Check one outbound call in your service: does it have a timeout, a retry limit and backoff?</Callout>
+<Callout kind="key" title="Your turn">Check one outbound call in your service. Does it have a timeout, a retry limit, and backoff with jitter?</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+One call, three checks. Often under an hour to fix too. The most valuable call to check is the one to your slowest dependency.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Recognise what overload looks like
-- Shed load and degrade gracefully
-- Retry safely, with backoff and budgets
-- Use timeouts and deadlines properly
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. What usually shows overload first?" icon="i-carbon-help"><div v-click class="text-muted">Latency climbs, before errors appear.</div></Card>
+<Card title="2. Why reject requests rather than accept them all?" icon="i-carbon-help"><div v-click class="text-muted">Rejecting is cheap. Accepting too much can make the service fail for everyone.</div></Card>
+<Card title="3. Why retry at only one layer?" icon="i-carbon-help"><div v-click class="text-muted">Retries at several layers multiply the load on the bottom one.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later, before session 2.
 -->
 
 ---
@@ -265,15 +303,7 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="11" slug="managing-load" title="Managing Load" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -286,5 +316,9 @@ layout: end
 Session 1 of 2 · Graceful degradation
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "Can't we just autoscale?" It helps, but it takes minutes, and it has limits. Shedding protects you while scaling catches up.
+- "Isn't rejecting requests bad for users?" Less bad than failing for everyone. And clients can retry later.
+- "What timeout should we use?" Shorter than your caller's, and based on your dependency's real latency.
 -->

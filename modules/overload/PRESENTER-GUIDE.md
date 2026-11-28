@@ -1,36 +1,73 @@
 # Presenter guide: Handling overload
 
-> **Placeholder.** Write this guide once the sessions have content. Use
-> [the SLO module's guide](../sli-slo/PRESENTER-GUIDE.md) as the model: preparation, timing,
-> section-by-section notes, likely questions and follow-up.
+For whoever delivers "Handling overload". It has two 45-minute sessions, best run a week apart:
 
-Each session runs for 45 minutes and stands alone, but they are designed to be delivered in
-order. The timings below are the session template's, not measured.
+1. **Graceful degradation:** what overload looks like, load shedding, degraded modes, retries
+   and deadlines.
+2. **Cascading failures:** how cascades start, design defences, testing, and responding.
+
+Both are for software engineers who build and run services. Every session follows the template
+in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity
+in each part, "Try it this week" (slide 14) and "Check yourself" (slide 15).
+
+## Before the module
+
+- [ ] Fill the gaps: an Acme traffic peak example (session 1, slide 4 notes) and an Acme incident
+      that cascaded, if one can be shared (session 2, slide 13). See the README.
+- [ ] Read SRE book chapter 21 and workbook chapter 11 (session 1); SRE book chapter 22 and
+      workbook chapter 17 (session 2).
+- [ ] If you can, find one real service's load-test results or limits to show.
+
+## Running the decks
+
+Install once at the repository root, then from `modules/overload`: `npm run dev:1` or
+`npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes and the timer.
+
+## Timing (every session)
+
+| Segment | Slides | Minutes |
+|---|---|---|
+| Cover, objectives, plan and commitments | 1–3 | 1 |
+| Hook: a prediction | 4 | 4 |
+| Part 1 | 5–7 | 10 |
+| Part 2 | 8–10 | 10 |
+| Part 3 | 11–13 | 10 |
+| Try it this week, Check yourself | 14–15 | 3 |
+| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
 
 ## Session 1: Graceful degradation
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: The quote rush | 4 | 4 |
-| Part 1: What overload looks like | 5–7 | 10 |
-| Part 2: Shedding and degrading | 8–10 | 10 |
-| Part 3: Retries done right | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
-
-Notes: to be written.
+- **Slide 4:** many pick "a third get errors", which is what we'd want, but it only happens
+  with limits.
+- **Slide 6:** latency is the early warning.
+- **Slide 9:** rejecting cheaply beats failing slowly.
+- **Slide 12:** let people work out 4 × 4 × 4 before revealing 64. The retry figures are
+  Google's.
+- **Slide 13:** many HTTP clients have no timeout by default. Expect surprise.
 
 ## Session 2: Cascading failures
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: Dominoes | 4 | 4 |
-| Part 1: How cascades start | 5–7 | 10 |
-| Part 2: Preventing cascades | 8–10 | 10 |
-| Part 3: Responding | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
+- **Slide 4:** the services are illustrative. "Slow can be worse than down" is the idea to
+  leave with.
+- **Slide 7:** recovery storms surprise people: coming back can cause the next outage.
+- **Slide 9:** bulkheads would have saved Pricing in the opening example.
+- **Slide 12:** health checks that restart busy servers make cascades worse.
 
-Notes: to be written.
+## Questions you'll get
+
+| Question | Suggested answer |
+|---|---|
+| "Can't we just autoscale?" | It helps, but takes minutes and has limits. Shedding protects you meanwhile. |
+| "What timeout should we use?" | Shorter than your caller's, based on the dependency's real latency. |
+| "Does our service mesh do this?" | It can. Check timeouts and retries are set, and not added at several layers. |
+| "How do we load test safely?" | In a separate environment first, announced. Domain SREs can help plan it. |
+
+## Things not to say
+
+- Don't present the illustrative services as real Acme architecture.
+- Don't present Google's figures (retry budgets) as Acme standards.
+
+## After each session
+
+- [ ] Send the further-reading links and the "Try it this week" task.
+- [ ] A week later, send the three "Check yourself" questions again.

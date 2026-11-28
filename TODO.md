@@ -16,7 +16,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Managing incidents](modules/incident-response/) | Observe and respond | 3 | draft | Acme facts, dry run, review |
 | [Postmortems](modules/postmortems/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Releasing safely](modules/release-engineering/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
-| [Handling overload](modules/overload/) | Build and run reliably | 2 | placeholder | Write it |
+| [Handling overload](modules/overload/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | placeholder | Write it |
 | [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | placeholder | Write it |
 | [Working with the platform](modules/working-with-platform/) | Foundations | 1 | draft | Acme facts, dry run, review |
