@@ -13,12 +13,12 @@ layout: cover
 
 # Practising for incidents
 
-Running an incident, troubleshooting under pressure, and practising before it is real.
+Why teams should rehearse incidents, and how: role-play, tabletop exercises and recovery tests.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Session goal: by the end, people can explain why teams should practise incident response, run a wheel of misfortune, plan a disaster recovery test, and turn what an exercise finds into improvements.
 
-Session goal: by the end, people can explain why teams should practise incident response; run a "wheel of misfortune" role-play; plan a disaster recovery test; turn what an exercise finds into improvements.
+This session is part of the on-call add-on path.
 -->
 
 ---
@@ -28,16 +28,14 @@ Session goal: by the end, people can explain why teams should practise incident 
 <v-clicks>
 
 - Explain why teams should practise incident response
-- Run a "wheel of misfortune" role-play
+- Run a wheel of misfortune
 - Plan a disaster recovery test
 - Turn what an exercise finds into improvements
 
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Retrieval warm-up from session 2: "what comes before finding the root cause?" (Mitigation: restore service, keep the evidence.)
 -->
 
 ---
@@ -52,7 +50,7 @@ Read the objectives out. Come back to them in the recap.
 | Part 1 · Why practise | 10 |
 | Part 2 · Wheel of misfortune | 10 |
 | Part 3 · Testing for real | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,27 +58,24 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you" briefly. Practice sessions are offered, not imposed: domain SREs can help run the first one.
 -->
 
 ---
 
 # Fire drills
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="room" title="Show of hands">Who has practised responding to an incident, before handling a real one?</Activity>
 
-- Nobody learns to use a fire extinguisher during a fire. Why do we learn incident response during incidents?
-
-</Placeholder>
+<div class="grid grid-cols-2 gap-4 mt-4">
+<Card v-click title="Nobody learns a fire extinguisher during a fire" icon="i-carbon-fire" tone="muted">Yet most of us learn incident response during incidents.</Card>
+<Card v-click title="What practice changes" icon="i-carbon-idea">Roles feel familiar, tools are found in advance, and playbook gaps show up early.</Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Take the show of hands. In most rooms, few people have practised. Then click through the two cards.
 
-Five minutes. Get the room talking before teaching anything.
+The analogy does the work: we'd never expect someone to learn a fire extinguisher during a fire, yet that's how most engineers learn incident response.
 -->
 
 ---
@@ -93,41 +88,48 @@ part: "Part 1 · Why practise"
 ## Why practise
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: why rehearsal works, and the kinds of practice.
 -->
 
 ---
 
 # Practice builds calm
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Incidents are rare" icon="i-carbon-calendar">For any one person, too rare to build skill on.</Card>
+<Card v-click title="Stress narrows thinking" icon="i-carbon-warning-alt">Under pressure, people fall back on what they've practised.</Card>
+<Card v-click title="Gaps show up safely" icon="i-carbon-search">A missing playbook step costs nothing in a drill.</Card>
+</div>
 
-- Incidents are rare for any one person
-- Practising makes roles and tools familiar
-- It finds gaps in playbooks before real incidents do
-
-</Placeholder>
+<Callout v-click kind="key">Practice turns an incident from something new into something familiar.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The middle card is the key idea: under stress, attention narrows and people rely on habits. If the habits are rehearsed, they're good ones.
+
+The third card is the practical payoff for the team: drills find broken links, missing permissions and out-of-date playbooks before a real incident does.
 -->
 
 ---
 
 # Kinds of practice
 
-<Placeholder>
+<div class="text-sm">
 
-- Role-play: talking through a past incident
-- Game days: injecting real failures, carefully
-- Disaster recovery tests: losing a region or a dependency
+| Practice | What happens | Effort | Realism |
+|---|---|---|---|
+| <span v-click="1">**Tabletop**</span> | <span v-click="1">Talk through a scenario: "what would you do?"</span> | <span v-click="1">Low</span> | <span v-click="1">Low</span> |
+| <span v-click="2">**Wheel of misfortune**</span> | <span v-click="2">Replay a real incident, one person responding</span> | <span v-click="2">Medium</span> | <span v-click="2">Medium</span> |
+| <span v-click="3">**Game day**</span> | <span v-click="3">Inject a real, controlled failure</span> | <span v-click="3">High</span> | <span v-click="3">High</span> |
+| <span v-click="4">**Recovery test**</span> | <span v-click="4">Restore from backup, or lose a region</span> | <span v-click="4">High</span> | <span v-click="4">Highest</span> |
 
-</Placeholder>
+</div>
+
+<Activity v-click="5" minutes="2" kind="pairs">Which would suit your team as a first step? Why?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+A ladder from cheap to realistic. Most teams should start at the top: a tabletop takes 20 minutes and no preparation. The wheel of misfortune (Part 2) is the best balance for most teams.
+
+In the activity, most pairs pick a tabletop or a wheel. That's right for a first step.
 -->
 
 ---
@@ -140,41 +142,52 @@ part: "Part 2 · Wheel of misfortune"
 ## Wheel of misfortune
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: how it works, and a quick tabletop now.
 -->
 
 ---
 
 # How it works
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click eyebrow="Before" title="Prepare" icon="i-carbon-document">Pick a real incident with a good postmortem. Gather the graphs, logs and timeline.</Card>
+<Card v-click eyebrow="During" title="Play" icon="i-carbon-game-console">A volunteer responds out loud. The game master reveals data when asked.</Card>
+<Card v-click eyebrow="After" title="Debrief" icon="i-carbon-chat">What went well? What would we change in playbooks and tools?</Card>
+</div>
 
-- A game master replays a past incident
-- A volunteer responds, asking for data as they go
-- The team watches and learns
-
-</Placeholder>
+<Callout v-click kind="tip">The volunteer isn't being tested. The playbooks and tools are.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The wheel of misfortune is from chapter 28 of the SRE book. The game master plays the system: they answer questions like "what does the error graph show?" with the real data from the past incident.
+
+Say the callout every time. If it feels like an exam, nobody volunteers twice.
 -->
 
 ---
 
-# Running one
+# A tabletop, now
 
-<Placeholder>
+<Activity minutes="4" kind="room" title="Whole room: you're on call">
 
-- Pick an incident with a good postmortem
-- Prepare the data and timeline
-- Debrief: what went well, what to fix
+It's 15:20. You get a page: **5% of quote requests are failing, starting 4 minutes ago.**
 
-</Placeholder>
+What are the first three things you do, in order?
+
+</Activity>
+
+<div v-click class="mt-4">
+<div class="eyebrow mb-2">A good order</div>
+<div class="grid grid-cols-3 gap-3 text-sm">
+<Card title="1. Check the impact" />
+<Card title="2. Ask what changed" />
+<Card title="3. Mitigate, or declare" />
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Run a four-minute tabletop with the whole room. Take answers, and write the first steps people suggest. The scenario is made up.
+
+Then reveal one good order: confirm the impact (is it real, how big, is it growing?), ask what changed (the most common cause), then mitigate if there's an obvious move (roll back), or declare an incident if not. There's no single right answer; the point is to have an order before it's real.
 -->
 
 ---
@@ -187,41 +200,46 @@ part: "Part 3 · Testing for real"
 ## Testing for real
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: game days and recovery tests, safely, and what to do with what they find.
 -->
 
 ---
 
-# Disaster recovery tests
+# Recovery tests, safely
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<Card v-click title="Plan and announce" icon="i-carbon-calendar">Everyone who could be affected knows when and what.</Card>
+<Card v-click title="Limit the blast radius" icon="i-carbon-security">Start small: one instance, one zone, a test environment.</Card>
+<Card v-click title="Have a stop button" icon="i-carbon-stop-outline">And agree in advance when to press it.</Card>
+<Card v-click title="Test the recovery" icon="i-carbon-renew">Not just the failure: can you actually restore?</Card>
+</div>
 
-- Plan, announce, limit the blast radius
-- Have a way to stop the test
-- TODO (maintainers): Acme's rules for testing in production
+<Placeholder v-click label="To add: Acme's rules">
+
+- TODO (maintainers): Acme's rules for testing in production, and who to involve
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These come from chapter 17 of the SRE book on testing for reliability, and Google's disaster recovery testing. The fourth card matters most: many teams discover during a real outage that their backups don't restore.
+
+TODO (maintainers): Acme's rules for testing in production.
 -->
 
 ---
 
 # After the exercise
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Write it up" icon="i-carbon-document">Like a short postmortem: what we learned.</Card>
+<Card v-click title="Fix what it found" icon="i-carbon-tool-kit">Playbooks, tools, permissions, alerts.</Card>
+<Card v-click title="Book the next one" icon="i-carbon-calendar">Regular practice beats one big exercise.</Card>
+</div>
 
-- Write up what you learned
-- Fix the playbooks and tools
-- Schedule the next one
-
-</Placeholder>
+<Activity v-click minutes="2" kind="solo">Write down one failure you'd like your team to rehearse.</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+An exercise without follow-up is a missed opportunity. The third card reflects the spacing effect: short, regular practice builds lasting skill better than an occasional big event.
 -->
 
 ---
@@ -230,31 +248,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Choose a past incident and schedule a 30-minute wheel of misfortune with your team.</Callout>
+<Callout kind="key" title="Your turn">Book a 30-minute wheel of misfortune or tabletop with your team in the next two weeks, using the failure you just wrote down.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+A date in the calendar is the commitment. Domain SREs can help facilitate the first one: offer it.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Explain why teams should practise incident response
-- Run a "wheel of misfortune" role-play
-- Plan a disaster recovery test
-- Turn what an exercise finds into improvements
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. Why practise incidents, if real ones are rare?" icon="i-carbon-help"><div v-click class="text-muted">Because they're rare: practice makes them familiar, and under stress people fall back on what they've practised.</div></Card>
+<Card title="2. In a wheel of misfortune, what's being tested?" icon="i-carbon-help"><div v-click class="text-muted">The playbooks and tools, not the volunteer.</div></Card>
+<Card title="3. What's the most important thing a recovery test checks?" icon="i-carbon-help"><div v-click class="text-muted">That you can actually recover, not just that things fail.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later.
 -->
 
 ---
@@ -265,15 +276,9 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="sre-book" ch="17" slug="testing-reliability" title="Testing for Reliability" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
+<SreRef book="workbook" ch="9" slug="incident-response" title="Incident Response" />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -286,5 +291,9 @@ layout: end
 Session 3 of 3 · Practising for incidents
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "We don't have time for drills." A 20-minute tabletop takes no preparation. Start there.
+- "Isn't testing in production dangerous?" Done carelessly, yes. Start small, announce it, and have a stop button.
+- "Who runs the first one?" A domain SRE can help facilitate it.
 -->

@@ -7,6 +7,11 @@
 #   1. commit the updated PDFs back to pdf/ (as github-actions[bot], with [skip ci]);
 #   2. publish the site and all PDFs to the "latest" GitHub Release, a stable private download.
 #
+# Runners: jobs run on the repository variable CI_RUNNER if it's set (the homelab ARC scale
+# set `sre-education-runners`, defined in m-d-johnson/deployable), and on GitHub's
+# ubuntu-latest otherwise. To fall back to GitHub-hosted runners, delete the variable:
+#   gh variable delete CI_RUNNER -R m-d-johnson/sre-education
+#
 # Hosting: when a host is chosen (see TODO.md, "Delivery"), add a deploy step to the publish job
 # that uploads the downloaded site/ folder. It works at any path.
 name: Build and publish
@@ -32,10 +37,19 @@ permissions:
 jobs:
   build:
     name: Check, export PDFs, build the site
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
     steps:
+      # The stock ARC runner image is minimal; GitHub-hosted runners already have these.
+      - name: Prepare the runner
+        run: |
+          missing=""
+          for tool in git zip; do command -v "$tool" > /dev/null || missing="$missing $tool"; done
+          if [ -n "$missing" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq $missing
+          fi
+
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -96,13 +110,24 @@ jobs:
     name: Publish the latest site and PDFs
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - name: Prepare the runner
+        run: |
+          command -v zip > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq zip; }
+          if ! command -v gh > /dev/null; then
+            curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+              | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg status=none
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+              | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+            sudo apt-get update -qq && sudo apt-get install -y -qq gh
+          fi
+
       - uses: actions/download-artifact@v4
         with:
           name: site

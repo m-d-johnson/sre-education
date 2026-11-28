@@ -13,7 +13,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Toil and automation](modules/toil-automation/) | Foundations | 2 | draft | Acme facts, dry run, review |
 | [Monitoring and alerting](modules/monitoring-alerting/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Being on-call](modules/on-call/) | Observe and respond | 2 | placeholder | Write it |
-| [Managing incidents](modules/incident-response/) | Observe and respond | 3 | placeholder | Write it |
+| [Managing incidents](modules/incident-response/) | Observe and respond | 3 | draft | Acme facts, dry run, review |
 | [Postmortems](modules/postmortems/) | Observe and respond | 2 | placeholder | Write it |
 | [Releasing safely](modules/release-engineering/) | Build and run reliably | 2 | placeholder | Write it |
 | [Handling overload](modules/overload/) | Build and run reliably | 2 | placeholder | Write it |

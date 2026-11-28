@@ -13,12 +13,10 @@ layout: cover
 
 # Troubleshooting under pressure
 
-Running an incident, troubleshooting under pressure, and practising before it is real.
+A method for finding the cause, why mitigation comes first, and the traps that catch everyone.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Session goal: by the end, people can use a systematic method to troubleshoot; put mitigation before root cause; avoid the common traps when debugging; use telemetry to test hypotheses quickly.
+Session goal: by the end, people can use a systematic method to troubleshoot, put mitigation before root cause, avoid the common traps, and use telemetry to test hypotheses quickly.
 -->
 
 ---
@@ -35,9 +33,7 @@ Session goal: by the end, people can use a systematic method to troubleshoot; pu
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Retrieval warm-up from session 1: "what does the incident commander not do?" (Debug, or change the system.)
 -->
 
 ---
@@ -48,11 +44,11 @@ Read the objectives out. Come back to them in the recap.
 
 | | Minutes |
 |---|---|
-| The bug that wasn't | 5 |
+| The deploy that didn't do it | 5 |
 | Part 1 · A method | 10 |
 | Part 2 · Stop the bleeding first | 10 |
 | Part 3 · Traps | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,27 +56,28 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you" briefly, then move on.
 -->
 
 ---
 
-# The bug that wasn't
+# The deploy that didn't do it
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Predict the cause">Quote latency doubles at 14:03. A deploy went out at 14:00. What's the most likely cause?</Activity>
 
-- A story where the obvious cause was wrong. TODO (maintainers): a real Acme example, if one can be shared
+<div class="grid grid-cols-4 gap-3 mt-4 text-sm">
+<Card title="The deploy" icon="i-carbon-deploy" tone="muted" />
+<Card title="The database" icon="i-carbon-data-base" tone="muted" />
+<Card title="A dependency" icon="i-carbon-flow" tone="muted" />
+<Card title="A traffic spike" icon="i-carbon-growth" tone="muted" />
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">In this story, a partner's traffic doubled at 14:02. The deploy was a coincidence. <b>Timing isn't proof.</b></div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Take a vote. Most pick the deploy, and in real life recent changes are the usual suspect, so that's a good first guess. The story is made up to show the trap: correlation in time isn't causation.
 
-Five minutes. Get the room talking before teaching anything.
+The right move would still be to check the deploy first. The lesson is to test the hypothesis, not assume it. That's the method in Part 1.
 -->
 
 ---
@@ -93,41 +90,45 @@ part: "Part 1 · A method"
 ## A method
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: a systematic way to go from "something's wrong" to "here's why".
 -->
 
 ---
 
-# From report to cure
+# From report to fix
 
-<Placeholder>
+<div class="grid grid-cols-5 gap-2 mt-4 text-sm">
+<Card v-click eyebrow="1" title="Triage" icon="i-carbon-warning-alt">How bad? Stop the bleeding.</Card>
+<Card v-click eyebrow="2" title="Examine" icon="i-carbon-view">What do the metrics, logs and traces say?</Card>
+<Card v-click eyebrow="3" title="Diagnose" icon="i-carbon-idea">Form a hypothesis.</Card>
+<Card v-click eyebrow="4" title="Test" icon="i-carbon-task">Prove or disprove it.</Card>
+<Card v-click eyebrow="5" title="Fix" icon="i-carbon-tool-kit">Then prevent a repeat.</Card>
+</div>
 
-- Problem report, triage, examine, diagnose, test and treat, cure
-- Form a hypothesis, then test it
-- Write down what you tried
-
-</Placeholder>
+<Callout v-click kind="tip">Write down every hypothesis and what you tried. It stops loops, and becomes the postmortem timeline.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+This is the method from chapter 12 of the SRE book. Its core is the scientific loop: form a hypothesis, test it, repeat. Under pressure, people skip straight from "examine" to "fix", which is how the deploy gets rolled back for no reason.
+
+The written log matters more than it looks: tired people re-test the same idea twice.
 -->
 
 ---
 
-# Asking the right questions
+# Questions that narrow it down
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="What changed?" icon="i-carbon-renew">Deploys, config, traffic, dependencies. Most incidents start with a change.</Card>
+<Card v-click title="Where does it break?" icon="i-carbon-flow">Which component, which dependency? Bisect the path.</Card>
+<Card v-click title="What does working look like?" icon="i-carbon-compare">Compare with a healthy instance, or with yesterday.</Card>
+</div>
 
-- What changed? Recent deploys and config are the usual suspects
-- Where does it break: which component, which dependency?
-- What does "working" look like?
-
-</Placeholder>
+<Activity v-click minutes="2" kind="pairs">For your service: where would you look first to answer "what changed?"</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Three questions that narrow most problems quickly. "What changed?" is first because changes cause most outages (Google's experience puts it at roughly 70%; see the What SRE is module).
+
+The activity often reveals that the answer is scattered: deploys in one place, config in another, feature flags in a third. That's a finding worth taking back to the team.
 -->
 
 ---
@@ -140,41 +141,73 @@ part: "Part 2 · Stop the bleeding first"
 ## Stop the bleeding first
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: mitigation before root cause.
 -->
 
 ---
 
 # Mitigate, then fix
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Roll back, fail over, shed load, turn off the feature
-- Restore service before finding the root cause
-- Preserve evidence for later
+### Ways to stop the bleeding
 
-</Placeholder>
+<v-clicks>
+
+- **Roll back** the last change
+- **Turn off** the feature flag
+- **Fail over,** or route around the problem
+- **Shed load,** or add capacity
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Callout kind="key" title="Restore service first">Users don't care why it's broken. Get them working, then find the cause.</Callout>
+
+<Callout kind="tip" title="Keep the evidence">Snapshot logs and metrics before you change things.</Callout>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Mitigation first is the biggest shift for engineers who love finding root causes. The SRE book's troubleshooting chapter says it directly: make the system work as well as it can under the circumstances, before investigating why.
+
+Keeping evidence matters, because rolling back can erase the clues. A quick snapshot first costs seconds.
 -->
 
 ---
 
-# Emergency response
+# When it's urgent
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Test-induced, change-induced and process-induced emergencies
-- Keep calm; ask for help early
-- Keep a history of outages to learn from
+<v-clicks>
 
-</Placeholder>
+- **Don't panic:** everyone in the room is better than they feel right now
+- **Ask for help early,** and declare an incident
+- **Follow the playbook,** if there is one
+- **Keep a log** of what you do and when
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="2" kind="predict">A deploy goes out at 14:00. Errors start at 14:03. Roll back first, or debug first?</Activity>
+
+<div v-click class="mt-3 text-sm"><b>Roll back first,</b> if it's safe and quick. Debug afterwards, with the evidence you kept.</div>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These lessons are from chapter 13 of the SRE book, which tells stories of real emergencies: some caused by tests, some by changes, some by process.
+
+The prediction reinforces the last slide: rolling back is cheap and usually safe; debugging while users suffer isn't. The exception is changes that can't be rolled back, like some data migrations.
 -->
 
 ---
@@ -187,41 +220,50 @@ part: "Part 3 · Traps"
 ## Traps
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the mistakes everyone makes, and how telemetry helps avoid them.
 -->
 
 ---
 
-# Common pitfalls
+# Common traps
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<Card v-click title="Chasing irrelevant symptoms" icon="i-carbon-search" tone="muted">That error has been in the logs for months.</Card>
+<Card v-click title="Correlation as cause" icon="i-carbon-time" tone="muted">It started after the deploy, so it must be the deploy.</Card>
+<Card v-click title="Fixating on the first idea" icon="i-carbon-view" tone="muted">Every new fact gets bent to fit it.</Card>
+<Card v-click title="Zebras, not horses" icon="i-carbon-idea" tone="muted">Exotic causes first, before the common ones.</Card>
+</div>
 
-- Looking at symptoms that aren't relevant
-- Correlation is not causation
-- Fixating on the first hypothesis
-
-</Placeholder>
+<Activity v-click minutes="2" kind="solo">Which of these four have you fallen into? (Everyone has.)</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These traps come from chapter 12 of the SRE book. The third is confirmation bias: once we have a theory, we notice evidence that fits and ignore what doesn't. The fourth is the medical saying: when you hear hoofbeats, think horses, not zebras.
+
+Go first in the activity with your own example. It makes it easier for others to admit theirs.
 -->
 
 ---
 
 # Using telemetry
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Traces" icon="i-carbon-flow">Where in the request path it's slow or failing.</Card>
+<Card v-click title="Metrics" icon="i-carbon-chart-line">How much, how often, and since when.</Card>
+<Card v-click title="Logs" icon="i-carbon-document">What exactly happened, for one request.</Card>
+</div>
 
-- Traces, logs and metrics to narrow it down
-- Divide and bisect
-- TODO (maintainers): Acme's debugging tools: Datadog APM, logs
+<Placeholder v-click label="To add: Acme's debugging tools">
+
+- TODO (maintainers): Acme's debugging tools and guides: Datadog APM, logs, deploy history, and asking the AI skill through the Datadog MCP
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Use them in that order, roughly: traces to find where, metrics to measure how much, logs to see exactly what. Each tests a hypothesis quickly.
+
+The Acme AI skill can query Datadog through the Datadog MCP, which helps under pressure: ask it a question rather than build a query. As always, AI drafts and you decide: check what it tells you.
+
+TODO (maintainers): link Acme's debugging tools and guides.
 -->
 
 ---
@@ -230,31 +272,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Pick a past incident and write down the hypotheses the team tested, in order. What would you do differently?</Callout>
+<Callout kind="key" title="Your turn">Take a past incident. Write down the hypotheses the team tested, in order. Which trap, if any, slowed you down? What would you try first next time?</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+A short retrospective on one incident. It's also good practice for the postmortem's timeline.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Use a systematic method to troubleshoot
-- Put mitigation before root cause
-- Avoid the common traps when debugging
-- Use telemetry to test hypotheses quickly
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. What comes before finding the root cause?" icon="i-carbon-help"><div v-click class="text-muted">Mitigation: restore service, and keep the evidence.</div></Card>
+<Card title="2. Errors started three minutes after a deploy. Is the deploy the cause?" icon="i-carbon-help"><div v-click class="text-muted">Maybe. It's a good first hypothesis, but timing isn't proof. Test it.</div></Card>
+<Card title="3. Why write down every hypothesis you try?" icon="i-carbon-help"><div v-click class="text-muted">It stops you going in circles, and becomes the postmortem's timeline.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later.
 -->
 
 ---
@@ -265,16 +300,8 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="sre-book" ch="13" slug="emergency-response" title="Emergency Response" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-An appendix: share it in the follow-up email.
+An appendix: share it in the follow-up email. Chapter 13 has real emergency stories that make good discussion material.
 -->
 
 ---
@@ -286,5 +313,9 @@ layout: end
 Session 2 of 3 · Troubleshooting under pressure
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "What if rolling back is risky?" Then choose another mitigation: a feature flag, failing over, or shedding load. Some changes, like data migrations, can't be rolled back: plan for that before deploying.
+- "How long before we escalate?" If you're not making progress in 15–30 minutes, ask for help. Declaring early is cheap.
+- "Can the AI skill debug for us?" It can help query and summarise data. People still form and test the hypotheses.
 -->
