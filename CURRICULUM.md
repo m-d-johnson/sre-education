@@ -68,15 +68,18 @@ where they are and presenters can plan to the minute.
 | Part 1 | 10 | 3: a section slide and two content slides, one with an activity |
 | Part 2 | 10 | 3 |
 | Part 3 | 10 | 3 |
-| Try it this week, and **Check yourself** | 3 | 2 |
-| Questions | 7 | 1, plus further reading as an appendix |
-| **Total** | **45** | **about 17** |
+| **What this means for you**, Try it this week, and **Check yourself** | 4 | 3 |
+| Questions | 6 | 1, plus further reading as an appendix |
+| **Total** | **45** | **about 18** |
 
 Rules of thumb:
 
 - **Three or four objectives per session,** each something a person can do afterwards.
 - **One idea per slide.** If a part needs more than about three slides, split the session.
 - **At least one activity per part** of two minutes or more, and a prediction in the hook.
+- **"What this means for you" has one line per role** (leaders, managers, software engineers,
+  data engineers, SREs), tied to the session, so everyone leaves knowing what it means for their
+  job. Modules for a single role (Reliability for leaders, Practising SRE) don't need one.
 - **"Check yourself" asks, it doesn't tell:** questions on screen, answers on the next click.
 - **Every session ends with an exercise** small enough to do in under an hour, on the person's
   own service.

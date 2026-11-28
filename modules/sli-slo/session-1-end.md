@@ -2,6 +2,26 @@
 part: Wrap-up
 ---
 
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Ask "how would we know if it got worse?": SLOs are the answer |
+| **Engineering managers** | The error budget is your tool for features-versus-reliability decisions |
+| **Software engineers** | Pick the service you'd start with, and what its users notice when it breaks |
+| **Data engineers** | Freshness and completeness are SLIs too: the same method works for pipelines |
+| **SREs and platform engineers** | Be ready to help teams choose their first SLI: that's where most go wrong |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
+---
+
 # Try it this week
 
 <Callout kind="key" title="Your turn">Pick the service you'd start with. Which failure would its users notice first? Ask the Acme AI skill (through the Datadog MCP) for its success rate over the last 30 days. Is that good enough?</Callout>

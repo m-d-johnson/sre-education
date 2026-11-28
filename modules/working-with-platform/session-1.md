@@ -52,8 +52,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · What the platform offers | 10 |
 | Part 2 · Why the defaults exist | 10 |
 | Part 3 · Shaping the platform | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -269,6 +269,26 @@ Every session shows these commitments. Here, ask the room which matters most to 
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Back the paved road by asking teams what slows them down, not by mandating it |
+| **Engineering managers** | Raise friction with the platform team: your feedback changes the defaults |
+| **Software engineers** | Use the paved road where it fits; if you leave it, know what you take on |
+| **Data engineers** | Tell the platform team what data work the paved road doesn't cover yet |
+| **SREs and platform engineers** | Every default needs a reason you can explain; every "no" from a team is feedback |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

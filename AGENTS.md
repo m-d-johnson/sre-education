@@ -107,8 +107,11 @@ credibility and trust, so it persuades:
 - **Speak to every role.** Leaders want decisions and outcomes; managers, prioritisation; software
   and data engineers, hands-on steps with examples from their own kind of system; SREs, the
   practice itself. Don't make every example a request/response service.
-- **Be candid about the SRE practice.** It's being built; the SREs are learning alongside teams.
-  Don't promise review capacity or expertise that doesn't exist yet.
+- **Value the SREs, and be candid about what's new.** Acme runs on the SRE and platform team's
+  work, and morale on that team has been low: the material should show their work as crucial
+  and valued, never as remedial or behind. What's new here is the SRE *methodology*, not the
+  people's expertise: everyone is adopting it together. Don't promise review capacity the team
+  doesn't have: their time is limited and valuable.
 
 ## How sessions teach
 
@@ -122,6 +125,9 @@ When writing one:
   spotting the problem, comparing with their own team. About systems and habits, never people.
 - **Replace "What to remember" with "Check yourself":** three questions on screen, each answer in
   a `v-click`, so the room recalls before being told.
+- **"What this means for you" closes the content:** one line per role (leaders, managers,
+  software engineers, data engineers, SREs), specific to the session. Not needed in modules for
+  one role.
 - **"Try it this week" is one small, specific task** on their own service, doable in under an
   hour.
 - **Speaker notes say how to run each activity:** the instruction, the timing, and what to listen
@@ -134,7 +140,8 @@ When writing one:
    Attribute Google's numbers to Google ("Google's SREs report…"), never present them as Acme's.
 2. **Sessions are 45 minutes,** on the template in [`CURRICULUM.md`](CURRICULUM.md#the-45-minute-session):
    cover, objectives, plan (with `<OurCommitments compact />`), hook, three parts (a `section` slide with `part:` and about two
-   content slides each), try it this week, recap, further reading, questions. About 17 slides.
+   content slides each), what this means for you, try it this week, check yourself, further
+   reading, questions. About 18 slides.
 3. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide) and
    exactly one `# ` heading. `scripts/check-notes.sh` relies on both. Notes say what to do and
    say, not just what's on the slide.

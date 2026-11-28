@@ -9,15 +9,15 @@ co-presenting the "you said, we did" examples on slide 12. A peer's story persua
 anything the platform team says about itself.
 
 The session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach):
-a vote to open, an activity in each part, "Try it this week" (slide 14) and "Check yourself"
-(slide 15).
+a vote to open, an activity in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
+(slide 16).
 
 ## Before the session
 
 - [ ] **Fill the placeholders.** This session depends on Acme facts more than any other: the
       platform services and how to reach the team (slide 7), "you said, we did" examples and the
-      feedback channel (slide 12), where to send friction (slide 14), and the Acme links
-      (slide 16). See the README.
+      feedback channel (slide 12), where to send friction (slide 15), and the Acme links
+      (slide 17). See the README.
 - [ ] Bring a way to write down what the room says: the answers to slides 4, 10 and 13 are the
       platform team's backlog.
 - [ ] Read SRE book chapter 32 and workbook chapter 18 on how SRE teams engage with others.
@@ -36,8 +36,8 @@ Open presenter mode from the toolbar (bottom-left) for notes and the timer.
 | Part 1: What the platform offers | 5–7 | 10 |
 | Part 2: Why the defaults exist | 8–10 | 10 |
 | Part 3: Shaping the platform | 11–13 | 10 |
-| Try it this week, Check yourself | 14–15 | 3 |
-| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
+| What this means for you, Try it this week, Check yourself | 14–16 | 4 |
+| Questions (slide 17, further reading, is an appendix) | 18 | 6 |
 
 ## Slide notes
 

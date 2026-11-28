@@ -50,8 +50,8 @@ Retrieval warm-up from session 1: "name four areas a review covers." (Architectu
 | Part 1 · Before the review | 8 |
 | Part 2 · The review | 14 |
 | Part 3 · After the review | 8 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -262,6 +262,26 @@ The third card is how the platform team helps: if every review finds the same ga
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Common findings across reviews point to platform work worth funding |
+| **Engineering managers** | Put review findings in the backlog, ranked by risk to users |
+| **Software engineers** | Prepare a service for review: architecture, SLOs, dashboards, playbooks |
+| **Data engineers** | Review your most-used pipeline the same way |
+| **SREs and platform engineers** | Turn findings that keep coming up into paved-road fixes |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

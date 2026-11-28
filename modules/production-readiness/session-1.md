@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · Why review readiness | 10 |
 | Part 2 · What a review covers | 10 |
 | Part 3 · Best practices | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -125,7 +125,7 @@ Activity (2 minutes, pairs): most answers are "at design time" or "before launch
 
 - **At Acme, teams own their services.** Domain SREs advise and, when asked, review
 - **Early is cheaper:** at design time, not the week before launch
-- **The practice is new:** the SREs are learning alongside teams
+- **Their time is limited and valuable,** and the method is new here for everyone
 
 </v-clicks>
 
@@ -144,7 +144,7 @@ Activity (2 minutes, pairs): most answers are "at design time" or "before launch
 <!--
 Google's chapter 32 describes three ways SREs engage: a simple review before taking a service on, early engagement during design, and shared frameworks that make services ready by default. The third scales best: the paved road.
 
-At Acme, the confirmed facts are: teams own their services; each domain has an SRE who advises and reviews when asked. Be candid that the practice is still being built.
+At Acme, the confirmed facts are: teams own their services; each domain has an SRE who advises and reviews when asked. Be candid about what's new: the SRE methodology is new at Acme, and teams and SREs are adopting it together. Domain SREs know how Acme's production really behaves; their time is limited and valuable, so ask early rather than the week before launch.
 
 TODO (maintainers): Acme's SRE engagement model, and the domain SREs' names.
 -->
@@ -259,6 +259,26 @@ The self-score is the start of this week's task.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Readiness reviews are an offer that saves time later: encourage teams to ask |
+| **Engineering managers** | Score your services on the six areas, and fix the weakest first |
+| **Software engineers** | Ask "would I be happy on call for this?" before launch |
+| **Data engineers** | Readiness applies to pipelines too: monitoring, backfills and restores |
+| **SREs and platform engineers** | Review when asked, as a conversation, and share common findings |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

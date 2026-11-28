@@ -50,8 +50,8 @@ Retrieval warm-up from session 1: "what does N+2 mean?" (Enough capacity for the
 | Part 1 · The method | 10 |
 | Part 2 · A worked example | 10 |
 | Part 3 · Your turn | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -272,6 +272,26 @@ The tip is the main lesson: NALSD shows you what to measure before you build.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Designs with numbers are cheaper to fix on paper than in production |
+| **Engineering managers** | Ask for the numbers behind a design in design reviews |
+| **Software engineers** | Put rough numbers on your next design: traffic, data, limits |
+| **Data engineers** | Estimate data size and retention before choosing storage |
+| **SREs and platform engineers** | Bring napkin maths to design reviews, and teach it |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

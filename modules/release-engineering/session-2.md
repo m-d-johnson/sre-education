@@ -48,8 +48,8 @@ Retrieval warm-up from session 1: "why are small, frequent releases safer?" (Eas
 | Part 1 · Canarying | 10 |
 | Part 2 · Rolling back | 10 |
 | Part 3 · Launches | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -274,6 +274,26 @@ TODO (maintainers): Acme's launch process, if there is one.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Tell engineering about launches and campaigns early |
+| **Engineering managers** | Ask for a rollback plan before every significant release |
+| **Software engineers** | Decide which metric would make you roll back, before you release |
+| **Data engineers** | Roll out pipeline changes to one dataset first, and compare |
+| **SREs and platform engineers** | Make canaries and fast rollback defaults in the shared tools |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

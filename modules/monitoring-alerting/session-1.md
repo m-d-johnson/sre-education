@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · Why we monitor | 10 |
 | Part 2 · The four golden signals | 10 |
 | Part 3 · Symptoms and causes | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -269,6 +269,26 @@ The activity answer: black-box monitoring, or metrics from the load balancer. Th
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Good monitoring shortens outages: ask whether teams see what users see |
+| **Engineering managers** | Fund dashboards and alerts built on what users feel, not on every metric |
+| **Software engineers** | Check your service shows latency, traffic, errors and saturation, as users feel them |
+| **Data engineers** | Watch the freshness and completeness of your outputs, not only job status |
+| **SREs and platform engineers** | Help teams move pages from causes to symptoms, and keep causes on dashboards |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · What overload looks like | 10 |
 | Part 2 · Shedding and degrading | 10 |
 | Part 3 · Retries done right | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -271,6 +271,26 @@ The tip is a common surprise: many HTTP and database clients wait forever, or fo
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Ask what customers see at peak load: a slower answer, a simpler one, or none? |
+| **Engineering managers** | Make time for a load test before the busy season |
+| **Software engineers** | Give every outbound call a timeout, a retry limit and backoff |
+| **Data engineers** | Limit concurrent reruns, and back off retries after an outage |
+| **SREs and platform engineers** | Build load shedding, limits and safe client defaults into the platform |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

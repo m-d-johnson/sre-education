@@ -29,17 +29,17 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 ## What's in each session
 
-**Session 1** (17 slides): 1. Paved roads · 2. What you'll be able to do · 3. The next 45 minutes · 4. The last time you needed something · 5. Part 1 · 6. Paved roads, not rules · 7. What's on offer today · 8. Part 2 · 9. Every default has a reason · 10. Leaving the paved road · 11. Part 3 · 12. Your feedback changes it · 13. Hold us to it · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 1** (18 slides): 1. Paved roads · 2. What you'll be able to do · 3. The next 45 minutes · 4. The last time you needed something · 5. Part 1 · 6. Paved roads, not rules · 7. What's on offer today · 8. Part 2 · 9. Every default has a reason · 10. Leaving the paved road · 11. Part 3 · 12. Your feedback changes it · 13. Hold us to it · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "What this means for you" (slide 14), "Try it this week" (slide 15) and a "Check yourself" retrieval quiz (slide 16).
 
 ## Before it's ready
 
 - [ ] **Platform services and how to reach the team:** slide 7: the services teams use (for
       example CI/CD, clusters, observability), office hours and channels.
 - [ ] **You said, we did:** slide 12: two or three real examples of feedback that changed the
-      platform, and where to send feedback (also slide 14).
-- [ ] **Acme links:** slide 16: the service catalogue, documentation and the SLO policy.
+      platform, and where to send feedback (also slide 15).
+- [ ] **Acme links:** slide 17: the service catalogue, documentation and the SLO policy.
 - [ ] Dry-run each session with a small audience and time it.
 - [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
 

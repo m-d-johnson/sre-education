@@ -31,11 +31,11 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 ## What's in each session
 
-**Session 1** (17 slides): 1. What to monitor · 2. What you'll be able to do · 3. The next 45 minutes · 4. Is it broken, or just red? · 5. Part 1 · 6. Four jobs for monitoring · 7. Good monitoring is simple · 8. Part 2 · 9. The four golden signals · 10. Worked example: a quote service · 11. Part 3 · 12. Symptoms versus causes · 13. Black-box and white-box · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 1** (18 slides): 1. What to monitor · 2. What you'll be able to do · 3. The next 45 minutes · 4. Is it broken, or just red? · 5. Part 1 · 6. Four jobs for monitoring · 7. Good monitoring is simple · 8. Part 2 · 9. The four golden signals · 10. Worked example: a quote service · 11. Part 3 · 12. Symptoms versus causes · 13. Black-box and white-box · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-**Session 2** (17 slides): 1. Alerts that matter · 2. What you'll be able to do · 3. The next 45 minutes · 4. The 3 a.m. test · 5. Part 1 · 6. A good page · 7. The cost of noise · 8. Part 2 · 9. Burn rate · 10. Two windows · 11. Part 3 · 12. Review every page · 13. Pages, tickets and dashboards · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 2** (18 slides): 1. Alerts that matter · 2. What you'll be able to do · 3. The next 45 minutes · 4. The 3 a.m. test · 5. Part 1 · 6. A good page · 7. The cost of noise · 8. Part 2 · 9. Burn rate · 10. Two windows · 11. Part 3 · 12. Review every page · 13. Pages, tickets and dashboards · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "What this means for you" (slide 14), "Try it this week" (slide 15) and a "Check yourself" retrieval quiz (slide 16).
 
 ## Before it's ready
 

@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · When and why | 10 |
 | Part 2 · Blameless culture | 10 |
 | Part 3 · Anatomy of a postmortem | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -269,6 +269,26 @@ The activity often prompts a laugh of recognition. It's a gentle way to show the
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Your first question after an incident teaches what matters: ask "what will we change?" |
+| **Engineering managers** | Keep postmortems blameless, and make sure they happen when a trigger is met |
+| **Software engineers** | Write about systems, not people: ask what made the mistake easy |
+| **Data engineers** | Silent data errors deserve postmortems too |
+| **SREs and platform engineers** | Facilitate when asked, and model the blameless language |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

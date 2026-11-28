@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · Principles | 10 |
 | Part 2 · The pipeline | 10 |
 | Part 3 · Configuration | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -280,6 +280,26 @@ In the activity, "validate early" is the usual answer: a typo or an out-of-range
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Don't slow releases down to make them safe: make them small instead |
+| **Engineering managers** | Track deploy frequency, change failure rate and time to restore |
+| **Software engineers** | Ship small changes, built once, with config reviewed like code |
+| **Data engineers** | Version and review pipeline and schema changes like any other release |
+| **SREs and platform engineers** | Make the safe path the fast path: pipelines that check things automatically |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

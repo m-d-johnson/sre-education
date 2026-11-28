@@ -48,8 +48,8 @@ Retrieval warm-up from session 1: "why retry at only one layer?" (Retries multip
 | Part 1 · How cascades start | 10 |
 | Part 2 · Preventing cascades | 10 |
 | Part 3 · Responding | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -257,6 +257,26 @@ TODO (maintainers): an Acme incident that cascaded, if one can be shared, with t
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Slow dependencies cause the worst outages: support work that isolates them |
+| **Engineering managers** | Find out which dependency would hurt your service most if it slowed down |
+| **Software engineers** | Ask "what if it's slow, not down?" for every dependency |
+| **Data engineers** | A slow warehouse can stall every pipeline: keep heavy jobs apart |
+| **SREs and platform engineers** | Load test to the breaking point with teams, and share how things fail |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

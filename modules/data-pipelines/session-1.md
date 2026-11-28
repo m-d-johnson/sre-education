@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · Who uses your data | 10 |
 | Part 2 · Four data SLIs | 10 |
 | Part 3 · Targets for pipelines | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -309,6 +309,26 @@ TODO (maintainers): Acme's data platform (warehouse, orchestrator, where pipelin
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Data reliability is measurable: ask how late or wrong data can be before it hurts |
+| **Engineering managers** | Agree freshness targets with the teams that use your data |
+| **Software engineers** | If your service feeds a pipeline, its SLO matters to data teams too |
+| **Data engineers** | Measure the output, not the job: start with freshness and completeness |
+| **SREs and platform engineers** | Help data teams set up data SLOs with the same tools as services |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · Declaring an incident | 10 |
 | Part 2 · Incident roles | 10 |
 | Part 3 · Communicating | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -288,6 +288,26 @@ The activity feels awkward the first time, which is the point: practise it befor
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | During an incident, support the commander: read the updates, don't take over |
+| **Engineering managers** | Thank people who declare early, even when it turns out to be small |
+| **Software engineers** | Declare early, take a role, and keep the incident document current |
+| **Data engineers** | Bad or late data is an incident too: declare it, and tell consumers |
+| **SREs and platform engineers** | Offer to coach incident roles, and practise them before they're needed |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

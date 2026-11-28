@@ -14,7 +14,8 @@ gotchas apply here too.
 - **Acme claims are deliberately narrow:** session 2 only says Datadog SLOs and alerts are
   managed with Pulumi. Don't widen it until the maintainers confirm.
 - **Keep the template:** cover, objectives, plan, hook, three parts (a `section` slide with
-  `part:` and two content slides each), try it this week, check yourself, further reading, questions.
+  `part:` and two content slides each), what this means for you, try it this week, check yourself,
+  further reading, questions.
   If a part needs more than two content slides, cut something else: each session is 45 minutes.
 - **The reference is Google's SRE books.** Cite chapters with `<SreRef>`. Where Acme does things
   differently, say so on the slide.

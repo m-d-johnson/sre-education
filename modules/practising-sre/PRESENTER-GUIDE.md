@@ -9,6 +9,23 @@ sessions, best run a week apart:
 4. **Influence and teaching:** influence without authority, standards with reasons, and
    presenting this course.
 
+## Tone: this team's work matters, and they need to hear it
+
+Morale on the SRE and platform team has been low. This module is for them, and it should leave
+them feeling that their work is **crucial and valued**, because it is: every team at Acme ships
+through the platform they run, and they're who gets called when production is hardest.
+
+- **Say it plainly, early, and once with real weight:** session 1, slide 7 ("Acme runs on this
+  work") is built for it. Don't turn it into a pep talk, and don't repeat it so often it sounds
+  hollow.
+- **Show, don't just tell.** The practices in this module (platform SLOs, measured toil,
+  published postmortems) make invisible work visible. That's the practical reason they matter
+  to this team.
+- **Treat their background as expertise,** never as a gap. DevOps and infrastructure experience
+  is what SRE builds on.
+- **Take their concerns about time and load seriously.** Write them down and pass them to
+  whoever plans the team's work. Never promise changes nobody has agreed.
+
 This module comes **first** in the rollout: the SREs and platform engineers go through it, and
 then the rest of the curriculum, before teams are sent to them for help. Many of the audience
 came from DevOps: treat them as experts learning an adjacent discipline, not as beginners.
@@ -54,12 +71,16 @@ presenting per part: keep to it.
 - **Slide 3:** say that, for this room, "How we'll work with you" is a set of promises they keep.
 - **Slide 4, DevOps, SRE, or habit?:** a fast vote, one card at a time. Don't debate answers;
   notice that everyone's practice is a mix, and that CPU paging is a habit.
-- **Slide 7:** go first in the pairs activity with your own team's habit. Keep it about habits.
+- **Slide 7, "Acme runs on this work":** the most important slide for this audience. Say it
+  sincerely, then run the activity: take two or three examples of unseen work, and thank
+  people for them. "Who knew about it?" is usually "almost nobody": that's the case for Part 2.
 - **Slide 9:** the deployment-pipeline SLO is illustrative. Walk good, valid and target slowly:
   it's the same method teams will use.
 - **Slide 10:** the credibility slide. Publish our own SLOs before asking anyone else to.
-- **Slide 13:** collect the answers about which commitment is hardest to keep: they're input
-  for the platform team's planning.
+- **Slide 12:** influence earned this way is the strongest kind, not a consolation prize.
+- **Slide 13:** collect the answers about which commitment is hardest to keep, and what support
+  the team needs: they're input for the platform team's planning, and the room should see them
+  acted on.
 
 ## Session 2: Reviewing SLOs and readiness
 
@@ -82,7 +103,8 @@ presenting per part: keep to it.
 
 ## Session 4: Influence and teaching
 
-- **Slide 4:** the numbers on the cards are made up. Here, data and peer stories win.
+- **Slide 4:** the numbers on the cards are made up. Here, data and peer stories win, and this
+  room has both: the platform's data, and the trust of teams it has helped.
 - **Slide 7:** push back on asks that aren't small.
 - **Slide 10, role-play:** listen for responders who argue before asking. The best start with a
   question.
@@ -105,6 +127,10 @@ presenting per part: keep to it.
   figures.
 - Don't describe reviews as approvals, or SRE as a team that can block a launch.
 - Don't suggest anything will be enforced.
+- Don't describe the team as "not real SREs", behind, or remedial, even as a joke. Their
+  experience is the foundation this module builds on.
+- Don't dismiss concerns about workload or recognition, and don't promise fixes that haven't
+  been agreed.
 
 ## After each session
 

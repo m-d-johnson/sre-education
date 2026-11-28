@@ -31,11 +31,11 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 ## What's in each session
 
-**Session 1** (17 slides): 1. SLIs for data · 2. What you'll be able to do · 3. The next 45 minutes · 4. Every job is green · 5. Part 1 · 6. Your users are downstream · 7. Why errors and latency don't fit · 8. Part 2 · 9. Freshness and completeness · 10. Correctness and coverage · 11. Part 3 · 12. Batch and streaming · 13. Starting small · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 1** (18 slides): 1. SLIs for data · 2. What you'll be able to do · 3. The next 45 minutes · 4. Every job is green · 5. Part 1 · 6. Your users are downstream · 7. Why errors and latency don't fit · 8. Part 2 · 9. Freshness and completeness · 10. Correctness and coverage · 11. Part 3 · 12. Batch and streaming · 13. Starting small · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-**Session 2** (17 slides): 1. Running pipelines reliably · 2. What you'll be able to do · 3. The next 45 minutes · 4. The 2 a.m. backfill · 5. Part 1 · 6. What to page on · 7. Cutting the noise · 8. Part 2 · 9. Late, missing and bad data · 10. Backfills and reprocessing · 11. Part 3 · 12. What you read is what you wrote · 13. Practising recovery · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 2** (18 slides): 1. Running pipelines reliably · 2. What you'll be able to do · 3. The next 45 minutes · 4. The 2 a.m. backfill · 5. Part 1 · 6. What to page on · 7. Cutting the noise · 8. Part 2 · 9. Late, missing and bad data · 10. Backfills and reprocessing · 11. Part 3 · 12. What you read is what you wrote · 13. Practising recovery · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "What this means for you" (slide 14), "Try it this week" (slide 15) and a "Check yourself" retrieval quiz (slide 16).
 
 ## Before it's ready
 

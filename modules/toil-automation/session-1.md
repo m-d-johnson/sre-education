@@ -52,8 +52,8 @@ Tell people the exercise at the end is a toil log for their own team: session 2 
 | Part 1 · What toil is | 10 |
 | Part 2 · Measuring toil | 10 |
 | Part 3 · Why it matters | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -351,6 +351,26 @@ The right column is in order of preference, from the workbook's strategies. Befo
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Toil grows with the business: funding its removal buys speed later |
+| **Engineering managers** | Track your team's toil each quarter, and act when it creeps towards half |
+| **Software engineers** | Log the repetitive work you do: it's the evidence for fixing it |
+| **Data engineers** | Manual reruns and backfills are toil: count them like any other |
+| **SREs and platform engineers** | Measure your own toil first, and treat other teams' tickets as product signals |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

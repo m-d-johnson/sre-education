@@ -31,11 +31,11 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 ## What's in each session
 
-**Session 1** (17 slides): 1. Planning for demand · 2. What you'll be able to do · 3. The next 45 minutes · 4. When is your peak? · 5. Part 1 · 6. Two kinds of demand · 7. Where the numbers come from · 8. Part 2 · 9. Headroom · 10. Cost · 11. Part 3 · 12. Load testing · 13. Launches and campaigns · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 1** (18 slides): 1. Planning for demand · 2. What you'll be able to do · 3. The next 45 minutes · 4. When is your peak? · 5. Part 1 · 6. Two kinds of demand · 7. Where the numbers come from · 8. Part 2 · 9. Headroom · 10. Cost · 11. Part 3 · 12. Load testing · 13. Launches and campaigns · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-**Session 2** (17 slides): 1. Designing for scale · 2. What you'll be able to do · 3. The next 45 minutes · 4. Napkin maths · 5. Part 1 · 6. Non-abstract design · 7. Useful numbers · 8. Part 2 · 9. Start simple · 10. Scale it · 11. Part 3 · 12. Design with numbers · 13. Debrief · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 2** (18 slides): 1. Designing for scale · 2. What you'll be able to do · 3. The next 45 minutes · 4. Napkin maths · 5. Part 1 · 6. Non-abstract design · 7. Useful numbers · 8. Part 2 · 9. Start simple · 10. Scale it · 11. Part 3 · 12. Design with numbers · 13. Debrief · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "What this means for you" (slide 14), "Try it this week" (slide 15) and a "Check yourself" retrieval quiz (slide 16).
 
 ## Before it's ready
 

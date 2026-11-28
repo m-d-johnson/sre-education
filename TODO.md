@@ -166,8 +166,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       written before them: What SRE is, Service level objectives, Toil and automation. Above all,
       turn "What to remember" into a "Check yourself" retrieval quiz, and add an activity to each
       part.
-- [ ] **"What this means for you":** add a closing slide to each written module with one line
-      per role (leaders, managers, software engineers, data engineers, SREs).
+- [x] **"What this means for you":** a slide before "Try it this week" in every session of every
+      module more than one role takes, with one line per role.
 - [ ] **Data examples in the SLO module:** add a batch or pipeline example to the steps on
       choosing the SLI and defining good and valid events, so data engineers see themselves.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small

@@ -50,8 +50,8 @@ Retrieval warm-up from session 2: "what comes before finding the root cause?" (M
 | Part 1 · Why practise | 10 |
 | Part 2 · Wheel of misfortune | 10 |
 | Part 3 · Testing for real | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -244,6 +244,26 @@ An exercise without follow-up is a missed opportunity. The third card reflects t
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Make time for drills: practice is cheaper than learning in a real outage |
+| **Engineering managers** | Book a tabletop or a wheel of misfortune once a quarter |
+| **Software engineers** | Volunteer for a drill: it tests the playbooks, not you |
+| **Data engineers** | Rehearse a restore and a backfill before you need them |
+| **SREs and platform engineers** | Run the first drills with teams, and help fix what they find |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

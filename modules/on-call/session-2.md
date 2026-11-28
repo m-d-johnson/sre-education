@@ -48,8 +48,8 @@ Retrieval warm-up from session 1: "what are the four parts of the on-call job?" 
 | Part 1 · Kinds of interrupt | 10 |
 | Part 2 · Managing them | 10 |
 | Part 3 · Playbooks and handovers | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -273,6 +273,26 @@ Shadowing and reverse shadowing are from chapter 28 of the SRE book. Reverse sha
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Protect focus time: one person on interrupts lets the rest build |
+| **Engineering managers** | Try a rotating interrupt handler, and count interrupts like any other load |
+| **Software engineers** | Write the playbook you'd want at 3 a.m., and link it from the alert |
+| **Data engineers** | Give reruns and backfills playbooks too: they're common pages |
+| **SREs and platform engineers** | Turn repeat requests into self-service, so fewer interrupts reach you |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

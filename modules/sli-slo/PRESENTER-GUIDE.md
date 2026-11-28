@@ -105,7 +105,7 @@ To edit any slide with live reload, `npm run dev:source` opens the whole source 
 The minutes are estimates from the amount of material, not from a rehearsal: time your dry run
 and adjust. Both sessions leave a minute or two spare.
 
-### Session 1: what they are, and why (25 slides)
+### Session 1: what they are, and why (26 slides)
 
 | Session slides | Source slides | Content | Minutes |
 |---|---|---|---|
@@ -113,15 +113,15 @@ and adjust. Both sessions leave a minute or two spare.
 | 4–6 | 2–4 | A quick question, pain points, the one sentence, "How we'll work with you" | 5 |
 | 7–16 | 5–14 | Part 1 · What they are: terms, Netflix, 100%, the budget, burn-down, calculator | 16 |
 | 17–21 | 16–19, 21 | Part 2 · Why it's worth it, and objections | 9 |
-| 22–23 | `session-1-end.md` | Try it this week, Check yourself | 4 |
-| 24 | 43 | Questions | 7 |
-| 25 | 44 | Further reading (appendix) | |
+| 22–24 | `session-1-end.md` | What this means for you, Try it this week, Check yourself | 5 |
+| 25 | 43 | Questions | 6 |
+| 26 | 44 | Further reading (appendix) | |
 
 That's 43 minutes. Left out to fit: "Not everything needs the same target" (15) and "Reliability
 work gets funded" (20). Say in one line, on the features-versus-reliability slide (19), that the
 budget is also the evidence that gets reliability work funded.
 
-### Session 2: how to set one up (20 slides)
+### Session 2: how to set one up (21 slides)
 
 | Session slides | Source slides | Content | Minutes |
 |---|---|---|---|
@@ -130,9 +130,9 @@ budget is also the evidence that gets reliability work funded.
 | 5–10 | 22–25, 27, 29 | Steps 1–2: the process and scope, the toolkit, AI drafts, choosing and defining the SLI | 12 |
 | 11 | `session-2-activity.md` | Your turn: draft an SLI for your own service, in pairs | 5 |
 | 12–16 | 30–32, 34, 36 | Steps 3–7: measure, target, prototype then Pulumi, burn-rate alerts, policy | 11 |
-| 17–18 | `session-2-end.md`, 42 | Check yourself, then the invitation: this week's task | 4 |
-| 19 | 43 | Questions | 7 |
-| 20 | 44 | Further reading (appendix) | |
+| 17–19 | `session-2-end.md`, 42 | What this means for you, Check yourself, then the invitation: this week's task | 5 |
+| 20 | 43 | Questions | 6 |
+| 21 | 44 | Further reading (appendix) | |
 
 That's 44 minutes. Left out to fit: step 1's own slide (26: its questions open the activity),
 "Where to measure it" (28), the Pulumi code (33 and 35), the monthly review (37), common mistakes
@@ -141,8 +141,9 @@ worksheet covers all of them: point people to it during the activity and in the 
 
 ### Running both
 
-- **Each session opens with objectives and a plan, and ends with "Check yourself":** three
-  questions on screen. Ask, wait for answers, then reveal. These slides live in the
+- **Each session opens with objectives and a plan, and ends with "What this means for you"**
+  (one line per role: ask people to find theirs, and ask one or two what they'll do first)
+  **and "Check yourself":** three questions on screen. Ask, wait for answers, then reveal. These slides live in the
   `session-*-start.md`, `session-*-end.md` and `session-2-activity.md` files, because they
   aren't in the source deck.
 - **Session 1 ends before the ask.** Its "Try it this week" asks people to pick the service

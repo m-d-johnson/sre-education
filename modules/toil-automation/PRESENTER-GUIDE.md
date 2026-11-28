@@ -61,8 +61,8 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 | Part 1: What toil is | 5–7 | 10 |
 | Part 2: Measuring toil | 8–10 | 10 |
 | Part 3: Why it matters | 11–13 | 10 |
-| Try it this week, Check yourself | 14–15 | 3 |
-| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
+| What this means for you, Try it this week, Check yourself | 14–16 | 4 |
+| Questions (slide 17, further reading, is an appendix) | 18 | 6 |
 
 - **Slide 4, the hook:** ask the question and wait before clicking. Write down two or three of
   the room's answers: you test them against the definition on slide 6.
@@ -78,7 +78,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 - **Activities:** a percentage guess on slide 4; sorting three tasks on slide 7 (toil,
   overhead, lasting value: the migration is the one people argue about); sizing one task of
   their own on slide 10; the cost their team feels most on slide 12.
-- **Slide 15, Check yourself:** ask each question and wait for answers before revealing.
+- **Slide 16, Check yourself:** ask each question and wait for answers before revealing.
 
 ## Session 2: Automating it away
 
@@ -89,8 +89,8 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 | Part 1: Why automate | 5–7 | 10 |
 | Part 2: How far to go | 8–10 | 10 |
 | Part 3: Keeping it simple | 11–13 | 10 |
-| Try it this week, Check yourself | 14–15 | 3 |
-| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
+| What this means for you, Try it this week, Check yourself | 14–16 | 4 |
+| Questions (slide 17, further reading, is an appendix) | 18 | 6 |
 
 - **Slide 4, the hook:** it's a composite story, not a real incident; say so if asked. Ask who
   has a script like this. The point isn't that the script was wrong, but that nobody treated it
@@ -107,7 +107,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 - **Activities:** predictions of how the script's story ends on slide 4; the payback sum on
   slide 7 (about 32 weeks, before maintenance); placing their biggest toil item on the scale on
   slide 10; the complexity measure their service scores worst on, on slide 13.
-- **Slide 15, Check yourself:** ask each question and wait for answers before revealing.
+- **Slide 16, Check yourself:** ask each question and wait for answers before revealing.
 
 ## Questions you'll get
 

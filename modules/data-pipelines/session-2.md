@@ -48,8 +48,8 @@ Retrieval warm-up from session 1: "name the four data SLIs." (Freshness, complet
 | Part 1 · Alerting on data | 10 |
 | Part 2 · When data goes wrong | 10 |
 | Part 3 · Data integrity | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -264,6 +264,26 @@ TODO (maintainers): Acme's backup and restore policy for data.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Tested restores protect data; backups alone don't |
+| **Engineering managers** | Book a restore drill, and measure how long it takes |
+| **Software engineers** | Upstream changes can break pipelines: tell data teams before you change a feed |
+| **Data engineers** | Make jobs idempotent, and quarantine bad data instead of publishing it |
+| **SREs and platform engineers** | Make backups, restores and rerun limits part of the data platform |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

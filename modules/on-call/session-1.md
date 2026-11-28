@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · What on-call involves | 10 |
 | Part 2 · Balanced on-call | 10 |
 | Part 3 · Feeling safe | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -270,6 +270,26 @@ Underload is the opposite risk: if pages are rare, people forget how to respond.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Ask about on-call load in reviews: tired people make worse calls, and leave |
+| **Engineering managers** | Count pages per shift, and protect time to fix the noisy ones |
+| **Software engineers** | Escalate early: it's part of the job, not a failure |
+| **Data engineers** | Pipeline on-call counts too: measure its load like anyone else's |
+| **SREs and platform engineers** | Your own on-call load matters as much as anyone's: measure it, and say when it's too much |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

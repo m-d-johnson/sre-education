@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · Forecasting | 10 |
 | Part 2 · Provisioning | 10 |
 | Part 3 · Testing capacity | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -285,6 +285,26 @@ In the activity, good answers include: the forecast for the campaign, a load tes
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Tell engineering about campaigns, partners and new markets early |
+| **Engineering managers** | Ask product and marketing what's coming, every quarter |
+| **Software engineers** | Know your service's peak and its limit, and how far apart they are |
+| **Data engineers** | Plan for data growth: volume, retention and room for backfills |
+| **SREs and platform engineers** | Forecast shared infrastructure, and share the forecast with teams |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

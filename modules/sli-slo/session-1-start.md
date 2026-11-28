@@ -29,8 +29,8 @@ Session 2, "How to set one up", follows: ideally a few days later, so people can
 | A quick question, and the one sentence to remember | 5 |
 | Part 1 · What they are | 16 |
 | Part 2 · Why it's worth it | 9 |
-| Try it this week, and check yourself | 4 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 5 |
+| Questions | 6 |
 
 </div>
 

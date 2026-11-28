@@ -50,8 +50,8 @@ Retrieval warm-up from session 1: "what's wrong with 'root cause: human error'?"
 | Part 1 · Action items that get done | 10 |
 | Part 2 · Sharing the learning | 10 |
 | Part 3 · Learning across incidents | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -287,6 +287,26 @@ This links to the Releasing safely module: if changes cause most outages, making
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Ask whether postmortem actions get done, and make room for the important ones |
+| **Engineering managers** | Keep actions in the normal backlog, owned and dated, and review them |
+| **Software engineers** | Write actions someone could start tomorrow: prevent, detect, mitigate |
+| **Data engineers** | Tag data incidents the same way, so patterns across pipelines show up |
+| **SREs and platform engineers** | Look for patterns across teams' incidents, and fix them in shared tools |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

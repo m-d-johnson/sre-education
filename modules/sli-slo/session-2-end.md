@@ -2,6 +2,26 @@
 part: Close
 ---
 
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Make room in plans: a first draft is an afternoon with the tools |
+| **Engineering managers** | Agree the error budget policy with your product manager, from the wiki policy |
+| **Software engineers** | Draft one SLO with the AI skill, prototype it, then put it in Pulumi |
+| **Data engineers** | Start with one dataset's freshness, and follow the same steps |
+| **SREs and platform engineers** | Review drafts when asked: ask questions, and leave the decision with the team |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
+---
+
 # Check yourself
 
 <div class="grid gap-3 mt-2">

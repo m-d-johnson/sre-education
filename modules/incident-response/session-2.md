@@ -48,8 +48,8 @@ Retrieval warm-up from session 1: "what does the incident commander not do?" (De
 | Part 1 · A method | 10 |
 | Part 2 · Stop the bleeding first | 10 |
 | Part 3 · Traps | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -268,6 +268,26 @@ TODO (maintainers): link Acme's debugging tools and guides.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Mitigation first means customers recover sooner: back teams that roll back |
+| **Engineering managers** | Make rolling back the normal move, not an admission of failure |
+| **Software engineers** | Stop the bleeding, then debug: write down every hypothesis |
+| **Data engineers** | Quarantine bad data first; find the cause afterwards |
+| **SREs and platform engineers** | Make deploy history and telemetry easy for every team to find |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

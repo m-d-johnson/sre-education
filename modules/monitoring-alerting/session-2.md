@@ -50,8 +50,8 @@ Retrieval warm-up from session 1: "CPU is at 95%, errors and latency are normal.
 | Part 1 · Every page must matter | 10 |
 | Part 2 · Alerting on SLOs | 10 |
 | Part 3 · Cutting the noise | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -285,6 +285,26 @@ Ask two or three people to share their alert. Each is a small, real improvement.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Fewer, better pages mean faster fixes and less burnout |
+| **Engineering managers** | Review your team's pages each month: fix or delete any that needed no action |
+| **Software engineers** | Make every page urgent, actionable and about users, or turn it into a ticket |
+| **Data engineers** | Page on data users will miss today; open a ticket for slow drift |
+| **SREs and platform engineers** | Set up burn-rate alerts with teams, and help them retire the noisy ones |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

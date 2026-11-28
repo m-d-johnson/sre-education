@@ -54,8 +54,8 @@ Say up front: there's a small exercise at the end, to try on your own team's wor
 | Part 1 · Where SRE came from | 10 |
 | Part 2 · The core tenets | 10 |
 | Part 3 · SRE and DevOps, and SRE at Acme | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -370,6 +370,26 @@ TODO (maintainers): replace the placeholder with how to find your domain SRE, an
 part: Wrap-up
 ---
 
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Reliability is engineering work: fund it like features, not with headcount |
+| **Engineering managers** | Watch how much of your team's week goes on operational work, and protect the rest |
+| **Software engineers** | Your team owns its service: SRE practices are tools you can use, not a separate job |
+| **Data engineers** | The same ideas apply to pipelines: measure what your data's users feel |
+| **SREs and platform engineers** | You're the bridge: help teams adopt the practices, starting where it hurts most |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
+---
+
 # Try it this week
 
 <Callout kind="key" title="Your turn">List the operational work your team did last week: tickets, pages, manual tasks. How much of the week was it, and which of it could a computer have done?</Callout>
@@ -439,7 +459,7 @@ Session 1 of 2 · SRE in a nutshell
 Seven minutes of questions. Common ones:
 
 - "Is SRE just ops with a new name?" No: the 50% rule and error budgets change what the team works on and how decisions are made.
-- "Do we need SREs to do SRE?" No. The practices work in any team; domain SREs help.
+- "Do we need SREs to do SRE?" The practices work in any team. Your domain SRE is the person who knows how Acme's production really behaves: they make it much easier, and their work is what keeps the platform every team ships on running.
 - "How is this different from platform engineering?" Platform teams build shared tools; SRE is about running services reliably. They overlap, and many tools serve both.
 
 If you don't know an answer, say so and follow up.

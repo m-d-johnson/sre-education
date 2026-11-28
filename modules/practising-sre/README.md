@@ -35,13 +35,13 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 ## What's in each session
 
-**Session 1** (17 slides): 1. From DevOps to SRE · 2. What you'll be able to do · 3. The next 45 minutes · 4. DevOps, SRE, or habit? · 5. Part 1 · 6. Principles become practices · 7. DevOps habits that mislead · 8. Part 2 · 9. Platform services have users too · 10. Practise what we preach · 11. Part 3 · 12. No enforcement, so the reasons must be good · 13. Our commitments, and what they ask of us · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 1** (17 slides): 1. From DevOps to SRE · 2. What you'll be able to do · 3. The next 45 minutes · 4. DevOps, SRE, or habit? · 5. Part 1 · 6. Principles become practices · 7. Acme runs on this work · 8. Part 2 · 9. Platform services have users too · 10. Practise what we preach · 11. Part 3 · 12. Influence, not enforcement · 13. Our commitments, and what they ask of us · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
 **Session 2** (17 slides): 1. Reviewing SLOs and readiness · 2. What you'll be able to do · 3. The next 45 minutes · 4. Reviewer or gatekeeper? · 5. Part 1 · 6. Spot the problems · 7. Feedback that helps · 8. Part 2 · 9. Running one · 10. An offer, not a gate · 11. Part 3 · 12. Acme's tools · 13. Staying consistent · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
 **Session 3** (17 slides): 1. Facilitating learning · 2. What you'll be able to do · 3. The next 45 minutes · 4. The first minute of a postmortem · 5. Part 1 · 6. Before and during · 7. Questions that open people up · 8. Part 2 · 9. Wheel of misfortune · 10. Coaching incident roles · 11. Part 3 · 12. Across teams · 13. Is the learning working? · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-**Session 4** (17 slides): 1. Influence and teaching · 2. What you'll be able to do · 3. The next 45 minutes · 4. Nobody has to listen to us · 5. Part 1 · 6. Earning it · 7. Making the case · 8. Part 2 · 9. Explaining a standard · 10. Handling pushback · 11. Part 3 · 12. Before a session · 13. In the room · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
+**Session 4** (17 slides): 1. Influence and teaching · 2. What you'll be able to do · 3. The next 45 minutes · 4. What changes a team's mind? · 5. Part 1 · 6. Earning it · 7. Making the case · 8. Part 2 · 9. Explaining a standard · 10. Handling pushback · 11. Part 3 · 12. Before a session · 13. In the room · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
 Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
 

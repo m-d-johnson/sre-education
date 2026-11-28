@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · Why automate | 10 |
 | Part 2 · How far to go | 10 |
 | Part 3 · Keeping it simple | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -312,6 +312,26 @@ Then say the point for engineering managers: treat simplification as real work. 
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Simplification and automation are real work: plan and fund them |
+| **Engineering managers** | Give automation an owner, tests and review, like any other software |
+| **Software engineers** | Move one task one step up the scale, and prefer shared tools to private scripts |
+| **Data engineers** | Prefer pipelines that recover on their own to scripts that rerun them |
+| **SREs and platform engineers** | Build the shared tools and paved roads that let teams stop the toil altogether |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week

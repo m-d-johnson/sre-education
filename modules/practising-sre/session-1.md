@@ -13,14 +13,16 @@ layout: cover
 
 # From DevOps to SRE
 
-What SRE adds to the DevOps practice you already have, starting with the platform itself.
+The work that keeps Acme running, and what SRE adds to the practice you already have.
 
 <!--
-Audience: the SREs and platform engineers who will support every other team. Many came from DevOps and were given an SRE title; this module gives them the SRE methodology as practitioners. They go through the whole curriculum first, so they're ready before teams are sent to them.
+Audience: the SREs and platform engineers who support every other team. Many of them built their careers in DevOps and infrastructure; this module adds the SRE methodology to expertise they already have. They go through the whole curriculum first, so they're ready before teams are sent to them.
+
+Tone: morale on this team has been low. Open by saying plainly, in your own words, that Acme runs on the work in this room: every deploy, every cluster, every incident at 3 a.m. That work is crucial, and it's valued. Mean it, keep it short, and let the rest of the session back it up: the practices in this module make that work visible, and give it the time and credit it deserves. Don't over-promise anything the team hasn't been told is happening.
 
 Session goal: by the end, people can explain what SRE adds to DevOps, apply SLOs, error budgets and the toil cap to the platform team's own work, set an SLO for a platform service, and describe the platform team's role in a company of autonomous teams.
 
-Tone: this is not remedial. The room already knows automation, CI/CD and infrastructure. Treat them as experts learning an adjacent discipline.
+This is not remedial. The room already knows automation, CI/CD and infrastructure better than anyone else at Acme. Treat them as experts adding an adjacent discipline.
 -->
 
 ---
@@ -29,7 +31,7 @@ Tone: this is not remedial. The room already knows automation, CI/CD and infrast
 
 <v-clicks>
 
-- Explain what SRE adds to the DevOps practice you already have
+- Explain what SRE adds to the practice you already have, and how it makes your work visible
 - Apply SLOs, error budgets and the toil cap to the platform team's own work
 - Set an SLO for a platform service other teams depend on
 - Describe our role in a company of autonomous teams
@@ -125,20 +127,26 @@ Point out that two of the rows have whole sessions later in this module. The res
 
 ---
 
-# DevOps habits that mislead
+# Acme runs on this work
 
 <div class="grid grid-cols-3 gap-4 mt-2">
-<Card v-click title="Alerting on causes" icon="i-carbon-notification" tone="muted">CPU, memory, restarts. Noisy, and blind to what users feel. <b>Instead:</b> alert on SLO burn rate; keep causes on dashboards.</Card>
-<Card v-click title="Heroics" icon="i-carbon-fire" tone="muted">The person who always fixes it. Unsustainable, and the system never improves. <b>Instead:</b> fix the system and share the load.</Card>
-<Card v-click title="Automation without an owner" icon="i-carbon-bot" tone="muted">Scripts that grew until nobody understands them. <b>Instead:</b> treat automation as software, with an owner.</Card>
+<Card v-click title="Every deploy" icon="i-carbon-deploy">Every team ships through the pipelines and platform this room runs.</Card>
+<Card v-click title="Every hard incident" icon="i-carbon-fire">You're who gets called when it's hard, because you know how production really behaves.</Card>
+<Card v-click title="Every paved road" icon="i-carbon-road">The defaults teams rely on without thinking were built, and are kept working, here.</Card>
 </div>
 
-<Activity v-click minutes="2" kind="pairs">Which of these three does our own team still do? Agree one example with your neighbour.</Activity>
+<Callout v-click kind="key">When this work goes well, nobody sees it. SRE practices make it visible: SLOs show what the platform delivers, toil numbers show what it costs, so it gets the time and credit it deserves.</Callout>
+
+<Activity v-click minutes="2" kind="pairs">Name one thing you did this month that kept another team shipping. Who knew about it?</Activity>
 
 <!--
-These aren't failures of DevOps: they're habits that DevOps teams often carry. SRE practice replaces each with something measurable.
+Say this one sincerely: it's the most important slide in the module for this audience. Infrastructure work has a cruel property: when it goes well, nobody notices, and the only time it's visible is when something breaks. That's not a reflection of its value. Acme couldn't ship or recover without it.
 
-Run the activity for two minutes, then take two or three examples from the room. Model it first with an example of your own: psychological safety comes from the presenter going first. Keep it about habits and systems, not people.
+The callout is the practical point, not a pep talk: SLOs for platform services, measured toil and published postmortems are how this work becomes visible to the rest of the company, and to leaders. Reliability for leaders asks leaders to protect time for exactly this kind of work.
+
+Run the activity for two minutes. Answers are usually small and unglamorous: a quiet fix, a pipeline unblocked, an incident nobody outside heard about. Take two or three, and thank people for them. Then note: "who knew about it?" is usually "almost nobody". Part 2 is about changing that.
+
+Two habits the hook touched on (paging on causes like CPU, and relying on the one person who always fixes it) come up again in the Monitoring and alerting and Being on-call modules. Heroics in particular deserve a kind word: the people who always fix it are often the most exhausted. The fix is a system that doesn't need heroes, not more heroism.
 -->
 
 ---
@@ -238,7 +246,7 @@ About 10 minutes. Our role in a company of autonomous teams, and what our commit
 
 ---
 
-# No enforcement, so the reasons must be good
+# Influence, not enforcement
 
 <div class="grid grid-cols-2 gap-4 mt-2">
 <Card v-click title="Be useful first" icon="i-carbon-tool-kit">Remove friction before asking for anything.</Card>
@@ -248,7 +256,7 @@ About 10 minutes. Our role in a company of autonomous teams, and what our commit
 </div>
 
 <!--
-Teams here are unusually autonomous, and nobody is punished for ignoring a standard. That's not an obstacle: it's a quality bar. If teams don't adopt something, either it isn't useful enough yet, or we haven't explained it well.
+Teams here are unusually autonomous, and nobody is punished for ignoring a standard. That's not a weakness of our position: trust earned this way lasts longer than any mandate. It's also a quality bar. If teams don't adopt something, either it isn't useful enough yet, or we haven't explained it well.
 
 Ask the room: which of these four do we find hardest? Usually "accept no".
 -->
@@ -259,12 +267,12 @@ Ask the room: which of these four do we find hardest? Usually "accept no".
 
 <OurCommitments />
 
-<Activity v-click minutes="3" kind="pairs">Which commitment will be hardest for us to keep? What would we need to change to keep it?</Activity>
+<Activity v-click minutes="3" kind="pairs">Which commitment will be hardest for us to keep? What would we need, from each other or from leaders, to keep it?</Activity>
 
 <!--
 Every session in the course shows these commitments. In every other session, we're making a promise. Here, the room is the people who have to keep it.
 
-Run the activity for three minutes, then take a few answers. Note anything that needs a change in how the platform team works: it's useful input for the team's own planning.
+Run the activity for three minutes, then take a few answers. Expect answers about time and capacity: they're legitimate. Note anything that needs a change in how the platform team works, or support from leaders, and take it to whoever plans the team's work: it's useful input, and the room should see it acted on.
 -->
 
 ---
@@ -331,4 +339,6 @@ Seven minutes of questions. Likely ones:
 - "Are we expected to become Google-style SREs?" No: we're adopting the practices that help here, starting with SLOs, toil and postmortems.
 - "Who owns a service's SLO, us or the team?" The team. We advise and, when asked, review.
 - "What if our own SLO is red?" Then we say so, and act on it. That's what earns trust.
+- "Is any of this going to make our work easier, or just add to it?" Fair question. Measuring toil and publishing SLOs is how the case for more time and fewer interruptions gets made. Don't promise outcomes the team hasn't been told about.
+- "Does anyone actually value what we do?" Yes, and say so plainly. Then point to the practical part: these practices make the value visible to people who otherwise only see the platform when it breaks.
 -->

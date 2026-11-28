@@ -11,7 +11,8 @@ gotchas apply here too.
   cutting repair time about threefold, the 2.5-million-request example) are cited to chapters 1
   and 3 of the SRE book. Don't present them as Acme's numbers.
 - **Keep the template:** cover, objectives, plan, hook, three parts (a `section` slide with
-  `part:` and two content slides each), try it this week, check yourself, further reading, questions.
+  `part:` and two content slides each), what this means for you, try it this week, check yourself,
+  further reading, questions.
   If a part needs more than two content slides, cut something else: each session is 45 minutes.
 - **The reference is Google's SRE books.** Cite chapters with `<SreRef>`. Where Acme does things
   differently, say so on the slide.

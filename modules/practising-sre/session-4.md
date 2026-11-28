@@ -63,7 +63,7 @@ Point at "How we'll work with you" once more: when this room presents the course
 
 ---
 
-# Nobody has to listen to us
+# What changes a team's mind?
 
 <Activity minutes="3" kind="predict" title="Vote: what changes a team's mind?">A team doesn't see the point of SLOs. Which of these is most likely to change their mind?</Activity>
 
@@ -77,7 +77,7 @@ Point at "How we'll work with you" once more: when this room presents the course
 <div v-click class="mt-6 text-center text-lg">Here, the last two. <b>Influence is earned with evidence and examples.</b></div>
 
 <!--
-Take the vote, then reveal. In a company of autonomous teams, the first two don't work: there's no enforcement, and a mandate breeds compliance at best. Teams respond to their own data and to peers they respect.
+Take the vote, then reveal. In a company of autonomous teams, the first two don't work: there's no enforcement, and a mandate breeds compliance at best. Teams respond to their own data and to peers they respect, and this room has both: the data in the platform, and the respect of the teams it has helped. Influence built that way is the strongest kind.
 
 The numbers on the cards are made up.
 -->

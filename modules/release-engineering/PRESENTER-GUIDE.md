@@ -8,7 +8,7 @@ For whoever delivers "Releasing safely". It has two 45-minute sessions, best run
 
 Both are for software engineers and anyone who ships changes. Every session follows the
 template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an
-activity in each part, "Try it this week" (slide 14) and "Check yourself" (slide 15).
+activity in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
 
 ## Before the module
 
@@ -33,8 +33,8 @@ or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes
 | Part 1 | 5–7 | 10 |
 | Part 2 | 8–10 | 10 |
 | Part 3 | 11–13 | 10 |
-| Try it this week, Check yourself | 14–15 | 3 |
-| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
+| What this means for you, Try it this week, Check yourself | 14–16 | 4 |
+| Questions (slide 17, further reading, is an appendix) | 18 | 6 |
 
 ## Session 1: Release engineering
 

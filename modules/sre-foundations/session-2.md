@@ -50,8 +50,8 @@ Read the objectives out. Come back to them in "Check yourself".
 | Part 1 · The cost of reliability | 10 |
 | Part 2 · Risk tolerance | 10 |
 | Part 3 · Error budgets | 10 |
-| Try it this week, and check yourself | 3 |
-| Questions | 7 |
+| What this means for you, try it this week, and check yourself | 4 |
+| Questions | 6 |
 
 </div>
 
@@ -343,6 +343,26 @@ Close the loop on the opening vote: the right answer was never 100%.
 
 ---
 part: Wrap-up
+---
+
+# What this means for you
+
+<div>
+
+| Your role | One thing to take away |
+|---|---|
+| **Leaders** | Ask for "reliable enough", not 100%: every extra nine costs features |
+| **Engineering managers** | Agree the target with product before anything breaks: it settles priority arguments |
+| **Software engineers** | Unspent error budget is room to ship: use it on releases and experiments |
+| **Data engineers** | Late or wrong data has a budget too: agree with your consumers how much is fine |
+| **SREs and platform engineers** | Help teams choose targets from what users need, and say when 100% is the wrong goal |
+
+</div>
+
+<!--
+One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+-->
+
 ---
 
 # Try it this week
