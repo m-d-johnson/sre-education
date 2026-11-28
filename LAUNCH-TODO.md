@@ -81,8 +81,8 @@ current 47-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its 
 - [x] Remove the "Rendered with Slidev" footer.
 - [x] Rename the page title: drop "(Slidev)".
 - [x] Drop the Marp, Quarto and Typst versions and the comparison decks; this repo is just this deck.
-- [ ] Optional: add a footer with something useful (the session name or a support channel) via
-      `global-bottom.vue`.
+- [x] Add a footer (`global-bottom.vue`): the current part, slide number and progress bar.
+- [ ] Optional: add the support channel to the footer once it has a name.
 
 ## Should do
 

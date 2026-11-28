@@ -16,6 +16,7 @@ with each other.
 | `slo-intro.md` | The full deck (90 minutes): every slide and its speaker notes |
 | `slo-intro-60.md` | The 60-minute version: no content, only `src:` ranges that pick slides from `slo-intro.md` |
 | `components/*.vue` | `BudgetCalculator`, `BurnDown`, `AiTip`; usable on any slide without importing |
+| `global-bottom.vue` | Footer on every slide except the cover and end: part, slide number, progress bar |
 | `public/slo-worksheet.md` | Worksheet linked from the deck; served next to `index.html` as `slo-worksheet.md` |
 | `PRESENTER-GUIDE.md` | How to deliver the talk; refers to slides **by number** |
 | `LAUNCH-TODO.md` | What's left before launch; refers to slides **by number** |
@@ -97,6 +98,17 @@ you've looked at every slide you changed in a browser, with all its clicks revea
   use variables or `locals` to shorten queries.
 - **Click-highlighted code ends on its last step.** End the highlight sequence with `all`
   (`{3-4|9|…|all}`), or the code stays dimmed after the last click.
+- **`[click]` markers in speaker notes must match the slide's clicks.** Presenter mode highlights
+  the notes after the nth marker on the nth click. If you add or remove a click on slides 10, 14,
+  36 or 38, update the markers.
+- **`BurnDown` reads the slide's click count** but can't register clicks itself. Its slide needs
+  an element with `v-click="3"`, or the chart stops at its first stage.
+- **The footer takes about 24 pixels at the bottom.** Content that used to fit just above the
+  edge can now collide with it: check dense slides.
+- **`part:` in a slide's front matter** starts a new segment of the footer's progress bar and
+  names it. The three section slides and the ask have one.
+- **`p` and `f` are not shortcuts in this Slidev version.** Presenter mode and fullscreen are
+  toolbar buttons; presenter mode is also at `/#/presenter`.
 - The router uses hash mode (`routerMode: hash`), so the built `dist/` can be served from any
   static host. It still has to be served over HTTP, not opened from disk.
 

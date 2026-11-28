@@ -4,6 +4,8 @@ title: "Reliability You Can Measure: SLOs at Acme"
 routerMode: hash
 transition: slide-left
 mdc: true
+duration: 90min
+timer: countdown
 layout: cover
 ---
 
@@ -79,6 +81,7 @@ This is the one sentence to remember. If they forget everything else, this is th
 
 ---
 layout: section
+part: "Part 1 · What they are"
 ---
 
 # Part 1
@@ -258,11 +261,19 @@ Not all of these are requests and errors. Some measure <b>quality</b>, <b>timeli
 <!--
 Ask the room to guess the good event for each before you click. Everyone has used Netflix, so everyone has an opinion on buffering.
 
-Points to draw out:
-- Buffering is the one users hate most, and it's invisible to "was there a 5xx?" monitoring.
-- Recommendations: when personalisation fails, Netflix can show a generic row instead. The page still works, just less well. That's a quality SLI: degraded, not down.
-- Marketing emails: nobody is paged at 3 a.m. for an email that's an hour late. It still deserves an SLI, with a loose target.
-- Payments: a card the bank declines isn't our failure, so it's not a valid event. Defining "valid" carefully matters.
+[click] Browsing: a latency SLI. Slow is as bad as broken.
+
+[click] Watching: buffering is the one users hate most, and it's invisible to "was there a 5xx?" monitoring.
+
+[click] Logging in: plain availability.
+
+[click] Recommendations: when personalisation fails, Netflix can show a generic row instead. The page still works, just less well. That's a quality SLI: degraded, not down.
+
+[click] Marketing emails: nobody is paged at 3 a.m. for an email that's an hour late. It still deserves an SLI, with a loose target.
+
+[click] Payments: a card the bank declines isn't our failure, so it's not a valid event. Defining "valid" carefully matters.
+
+[click] The summary: not everything is requests and errors.
 -->
 
 ---
@@ -365,19 +376,23 @@ This is the most important reframe in the deck. The error budget is permission t
 
 ---
 
-# Spending the budget: one month of quotes (illustrative)
+# Spending the budget: one month (illustrative)
 
 <BurnDown />
 
 <div class="text-sm opacity-80 mt-2">
 A line steeper than the dashed one means we're spending faster than we can afford.
-<span v-click>Here, two incidents used most of the budget, but we finished the month with 10% left: <b>SLO met</b>.</span>
+<span v-click="3">Here, two incidents used most of the budget, but we finished the month with 10% left: <b>SLO met</b>.</span>
 </div>
 
 <!--
-Walk through it: we start the month with 100% of the budget. Background errors nibble away slowly. The bad deploy on day 12 takes 42% in one go. The vehicle-data provider outage on day 22 takes another 21%.
+The chart builds over three clicks. We start the month with 100% of the budget. For 11 days, background errors nibble away slowly: we're well above the dashed line.
 
-Ask: on day 13, with 58% left and 18 days to go, should we ship the big risky migration? That's exactly the decision the error budget helps you make.
+[click] The bad deploy on day 12 takes 42% in one go, and puts us below the dashed line: we've spent more than 12 days' worth. Stop here and ask: with 47% left and 18 days to go, should we ship the big risky migration? Let people disagree. That's exactly the decision the error budget helps you make.
+
+[click] The vehicle-data provider outage on day 22 takes another 21%. We're down to 18%, with 8 days still to go.
+
+[click] A quiet last week, and we finish with 10% left. SLO met, but only just: the answer to the migration question was "not this month".
 -->
 
 ---
@@ -434,6 +449,7 @@ The common instinct is to give everything the same high target. Netflix shows wh
 
 ---
 layout: section
+part: "Part 2 · Why it's worth it"
 ---
 
 # Part 2
@@ -703,6 +719,7 @@ The blame one is the most important. Say it explicitly, and make sure leadership
 
 ---
 layout: section
+part: "Part 3 · How to do it"
 ---
 
 # Part 3
@@ -1099,7 +1116,17 @@ quote_slo = datadog.ServiceLevelObjective(
 <div class="text-sm opacity-80">You don't write this by hand: <b>the AI skill</b> (or the Backstage generator) produces it in our format. Good = hits minus errors; valid = all hits. Service, team and span names are examples: the span name (<code>trace.http.request</code>) depends on your language and framework, so check your service's APM page.</div>
 
 <!--
-Click through: the metric queries, the type, good over valid as numerator and denominator, target and window, then tags, then the whole thing.
+Don't read the code out. It starts on the two metric queries: hits and errors.
+
+[click] The type: metric-based, counting events.
+
+[click] Good over valid, as numerator and denominator.
+
+[click] The target and the window.
+
+[click] The tags: service and team.
+
+[click] The whole thing.
 
 Put it in the same Pulumi stack as the service's other Datadog resources, so the SLO gets code review and history like everything else.
 -->
@@ -1166,7 +1193,13 @@ Alerts must be in Pulumi too. A real programming language pays off here: one loo
 </div>
 
 <!--
-Click through: the alert definitions as data, the loop, then the query built from the SLO's ID.
+It starts on the alert definitions, written as data: fast burn and slow burn.
+
+[click] One loop creates a monitor for each.
+
+[click] The query is built from the SLO's ID, so the two can't drift apart.
+
+[click] The whole thing.
 
 Teams with several SLOs can wrap the SLO and its alerts in one function or ComponentResource, so every new SLO comes with alerting by default.
 -->
@@ -1324,6 +1357,8 @@ Leave this slide up during Q&A, or share it in the meeting chat. It's also in th
 Hand this out, or put the worksheet link in the meeting chat. If there's time, do one live with the room for a real service.
 -->
 
+---
+part: The ask
 ---
 
 # What we're asking of each team

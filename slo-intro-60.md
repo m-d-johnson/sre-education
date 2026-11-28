@@ -7,6 +7,8 @@ title: "Reliability You Can Measure: SLOs at Acme (60 minutes)"
 routerMode: hash
 transition: slide-left
 mdc: true
+duration: 60min
+timer: countdown
 src: ./slo-intro.md#1-12
 ---
 

@@ -59,10 +59,13 @@ npm run export:60   # 60-minute version
 |---|---|
 | `→` / `space` | Next click or slide |
 | `←` | Back |
-| `p` | Presenter mode: notes, next slide, timer |
 | `o` | Overview of all slides |
+| `g` | Go to a slide by number or title |
 | `d` | Toggle dark and light mode |
-| `f` | Fullscreen |
+
+Presenter mode (notes, next slide, countdown timer), fullscreen and the drawing pen are buttons
+on the toolbar that appears when you move the mouse to the bottom-left corner. Presenter mode
+is also at `/#/presenter`.
 
 ## What's in the talk
 
@@ -92,8 +95,9 @@ slo-intro.md            the full deck (90 minutes): all slides and speaker notes
 slo-intro-60.md         the 60-minute version: a list of slides taken from slo-intro.md
 components/
   BudgetCalculator.vue  live error-budget calculator (slide 15)
-  BurnDown.vue          animated error-budget burn-down chart (slide 14)
+  BurnDown.vue          error-budget burn-down chart that builds over three clicks (slide 14)
   AiTip.vue             the 🤖 example-prompt callouts on the how-to steps
+global-bottom.vue       footer on every slide: the current part, slide number and progress bar
 public/
   slo-worksheet.md      worksheet teams fill in for each SLO; linked from slide 43
 PRESENTER-GUIDE.md      how to deliver the talk
@@ -108,6 +112,9 @@ package.json            Slidev and npm scripts
   `layout: section`) go in a small front-matter block after the separator.
 - Speaker notes are the HTML comment (`<!-- … -->`) at the end of each slide. Keep them up to date:
   presenters rely on them.
+- In speaker notes, a `[click]` marker starts the text for the next click. Presenter mode
+  highlights the notes for the click you're on. Keep the markers in step with the slide's clicks.
+- A slide with `part: …` in its front matter starts a new segment of the footer's progress bar.
 - Click-by-click reveals use `<v-click>`, `<v-clicks>` and `v-click` attributes. Code highlighting
   steps use the `{1-4|8|…}` syntax after the language name.
 - Components in `components/` are available on every slide without importing:

@@ -1,5 +1,10 @@
 <script setup lang="ts">
-// Error-budget burn-down drawn as SVG, using the same data as shared/burndown.py.
+import { useSlideContext } from '@slidev/client'
+import { computed } from 'vue'
+
+// Error-budget burn-down drawn as SVG. The story unfolds over the slide's clicks:
+// 0 = a quiet start, 1 = the bad deploy, 2 = the provider outage, 3 = the end of the window.
+// The slide must have an element with v-click="3", so that Slidev gives it three clicks.
 const SLO = 0.999
 const WINDOW_DAYS = 30
 const BUDGET_MIN = (1 - SLO) * WINDOW_DAYS * 24 * 60 // 43.2 minutes
@@ -11,6 +16,7 @@ const DAILY_BAD_MIN = [
   9.0, // day 22: vehicle-data provider outage
   0.5, 0.3, 0.4, 0.2, 0.6, 0.3, 0.4, 0.5,
 ]
+const STAGE_DAYS = [11, 12, 22, WINDOW_DAYS] // the day the line has reached at each click
 
 const remaining = [100]
 for (const bad of DAILY_BAD_MIN)
@@ -20,8 +26,23 @@ const W = 800, H = 360, L = 60, R = 20, T = 20, B = 50
 const x = (d: number) => L + (d / WINDOW_DAYS) * (W - L - R)
 const y = (p: number) => T + ((105 - p) / 110) * (H - T - B)
 
-const actual = remaining.map((p, d) => `${x(d)},${y(p)}`).join(' ')
-const left = Math.round(remaining[WINDOW_DAYS])
+const points = remaining.map((p, d) => [x(d), y(p)])
+const actual = points.map(p => p.join(',')).join(' ')
+
+// Length of the line up to each day, so it can be revealed with a dash offset.
+const lengthTo = [0]
+for (let d = 1; d < points.length; d++) {
+  lengthTo.push(lengthTo[d - 1]
+    + Math.hypot(points[d][0] - points[d - 1][0], points[d][1] - points[d - 1][1]))
+}
+const total = lengthTo[WINDOW_DAYS]
+
+const { $clicks } = useSlideContext()
+const stage = computed(() => Math.max(0, Math.min($clicks.value, STAGE_DAYS.length - 1)))
+const day = computed(() => STAGE_DAYS[stage.value])
+const offset = computed(() => total - lengthTo[day.value])
+const pct = (d: number) => Math.round(remaining[d])
+
 const ticksY = [0, 25, 50, 75, 100]
 const ticksX = [0, 5, 10, 15, 20, 25, 30]
 </script>
@@ -38,23 +59,29 @@ const ticksX = [0, 5, 10, 15, 20, 25, 30]
     </g>
     <line :x1="L" :x2="W - R" :y1="y(0)" :y2="y(0)" stroke="#d1242f" stroke-width="1.5" />
     <line :x1="x(0)" :y1="y(100)" :x2="x(30)" :y2="y(0)" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="6 6" stroke-width="2" />
-    <text :x="x(17)" :y="y(48)" class="text-sm" fill="currentColor" opacity="0.6">even spend (burn rate 1×)</text>
-    <polyline :points="actual" fill="none" stroke="#1f6feb" stroke-width="4" class="draw" />
+    <text :x="x(1.5)" :y="y(68)" class="text-sm" fill="currentColor" opacity="0.6">even spend (burn rate 1×)</text>
+    <polyline
+      :points="actual" fill="none" stroke="#1f6feb" stroke-width="4" class="line"
+      :stroke-dasharray="total" :stroke-dashoffset="offset"
+    />
     <g class="text-sm" fill="currentColor">
-      <circle :cx="x(12)" :cy="y(remaining[12])" r="6" fill="#d1242f" />
-      <text :x="x(12) + 12" :y="y(remaining[12]) - 10">Bad deploy: 18 min, 42% of the budget</text>
-      <circle :cx="x(22)" :cy="y(remaining[22])" r="6" fill="#d1242f" />
-      <text :x="x(22) - 12" :y="y(remaining[22]) - 14" text-anchor="end">Vehicle-data provider outage: 9 min</text>
-      <text :x="x(30) - 4" :y="y(remaining[30]) - 12" text-anchor="end" font-weight="bold">{{ left }}% left</text>
+      <text :x="W - R" :y="T + 14" text-anchor="end" font-weight="bold">
+        Day {{ day }}: {{ pct(day) }}% of the budget left
+      </text>
+      <g class="fade" :class="{ shown: stage >= 1 }">
+        <circle :cx="x(12)" :cy="y(remaining[12])" r="6" fill="#d1242f" />
+        <text :x="x(12) + 12" :y="y(remaining[12]) - 10">Bad deploy: 18 min, 42% of the budget</text>
+      </g>
+      <g class="fade" :class="{ shown: stage >= 2 }">
+        <circle :cx="x(22)" :cy="y(remaining[22])" r="6" fill="#d1242f" />
+        <text :x="x(22) - 12" :y="y(remaining[22]) - 14" text-anchor="end">Vehicle-data provider outage: 9 min</text>
+      </g>
     </g>
   </svg>
 </template>
 
 <style scoped>
-.draw {
-  stroke-dasharray: 2000;
-  stroke-dashoffset: 2000;
-  animation: draw 2.5s ease-out forwards;
-}
-@keyframes draw { to { stroke-dashoffset: 0; } }
+.line { transition: stroke-dashoffset 1.2s ease-in-out; }
+.fade { opacity: 0; transition: opacity 0.4s ease-in 0.8s; }
+.fade.shown { opacity: 1; }
 </style>

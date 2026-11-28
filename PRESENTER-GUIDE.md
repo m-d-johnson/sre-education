@@ -45,7 +45,8 @@ number we agreed on before anything broke.
 **On the day**
 
 - [ ] Build and serve the deck (see "Running the deck"). Open presenter mode on your screen.
-- [ ] Click through slide 15 (the calculator) and slide 27 (the AI conversation) once.
+- [ ] Click through slide 14 (the burn-down), slide 15 (the calculator) and slide 27 (the AI
+      conversation) once.
 - [ ] Have the worksheet link ready to paste into the meeting chat (slide 43).
 - [ ] Have your AI tools signed in and the Datadog MCP connected, if you're doing the live demo.
 
@@ -64,13 +65,28 @@ For the 60-minute version, use `npm run build:60` and `npm run serve:60`
 |---|---|
 | `→` / `space` | Next click or slide |
 | `←` | Back |
-| `p` | Presenter mode: your notes, the next slide, a timer |
 | `o` | Overview of every slide (jump around in Q&A) |
+| `g` | Go to a slide by number or title |
 | `d` | Toggle dark and light mode. Use light mode on washed-out projectors |
-| `f` | Fullscreen |
 
 Most slides reveal content one click at a time. If you jump around, check that everything has
-appeared before you talk about it. Every slide has speaker notes: use presenter mode.
+appeared before you talk about it.
+
+**Use presenter mode.** Move the mouse to the bottom-left corner of the deck and press the
+presenter button on the toolbar (or open `/#/presenter`). Put that window on your laptop and the
+plain deck on the shared screen: they stay in step. Presenter mode gives you:
+
+- **A countdown timer** set to your slot: 90 or 60 minutes. Start it when you start talking. It
+  turns red when you're over.
+- **Notes that follow your clicks.** On the busiest slides (10, 14, 36 and 38) the notes are
+  split by click, and the part for the click you're on is highlighted.
+- **A click counter** under the slide, so you know how many reveals are left.
+
+The same toolbar has **fullscreen** and a **drawing pen**: use the pen to circle a number or
+sketch on the burn-down chart. The audience sees what you draw.
+
+**The footer** on every slide shows the part of the talk, the slide number and a progress bar.
+When someone asks a question later, they can say "slide 21".
 
 For a dev server with live editing: `npm run dev` (or `npm run dev:60`).
 
@@ -170,6 +186,9 @@ Slide by slide, the 60-minute version is:
   only named it. Use the mobile-data-allowance analogy: you don't aim to use none, you spend it
   on things you value and change behaviour when it runs low. Failure means anything that misses
   the SLI, including slow responses.
+- **Slide 14, the burn-down:** the chart builds over three clicks. After the first (the bad
+  deploy), stop and ask: "47% left, 18 days to go: do we ship the risky migration?" Let people
+  disagree before you click on. The next two clicks answer it.
 - **Slide 15, the calculator:** ask people to guess the 99.99% budget before you click. Then
   enter real traffic for the audience's service.
 - **Slide 16, different targets:** the instinct is to give everything 99.99%. Use Netflix to
