@@ -1,0 +1,164 @@
+# TODO
+
+What's left before the SRE education curriculum can be delivered. This is the project-wide
+list. Each module's README has its own "Before it's ready" list, and the SLO module has a
+detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
+
+## Where things stand
+
+| Module | Track | Sessions | Status | Next |
+|---|---|---|---|---|
+| [What SRE is](modules/sre-foundations/) | Foundations | 2 | draft | Acme facts, dry run, review |
+| [Service level objectives](modules/sli-slo/) | Foundations | 2 (+ 60- and 90-minute decks) | draft | Acme facts ([launch TODO](modules/sli-slo/LAUNCH-TODO.md)), dry run, review |
+| [Toil and automation](modules/toil-automation/) | Foundations | 2 | draft | Acme facts, dry run, review |
+| [Monitoring and alerting](modules/monitoring-alerting/) | Observe and respond | 2 | placeholder | Write it |
+| [Being on-call](modules/on-call/) | Observe and respond | 2 | placeholder | Write it |
+| [Managing incidents](modules/incident-response/) | Observe and respond | 3 | placeholder | Write it |
+| [Postmortems](modules/postmortems/) | Observe and respond | 2 | placeholder | Write it |
+| [Releasing safely](modules/release-engineering/) | Build and run reliably | 2 | placeholder | Write it |
+| [Handling overload](modules/overload/) | Build and run reliably | 2 | placeholder | Write it |
+| [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | placeholder | Write it |
+| [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | placeholder | Write it |
+
+`draft` means written and checked in a browser, but not dry-run or reviewed. `placeholder`
+means an outline on the 45-minute template. See [`CURRICULUM.md`](CURRICULUM.md#module-status).
+
+## 1. Acme facts, processes and policies
+
+**The biggest gap.** The material follows Google's SRE methodology, but it has to say how
+things work at Acme, and nobody may invent that. Everything below must come from the
+maintainers, SREs or the owners of each policy. Until then, slides show a `<Placeholder>` or a
+`TODO (maintainers)` note, or label an example as illustrative.
+
+To list every gap in the decks:
+
+```bash
+grep -rn "TODO (maintainers)" modules/*/*.md
+```
+
+When a fact arrives, add it everywhere it's needed ("Used in"), tick it off here, and remove
+the matching `TODO (maintainers)` notes and `<Placeholder>` boxes. "S1" means session 1, and
+slide numbers are the session deck's (the SLO module's are its full deck's).
+
+### People and how SREs work with teams
+
+- [ ] The list of domains, their SREs, and the channel to ask in. *Used in: What SRE is (S1,
+      slides 13 and 16); SLO module (slides 24 and 42); Production readiness.*
+- [ ] Acme's SRE engagement model: how SREs work with teams, from advice to reviews. *Used in:
+      What SRE is (S1, slide 13); Production readiness (S1).*
+- [ ] A support channel for questions after a session. *Used in: every module's follow-up; SLO
+      module (the ask).*
+- [ ] Who owns cloud cost and capacity. *Used in: Capacity planning (S1).*
+
+### Policies
+
+- [ ] The SLO policy on the Acme wiki: its link, and a check that the decks agree with it (error
+      budget thresholds, alert thresholds, the 30-day window, monthly review, tags and naming).
+      *Used in: SLO module; What SRE is (both further-reading slides).*
+- [ ] On-call policy: response times, compensation and rest. *Used in: Being on-call (S1).*
+- [ ] Incident severity levels, and how to declare an incident. *Used in: Managing incidents
+      (S1).*
+- [ ] Postmortem triggers and template, and where actions are tracked. *Used in: Postmortems
+      (S1, S2).*
+- [ ] Rules for testing in production. *Used in: Managing incidents (S3).*
+- [ ] The launch process, if there is one. *Used in: Releasing safely (S2).*
+- [ ] The production readiness checklist, if there is one. *Used in: Production readiness (S1).*
+- [ ] Whether Pulumi is the standard for all infrastructure, or only some (the decks only claim
+      Datadog SLOs and alerts). *Used in: Toil and automation (S2, slide 10); Releasing safely
+      (S1).*
+
+### Processes and tools
+
+- [ ] The Acme AI skill: exact name, how to install or invoke it, a link, and whether it also
+      advises on missing metrics. *Used in: SLO module (throughout); What SRE is (S1); Toil and
+      automation (S2).*
+- [ ] The Datadog MCP: setup guide, what data it can see, and who may use it. *Used in: SLO
+      module.*
+- [ ] The Backstage SLO generator: name, link, and exactly what it produces. *Used in: SLO
+      module; What SRE is (S1).*
+- [ ] Monitoring standards: what every service is expected to have in Datadog. *Used in:
+      Monitoring and alerting (S1).*
+- [ ] Debugging tools: Datadog APM, logs, and any others. *Used in: Managing incidents (S2).*
+- [ ] On-call tooling. *Used in: Being on-call (S1).*
+- [ ] The incident channel and tooling. *Used in: Managing incidents (S1).*
+- [ ] Ticketing and request channels, and where ticket and page data can be found. *Used in:
+      Toil and automation (S1, slides 9 and 16); Being on-call (S2).*
+- [ ] CI/CD and deployment tooling. *Used in: Releasing safely (S1).*
+- [ ] Shared automation and infrastructure-as-code guides, and Pulumi conventions. *Used in:
+      Toil and automation (S2, slides 10 and 16); Releasing safely (S1).*
+- [ ] When synthetic tests will run inside the Kubernetes clusters (until then, keep saying they
+      can't, without a date). *Used in: SLO module; Monitoring and alerting (S1).*
+
+### Real examples and data, to replace illustrative ones
+
+- [ ] Real services, team tags and notification handles to replace `quote-api`, `team:quotes`
+      and `@oncall-quotes`. *Used in: SLO module.*
+- [ ] Checks on the insurance examples in each market (Italy, Spain, UK): comparison-site
+      timeouts, national insurance database, renewal deadlines. *Used in: SLO module; What SRE
+      is (S2, slide 9).*
+- [ ] An internal service whose callers need different things. *Used in: What SRE is (S2, slide
+      10).*
+- [ ] An Acme example at each step from manual to autonomous automation. *Used in: Toil and
+      automation (S2, slide 10).*
+- [ ] Real numbers from Datadog: an error rate, a burn-down, page volume. *Used in: SLO module
+      (slides 13 and 17); Monitoring and alerting (S2).*
+- [ ] Traffic peaks: seasonal, campaigns, comparison sites. *Used in: Handling overload (S1);
+      Capacity planning (S1).*
+- [ ] Incidents that can be shared: a misleading cause, a cascade. *Used in: Managing incidents
+      (S2); Handling overload (S2).*
+- [ ] A real transcript of the AI skill on a real service. *Used in: SLO module (slide 25).*
+
+### Links for "Further reading"
+
+- [ ] Each placeholder module's "Further reading" slide asks for Acme's policies, runbooks and
+      tools for its topic (17 sessions). Collect them while writing the module.
+
+## 2. Module content
+
+- [ ] **Write the placeholder modules.** Suggested order, following the learning paths in
+      [`CURRICULUM.md`](CURRICULUM.md#learning-paths):
+  1. Monitoring and alerting, then Managing incidents (session 1) and Postmortems (session 1),
+     which complete the **Core** path.
+  2. Being on-call and the rest of Managing incidents, for the **On-call** path.
+  3. Releasing safely, Handling overload, Capacity planning and Production readiness, for the
+     **Service owner** path.
+- [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
+      audience and time it, have a domain SRE review it, then set its status to `ready`.
+- [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
+- [ ] **Overlap between modules:** "What SRE is" (session 2) and the SLO module both cover why
+      100% is the wrong target and what an error budget is. The SLO presenter guide says how to
+      recap instead of repeating. Check for similar overlap as each new module is written.
+- [ ] **A journey-level SLO session** (customer journeys across several services), once teams
+      have SLOs on their own services.
+
+## 3. Delivery
+
+- [ ] **Hosting:** publish the combined `site/` (`npm run build:site`) somewhere internal,
+      behind Acme sign-in. Private GitHub Pages isn't available. Ask a domain SRE which cloud
+      Acme uses, and whether there's an internal Kubernetes ingress with sign-in (a small
+      nginx container is probably the least work). Otherwise, a private bucket behind a CDN.
+      Build it with Pulumi. Not TechDocs, and not a public host.
+- [ ] **Branding:** decide whether the decks should carry Acme's brand. If so, change the
+      theme's `styles/tokens.css` and check every module in light and dark mode.
+- [ ] **Projectors and accessibility:** check every module in light mode on a real projector,
+      and check colour contrast.
+- [ ] **Language:** decide whether Italian and Spanish teams need translated sessions.
+- [ ] **For people who miss a session:** PDF exports (`npm run export` in a module), and
+      recordings of one delivery of each session.
+- [ ] **Feedback:** a feedback form linked from every session's last slide, and a way to collect
+      what presenters learn.
+- [ ] **Ownership:** decide who maintains the curriculum, who signs off a module as `ready`, and
+      how often modules are reviewed.
+
+## 4. Repository and tooling
+
+- [ ] **Move the repository** from the personal GitHub account to Acme's organisation, if it
+      should live there.
+- [ ] **Deploy from CI** once hosting is decided: build `site/` and publish it on every push to
+      `main`.
+- [ ] **A scaffold for new modules** (optional): a script that creates a module from the
+      45-minute template, instead of copying a placeholder module by hand.
+- [ ] **Upgrade Slidev deliberately.** `@slidev/cli` is pinned to 53.1.0 in every module. To
+      upgrade, change every module together, regenerate the lockfile from clean manifests
+      (see [`AGENTS.md`](AGENTS.md#tooling-gotchas)), rebuild every module and re-check the
+      slides.

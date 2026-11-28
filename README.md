@@ -6,7 +6,8 @@ managers, following Google's SRE methodology. It's organised into three **tracks
 notes, a presenter guide, and handouts such as worksheets. All decks share one visual identity.
 
 **Start with [`CURRICULUM.md`](CURRICULUM.md):** the framework, the 45-minute session template,
-every module and session, and suggested learning paths.
+every module and session, and suggested learning paths. **[`TODO.md`](TODO.md)** lists what's
+left, above all the Acme-specific facts, processes and policies still to be added.
 
 ## Modules
 
@@ -57,6 +58,7 @@ network can't stop you.
 
 ```
 CURRICULUM.md             the framework: tracks, modules, sessions, learning paths
+TODO.md                   what's left: Acme facts and policies, modules to write, delivery
 modules/
   sli-slo/                one module: its decks, components, handouts and documents
   …                       one folder per module

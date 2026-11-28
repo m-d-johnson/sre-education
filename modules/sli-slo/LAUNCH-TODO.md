@@ -103,17 +103,8 @@ generator. These checks only keep the illustration from being misleading.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated versions.
 - [ ] **PDF export** for people who missed the session: `npm i -D playwright-chromium`, then
       `npx slidev export slo-intro.md`. Export with clicks expanded.
-- [ ] **Hosting:** publish the repository's combined `site/` (`npm run build:site` at the
-      repository root) somewhere internal. Private GitHub Pages isn't available. Not
-      TechDocs (it renders Markdown, not an interactive deck), and not a public host. Ask a
-      domain SRE:
-  - [ ] Which cloud, and is there an internal Kubernetes ingress with Acme sign-in? If so,
-        serve `site/` from a small nginx container behind it: probably the least work.
-  - [ ] If not, a private bucket behind a CDN (on AWS: S3 + CloudFront with origin access
-        control), restricted to office and VPN addresses or behind sign-in. Add a CloudFront
-        Function that maps `/60/` to `/60/index.html`, and don't cache `index.html`.
-  - [ ] Either way, build it with Pulumi, and link the result from Backstage and the follow-up
-        email.
+- [ ] **Hosting:** tracked for the whole curriculum in the repository's
+      [`TODO.md`](../../TODO.md#3-delivery).
 - [ ] **Dry run** of both versions with at least one domain SRE and one engineering manager.
       Time each section: the 90-minute and 60-minute timings in the presenter guide are
       estimates, not measured. Correct them afterwards.

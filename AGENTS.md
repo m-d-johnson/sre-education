@@ -5,56 +5,114 @@ Instructions for AI coding agents working on this repository. Humans: start with
 
 ## What this is
 
-A curriculum of SRE training modules for Acme engineers and engineering managers, following
-Google's SRE methodology. [`CURRICULUM.md`](CURRICULUM.md) is the framework: tracks, modules,
-45-minute sessions and learning paths. Each module lives in `modules/<name>/` and is
-self-contained: [Slidev](https://sli.dev) decks with speaker
-notes, a presenter guide, handouts, and its own `AGENTS.md` with rules for that module.
-**Read the module's `AGENTS.md` before changing it.** This file holds the rules that apply to
-every module.
+A curriculum for teaching site reliability engineering (SRE) to Acme's software engineers and
+engineering managers, following Google's SRE methodology. It's made of **modules**, grouped into
+three **tracks**, and every module is made of **45-minute sessions**: [Slidev](https://sli.dev)
+decks with speaker notes, a presenter guide, and handouts. All decks share one theme.
 
-npm workspaces give every module one shared install. Run `npm install` at the root, and a
-module's own scripts from its folder.
+| File or folder | What it is |
+|---|---|
+| [`CURRICULUM.md`](CURRICULUM.md) | The framework: tracks, modules, the 45-minute session template, learning paths, statuses |
+| [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
+| `modules/<name>/` | One module: `session-N.md` decks, `README.md`, `PRESENTER-GUIDE.md`, its own `AGENTS.md`, `package.json` |
+| `packages/slidev-theme-sre-education/` | The shared theme: tokens, fonts, layouts, footer, and the `Card`, `Callout`, `SreRef`, `Placeholder` and `SreLogo` components |
+| `scripts/check-notes.sh` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
+| `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page |
+| `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
+
+**Read the module's own `AGENTS.md` before changing a module.** This file holds the rules for
+every module; a module's file adds its own (slide numbering, its messages, its gotchas).
+
+## Commands
 
 ```bash
-npm install          # at the root; Node.js 22.22 or later
-npm run check        # every module: one `# ` heading and one speaker-notes comment per slide
+npm install          # once, at the root; Node.js 22.22 or later. Installs every module
+npm run check        # every module: one heading and speaker notes per slide
 npm run build        # every module's decks
-npm run build:site   # every module's site/, assembled into site/ with an index page
+npm run build:site   # one combined site in site/, with an index page (about a minute)
+npm run serve:site   # serve site/ at http://localhost:8770
 ```
 
-There are no tests. **A change is done when `npm run check` and the module's builds succeed, and
+In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
+`npm run build:site`, `npm run check`. The SLO module has extra scripts: see its `AGENTS.md`.
+
+There are no tests. **A change is done when `npm run check` and the affected builds succeed, and
 you've looked at every slide you changed in a browser, with all its clicks revealed.**
+
+## Acme facts, processes and policies: still to be added
+
+The curriculum teaches Google's methodology, but it must also say how things work at Acme:
+who the domain SREs are, the on-call and incident policies, the tools, the real services. Most
+of that **hasn't been provided yet**. [`TODO.md`](TODO.md#1-acme-facts-processes-and-policies)
+lists every gap and where it's used.
+
+- **Never invent an Acme fact.** Not a policy, process, tool, team, service, number, channel or
+  incident. Not even a plausible one.
+- **Mark the gap instead.** On a slide, use `<Placeholder label="To add: …">` with a
+  `TODO (maintainers): …` line. In speaker notes, write `TODO (maintainers): …`. Then add the item
+  to section 1 of `TODO.md`, with where it's used.
+- **Examples may be illustrative,** if they're labelled so on the slide ("(illustrative)") and in
+  the notes, and listed in `TODO.md` to replace.
+- **Keep claims narrow.** Say only what is known. For example, the decks say Acme manages
+  Datadog SLOs and alerts with Pulumi, not that all infrastructure is in Pulumi, because only
+  the first has been confirmed.
+- **When a fact arrives,** update every module that needs it (`TODO.md` says where), remove the
+  matching placeholders and notes, and tick it off in `TODO.md`.
+
+What the maintainers **have** confirmed, and may be used:
+
+- Teams own their services. Each domain has an SRE who advises and reviews (names not yet given).
+- Tools: the **Acme AI skill** (uses the **Datadog MCP**, writes Pulumi in Acme's format), the
+  **Backstage SLO generator**, and **Datadog** for monitoring.
+- The **SLO policy on the Acme wiki** sets Acme's rules for SLOs and error budgets (link not yet
+  given).
+- Every SLO and alert ends up managed with **Pulumi**. Prototypes in Datadog are fine, then
+  deleted.
+- **AI drafts; you decide:** the team owns what the AI produces, and the domain SRE reviews it.
+- **Start with one microservice:** first SLOs are scoped to one service's own requests; customer
+  journeys across services come later.
+- **Synthetic tests can't run inside Acme's Kubernetes clusters yet.** The SREs are working on
+  it. Don't promise a date.
+- **Code on slides is illustrative.** Teams use code from the AI skill or the SLO generator.
 
 ## Rules for every module
 
-1. **Don't invent Acme facts.** Acme's internal tools, policies, services and numbers come
-   from the maintainers. If you need an example, make it obviously illustrative, say so on the
-   slide or in the notes, and add a TODO to replace it. The same goes for other companies.
-2. **Code on slides is illustrative.** Label it so. Where Acme has a tool that generates the
+1. **Google's SRE books are the reference.** Cite chapters with `<SreRef>`; the slug is the last
+   part of the chapter's URL on sre.google, and the table of contents is the place to check it.
+   Attribute Google's numbers to Google ("Google's SREs report…"), never present them as Acme's.
+2. **Sessions are 45 minutes,** on the template in [`CURRICULUM.md`](CURRICULUM.md#the-45-minute-session):
+   cover, objectives, plan, hook, three parts (a `section` slide with `part:` and about two
+   content slides each), try it this week, recap, further reading, questions. About 17 slides.
+3. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide) and
+   exactly one `# ` heading. `scripts/check-notes.sh` relies on both. Notes say what to do and
+   say, not just what's on the slide.
+4. **Code on slides is illustrative.** Label it so. Where Acme has a tool that generates the
    code, say teams use that tool, never code copied from a slide.
-3. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide).
-   Presenters rely on them. Update them when the slide changes. Every slide has exactly one
-   `# ` heading; `scripts/check-notes.sh` relies on both.
-4. **Keep a module's documents consistent.** A change to what a deck says usually needs the same
-   change in the module's presenter guide and handouts, and slide numbers in its documents
-   updated.
-5. **Modules stand alone.** Don't make one module depend on another's files. Things every deck
-   shares (layouts, footer, colours, fonts, generic components) belong in the theme,
-   `packages/slidev-theme-sre-education`. Module-specific components stay in the module.
-6. **New modules follow the conventions** in [`README.md`](README.md#adding-a-module): their own
-   `package.json` with `check`, `build` and `build:site` scripts, `"sreEducation"` metadata for
-   the index page, and a row in the README's module table.
-7. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`.
-8. **One visual identity.** Every deck uses `theme: sre-education`. Don't set colours or fonts in
-   a deck or module: use the theme's tokens (`var(--sre-primary)` and so on) and change the
-   theme if something is missing. Check both light and dark mode after a theme change, and
-   rebuild every module: a theme change affects them all.
-9. **Sessions are 45 minutes,** built on the session template in `CURRICULUM.md`. Keep
-   `CURRICULUM.md`, the module's README and its `package.json` (`"sreEducation"`) in step.
-10. **Google's SRE books are the reference.** Cite chapters with `<SreRef>` (chapter slugs are
-    the last part of the URL on sre.google). Where Acme differs, say so. Mark missing Acme
-    facts `TODO (maintainers)`; placeholders use `<Placeholder>`.
+5. **Modules stand alone.** A deck may suggest another module, but must not need it. Don't make
+   one module depend on another's files. Shared things go in the theme.
+6. **One visual identity.** Every deck uses `theme: sre-education`. Don't set colours or fonts in
+   a deck: use the theme's components and tokens (`var(--sre-primary)` and so on), and add to
+   the theme if something is missing. A theme change affects every module: rebuild them all and
+   check light and dark mode.
+7. **Keep the documents in step.** When a deck changes, update the module's `README.md`,
+   `PRESENTER-GUIDE.md` and handouts, including slide numbers. When a module's status or
+   sessions change, update its `package.json` (`"sreEducation"`), [`CURRICULUM.md`](CURRICULUM.md),
+   [`TODO.md`](TODO.md) and the root [`README.md`](README.md).
+8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`.
+
+## Writing a module from a placeholder
+
+1. Read the module's `README.md` (outline) and `AGENTS.md`, and the Google chapters it cites.
+2. Write each session on the template, replacing every `<Placeholder>` and `PLACEHOLDER` note.
+   Keep Acme gaps as placeholders (see above).
+3. Write `PRESENTER-GUIDE.md`, modelled on `modules/sre-foundations/PRESENTER-GUIDE.md`: timing
+   per session, notes on the key slides, likely questions, things not to say.
+4. In the README, replace the outline with the real slide list and a "Before it's ready" list.
+   In the module's `AGENTS.md`, set the status and note which facts come from which chapters.
+5. Set `"status": "draft"` in `package.json`, and update `CURRICULUM.md`, `TODO.md` and the root
+   README.
+6. Run `npm run check` and the module's `npm run build:site`, then check every slide in a
+   browser with all clicks revealed (see below).
 
 ## Writing style
 
@@ -64,37 +122,60 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 - Sentence case for titles. Numbers as digits, units spelled out where it helps ("43 minutes").
 - One idea per slide. If a slide needs a scroll, it needs splitting.
 
+## Checking slides
+
+- **Content overflowing the slide is silent.** Slidev clips anything below the footer without a
+  warning. Check every changed slide with all clicks shown.
+- **Serve the module's `site/` build** (it uses relative paths) with
+  `python3 -m http.server -d modules/<name>/site <port>`, and open
+  `http://localhost:<port>/session-1/#/<n>?clicks=99`. After a rebuild, reload the page: the
+  hash route alone doesn't re-render a slide you've already visited.
+- **To check a whole deck,** load it in an iframe and step through `#/<n>?clicks=99`, measuring
+  whether any element ends below the footer's top edge or past the slide's right edge.
+- Usual fixes: `<div class="text-sm">` around tables, fewer words, or split the slide.
+
 ## Slidev gotchas found the hard way
 
-- **Content overflowing the slide is silent.** Slidev clips anything below the footer area
-  without a warning. Check each changed slide with all clicks shown. Usual fixes:
-  - wrap a table in `<div class="text-sm">`;
-  - add a slide-scoped `<style>` that cuts table padding;
-  - shorten text, or split the slide.
-- **Check a slide with every click revealed:** open `http://localhost:<port>/#/<n>?clicks=<k>`,
-  then reload the page. The hash route alone doesn't re-render a slide you've already visited.
-- **Quote the YAML `title`** if it contains a colon, or the build fails with
-  "Nested mappings are not allowed in compact mappings".
-- **Avoid `v-mark`.** In the static build its highlights were drawn in the wrong place, like
-  strikethroughs or offset boxes. Use coloured text (`text-orange-500 font-bold`) instead.
-- **Mermaid diagrams overflow sideways** when they have more than about 5 nodes in a row. Keep
-  them small with `{scale: 0.75}`, or use an HTML grid of cards.
-- **Long code lines are cut off,** not wrapped. Keep code under about 100 characters per line:
-  use variables to shorten queries.
-- **Click-highlighted code ends on its last step.** End the highlight sequence with `all`
-  (`{3-4|9|…|all}`), or the code stays dimmed after the last click.
+- **Quote the YAML `title`** if it contains a colon, or the build fails with "Nested mappings
+  are not allowed in compact mappings".
+- **Avoid `v-mark`.** In the static build its highlights were drawn in the wrong place.
+- **Mermaid diagrams overflow sideways** beyond about 5 nodes in a row. Use `{scale: 0.75}`, or
+  a grid of `Card`s.
+- **Long code lines are cut off,** not wrapped. Keep code under about 100 characters per line.
+- **Click-highlighted code ends on its last step.** End the sequence with `all`
+  (`{3-4|9|…|all}`).
 - **`[click]` markers in speaker notes must match the slide's clicks.** Presenter mode highlights
   the notes after the nth marker on the nth click.
-- **A component can read the slide's click count but can't register clicks itself.** Its slide
-  needs an element with `v-click="<n>"` for the highest click it uses.
+- **Mixing absolute and relative clicks:** after `v-click="1"`…`v-click="3"`, a following
+  `<v-clicks>` restarts at 1 unless you give it `at="4"`.
+- **A component can read the slide's click count but can't register clicks.** Its slide needs an
+  element with `v-click="<n>"` for the highest click it uses.
+- **`Card` fills its grid cell's height.** For cards of different heights (a staircase), wrap
+  each in a `<div>` and use `items-end` on the grid.
+- **Global layers draw under the slide's background** unless they set a `z-index` (the theme's
+  footer does).
 - **`p` and `f` are not shortcuts in this Slidev version.** Presenter mode and fullscreen are
   toolbar buttons; presenter mode is also at `/#/presenter`.
-- **Decks use `routerMode: hash`,** so a build can be served from any static host and any path
-  (build with `--base ./`). It still has to be served over HTTP, not opened from disk.
+- **Decks use `routerMode: hash`.** Build with `--base ./` to serve from any path. A build still
+  has to be served over HTTP, not opened from disk.
+
+## Tooling gotchas
+
+- **Slidev is pinned** (`@slidev/cli` 53.1.0 in every module). Upgrade all modules together, on
+  purpose, and re-check the slides.
+- **Never regenerate `package-lock.json` on macOS with `node_modules` present.** npm then drops
+  the other platforms' optional packages (such as `@rolldown/binding-linux-x64-gnu`), and CI's
+  `npm ci` fails on Linux. Regenerate it in a clean copy of the manifests: copy `package.json`,
+  `packages/*/package.json` and `modules/*/package.json` to an empty folder, run
+  `npm install --package-lock-only --ignore-scripts` there, and copy the lockfile back.
+  Afterwards, check it lists every `@rolldown/binding-*` package.
+- **CI builds every module's site** (about two minutes). A change that breaks any module fails it.
 
 ## Before you finish a change
 
-- [ ] `npm run check` and the module's builds succeed.
+- [ ] `npm run check` and the affected builds succeed (`npm run build:site` for theme changes).
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
-- [ ] The module's `AGENTS.md` checklist done too.
-- [ ] `CURRICULUM.md`, the module README and `"sreEducation"` agree on sessions and status.
+- [ ] No invented Acme facts. New gaps are marked `TODO (maintainers)` and listed in `TODO.md`.
+- [ ] The module's README, presenter guide and `AGENTS.md` updated, and slide numbers correct.
+- [ ] `CURRICULUM.md`, `TODO.md`, the root README and `"sreEducation"` agree on status and
+      sessions.
