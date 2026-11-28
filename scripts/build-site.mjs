@@ -5,6 +5,11 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+// The release version (yyyymmddnn), which CI sets on main. Local and pull-request builds have none.
+const version = process.env.SRE_EDUCATION_VERSION?.trim() || ''
+if (version && !/^\d{10}$/.test(version))
+  throw new Error(`SRE_EDUCATION_VERSION should be yyyymmddnn, not "${version}"`)
+
 const TRACKS = ['Foundations', 'Observe and respond', 'Build and run reliably', 'For specific roles']
 const out = 'site'
 rmSync(out, { recursive: true, force: true })
@@ -109,8 +114,10 @@ writeFileSync(join(out, 'index.html'), `<!doctype html>
 <main>
 ${sections}
 </main>
-<footer>${hasPdfs ? '<a href="pdf/README.md">All PDF copies</a> · ' : ''}Reference: Google's <a href="https://sre.google/sre-book/table-of-contents/">SRE book</a> and <a href="https://sre.google/workbook/table-of-contents/">SRE workbook</a>.</footer>
+<footer>${version ? `Version ${escape(version)} · ` : ''}${hasPdfs ? '<a href="pdf/README.md">All PDF copies</a> · ' : ''}Reference: Google's <a href="https://sre.google/sre-book/table-of-contents/">SRE book</a> and <a href="https://sre.google/workbook/table-of-contents/">SRE workbook</a>.</footer>
 </body>
 </html>
 `)
-console.log(`site/index.html lists ${modules.length} module(s)`)
+if (version)
+  writeFileSync(join(out, 'version.txt'), `${version}\n`)
+console.log(`site/index.html lists ${modules.length} module(s)${version ? `, version ${version}` : ''}`)

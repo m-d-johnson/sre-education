@@ -21,6 +21,7 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments` and `SreLogo` components |
 | `scripts/check-notes.sh` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
 | `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page |
+| `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
 
 **Read the module's own `AGENTS.md` before changing a module.** This file holds the rules for
@@ -254,8 +255,9 @@ slides. The rules that matter most:
   `npm install --package-lock-only --ignore-scripts` there, and copy the lockfile back.
   Afterwards, check it lists every `@rolldown/binding-*` package.
 - **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks and
-  builds the site, uploading it as an artifact. On `main` it also refreshes the "latest" GitHub
-  Release with the site bundle and, if `VERCEL_TOKEN` is set, deploys the site to Vercel as
+  builds the site, uploading it as an artifact. On `main` it also publishes a GitHub Release
+  numbered `yyyymmddnn` (the UTC date, then a zero-padded count of that day's releases from `01`;
+  `scripts/next-version.mjs` works it out) with the site bundle and, if `VERCEL_TOKEN` is set, deploys the site to Vercel as
   prebuilt static output. A change that breaks any module fails it. The workflow's header comment
   lists its settings.
 - **PDFs are opt-in:** with the repository variable `EXPORT_PDFS` set to `true`, CI also exports

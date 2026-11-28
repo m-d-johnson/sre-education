@@ -3,8 +3,14 @@
 # Every push and pull request: check the decks, build the combined site, and upload it as a
 # workflow artifact (download it from the run's page).
 #
-# Pushes to main, in addition: publish the site to the "latest" GitHub Release, a stable
-# download, and deploy it to Vercel if Vercel is set up (below).
+# Pushes to main, in addition: publish the site as a new GitHub Release, and deploy it to Vercel
+# if Vercel is set up (below).
+#
+# Versions: every release from main is numbered yyyymmddnn: the date in UTC, then a zero-padded
+# number that starts at 01 each day and goes up by one per release (scripts/next-version.mjs).
+# The version is the release's tag and title, and appears on the site's index page and in
+# site/version.txt. Runs on main never overlap (the concurrency group below), so two can't take
+# the same number. GitHub's /releases/latest always points at the newest.
 #
 # Settings, all optional, under Settings → Secrets and variables → Actions:
 #
@@ -51,6 +57,8 @@ jobs:
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       # The stock ARC runner image is minimal; GitHub-hosted runners already have these.
       - name: Prepare the runner
@@ -87,6 +95,15 @@ jobs:
         if: env.EXPORT_PDFS == 'true'
         run: npm run pdf -- ${{ inputs.all_pdfs && '--all' || '' }}
 
+      - name: Number this release
+        id: version
+        if: env.ON_MAIN == 'true'
+        run: |
+          version=$(git ls-remote --tags origin | node scripts/next-version.mjs)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "SRE_EDUCATION_VERSION=$version" >> "$GITHUB_ENV"
+          echo "Version: $version" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Build every module and the combined site
         run: npm run build:site
 
@@ -121,7 +138,7 @@ jobs:
           git push origin HEAD:main
 
   publish:
-    name: Publish the latest site
+    name: Publish the release
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
@@ -161,24 +178,24 @@ jobs:
           if [ -d pdf ]; then (cd pdf && zip -qr ../sre-education-pdfs.zip .); fi
           ls -lh sre-education-*.zip
 
-      - name: Update the "latest" release
+      - name: Publish the release
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
-          notes="The current build of main, from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "::error::Release $VERSION already exists. Re-run the workflow to number a new one."
+            exit 1
+          fi
+          notes="Version $VERSION: the build of main from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
 
           - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`python3 -m http.server\`."
           if [ -f sre-education-pdfs.zip ]; then
             notes="$notes
           - **sre-education-pdfs.zip**: a PDF of every deck. The same PDFs are in the repository's \`pdf/\` folder."
           fi
-          if gh release view latest > /dev/null 2>&1; then
-            gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/latest" -f sha="${GITHUB_SHA}" -F force=true > /dev/null
-            gh release edit latest --title "Latest build" --notes "$notes"
-          else
-            gh release create latest --target "${GITHUB_SHA}" --title "Latest build" --notes "$notes" --latest
-          fi
-          # Drop a PDF bundle left from when PDFs were on.
-          [ -f sre-education-pdfs.zip ] || gh release delete-asset latest sre-education-pdfs.zip -y 2> /dev/null || true
-          gh release upload latest sre-education-*.zip --clobber
+          gh release create "$VERSION" sre-education-*.zip --target "$GITHUB_SHA" \
+            --title "$VERSION" --notes "$notes" --latest
+          echo "Released: $VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-node@v4
         if: env.VERCEL_TOKEN != ''

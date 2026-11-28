@@ -161,7 +161,7 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
   4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
   5. Releasing safely, Handling overload, Capacity planning and Production readiness, for the
      **Service owner** add-on.
-- [ ] **Retrofit the teaching principles** (`CURRICULUM.md`, "How sessions teach") to the modules
+- [x] **Retrofit the teaching principles** (`CURRICULUM.md`, "How sessions teach") to the modules
       written before them: What SRE is, Service level objectives, Toil and automation. Above all,
       turn "What to remember" into a "Check yourself" retrieval quiz, and add an activity to each
       part.
@@ -194,7 +194,7 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
       and check colour contrast.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated sessions.
 - [x] **PDFs for people who miss a session:** with `EXPORT_PDFS` on, CI exports every deck to
-      `pdf/` and the "latest" release. Off in the public version; a fork turns it on.
+      `pdf/` and each release. Off in the public version; a fork turns it on.
 - [ ] **Recordings** of one delivery of each session.
 - [ ] **Feedback:** a feedback form linked from every session's last slide, and a way to collect
       what presenters learn.

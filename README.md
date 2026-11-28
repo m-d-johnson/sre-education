@@ -67,10 +67,14 @@ presenter mode.
 For a live session, present from your laptop (`npm run serve` in the module's folder), so the
 network can't stop you.
 
-## Hosting, PDFs and the latest build
+## Hosting, PDFs and releases
 
-- **The ["latest" release](../../releases/tag/latest)** always holds the current build of `main`:
-  `sre-education-site.zip`, the whole site, ready to host or to serve locally.
+- **Every push to `main` makes a release,** numbered `yyyymmddnn`: the date in UTC, then a
+  two-digit number that starts at `01` each day and goes up by one per release (so
+  `2026112801`, `2026112802`, then `2026112901` the next day). The number is the release's tag,
+  and it appears at the foot of the site's index page and in `version.txt`. Each release holds
+  `sre-education-site.zip`, the whole site, ready to host or to serve locally;
+  [the latest release](../../releases/latest) is always the newest build.
 - **Vercel:** if the `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
   variables are set, every push to `main` deploys the site to the Vercel project's production
   URL. The workflow's header comment says how to set them up.
@@ -97,9 +101,10 @@ packages/
 pdf/                      PDF copies of every deck, if EXPORT_PDFS is on (maintained by CI)
 scripts/
   build-site.mjs          assembles every module's site/ into one site with an index page
+  next-version.mjs        works out the next release number, yyyymmddnn
   export-pdfs.mjs         exports PDFs of the modules whose inputs changed
   check-notes.sh          checks a deck has one heading and speaker notes per slide
-.github/workflows/        CI/CD: checks, the site, the "latest" release, Vercel, optional PDFs
+.github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module
 AGENTS.md                 instructions for AI coding agents working on this repository
 ```
