@@ -1,22 +1,41 @@
 # SRE education
 
-Training material on site reliability engineering (SRE) for Acme's whole engineering
-organisation: VPs and senior leaders, engineering managers, software engineers, data engineers,
-and SREs and platform engineers. It follows Google's SRE methodology. It's organised into three **tracks** of
-**modules**, and every module is made of **45-minute sessions**: Slidev decks with speaker
-notes, a presenter guide, and handouts such as worksheets. All decks share one visual identity.
+A curriculum that teaches site reliability engineering (SRE) to a whole engineering
+organisation, following Google's SRE methodology. It's written for five audiences: VPs and
+senior leaders, engineering managers, software engineers, data engineers, and SREs and platform
+engineers. It has **15 modules** in four **tracks**, made of **32 sessions of 45 minutes**
+(about 24 hours in all). Each session is a [Slidev](https://sli.dev) deck with speaker notes,
+with a presenter guide per module and handouts such as worksheets. Alongside the decks are
+**16 AI skills** that help teams put the practice to work on their own services.
 
-**Start with [`CURRICULUM.md`](CURRICULUM.md):** the framework, the 45-minute session template,
-every module and session, and suggested learning paths. **[`TODO.md`](TODO.md)** lists what's
-left, above all the Acme-specific facts, processes and policies still to be added.
+**Acme is a stand-in.** This is the generic version of the curriculum: "Acme" stands for the
+organisation that adopts it. Using it at your organisation? Start with
+[`FORKING.md`](FORKING.md), a checklist of everything to customise; `npm run fork:status` shows
+what's left.
 
-**Acme is a stand-in.** This is the generic, public version of the curriculum: "Acme" stands for
-the organisation that adopts it. To use it at your organisation, fork it, replace Acme with your
-own name, fill in the `TODO (maintainers)` gaps, and set `EXPORT_PDFS` (see below) if you want
-PDF copies.
+```mermaid
+flowchart LR
+  C["CURRICULUM.md<br/>tracks, sessions,<br/>learning paths"] --> M["15 modules<br/>32 sessions of 45 minutes"]
+  T["Shared theme<br/>and style guide"] --> M
+  M --> S["Combined site<br/>index, decks, skills"]
+  K["16 AI skills<br/>for SRE practice"] --> S
+  M --> P["Presenter guides<br/>and handouts"]
+  S --> R["Numbered release<br/>and hosting"]
+```
 
-> **Using this in your own organisation?** Start with [`FORKING.md`](FORKING.md): a checklist of
-> everything to customise, and `npm run fork:status` shows what's left.
+*How it fits together: the curriculum defines the modules, every module uses the shared theme,
+and the decks and AI skills are published together as one site with each release.*
+
+## Where to start
+
+| You want to… | Read |
+| --- | --- |
+| See what's taught, to whom, and in what order | [`CURRICULUM.md`](CURRICULUM.md): tracks, the session template and a learning path for each role |
+| Present a session | The module's `README.md` and `PRESENTER-GUIDE.md` |
+| Use the AI skills | [`skills/README.md`](skills/README.md) |
+| Change or add material | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| Adopt it at your organisation | [`FORKING.md`](FORKING.md) |
+| Know what's left to do | [`TODO.md`](TODO.md), above all the organisation's facts and policies still to add |
 
 ## Modules
 
@@ -27,19 +46,40 @@ PDF copies.
 | Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
 | For specific roles | [Reliability for leaders](modules/reliability-for-leaders/) · [Reliability for data pipelines](modules/data-pipelines/) · [Practising SRE](modules/practising-sre/) |
 
-Each module's status is in [`CURRICULUM.md`](CURRICULUM.md#tracks-and-modules) and on the site's
-index page: **draft** modules have content; **placeholders** are outlines built from the session
-template, with dashed boxes where the content goes. Each role has a learning path in
-[`CURRICULUM.md`](CURRICULUM.md#learning-paths). Start with a module's `README.md`; if you're
-presenting, read its `PRESENTER-GUIDE.md`.
+Every module is a **draft**: written, checked and built, but not yet dry-run with an audience,
+and with the organisation's own facts marked as gaps (`TODO (maintainers)`) until they're
+provided. Status per module is in [`CURRICULUM.md`](CURRICULUM.md#tracks-and-modules) and on the
+site's index page.
 
-The material is written for a company of autonomous teams: it aims to keep teams shipping fast
-and remove friction, gives the reasoning behind every default, and invites rather than mandates.
-Every session says so early, in "How we'll work with you".
+## How it teaches
+
+- **45 minutes, on one template.** Cover, objectives, a hook that asks the room to predict
+  something, three parts with an activity each, "What this means for you" (one line per role),
+  "Try it this week" (one task under an hour, on their own service) and "Check yourself" (three
+  questions). `npm run check` keeps every plan within 45 minutes.
+- **Persuade, don't mandate.** The material is written for autonomous teams: it aims to keep
+  them shipping fast, gives the reason for every default, and invites rather than requires.
+  Every session shows "How we'll work with you" early.
+- **Google's SRE books are the reference,** cited chapter by chapter. Google's numbers are
+  attributed to Google; the organisation's own facts are never invented.
+- **Accessible and inclusive.** WCAG 2.2 AA colours, checked for colour blindness; meaning never
+  carried by colour alone; gender-neutral, plain English for people reading in a second
+  language. The checks run on every change.
+
+## AI skills for SRE practice
+
+[`skills/`](skills/) holds 16 Claude Code skills, grouped by when they help: **before** a
+release (readiness reviews, dependency and release risk, capacity), **on call** (page hygiene,
+on-call health, playbooks, an incident commander's co-pilot), **after** an incident
+(postmortems, incident patterns), for **practice** (wheel of misfortune, game days) and
+**ongoing** (error budgets, toil, data pipeline SLOs, a coach for each session's "Try it this
+week"). They read Datadog and GitHub through their MCP servers, read the code as well as the
+telemetry, draw Mermaid diagrams, and make ranked, actionable suggestions; people review and
+own what they draft. Install them with `npm run skills:install`.
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 22.22 or later, and Python 3 to serve a built deck.
+You need [Node.js](https://nodejs.org) 22.22 or later, and Python 3 to serve a built site.
 
 ```bash
 npm install                # once, at the repository root: installs every module
@@ -50,16 +90,17 @@ npm run dev:1              # session 1, live preview with hot reload
 Each module's README lists its own commands. From the repository root:
 
 ```bash
-npm run check              # contrast, sessions and timing, language, skills, speaker notes
+npm run check              # lint, contrast, sessions and timing, language, skills, speaker notes
 npm run build              # every module's decks
-npm run build:site         # one site with every module, in site/
+npm run build:site         # one site with every module and the skills, in site/
 npm run serve:site         # serve site/ at http://localhost:8770
+npm run new-module -- <name> --title "…"   # start a module on the session template
 ```
 
 ## Hosting
 
 `npm run build:site` writes a single static site to `site/`: an index page that lists every
-module by track, with each module in its own folder (`site/sli-slo/`, and so on). All links are
+module by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so on). All links are
 relative, so you can upload `site/` to any static host, at any path, without rebuilding. No
 server configuration is needed.
 
@@ -124,7 +165,10 @@ templates/module/         the starting point for a new module
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module
+CONTRIBUTING.md           how to change or add material, and what a change needs
+FORKING.md                what an organisation customises when it adopts the curriculum
 AGENTS.md                 instructions for AI coding agents working on this repository
+.claude/skills/           the maintainer skill that Claude Code uses for changes here
 ```
 
 ## Adding a module
@@ -151,8 +195,8 @@ module only one role takes (it has no "What this means for you" slide).
 
 ### Modules beyond the SRE core
 
-The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles) teach Google's SRE methodology. An
-organisation can add its own modules alongside them: secure coding, a cloud platform, its
+The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles)
+teach Google's SRE methodology. An organisation can add its own modules alongside them: secure coding, a cloud platform, its
 incident tooling. Give such a module its own track name:
 
 ```bash
@@ -162,6 +206,11 @@ npm run new-module -- our-deploy-pipeline --title "Our deploy pipeline" --track 
 Any track that isn't a core one appears on the site's index after the curriculum, under
 **"Beyond the SRE core"**, with its modules grouped by track. These modules use the same theme,
 template and checks, so they look and teach like the rest.
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). In short: start from the session template, keep to 45
+minutes, never invent the organisation's facts, run `npm run check`, and look at every slide
+you changed in a browser.
 
 ## Visual identity
 

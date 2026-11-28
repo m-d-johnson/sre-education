@@ -73,6 +73,13 @@ const CSS = `
  * A complete page. `root` is the relative path back to the site's root ('' or '../..'), for the
  * header's links.
  */
+// Mermaid diagrams in Markdown are drawn in the browser. Without the script (offline), the
+// diagram's source shows instead, which still reads as a list of steps.
+const MERMAID = `<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+mermaid.initialize({ startOnLoad: true, theme: 'neutral' })
+</script>`
+
 export function page({ title, heading, intro = '', body, footer = '', root = '' }) {
   const home = root
     ? `${root}/`
@@ -97,6 +104,9 @@ export function page({ title, heading, intro = '', body, footer = '', root = '' 
 ${body}
 </main>
 <footer>${footer}</footer>
+${body.includes('<pre class="mermaid">')
+  ? MERMAID
+  : ''}
 </body>
 </html>
 `
@@ -114,6 +124,10 @@ export const renderedPath = path => path.replace(/(^|\/)README\.md$/, '$1index.h
  */
 export function renderMarkdown(text, link) {
   const md = new MarkdownIt({ html: false, linkify: true })
+  const fence = md.renderer.rules.fence
+  md.renderer.rules.fence = (tokens, i, ...rest) => tokens[i].info.trim() === 'mermaid'
+    ? `<pre class="mermaid">${escape(tokens[i].content)}</pre>\n`
+    : fence(tokens, i, ...rest)
   md.core.ruler.push('heading_ids', (state) => {
     state.tokens.forEach((token, i) => {
       if (token.type === 'heading_open')
