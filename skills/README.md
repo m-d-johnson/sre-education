@@ -34,6 +34,7 @@ you what it read.
 | --- | --- | --- | --- |
 | [wheel-of-misfortune](wheel-of-misfortune/) | 1.0.0 | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
 | [postmortem-drafter](postmortem-drafter/) | 1.0.0 | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
+| [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.0.0 | Finds the noise in a team's pages, ranks it by pain, and drafts fixes such as burn-rate alerts in Pulumi | "Review the quotes team's pages from the last 30 days" |
 
 ## What every skill promises
 

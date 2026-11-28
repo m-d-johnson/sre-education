@@ -1,0 +1,44 @@
+# Page hygiene reviewer
+
+Finds the noise in a team's pages: alerts that needed no action, alerts on causes (CPU, memory)
+rather than what users feel, duplicates, flapping, and pages with no playbook. It ranks them by
+pain, night pages first, and drafts the fixes, including burn-rate alerts as Pulumi.
+
+It complements Acme's Observability audit: that checks instrumentation; this checks the pages
+people actually receive. The Monitoring and alerting and Being on-call modules explain why it
+matters.
+
+## How to use it
+
+Ask Claude Code, naming the team or services. For example:
+
+- "Review the quotes team's pages from the last 30 days. What's the noise?"
+- "Which of claims-api's monitors could be replaced by burn-rate alerts on its SLO?"
+- "Our night pages doubled this quarter. Find out which monitors cause them."
+
+It shows the top offenders with the evidence, then drafts fixes for the worst five. Nothing
+changes in Datadog: the drafts are for your team to review and merge.
+
+## What it needs
+
+- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- The **Datadog MCP**: monitors, alert history, SLOs and events.
+- Optionally, your paging tool's MCP, for acknowledgements and resolution times.
+- Optionally, the repository where your monitors live in Pulumi, so drafts match its style.
+
+## What you get
+
+A Markdown report: a summary with the estimated reduction in pages, ranked findings with
+evidence, a table of every paging monitor, and draft changes (Pulumi, illustrative) and playbook
+outlines.
+
+## Limits
+
+- It never mutes, deletes or changes a monitor.
+- "Needed no action" is an estimate from the data: your team confirms it.
+- It reports on monitors, never on people.
+- Without paging-tool data, it works from alert history, and says so.
+
+## Versions
+
+See [`CHANGELOG.md`](CHANGELOG.md).
