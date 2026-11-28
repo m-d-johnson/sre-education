@@ -97,8 +97,24 @@ For a dev server with live editing: `npm run dev` (or `npm run dev:60`).
 
 ## Timing
 
-Pick the version that fits your slot. Both include 10 minutes of Q&A. The minutes are estimates
-from the amount of material, not from a rehearsal: time your dry run and adjust.
+Pick the version that fits your slot. Every version includes Q&A time. The minutes are
+estimates from the amount of material, not from a rehearsal: time your dry run and adjust.
+
+### If the audience has done "What SRE is"
+
+This talk stands alone, so it re-teaches a few ideas from the "What SRE is" module's session 2,
+Embracing risk. If the audience has already been through that, don't teach them twice. Use the
+time saved (about five minutes) on the burn-down (13), the calculator (14), or Part 3.
+
+| Slide | Already covered in "What SRE is" | What to do |
+|---|---|---|
+| 8, an SLI is a ratio | Measuring availability by requests (its slide 7) | Say "you've seen this as availability by requests", then focus on what counts as **valid** |
+| 11, why not aim for 100%? | The same argument and the same downtime table (its slide 6) | Don't re-argue it. Ask the room for the reason, confirm it, and move on in under a minute |
+| 12, the error budget | What an error budget is (its slides 12–13) | Recap in one sentence, then spend the time on the three cards: requests, time and refills |
+
+Keep everything from slide 13 on as it is: the burn-down, the calculator and Part 3 go well
+beyond what "What SRE is" covers. Don't hide or delete slides for this: the deck has to work for
+audiences who haven't done the other module.
 
 ### The 90-minute version (`slo-intro.md`, 44 slides)
 
@@ -213,6 +229,8 @@ Session 2 leaves out "All three alerts in Pulumi" (35) and "Common mistakes" (38
 - **Slide 10, Netflix:** have the room guess the "good" event before you reveal each row.
   Buffering is the crowd-pleaser. Draw out the recommendations fallback (degraded, not down)
   and payments (a card the bank declines isn't a valid event).
+- If the audience has done "What SRE is", recap slides 8, 11 and 12 quickly: see
+  [the table above](#if-the-audience-has-done-what-sre-is).
 - **Slide 12, the error budget:** this is where the idea is properly introduced; slide 7
   only named it. Land the reframe: it's a resource to spend, not a failure allowance to feel
   guilty about. Use the mobile-data-allowance analogy: you don't aim to use none, you spend it
