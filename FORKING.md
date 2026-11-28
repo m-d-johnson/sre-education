@@ -1,0 +1,143 @@
+# Using this curriculum in your own organisation
+
+This repository is the curriculum as written for **Acme**, a made-up organisation standing in
+for the one it was written for. Its teaching follows Google's SRE books and works anywhere; its
+facts, tools, examples and tone are Acme's. This checklist is everything to change when you fork
+it. Work top to bottom: the early items affect everything after them.
+
+`npm run fork:status` counts what's left in each part of this list. Run it as you go.
+
+## 1. Before you start
+
+- [ ] **Decide who maintains your fork,** and who can confirm facts about your organisation
+      (policies, tools, teams). Nothing in section 4 may be guessed.
+- [ ] **Add a licence** that suits your organisation, if you'll share the fork. The material
+      cites Google's SRE books (free to read at [sre.google](https://sre.google/books/)) and
+      paraphrases them; keep the citations.
+- [ ] **Read [`AGENTS.md`](AGENTS.md):** its rules apply to your changes too, and the
+      `maintain-sre-education` skill helps if you use Claude Code.
+
+## 2. Names
+
+- [ ] **Your organisation's name.** "Acme" appears in about 100 files (slides, speaker notes,
+      guides, skills). Replace it, then read the result: some sentences may need rewording.
+
+      ```bash
+      git grep -l "Acme" -- . ':!FORKING.md' ':!scripts/fork-status.mjs' \
+        | xargs sed -i '' 's/Acme/YourOrg/g'   # macOS; on Linux, use sed -i without ''
+      ```
+
+- [ ] **"The Acme wiki"** stands for the place your SLO policy lives. Replace it with the real
+      name (about 14 files).
+- [ ] **The course name and tagline** ("SRE education", "A course in site reliability
+      engineering"): set `course` and `courseTagline` once, in
+      `packages/slidev-theme-sre-education/package.json` under `slidev.defaults`. The cover, the
+      end slide and the site's index page all read them.
+- [ ] **The repository and package names** (`sre-education` in the root `package.json`, the
+      theme's package name if you rename it, and links in `README.md`).
+- [ ] **The repository URL** under `"repository"` in the root `package.json`. The site links to
+      files outside `skills/` on GitHub through it.
+
+## 3. Look and feel
+
+- [ ] **Colours:** change `packages/slidev-theme-sre-education/styles/tokens.css` only. The
+      site's index page reads the same tokens.
+      `npm run check` fails if text contrast drops below WCAG AA, or if the status colours
+      become hard to tell apart with colour blindness: adjust until it passes.
+- [ ] **Logo:** `packages/slidev-theme-sre-education/components/SreLogo.vue`, and the inline
+      copy in `scripts/site-html.mjs`. Keep `aria-hidden="true"`: it's decorative.
+- [ ] **Fonts,** if your brand has its own: the theme bundles Inter and JetBrains Mono
+      (`styles/index.ts` and the theme's `package.json`). Bundle fonts rather than loading them
+      from a CDN, so decks work offline.
+- [ ] **Language:** the material is in British English, and pages are marked `en-GB` (the theme's
+      `package.json`, and `scripts/site-html.mjs`). If you translate, update both, and the
+      spelling rules in `AGENTS.md`.
+
+## 4. Facts about your organisation
+
+The slides say how things work at Acme. Every one of these must come from your organisation:
+
+- [ ] **Work through section 1 of [`TODO.md`](TODO.md):** policies, processes, tools, real
+      examples, the platform team's commitments and the data platform. Each item says where
+      it's used.
+- [ ] **Fill every gap** marked in the decks (about 60 files):
+
+      ```bash
+      git grep -n "TODO (maintainers)" -- modules
+      git grep -n "<Placeholder" -- modules
+      ```
+
+- [ ] **Replace Acme's confirmed facts,** listed in `AGENTS.md` under "What the maintainers have
+      confirmed". The decks present these as true, so check each against your organisation:
+  - [ ] **Datadog and its MCP server** for monitoring (about 40 files). If you use something
+        else, the SLO module's steps, code and prompts change most.
+  - [ ] **Pulumi** as the default for managing SLOs and alerts (about 30 files), and its reasons.
+  - [ ] **The Acme AI skill** and the **Backstage SLO generator** (about 35 and 13 files). Name
+        your own tools, or remove the references.
+  - [ ] **The SLO policy** and where it lives.
+  - [ ] **Domain SREs** who advise teams (about 40 files). If your SRE model differs (a central
+        team, embedded SREs, none yet), the "How we'll work with you" slides and many speaker
+        notes change.
+  - [ ] **Synthetic tests can't run inside the clusters yet:** a known limit at Acme, stated in
+        several decks. Remove it or replace it with yours.
+- [ ] **"How we'll work with you":** the commitments in
+      `packages/slidev-theme-sre-education/components/OurCommitments.vue` appear in every
+      session. Agree your own with your platform team; change the component, not the decks.
+
+## 5. Examples
+
+- [ ] **The running examples come from insurance:** quotes, policies, claims, renewals,
+      comparison sites, partner feeds and three markets (Italy, Spain, the UK). They're labelled
+      illustrative, and `TODO.md` lists them. Swap them for your own domain, consistently
+      across modules (`quote-api` alone is in about 14 files).
+- [ ] **Names in examples:** keep them varied, and keep the rule that a named person never
+      makes the mistake.
+- [ ] **Google's numbers stay Google's.** Don't present them as yours; add your own data beside
+      them where you have it.
+
+## 6. Audiences and tone
+
+- [ ] **Learning paths:** check the roles and paths in [`CURRICULUM.md`](CURRICULUM.md) match
+      your organisation (leaders, managers, software and data engineers, SREs), and the
+      "What this means for you" slide in each session.
+- [ ] **Tone:** the material persuades rather than mandates, because Acme's teams are unusually
+      autonomous. If your organisation sets standards centrally, decide whether to keep that
+      tone (it still works) and update `AGENTS.md` if you change it.
+- [ ] **The SRE team's morale:** Practising SRE (session 1, slide 7, and its presenter guide)
+      was written for a team whose morale was low. Keep it if it fits; adapt it if not.
+
+## 7. Builds, hosting and releases
+
+- [ ] **CI** (`.github/workflows/build.yml`): read its header comment. Then:
+  - [ ] **`CI_RUNNER`:** leave unset to use GitHub's runners, or set your own runner label.
+        Remove the comment about Acme's homelab runner.
+  - [ ] **Hosting:** set `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` for Vercel, or
+        replace the deploy step for your host. The site is static and works at any path. Host
+        it internally if your facts aren't public.
+  - [ ] **PDFs:** set `EXPORT_PDFS` to `true` if you want PDF copies in each release.
+- [ ] **Releases** are numbered `yyyymmddnn` automatically on every push to `main`. Nothing to
+      change unless you want another scheme (`scripts/next-version.mjs`).
+- [ ] **Branch protection:** require the "Check and build the site" job before merging.
+
+- [ ] **Your own modules,** outside the SRE methodology (secure coding, your platform, your
+      tooling): `npm run new-module -- <name> --title "…" --track "<your track>"`. They appear on
+      the site under "Beyond the SRE core". See "Adding a module" in the README.
+
+## 8. AI skills
+
+- [ ] **Decide which skills in [`skills/`](skills/) you want.** They assume the **Datadog** and
+      **GitHub** MCP servers. If you use other tools, adapt each skill's "What it needs" and
+      steps, and bump its version.
+- [ ] **Acme's own tools** are mentioned by name (an Observability audit, an SLI/SLO designer,
+      the Acme wiki's SLO policy). Replace them with yours, or remove them.
+- [ ] **Install them** for your maintainers: `npm run skills:install`.
+
+## 9. Before your first session
+
+- [ ] `npm run check` passes: contrast, colour blindness, session structure and timing,
+      inclusive language, skills and speaker notes.
+- [ ] `npm run build:site` succeeds, and every changed slide looks right in a browser with all
+      clicks revealed (see "Checking slides" in `AGENTS.md`).
+- [ ] **Dry-run each session** with a small audience, time it, and have one of your SREs review
+      it. Then set its module's status to `ready` in its `package.json`.
+- [ ] `npm run fork:status` shows nothing left that you meant to change.
