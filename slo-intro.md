@@ -109,7 +109,7 @@ Doesn't promise every train is on time. It promises:
 </div>
 <div v-click>
 
-### 🚗 Our quote flow
+### 🚗 Our quote service
 
 Shouldn't promise every quote succeeds. It should promise:
 
@@ -274,6 +274,8 @@ Ask the room to guess the good event for each before you click. Everyone has use
 [click] Payments: a card the bank declines isn't our failure, so it's not a valid event. Defining "valid" carefully matters.
 
 [click] The summary: not everything is requests and errors.
+
+These are whole journeys, each crossing many services. At Acme we start one level down: one SLO per microservice, scoped to its own requests. Journey SLOs come later.
 -->
 
 ---
@@ -287,7 +289,7 @@ Ask the room to guess the good event for each before you click. Everyone has use
 
 - **It's impossible.** Networks, clouds and dependencies all fail sometimes
 - **Users can't tell.** Their own Wi-Fi and phone are less reliable than 99.99%
-- **Each extra nine costs ~10× more** effort, redundancy and process
+- **Each extra nine costs far more**: about 10× by a common rule of thumb
 - **It freezes change.** If no failure is allowed, every deploy is a threat
 
 </v-clicks>
@@ -402,7 +404,7 @@ Then put in a real request volume for one of our services. Seeing "you can affor
 
 ---
 
-# Different journeys deserve different targets
+# Not everything needs the same target
 
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
@@ -415,7 +417,7 @@ Then put in a real request volume for one of our services. Seeing "you can affor
 |---|---|---|
 | Login | **99.95%** | Nothing works without it |
 | Playback | **99.9%** | The core product |
-| Payments | **99.9%** | Failures get retried |
+| Payments | **99.5%** | A failed charge can be retried later |
 | Personal rows | **99%** | There's a fallback |
 | Emails on time | **95%** | Late hurts nobody |
 
@@ -426,8 +428,8 @@ Then put in a real request volume for one of our services. Seeing "you can affor
 
 ### Same idea at Acme
 
-- Reporting a **claim** after an accident deserves a tighter target than a **renewal reminder** email
-- A **quote** on a comparison site has to beat the site's timeout, or we're simply not in the results
+- The service that takes a new **claim** deserves a tighter target than the one that sends **renewal reminders**
+- The **quote** service has to answer comparison sites within their timeout, or we're simply not in the results
 - Ask: **how much does a failure here hurt the customer?** That sets the target, not how important the team feels
 
 </div>
@@ -489,13 +491,15 @@ A customer at the roadside needs their policy documents **now**, not after a ret
 </div>
 
 <div v-click class="mt-8 text-xl text-center">
-Customers judge us on these moments, not on our CPU graphs. <b>SLOs measure the moments.</b>
+Customers judge us on these moments, not on our CPU graphs. <b>Every service behind them needs an SLO.</b>
 </div>
 
 <!--
-This is the "why us" slide. Make it concrete with your own team's journey and, if you can, a real number from Datadog: quote error rate last month, or an incident customers noticed.
+This is the "why us" slide. Make it concrete with your own team's service and, if you can, a real number from Datadog: quote error rate last month, or an incident customers noticed.
 
-The examples are illustrative: swap in the journeys your audience owns.
+The examples are illustrative: swap in the services your audience owns.
+
+Each of these moments runs through several services. We start by giving each service its own SLO; SLOs for the whole journey come later.
 -->
 
 ---
@@ -592,7 +596,7 @@ The decision is made by the policy, not by whoever argues loudest during an inci
 
 ### With SLOs
 
-<div class="text-xl mt-4 p-4 border-l-4 border-green-500">"Timeouts from the vehicle-data lookup used <b>60% of the quote flow's error budget</b> this quarter. Caching the lookups is two sprints."</div>
+<div class="text-xl mt-4 p-4 border-l-4 border-green-500">"Timeouts from the vehicle-data lookup used <b>60% of quote-api's error budget</b> this quarter. Caching the lookups is two sprints."</div>
 
 <div class="mt-4 opacity-70">A specific cost, a specific fix. That's a decision product can make.</div>
 
@@ -617,7 +621,7 @@ This is why engineers should want SLOs, even if they're cynical about process. I
 | <span v-click="4">"My service is internal / a batch job."</span> | <span v-click="4">Internal teams are users too. Batch jobs get freshness and completion SLIs.</span> |
 | <span v-click="5">"What if we pick the wrong number?"</span> | <span v-click="5">You will, at first. That's expected: your domain SRE can sanity-check it, and you review it monthly.</span> |
 | <span v-click="6">"Our service doesn't export the metrics we'd need."</span> | <span v-click="6">Common, and fixable: an AI skill can tell you what to change in the service so it emits them.</span> |
-| <span v-click="6">"I don't know where to start."</span> | <span v-click="6">Ask the Acme AI skill: it suggests journeys, SLIs and targets for your service. Your domain SRE checks the result.</span> |
+| <span v-click="7">"I don't know where to start."</span> | <span v-click="7">Ask the Acme AI skill: it suggests SLIs and targets for your service. Your domain SRE checks the result.</span> |
 
 </div>
 
@@ -650,7 +654,7 @@ Spend the time you saved on definitions here.
 # The whole process on one slide
 
 <div class="grid grid-cols-4 gap-4 mt-8 text-lg">
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 1</div><b>Pick a user journey</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 1</div><b>Pick a service and its users</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
 <div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 2</div><b>Choose the SLI</b><div class="text-xs opacity-70 mt-1">AI skill</div></div>
 <div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 3</div><b>Measure today</b><div class="text-xs opacity-70 mt-1">AI skill, via Datadog MCP</div></div>
 <div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 4</div><b>Set the target</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
@@ -660,12 +664,18 @@ Spend the time you saved on definitions here.
 <div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 8</div><b>Review monthly ↺</b><div class="text-xs opacity-70 mt-1">domain SRE</div></div>
 </div>
 
-<div class="mt-6 text-center opacity-80">
+<div class="mt-6 text-center text-lg">
+<b>Scope:</b> one microservice, measured on its own requests. SLOs for journeys that cross several services come later.
+</div>
+
+<div class="mt-2 text-center opacity-80">
 Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your product manager. Step 8 is 15 minutes a month.
 </div>
 
 <!--
-Show the whole journey first, so the tools on the next slides make sense: each one helps with some of these steps. Then each step gets its own slides. There's a worksheet at the end that walks through all eight.
+Show the whole process first, so the tools on the next slides make sense: each one helps with some of these steps.
+
+Read the scope line out. Every team starts with one microservice, and an SLO that covers only that service's own requests. Journeys like getting a quote end to end cross several services and teams: they matter, but they come later, built on the services' own SLOs. Then each step gets its own slides. There's a worksheet at the end that walks through all eight.
 -->
 
 ---
@@ -733,7 +743,7 @@ I own <b>quote-api</b>. Help me choose SLIs and an SLO for it.
 </div>
 
 <div v-click class="self-start max-w-2xl px-4 py-2 rounded-lg border border-purple-400">
-<b class="text-purple-400">🤖 Acme AI skill</b> · The key journey is <b>a customer getting a quote</b>, on our site and on comparison sites. Start with <b>availability</b> (non-5xx quote responses) and <b>latency</b> (answered within the comparison sites' timeout). Exclude health checks and invalid requests.
+<b class="text-purple-400">🤖 Acme AI skill</b> · quote-api's main job is <b>returning a price</b>, to our website and to comparison sites. Start with <b>availability</b> (quote responses that aren't errors) and <b>latency</b> (answered within the comparison sites' timeout). Exclude health checks and invalid requests.
 </div>
 
 <div v-click class="self-end max-w-xl px-4 py-2 rounded-lg bg-blue-600 text-white">
@@ -765,9 +775,9 @@ Better still, if you have the 90-minute slot: replace this slide with a live dem
 
 ---
 
-# Step 1 · Pick one user journey
+# Step 1 · Pick one service, and what it's for
 
-Start with what users **do**, not with your architecture.
+Start with **one microservice** and what its users need from it. Its users may be customers or other services.
 
 <div class="grid grid-cols-2 gap-10 mt-6">
 <div>
@@ -776,35 +786,37 @@ Start with what users **do**, not with your architecture.
 
 <v-clicks>
 
-1. Who uses this service? (Customers? Another team?)
-2. What are they trying to get done?
+1. Who calls this service? (Customers? Other services?)
+2. What do they need from it?
 3. When it breaks, **what do they notice**?
-4. Which journey would hurt most if it broke?
+4. Which of its requests would hurt most if they failed?
 
 </v-clicks>
 
 </div>
 <div v-click>
 
-### Good journeys
+### Good first SLOs <span class="text-sm opacity-60">(illustrative)</span>
 
-- A customer **gets a quote**
-- A customer **buys or renews a policy**
-- A customer **reports a claim**
-- A **comparison site** gets our price in time
-- An engineer **deploys** through the pipeline
+- The quote service **returns a price**
+- The policy service **issues the policy**
+- The claims service **accepts a new claim**
+- The pricing service **answers the quote service** in time
+- The documents service **returns a document**
 
-<div class="mt-4 opacity-70 text-sm">Start with <b>one</b>. Add more later.</div>
+<div class="mt-4 opacity-70 text-sm">Scope it to <b>this service only</b>. SLOs for journeys across several services come later.</div>
 
 
 
 </div>
 </div>
 
-<AiTip v-click tool="Acme AI skill" prompt="I own quote-api. Who uses it, and which journeys matter most to them?" />
+<AiTip v-click tool="Acme AI skill" prompt="I own quote-api. Who calls it, and which of its requests matter most to them?" />
 
 <!--
-The common mistake is starting with "we should have an SLO for every endpoint". Start with the single most important thing your users do.
+Say the scope plainly: one microservice, and an SLO that covers only that service's own requests. Its users are whoever calls it: customers through the website, or other services. If someone asks about end-to-end journeys like getting a quote: they matter, and they come later, built on top of each service's own SLO.
+
+The common mistake is starting with "we should have an SLO for every endpoint". Start with the single most important thing the service does for its users.
 -->
 
 ---
@@ -826,7 +838,7 @@ Pick by **what kind of thing your service is**:
 
 </div>
 
-<div class="mt-4 opacity-80">Most request-driven services want <b>availability + latency</b>. One or two SLIs per journey is plenty.</div>
+<div class="mt-4 opacity-80">Most request-driven services want <b>availability + latency</b>. One or two SLIs per service is plenty.</div>
 
 <!--
 People ask "which one should I pick?" Use this table. If in doubt, availability on its own is a perfectly good first SLO.
@@ -862,13 +874,13 @@ Worked example: **quote availability and latency**
 <div>
 
 ### ✅ Good
-- Response is **not 5xx**
-- **And** the price came back in under **2 seconds**
+- **Availability:** the response isn't an error (2xx or 3xx)
+- **Latency:** the price came back in under **2 seconds**
 
-### ⚪ Valid
-- All quote requests…
-- **minus** health checks and load tests
-- **minus** 4xx: the client sent a bad request
+### ⚪ Valid, for both
+- Requests to quote-api's **quote endpoint** (so no health checks)
+- **minus** load tests
+- **minus** 4xx: the caller sent a bad request
 
 </div>
 <div v-click>
@@ -886,6 +898,8 @@ Worked example: **quote availability and latency**
 
 <!--
 This is where SLIs quietly go wrong. Write the definitions down in plain English first, then translate to a Datadog query.
+
+Two SLIs, two SLOs: availability and latency share the same valid events but have different good events. The Pulumi slide shows the availability one.
 -->
 
 ---
@@ -948,7 +962,7 @@ Never set a target without data. Teams that pick a target first almost always pi
 
 ### Your dependencies cap you
 
-If the quote flow calls three services, each at 99.9%:
+If your service calls three others, each at 99.9%:
 
 <div class="text-2xl mt-4 text-center">
 99.9% × 99.9% × 99.9% ≈ <b class="text-red-500">99.7%</b>
@@ -995,7 +1009,7 @@ Dependencies: ask the teams you depend on for their SLOs, and design for them. F
 | SLO type | Use it for | Example |
 |---|---|---|
 | **Metric-based** | Counting good ÷ total events (most SLIs) | APM hits minus errors ÷ hits |
-| **Time slice** | Latency, measured per minute | % of minutes where p95 latency < 500 ms |
+| **Time slice** | Latency, measured per minute | % of minutes where p95 latency is under 2 s |
 | **Monitor-based** | Uptime from an existing monitor | An existing uptime check |
 
 </div>
@@ -1003,46 +1017,53 @@ Dependencies: ask the teams you depend on for their SLOs, and design for them. F
 <!--
 The rule is simple: prototype as much as you like, but nothing hand-made stays in Datadog. Once the team has decided, the SLO and its alerts live in Pulumi, with review and history like any other change.
 
-Metric-based covers most cases. Time slice is the easy way to do a latency SLO when you only have a percentile metric rather than a count of fast requests. Use a 30-day window and tag it with service: and team:.
+Metric-based covers most cases. Time slice checks a condition every 1 or 5 minutes, and is the easy way to do a latency SLO when you only have a percentile metric rather than a count of fast requests. Use a 30-day window and tag it with service: and team:.
 -->
 
 ---
 
 # Step 5 · The final version, in Pulumi
 
-```python {3-4|9|10-13|14|15|all}{lines:false}
+```python {3-6|8-9|14|15-18|19|20|all}{lines:false}
 import pulumi_datadog as datadog
 
-hits = "sum:trace.http.request.hits{service:quote-api}.as_count()"
-errors = "sum:trace.http.request.errors{service:quote-api}.as_count()"
+# Requests to quote-api's quote endpoint, counted by HTTP status
+m = "sum:trace.http.request.hits.by_http_status"
+scope = "service:quote-api,resource_name:post_/quote"
+def count(status): return f"{m}{{{scope},{status}}}.as_count()"
+
+good = f"{count('http.status_class:2xx')} + {count('http.status_class:3xx')}"
+bad = f"{count('http.status_class:5xx')} + {count('http.status_code:429')}"
 
 quote_slo = datadog.ServiceLevelObjective(
     "quote-availability",
     name="Quote availability",
     type="metric",
     query=datadog.ServiceLevelObjectiveQueryArgs(
-        numerator=f"{hits} - {errors}",  # good
-        denominator=hits,                # valid
+        numerator=good,
+        denominator=f"{good} + {bad}",  # valid: other 4xx are the caller's mistake
     ),
     thresholds=[datadog.ServiceLevelObjectiveThresholdArgs(timeframe="30d", target=99.9)],
     tags=["service:quote-api", "team:quotes"],
 )
 ```
 
-<div class="text-sm opacity-80">You don't write this by hand: <b>the AI skill</b> (or the Backstage generator) produces it in our format. Good = hits minus errors; valid = all hits. Service, team and span names are examples: the span name (<code>trace.http.request</code>) depends on your language and framework, so check your service's APM page.</div>
+<div class="text-sm opacity-80">You don't write this by hand: <b>the AI skill</b> (or the Backstage generator) produces it in our format. Good = 2xx and 3xx; bad = 5xx and 429; other 4xx don't count. The service, team, span and endpoint names are examples: check them on your service's APM page.</div>
 
 <!--
-Don't read the code out. It starts on the two metric queries: hits and errors.
+Don't read the code out. It starts on what we count: requests to quote-api's quote endpoint, by HTTP status. Measuring one endpoint also keeps health checks out.
+
+[click] Good is 2xx and 3xx. Bad is 5xx, plus 429: we refused the caller. Other 4xx are the caller's mistake, so they're neither.
 
 [click] The type: metric-based, counting events.
 
-[click] Good over valid, as numerator and denominator.
+[click] Good over valid, as numerator and denominator. Valid is good plus bad.
 
 [click] The target and the window.
 
 [click] The tags: service and team.
 
-[click] The whole thing.
+[click] The whole thing. This is the availability SLI; the latency SLI is a second SLO of the same shape.
 
 Put it in the same Pulumi stack as the service's other Datadog resources, so the SLO gets code review and history like everything else.
 -->
@@ -1081,39 +1102,41 @@ Datadog burn-rate long windows max out at 48 hours, which is why slow burns use 
 
 ---
 
-# Step 6 · Both burn-rate alerts in Pulumi
+# Step 6 · All three alerts in Pulumi
 
-```python {3-6|8-18|13-16|all}{lines:false}
+```python {5-9|11-18|16|3,17|all}{lines:false}
 import pulumi
 
-burn_alerts = [
-    ("fast", 14.4, "1h", "5m"),
-    ("slow", 6, "6h", "30m"),
+page, ticket = "@oncall-quotes", "@quotes-tickets"
+
+alerts = [  # name, query, condition, who hears about it
+    ("fast-burn", "burn_rate", '.long_window("1h").short_window("5m") > 14.4', page),
+    ("slow-burn", "burn_rate", '.long_window("6h").short_window("30m") > 6', page),
+    ("budget-75", "error_budget", " > 75", ticket),
 ]
 
-for name, rate, long, short in burn_alerts:
+for name, fn, condition, notify in alerts:
     datadog.Monitor(
-        f"quote-{name}-burn",
-        name=f"Quote SLO: {name} burn ({rate}×)",
+        f"quote-{name}",
+        name=f"Quote SLO: {name}",
         type="slo alert",
-        query=pulumi.Output.concat(
-            'burn_rate("', quote_slo.id, '").over("30d")',
-            f'.long_window("{long}").short_window("{short}") > {rate}',
-        ),
-        message=f"Quote error budget burning {rate}× too fast. @oncall-quotes",
+        query=pulumi.Output.concat(fn, '("', quote_slo.id, '").over("30d")', condition),
+        message=f"Quote SLO alert: {name}. {notify}",
     )
 ```
 
 <div class="text-sm opacity-80">
-Alerts must be in Pulumi too. A real programming language pays off here: one loop gives every SLO the same pair of alerts, and the SLO's ID is wired in for you. <code>@oncall-quotes</code> stands in for your team's real notification handle.
+Alerts must be in Pulumi too. A real programming language pays off here: one loop gives every SLO the same three alerts, and the SLO's ID is wired in for you. <code>@oncall-quotes</code> and <code>@quotes-tickets</code> stand in for your team's real paging and ticket handles.
 </div>
 
 <!--
-It starts on the alert definitions, written as data: fast burn and slow burn.
+It starts on the alerts, written as data: the two burn-rate pages and the 75% budget ticket from the last slide.
 
 [click] One loop creates a monitor for each.
 
 [click] The query is built from the SLO's ID, so the two can't drift apart.
+
+[click] Who hears about it: the burn-rate alerts page someone, the budget alert opens a ticket.
 
 [click] The whole thing.
 
@@ -1185,7 +1208,7 @@ The review is what keeps the SLO honest. Put it in the calendar on the day you c
 
 <div class="grid grid-cols-2 gap-x-10 gap-y-4 mt-6">
 
-<div v-click>❌ <b>Too many SLOs</b><br><span class="opacity-70">20 SLOs means none of them matter. Start with one or two.</span></div>
+<div v-click>❌ <b>Too many SLOs</b><br><span class="opacity-70">20 SLOs means none of them matter. Start with one service, and one or two SLIs.</span></div>
 <div v-click>❌ <b>Targets of 99.99% "because it sounds good"</b><br><span class="opacity-70">Always red, so everyone learns to ignore it.</span></div>
 <div v-click>❌ <b>Leaving hand-made SLOs in Datadog</b><br><span class="opacity-70">Prototypes are fine; the final SLO and alerts must be in Pulumi.</span></div>
 <div v-click>❌ <b>No error budget policy</b><br><span class="opacity-70">A number with no consequence is just another dashboard.</span></div>
@@ -1208,8 +1231,8 @@ The Pulumi one is Acme's rule: prototypes are fine, hand-made SLOs and alerts le
 
 | Step | Ask the Acme AI skill… |
 |---|---|
-| 1 · Journey | "Who uses my service, and which journeys matter most to them?" |
-| 2 · SLI | "Suggest SLIs for this journey, with good and valid event definitions." |
+| 1 · Scope | "Who calls my service, and which of its requests matter most to them?" |
+| 2 · SLI | "Suggest SLIs for my service, with good and valid event definitions." |
 | 2 · Metrics | "Which metrics does my service send for this? If none, what should we add?" |
 | 3–4 · Target | "Using Datadog, how has this SLI done over 90 days, and what target do you suggest?" |
 | 5 · Prototype | "Create a prototype of this SLO in Datadog so we can watch it for a week." |
@@ -1239,7 +1262,7 @@ Leave this slide up during Q&A, or share it in the meeting chat. It's also in th
 
 **Service:** ________________ **Team:** ____________
 
-**User journey:** _______________________________
+**What its users need:** ________________________
 
 **SLI, good events:** ___________________________
 
@@ -1302,9 +1325,9 @@ The fourth is the AI message. The next slide, the ask, names the tools and the p
 
 <v-clicks>
 
-1. **Pick one** critical user journey for your service
+1. **Pick one service** and what its users need most from it
 2. **Draft one SLO** with the worksheet and the Acme AI skill
-3. **Prototype it, then put it in Pulumi** with the AI skill, including the two burn-rate alerts
+3. **Prototype it, then put it in Pulumi** with the AI skill, including its alerts
 4. **Agree an error budget policy** with your product manager, based on the one on the Acme wiki
 5. **Review it** after the first month, and share what you learned
 

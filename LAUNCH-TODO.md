@@ -63,9 +63,13 @@ current 44-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its 
 
 ### Datadog and Pulumi details nobody has checked
 
-- [ ] The APM span names Acme services actually use (`trace.http.request` on slides 31 and 36).
+- [ ] The APM span names Acme services actually use (`trace.http.request` on slides 28 and 33).
 - [ ] The `burn_rate(...)` query syntax and window limits (slides 34–35).
-- [ ] Time slice SLOs are available on Acme's Datadog plan (slide 32).
+- [ ] Time slice SLOs are available on Acme's Datadog plan, and which windows they support
+      (slide 32).
+- [ ] The SLO query on slide 33: that `trace.*.hits.by_http_status` and its `http.status_class`
+      and `http.status_code` tags exist for a real Acme service, and the quote endpoint's real
+      `resource_name` (`post_/quote` is a guess). Datadog documents the metric and tags.
 - [ ] Run the Pulumi code once against a sandbox Datadog org (`pulumi preview`), unless the
       generator output replaces it. The arguments have been checked against `pulumi_datadog`,
       but it hasn't been run.
@@ -115,6 +119,9 @@ current 44-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its 
       release doesn't change the layout.
 
 ## Nice to have
+
+- [ ] A follow-up session on SLOs for customer journeys that cross several services, once
+      teams have SLOs on their own microservices.
 
 - [ ] Calculator (slide 14): presets for real Acme traffic volumes.
 - [ ] A short "SLOs at Acme so far" slide once the first teams have shipped, as social proof.

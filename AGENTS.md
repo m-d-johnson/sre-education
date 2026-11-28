@@ -60,13 +60,16 @@ you've looked at every slide you changed in a browser, with all its clicks revea
    from the maintainers. If you need an example, make it obviously illustrative, say so on the
    slide or in the notes, and add a TODO to replace it. The same goes for other companies: the
    Netflix targets are labelled illustrative.
-5. **Keep the deck's two messages intact:**
+5. **Keep the deck's three messages intact:**
    - *AI drafts; you decide.* The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
      Acme's format) helps with almost every step; the team owns the result; the domain SRE
      reviews it.
    - *Everything ends up in Pulumi.* Prototyping SLOs in Datadog is fine, but every SLO and alert
      must be managed with Pulumi, and the prototype deleted. Never present a hand-made SLO or a
      UI click-path as the finished article.
+   - *Start with one microservice.* A team's first SLIs and SLOs cover a single microservice,
+     scoped to its own requests. Customer journeys across several services matter but come
+     later. Never present a journey-level SLO as the first step.
 6. **Known limits to keep stating:** synthetic tests can't run from inside Acme's Kubernetes
    clusters yet (the SREs are working on it). Don't promise a date.
 7. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide).

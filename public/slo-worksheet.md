@@ -9,6 +9,9 @@ what metrics to add if your service doesn't emit them. The Backstage SLO generat
 alternative for the code. The SLO policy on the Acme wiki sets the rules, and your domain SRE can
 help you formulate your SLIs and SLOs.
 
+**The scope:** one microservice, measured on its own requests. SLOs for customer journeys that
+cross several services come later.
+
 **The rule:** prototype in Datadog as much as you like, but every SLO and alert must end up
 managed with Pulumi. Delete the prototype once the Pulumi version is merged.
 
@@ -19,8 +22,8 @@ domain SRE.
 
 | Step | Example prompt |
 |---|---|
-| 1 | "Who uses my service, and which journeys matter most to them?" |
-| 2 | "Suggest SLIs for this journey, with good and valid event definitions." |
+| 1 | "Who calls my service, and which of its requests matter most to them?" |
+| 2 | "Suggest SLIs for my service, with good and valid event definitions." |
 | 2 | "Which metrics does my service send for this? If none, what should we add?" |
 | 3–4 | "Using Datadog, how has this SLI done over 90 days, and what target do you suggest?" |
 | 5 | "Create a prototype of this SLO in Datadog so we can watch it for a week." |
@@ -28,19 +31,19 @@ domain SRE.
 | 7 | "Draft our error budget policy from the SLO policy on the Acme wiki." |
 | 8 | "Did we meet our SLO last month? What used the budget?" |
 
-## 1. The user journey
+## 1. The service and its users
 
-- **Service:**
+- **Service:** (one microservice; this SLO covers only its own requests)
 - **Team / owner:**
-- **Who uses it?** (customers, another team, an internal tool)
-- **What are they trying to do?**
+- **Who calls it?** (customers through the website, other services, another team)
+- **What do they need from it?**
 - **When it breaks, what do they notice?**
 
 ## 2. The SLI
 
 - **Type:** availability / latency / freshness / correctness / completion / durability
-- **Good events, in plain English:** (e.g. "quote requests that returned a price, non-5xx, in under 2 s")
-- **Valid events, in plain English:** (e.g. "all quote requests except health checks and 4xx other than 429")
+- **Good events, in plain English:** (e.g. availability: "quote requests answered without an error, 2xx or 3xx"; latency: "answered in under 2 s")
+- **Valid events, in plain English:** (e.g. "requests to the quote endpoint, minus load tests and 4xx other than 429")
 - **Measured from:** APM / load balancer / logs (synthetic tests can't run from inside our Kubernetes clusters yet)
 - **Metric missing?** What the AI skill says the service needs to emit:
 - **Datadog query, good:**

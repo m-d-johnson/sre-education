@@ -86,21 +86,24 @@ is also at `/#/presenter`.
 | Part | Slides | What it covers |
 |---|---|---|
 | Hook | 1–4 | "Is your service reliable?" and the pain everyone recognises |
-| 1 · What they are | 5–15 | SLI = good ÷ valid events; Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; different targets for different journeys |
+| 1 · What they are | 5–15 | SLI = good ÷ valid events; Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; why different services need different targets |
 | 2 · Why it's worth it | 16–21 | Why it matters at Acme; fewer and better pages; ending the features-versus-reliability argument; getting reliability work funded; objections answered |
-| 3 · How to do it | 22–40 | The 8 steps at a glance; the Acme toolkit; an AI walkthrough; each step from user journey to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
+| 3 · How to do it | 22–40 | The 8 steps at a glance; the Acme toolkit; an AI walkthrough; each step from choosing a service to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
 | Close | 41–44 | Four things to remember, the ask of each team, Q&A, then further reading as an appendix |
 
 Slide numbers here and in the other documents are the full deck's. The 60-minute version keeps
 30 of these slides; the presenter guide lists which, with their numbers in that version.
 
-Two rules the talk makes a point of:
+Three rules the talk makes a point of:
 
 - **AI drafts; you decide.** The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
   our format) can help with almost every step. The team owns the result, and their domain SRE
   reviews it.
 - **Everything ends up in Pulumi.** Prototype SLOs in Datadog as much as you like, but every SLO
   and alert must be managed with Pulumi, and the prototype deleted.
+- **Start with one microservice.** A team's first SLIs and SLOs cover a single microservice,
+  scoped to its own requests. Customer journeys that cross several services matter, but they
+  come later, built on the services' own SLOs.
 
 ## Repository layout
 

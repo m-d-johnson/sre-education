@@ -19,7 +19,9 @@ You don't need to be an SRE to present it.
    Datadog MCP and writes the Pulumi) can help with almost every step, alongside the Backstage
    SLO generator, the SLO policy on the Acme wiki and their domain SRE.
 4. Know the rule: prototype freely, but every SLO and alert ends up managed with Pulumi.
-5. Leave with a clear ask: one SLO for one journey on their service.
+5. Know the scope: start with one microservice, and an SLO that covers only its own requests.
+   SLOs for customer journeys that cross several services come later.
+6. Leave with a clear ask: one SLO for one of their services.
 
 **The one sentence to land:** SLOs turn "is it reliable enough?" from an opinion into a
 number we agreed on before anything broke.
@@ -136,7 +138,7 @@ should reach Part 2 at about 0:19, Part 3 at 0:27 and the close at 0:45.
 What it leaves out, and what to say instead:
 
 - **The burn-down, the calculator and "different targets" (13–15).** Slide 12 already gives
-  the budget in requests and minutes. Say once that less critical journeys get looser targets.
+  the budget in requests and minutes. Say once that less critical services get looser targets.
 - **One of the "why" slides: reliability work gets funded (20).** Mention on the
   features-versus-reliability slide that the budget is also the evidence that gets reliability
   work prioritised.
@@ -150,6 +152,8 @@ To keep to time in this version:
 - **Slide 3:** one show of hands for the whole list, not one per line.
 - **Slide 10, Netflix:** have the room guess one or two rows, not all six.
 - **Objections:** click through them; don't ask the room for more until Q&A.
+- **The process slide:** read its scope line out. Step 1's slide isn't in this version, so this
+  is where people hear it.
 - **Burn-rate alerts:** explain the table, skip the query. "Burn rate" isn't introduced earlier
   in this version: say it's how fast the budget is being spent, where 1× uses it up exactly at
   the end of the 30 days.
@@ -218,11 +222,14 @@ This is where adoption is won or lost. The message on every slide: **you don't h
 this out alone.**
 
 - **Slide 23, the whole process:** show the eight steps first, so the tools on the next slide
-  have something to hang on.
+  have something to hang on. **Read the scope line out:** one microservice, measured on its own
+  requests. Journeys across several services come later.
 - **Slide 24, the toolkit:** go through all five cards. Name each domain SRE if you can. If
   you only remember one slide in Part 3, make it this one.
 - **Slide 25, the AI conversation:** better still, **replace it with a live demo** (below).
   Stress the closing line: **AI drafts; you decide.** The team owns the SLO.
+- **Slide 26, step 1:** say the scope again: one service, and what its users (customers or
+  other services) need from it.
 - **Slides 26–37, the steps:** each step has a 🤖 callout with an example prompt. Read
   the prompt out. It shows people how little effort the first draft takes.
 - **Slide 31, the target:** the dependency maths works both ways: your SLO is also what the
@@ -248,7 +255,7 @@ Do it in place of slide 25, and skip the code slides (33 and 35) afterwards. Use
 owned by someone in the room, and ask that person first.
 
 1. **Acme AI skill:** "I own `<service>`. Help me choose SLIs and an SLO for it." Let the room
-   react to the suggested journeys and SLIs. Ask the owner: "Is that what your users care about?"
+   react to the suggested SLIs. Ask the owner: "Is that what your users care about?"
 2. **Acme AI skill:** "Using Datadog, what has the 5xx rate for `<service>` been over the last
    90 days? Show the worst days." It goes through the Datadog MCP for you. Ask the owner whether
    the worst days match incidents they remember.
@@ -283,7 +290,8 @@ fine to show to this audience.
 | "Can we use synthetic tests?" | Not from inside our Kubernetes clusters yet. The SREs are working on it. Start from APM or load balancer metrics. Don't promise a date. |
 | "Is this an SLA?" | No. An SLA is a contract with customers. An SLO is our internal goal, set tighter. |
 | "What happens if we miss it?" | The error budget policy kicks in: a conversation about priorities, not blame. See the wiki policy. |
-| "How many SLOs should we have?" | Start with one. One or two per critical journey at most. |
+| "How many SLOs should we have?" | Start with one service, and one or two SLIs for it. |
+| "What about end-to-end journeys, like getting a quote?" | They matter, and they come later. First each microservice gets its own SLO, scoped to its own requests. Journey SLOs build on those. |
 | "Should we delete our CPU alerts?" | Not straight away. Move them from paging to dashboards once the burn-rate alerts are trusted. |
 | "Our service is internal." | Other teams are its users. Measure what they experience. |
 | "How long will it take?" | An afternoon for the first draft with the tools, plus a conversation with product about the policy. |
