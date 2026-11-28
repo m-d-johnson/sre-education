@@ -101,9 +101,10 @@ generator. These checks only keep the illustration from being misleading.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated versions.
 - [ ] **PDF export** for people who missed the session: `npm i -D playwright-chromium`, then
       `npx slidev export slo-intro.md`. Export with clicks expanded.
-- [ ] **Hosting:** publish `site/` (`npm run build:site`) somewhere internal. Private GitHub
-      Pages isn't available. Not TechDocs (it renders Markdown, not an interactive deck), and
-      not a public host. Ask a domain SRE:
+- [ ] **Hosting:** publish the repository's combined `site/` (`npm run build:site` at the
+      repository root) somewhere internal. Private GitHub Pages isn't available. Not
+      TechDocs (it renders Markdown, not an interactive deck), and not a public host. Ask a
+      domain SRE:
   - [ ] Which cloud, and is there an internal Kubernetes ingress with Acme sign-in? If so,
         serve `site/` from a small nginx container behind it: probably the least work.
   - [ ] If not, a private bucket behind a CDN (on AWS: S3 + CloudFront with origin access

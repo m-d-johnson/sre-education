@@ -1,0 +1,41 @@
+{
+  "name": "sli-slo",
+  "description": "SLIs, SLOs and error budgets: a talk for engineers and engineering managers",
+  "private": true,
+  "sreEducation": {
+    "title": "Reliability you can measure: SLIs, SLOs and error budgets",
+    "links": [
+      {
+        "label": "Full deck (90 minutes)",
+        "path": ""
+      },
+      {
+        "label": "Short deck (60 minutes)",
+        "path": "60/"
+      },
+      {
+        "label": "Worksheet",
+        "path": "slo-worksheet.md"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "slidev slo-intro.md --open",
+    "dev:60": "slidev slo-intro-60.md --open",
+    "build": "slidev build slo-intro.md --out dist",
+    "build:60": "slidev build slo-intro-60.md --out dist-60",
+    "build:site": "rm -rf site && slidev build slo-intro.md --base ./ --out site && slidev build slo-intro-60.md --base ./ --out site/60",
+    "serve": "python3 -m http.server -d dist 8767",
+    "serve:60": "python3 -m http.server -d dist-60 8768",
+    "export": "slidev export slo-intro.md --with-clicks",
+    "export:60": "slidev export slo-intro-60.md --with-clicks --output slo-intro-60.pdf",
+    "check": "sh ../../scripts/check-notes.sh slo-intro.md"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-default": "^0.25.0"
+  }
+}

@@ -1,23 +1,17 @@
 {
-  "name": "slo-intro-deck",
-  "description": "Slidev talk introducing SLIs, SLOs and error budgets",
+  "name": "sre-education",
+  "description": "SRE education modules: talks, presenter guides and worksheets",
   "private": true,
   "engines": {
     "node": ">=22.22"
   },
+  "workspaces": [
+    "modules/*"
+  ],
   "scripts": {
-    "dev": "slidev slo-intro.md --open",
-    "dev:60": "slidev slo-intro-60.md --open",
-    "build": "slidev build slo-intro.md --out dist",
-    "build:60": "slidev build slo-intro-60.md --out dist-60",
-    "build:site": "rm -rf site && slidev build slo-intro.md --base ./ --out site && slidev build slo-intro-60.md --base ./ --out site/60",
-    "serve": "python3 -m http.server -d dist 8767",
-    "serve:60": "python3 -m http.server -d dist-60 8768",
-    "export": "slidev export slo-intro.md --with-clicks",
-    "export:60": "slidev export slo-intro-60.md --with-clicks --output slo-intro-60.pdf"
-  },
-  "dependencies": {
-    "@slidev/cli": "^53.1.0",
-    "@slidev/theme-default": "^0.25.0"
+    "build": "npm run build --workspaces --if-present && npm run build:60 --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present",
+    "build:site": "npm run build:site --workspaces --if-present && node scripts/build-site.mjs",
+    "serve:site": "python3 -m http.server -d site 8770"
   }
 }

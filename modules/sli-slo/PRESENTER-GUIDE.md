@@ -54,8 +54,10 @@ number we agreed on before anything broke.
 
 ## Running the deck
 
+Install once at the repository root, then run the rest from `modules/sli-slo`:
+
 ```bash
-npm install        # first time only
+npm install        # at the repository root, first time only
 npm run build      # the 90-minute deck, builds dist/
 npm run serve      # http://localhost:8767
 ```
