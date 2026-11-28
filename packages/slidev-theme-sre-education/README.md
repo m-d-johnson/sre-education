@@ -55,4 +55,5 @@ progress bar. A slide with `part: Name` in its front matter starts a new part.
 | `<Placeholder>…</Placeholder>` | A dashed box for content not written yet. Search for `<Placeholder` to find gaps |
 | `<SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />` | Cites a chapter of Google's SRE book or workbook, linked to sre.google |
 | `<Callout kind="tip">…</Callout>` | A tip, `note`, `warn` or `key` point |
+| `<Card title="…" icon="🎯" tone="accent">…</Card>` | A bordered card for grids of ideas; `tone` is `primary`, `accent`, `ok`, `warn`, `danger` or `muted` |
 | `<SreLogo :size="40" />` | The mark |

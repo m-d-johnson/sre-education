@@ -2,7 +2,7 @@
 theme: sre-education
 title: "What SRE is: SRE in a nutshell"
 module: "What SRE is"
-session: "Session 1 of 2 \u00b7 SRE in a nutshell"
+session: "Session 1 of 2 · SRE in a nutshell"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -13,12 +13,14 @@ layout: cover
 
 # SRE in a nutshell
 
-What site reliability engineering is, where it came from, and why "100% reliable" is the wrong goal.
+What site reliability engineering is, where it came from, and how it works at Acme.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Session goal: by the end, people can explain what SRE is and the problem it solves, name its core tenets, say how it relates to DevOps, and know who to ask for help at Acme.
 
-Session goal: by the end, people can explain what SRE is, and the problem it was invented to solve; name the core tenets of SRE and how they fit together; explain how SRE relates to DevOps; know how SRE works at Acme, and who to ask for help.
+This is the first session of the curriculum. Many people in the room will have heard "SRE" as a job title. The point of today is that it's a set of practices any team can use.
+
+Session 2, "Embracing risk", follows on from this one.
 -->
 
 ---
@@ -35,9 +37,9 @@ Session goal: by the end, people can explain what SRE is, and the problem it was
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Read the four objectives out. Come back to them in the recap at the end.
 
-Read the objectives out. Come back to them in the recap.
+Say up front: there's a small exercise at the end, to try on your own team's work this week.
 -->
 
 ---
@@ -58,31 +60,46 @@ Read the objectives out. Come back to them in the recap.
 </div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
+Don't read the table. Say: three parts, ten minutes each, and plenty of time for questions.
 -->
 
 ---
 
 # Who keeps production running?
 
-<Placeholder label="Placeholder: the hook">
+<div class="grid grid-cols-[1fr_auto_1fr] gap-6 mt-8 items-stretch">
 
-- Ask the room: who is responsible for production reliability here?
-- Contrast "throw it over the wall to ops" with shared ownership
+<Card v-click title="Developers" icon="⚡" tone="accent">
 
-</Placeholder>
+Paid to **ship features**. Every change is progress.
+
+</Card>
+
+<div v-click class="flex items-center text-4xl">🧱</div>
+
+<Card v-click title="Operations" icon="🛡️" tone="primary">
+
+Paid to **keep it stable**. Every change is a risk.
+
+</Card>
+
+</div>
+
+<div v-click class="mt-8 text-xl text-center">
+Same service, <b>opposite incentives</b>. Who wins?
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Start by asking the room: who is responsible for production reliability here? Take two or three answers.
 
-Five minutes. Get the room talking before teaching anything.
+Then click through the classic split. Developers are rewarded for change; operations are rewarded for stability. Put a wall between them and each side starts protecting itself: launch reviews, change freezes, "throw it over the wall".
+
+Ask: who wins? The honest answer is usually "whoever shouts loudest, until the next outage". SRE is one answer to this conflict, and the rest of the session explains how.
 -->
 
 ---
 layout: section
-part: "Part 1 \u00b7 Where SRE came from"
+part: "Part 1 · Where SRE came from"
 ---
 
 # Part 1
@@ -90,46 +107,86 @@ part: "Part 1 \u00b7 Where SRE came from"
 ## Where SRE came from
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes for this part: how Google started SRE, and the one rule that makes it work.
 -->
 
 ---
 
 # Operations as a software problem
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-8 mt-4">
 
-- Google started SRE by asking software engineers to run production
-- Treat operational work as something to engineer away, not to staff up for
-- Why ops work tends to grow linearly with the service, unless engineered down
+<Card title="The traditional way" icon="🧑‍💻" tone="muted">
 
-</Placeholder>
+- Hire system administrators to run what developers build
+- More traffic and more services mean **more people**
+- Operations work grows with the service
+
+</Card>
+
+<Card v-click title="Google's answer, from 2003" icon="⚙️">
+
+- Ask **software engineers** to run production
+- They write software to do the operations work
+- The service can grow **faster than the team**
+
+</Card>
+
+</div>
+
+<div v-click class="mt-6 text-lg text-center">
+SRE treats running a service as an <b>engineering problem</b>, not a staffing problem.
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The traditional model is easy to understand and easy to hire for. Its problem is that the cost grows with the service: twice the traffic, twice the manual work, twice the people. And it builds the wall from the opening slide.
+
+Google started SRE in 2003, when Ben Treynor Sloss was asked to run a production team and staffed it with software engineers. Their instinct was to automate anything they had to do twice.
+
+The key idea: if operations work grows in step with the service, you've designed the work badly. Engineers should be making the service easier to run, not just running it.
 -->
 
 ---
 
 # The 50% rule
 
-<Placeholder>
+<div class="flex h-14 rounded-lg overflow-hidden font-bold mt-6 text-[var(--sre-on-primary)]">
+  <div class="flex items-center justify-center bg-[var(--sre-primary)]" style="width:50%">Engineering: at least 50%</div>
+  <div class="flex items-center justify-center bg-[var(--sre-accent)]" style="width:50%">Operations: at most 50%</div>
+</div>
 
-- SREs cap operational work at about half their time
-- The rest goes on engineering that makes the service more reliable or cheaper to run
-- What happens when the cap is breached: work goes back to the development team
+<div class="grid grid-cols-2 gap-8 mt-8">
+<div v-click>
 
-</Placeholder>
+### What counts as operations
+- Tickets and manual requests
+- On-call and incident response
+- Repetitive manual tasks: **toil**
+
+</div>
+<div v-click>
+
+### When it goes over
+- The extra operational work goes back to the **development team**
+- Developers join the on-call rotation
+- The team fixes the causes, then takes the work back
+
+</div>
+</div>
+
+<Callout v-click kind="key">The cap keeps time free to make the service better, not just keep it running.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+This is the rule that makes SRE work. SREs spend at most about half their time on operational work. The rest goes on engineering: automation, reliability fixes, better tooling.
+
+When operational work goes over the cap, it doesn't get absorbed silently. It flows back to the development team: tickets and bugs go to them, developers join on-call. That gives everyone a reason to fix the underlying problems.
+
+You don't need an SRE job title to use this. Any team can measure how much of its time goes on operational work, and act when it's too much. The Toil and automation module covers how.
 -->
 
 ---
 layout: section
-part: "Part 2 \u00b7 The core tenets"
+part: "Part 2 · The core tenets"
 ---
 
 # Part 2
@@ -137,46 +194,78 @@ part: "Part 2 \u00b7 The core tenets"
 ## The core tenets
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the handful of practices that SRE teams are responsible for. Each one has its own module later in the curriculum.
 -->
 
 ---
 
 # Reliability is a feature, with a budget
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-6">
 
-- SLOs define "reliable enough"
-- Error budgets balance shipping speed against reliability
-- Embracing risk: 100% is the wrong target (session 2)
+<Card v-click title="SLOs" icon="🎯">
 
-</Placeholder>
+A **target** for how reliable a service needs to be, measured the way users feel it.
+
+</Card>
+
+<Card v-click title="Error budget" icon="💰" tone="accent">
+
+The **failure we can afford** below 100%. Spend it on releases and experiments.
+
+</Card>
+
+<Card v-click title="Change velocity" icon="🚀" tone="ok">
+
+Ship as fast as you like, **as long as** the SLO is met.
+
+</Card>
+
+</div>
+
+<div v-click class="mt-8 text-lg text-center">
+100% is the wrong target. Session 2, <b>Embracing risk</b>, explains why.
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+One of SRE's tenets is pursuing maximum change velocity without breaking the service's SLO. That's the answer to the opening slide's conflict: instead of developers and operations arguing, they agree a target in advance.
+
+The SLO says how reliable is reliable enough. The error budget is the gap between that and 100%. While there's budget left, ship. When it's gone, slow down and fix reliability.
+
+Don't go deep here: session 2 covers risk and error budgets, and the Service level objectives module covers SLOs properly.
 -->
 
 ---
 
-# Measure, respond, learn
+# Measure, respond, change safely
 
-<Placeholder>
+<div class="text-sm">
 
-- Monitoring that pages on symptoms users feel
-- Emergency response and incident management
-- Blameless postmortems, change management and capacity planning
+| Tenet | What it means |
+|---|---|
+| <span v-click="1">📈 **Monitoring**</span> | <span v-click="1">Software watches the service. Humans only see alerts that need action now</span> |
+| <span v-click="2">🚨 **Emergency response**</span> | <span v-click="2">Restore service fast. Practised playbooks cut repair time roughly threefold</span> |
+| <span v-click="3">🔁 **Change management**</span> | <span v-click="3">About 70% of outages come from changes: roll out gradually, detect fast, roll back safely</span> |
+| <span v-click="4">📊 **Capacity planning**</span> | <span v-click="4">Forecast demand, provision ahead of it, and test that it holds</span> |
+| <span v-click="5">⚡ **Efficiency**</span> | <span v-click="5">Use resources well: capacity costs money</span> |
 
-</Placeholder>
+</div>
+
+<div v-click="6" class="mt-4 text-center opacity-80">Each of these has its own module later in the curriculum.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The rest of the tenets, from chapter 1 of the SRE book. Click through one at a time.
+
+Two numbers worth saying out loud, both from Google's experience:
+- Writing down playbooks ahead of time gives roughly a threefold improvement in time to repair.
+- Roughly 70% of outages come from changes to a live system. That's why gradual rollouts and fast rollback matter so much.
+
+Point out the pattern: measure what users experience, respond quickly when it goes wrong, and make change safe. The Monitoring and alerting, Managing incidents, Releasing safely and Capacity planning modules each take one of these further.
 -->
 
 ---
 layout: section
-part: "Part 3 \u00b7 SRE and DevOps, and SRE at Acme"
+part: "Part 3 · SRE and DevOps, and SRE at Acme"
 ---
 
 # Part 3
@@ -184,41 +273,81 @@ part: "Part 3 \u00b7 SRE and DevOps, and SRE at Acme"
 ## SRE and DevOps, and SRE at Acme
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: how SRE relates to the DevOps ideas most people already know, and how it works here.
 -->
 
 ---
 
 # SRE implements DevOps
 
-<Placeholder>
+<div class="text-sm">
 
-- DevOps is a set of principles; SRE is one concrete way to practise them
-- Shared ownership, gradual change, measurement, automation
-- You don't need an "SRE" job title to use SRE practices
+| DevOps says… | SRE does it by… |
+|---|---|
+| <span v-click="1">Break down the silos</span> | <span v-click="1">**Shared ownership:** developers and SREs run the service together</span> |
+| <span v-click="2">Accidents are normal</span> | <span v-click="2">**Blameless postmortems,** and error budgets that expect some failure</span> |
+| <span v-click="3">Change should be gradual</span> | <span v-click="3">**Small releases,** canaries and fast rollback</span> |
+| <span v-click="4">Tooling and culture go together</span> | <span v-click="4">**The same tools** for everyone, whatever their job title</span> |
+| <span v-click="5">Measurement is crucial</span> | <span v-click="5">**SLOs,** and decisions made on data</span> |
 
-</Placeholder>
+</div>
+
+<Callout v-click="6" kind="note">DevOps is a set of principles; SRE is one concrete way to practise them. You don't need an "SRE" job title to use SRE practices.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+People often ask whether SRE and DevOps are competitors. Google's SRE workbook answers with a programmer's joke: SRE is a class that implements the DevOps interface. DevOps describes what good looks like; SRE is a specific, opinionated way to get there.
+
+Click through the five DevOps ideas and SRE's practice for each.
+
+The callout is the main point for this audience: these are practices, not a job title. Any team at Acme can use them, and this curriculum is about how.
 -->
 
 ---
 
 # How SRE works at Acme
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-4 mt-2">
 
-- TODO (maintainers): the domain SRE model, and who each team's SRE is
-- TODO (maintainers): Acme's SRE policies on the Acme wiki
-- Where this curriculum fits: the modules that follow
+<Card v-click title="Your team owns its service" icon="🧑‍🤝‍🧑">
+
+Reliability is part of the job of the team that builds the service, not a separate team's.
+
+</Card>
+
+<Card v-click title="Your domain SRE helps" icon="🧑‍🔧" tone="accent">
+
+Each domain has an SRE for advice, reviews and a second opinion on SLOs.
+
+</Card>
+
+<Card v-click title="The tools do the legwork" icon="🤖" tone="ok">
+
+The Acme AI skill, the Datadog MCP and the Backstage SLO generator. Everything ends up in Pulumi.
+
+</Card>
+
+<Card v-click title="The policies set the rules" icon="📜" tone="muted">
+
+The SLO policy on the Acme wiki sets Acme's rules for SLOs and error budgets.
+
+</Card>
+
+</div>
+
+<Placeholder v-click label="To add: how to reach your domain SRE">
+
+- TODO (maintainers): the list of domains and their SREs, and the channel to ask in
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+This is the Acme part. The message: SRE here isn't a team you hand your service to. Your team owns its service; your domain SRE helps; the tools do the heavy lifting; the policies set the rules.
+
+Name the domain SREs in the room if you can.
+
+The tools are the same ones the Service level objectives module uses: the Acme AI skill (which uses the Datadog MCP and writes Pulumi in Acme's format), and the Backstage SLO generator. Whatever is generated, it ends up managed in Pulumi.
+
+TODO (maintainers): replace the placeholder with how to find your domain SRE, and check that the description of the engagement model matches how Acme works.
 -->
 
 ---
@@ -227,31 +356,35 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">List the operational work your team did last week. Which of it could a computer have done?</Callout>
+<Callout kind="key" title="Your turn">List the operational work your team did last week: tickets, pages, manual tasks. How much of the week was it, and which of it could a computer have done?</Callout>
+
+<div class="mt-6 opacity-80">
+Keep the list: session 2 and the Toil and automation module use it.
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The exercise should take under an hour. A rough list is fine: the point is to see how much time goes on operational work, and to compare it with the 50% rule.
 
-Make the exercise small enough to do in under an hour.
+If someone asks "what counts as operational work?", the answer is anything from the "What counts as operations" list on the 50% rule slide.
 -->
 
 ---
 
 # What to remember
 
-<Placeholder label="Placeholder: one line per objective">
+<v-clicks>
 
-- Explain what SRE is, and the problem it was invented to solve
-- Name the core tenets of SRE and how they fit together
-- Explain how SRE relates to DevOps
-- Know how SRE works at Acme, and who to ask for help
+- **SRE treats operations as a software problem:** engineer the work away, don't staff up for it
+- **The 50% rule:** at least half the time goes on making the service better
+- **Reliability is a feature with a budget:** SLOs and error budgets end the dev-versus-ops fight
+- **It's a set of practices, not a job title.** At Acme, your team owns its service and your domain SRE helps
 
-</Placeholder>
+</v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+One line per objective. Read them slowly, one click each.
 
-Three or four lines, one per objective. Read them slowly.
+Then point at the next session: "Next time: how reliable should a service be? Hint: not 100%."
 -->
 
 ---
@@ -262,16 +395,23 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="1" slug="how-sre-relates" title="How SRE Relates to DevOps" />
 
-<Placeholder label="Placeholder: Acme links">
+<div class="mt-6">
 
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
+- **SLO policy on the Acme wiki:** Acme's rules for SLOs and error budgets
+- **Next session:** Embracing risk
+
+</div>
+
+<Placeholder label="To add: Acme links">
+
+- TODO (maintainers): links to the domain SRE list and the SLO policy
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+An appendix: don't present it. Share it in the follow-up email.
 
-An appendix: share it in the follow-up email.
+Chapter 1 of the SRE book is short and readable, and covers everything in this session. The workbook's chapter 1 is the source of the DevOps comparison.
 -->
 
 ---
@@ -283,5 +423,11 @@ layout: end
 Session 1 of 2 · SRE in a nutshell
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Seven minutes of questions. Common ones:
+
+- "Is SRE just ops with a new name?" No: the 50% rule and error budgets change what the team works on and how decisions are made.
+- "Do we need SREs to do SRE?" No. The practices work in any team; domain SREs help.
+- "How is this different from platform engineering?" Platform teams build shared tools; SRE is about running services reliably. They overlap, and many tools serve both.
+
+If you don't know an answer, say so and follow up.
 -->

@@ -16,9 +16,9 @@ every module and session, and suggested learning paths.
 | Observe and respond | [Monitoring and alerting](modules/monitoring-alerting/) · [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Postmortems](modules/postmortems/) |
 | Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
 
-**Service level objectives** has content (status: draft). The others are **placeholders**:
-outlines built from the session template, with dashed boxes where the content goes. Start with a
-module's `README.md`; if you're presenting, read its `PRESENTER-GUIDE.md`.
+**What SRE is** and **Service level objectives** have content (status: draft). The others are
+**placeholders**: outlines built from the session template, with dashed boxes where the content
+goes. Start with a module's `README.md`; if you're presenting, read its `PRESENTER-GUIDE.md`.
 
 ## Quick start
 
