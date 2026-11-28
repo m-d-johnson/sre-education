@@ -34,10 +34,10 @@ A Markdown draft (see [`templates/postmortem.md`](templates/postmortem.md)): sum
 timeline with sources, contributing factors, what went well, where you got lucky, action items
 (prevent, detect, mitigate), questions for the meeting, and the evidence it used.
 
-Every output also has a Mermaid diagram (a timeline of the incident, and a flowchart of its
-contributing factors), ranked next steps, and the documentation worth creating or updating, with an
-offer to draft it. It reads the code and configuration as well as logs and metrics, because
-telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a timeline of the incident, in the template's
+Timeline section), ranked next steps, and the documentation worth
+creating or updating. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything, and it never writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

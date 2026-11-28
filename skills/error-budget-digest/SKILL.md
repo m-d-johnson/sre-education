@@ -1,7 +1,7 @@
 ---
 name: error-budget-digest
 description: Writes a short, regular summary of a team's or domain's SLOs and error budgets from the Datadog MCP - budget left per service, how fast it's burning, the events that spent it matched to the deploys and incidents in GitHub and Datadog, and what the team's own error budget policy suggests - with an optional version for leaders that gives the questions worth asking rather than a ranking. Use when someone asks how a team's SLOs are doing, for a weekly or monthly error budget review, or how much budget is left before a risky change (release-risk-advisor reviews the change itself). Read-only.
-version: 1.2.0
+version: 1.2.1
 ---
 
 # Error budget digest
@@ -16,6 +16,9 @@ facts.
 - A weekly or monthly review of a team's or domain's SLOs.
 - Before a risky release: is there budget for it?
 - A leader asks how reliability is going in their area (Reliability for leaders, session 1).
+
+For the quarterly question of whether the SLO itself is still right, suggest
+`slo-review-facilitator`.
 
 Not for: designing SLOs (use Acme's SLI/SLO designer) or alert noise (use
 `page-hygiene-reviewer`).

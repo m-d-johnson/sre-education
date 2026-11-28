@@ -33,10 +33,10 @@ Ask Claude Code, naming the service and what to test. For example:
 A Markdown game day plan: hypothesis, scope, steps with undo, stop criteria and owner, what to
 watch, people and notifications, a pre-flight checklist, a write-up template, and gaps to confirm.
 
-Every output also has a Mermaid diagram (a flowchart of the game day: its steps, the checks between
-them and the stop points), ranked next steps, and the documentation worth creating or updating, with
-an offer to draft it. It reads the code and configuration as well as logs and metrics, because
-telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a flowchart of the game day: its steps, the
+checks between them and the stop points), ranked next steps, and the documentation worth creating or
+updating. It reads the code and configuration as well as logs and metrics, because telemetry doesn't
+show everything, and it never writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

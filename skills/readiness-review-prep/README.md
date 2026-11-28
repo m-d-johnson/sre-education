@@ -30,10 +30,11 @@ Ask Claude Code, naming the service. For example:
 A Markdown review pack: scores by area with evidence, ranked questions for the review, a
 one-hour agenda with who to invite, suggested first actions, and what couldn't be checked.
 
-Every output also has a Mermaid diagram (an architecture flowchart of the service, its dependencies
-and its users, with the gaps found named in the labels), ranked next steps, and the documentation
-worth creating or updating, with an offer to draft it. It reads the code and configuration as well
-as logs and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (an architecture flowchart of the service, its
+dependencies and its users, with the gaps found named in the labels), ranked next steps, and the
+documentation worth creating or updating. It reads the code and configuration as well as logs and
+metrics, because telemetry doesn't show everything, and it never writes to any tool: drafts stay in
+the conversation.
 
 ## Limits
 

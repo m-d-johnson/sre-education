@@ -37,25 +37,31 @@ you what it read.
 | [release-risk-advisor](release-risk-advisor/) | 1.2.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
 | [capacity-campaign-planner](capacity-campaign-planner/) | 1.2.0 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
 | [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.2.0 | On call | Finds the noise in a team's pages, ranks it by pain, and drafts fixes such as burn-rate alerts in Pulumi | "Review the quotes team's pages from the last 30 days" |
-| [on-call-health-digest](on-call-health-digest/) | 1.2.0 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
+| [on-call-health-digest](on-call-health-digest/) | 1.2.1 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
 | [playbook-writer](playbook-writer/) | 1.2.0 | On call | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
-| [incident-commander-copilot](incident-commander-copilot/) | 1.2.0 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
+| [incident-commander-copilot](incident-commander-copilot/) | 1.2.1 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
 | [postmortem-drafter](postmortem-drafter/) | 1.2.0 | After | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
-| [incident-pattern-analyst](incident-pattern-analyst/) | 1.2.0 | After | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
+| [incident-pattern-analyst](incident-pattern-analyst/) | 1.2.1 | After | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
 | [wheel-of-misfortune](wheel-of-misfortune/) | 1.2.0 | Practice | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
-| [game-day-planner](game-day-planner/) | 1.2.0 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
-| [error-budget-digest](error-budget-digest/) | 1.2.0 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
+| [game-day-planner](game-day-planner/) | 1.2.1 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
+| [error-budget-digest](error-budget-digest/) | 1.2.1 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
 | [toil-finder](toil-finder/) | 1.2.0 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
 | [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.2.0 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, with draft Pulumi | "Design SLOs for the nightly renewal pricing pipeline" |
 | [try-it-this-week-coach](try-it-this-week-coach/) | 1.2.0 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
+| [slo-alert-tester](slo-alert-tester/) | 1.0.0 | On call | Replays 90 days of an SLO's history against its burn-rate alerts: incidents caught, missed and caught late | "Would quote-api's burn-rate alerts have caught last quarter's incidents?" |
+| [handover-brief](handover-brief/) | 1.0.0 | On call | A one-screen on-call handover: what's open, what changed, what's muted and until when, what to watch | "I'm starting on-call for claims. What happened overnight?" |
+| [stakeholder-comms-drafter](stakeholder-comms-drafter/) | 1.0.0 | On call | Plain-language incident updates for customers, support, the business and leaders; never publishes | "Draft a customer update for the quote outage" |
+| [action-item-tracker](action-item-tracker/) | 1.0.0 | After | Follows postmortem actions to the change that did them: open, stale, dropped, or done but undone | "Which of the quotes team's postmortem actions are still open?" |
+| [slo-review-facilitator](slo-review-facilitator/) | 1.0.0 | Ongoing | Prepares a quarterly SLO review: user pain the SLO missed, budget burned without pain, and the questions to ask | "Prepare the quotes team's quarterly SLO review" |
+| [backup-restore-auditor](backup-restore-auditor/) | 1.0.0 | Before | Checks each datastore's backups and whether a restore has ever been proven, and briefs the first drill | "Could we restore the policy documents database?" |
 
 ```mermaid
 flowchart LR
-  B["Before<br/>readiness, dependencies,<br/>release risk, capacity"] --> O["On call<br/>page hygiene, on-call health,<br/>playbooks, incident co-pilot"]
-  O --> A["After<br/>postmortems,<br/>incident patterns"]
+  B["Before<br/>readiness, backups, dependencies,<br/>release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, comms"]
+  O --> A["After<br/>postmortems, actions,<br/>incident patterns"]
   A --> P["Practice<br/>wheel of misfortune,<br/>game days"]
   P --> B
-  G["Ongoing<br/>error budgets, toil,<br/>data pipeline SLOs, coach"] -.-> B
+  G["Ongoing<br/>error budgets, SLO reviews, toil,<br/>data pipeline SLOs, coach"] -.-> B
 ```
 
 *The skills follow a service's life: before a change, on call, after an incident, and practice
@@ -66,23 +72,29 @@ in between; the ongoing skills run alongside all four.*
 | If you want to… | Use |
 | --- | --- |
 | Know whether a service is ready to launch or hand over | `readiness-review-prep` |
+| Know whether your data could really be restored | `backup-restore-auditor` |
 | Know what a slow dependency would do to your service | `dependency-cascade-mapper` |
 | Check whether a change is risky, and how to release it safely | `release-risk-advisor` |
 | Know whether you'll cope with a campaign or peak | `capacity-campaign-planner` |
 | Cut noisy pages | `page-hygiene-reviewer` |
+| Know whether your burn-rate alerts would catch an incident | `slo-alert-tester` |
+| Hand over, or pick up, an on-call shift | `handover-brief` |
 | Know whether on-call is sustainable | `on-call-health-digest` |
 | Write or fix a playbook for an alert | `playbook-writer` |
 | Get help coordinating a live incident | `incident-commander-copilot` |
+| Tell customers, support or leaders what's happening | `stakeholder-comms-drafter` |
 | Write a postmortem | `postmortem-drafter` |
 | Find what keeps causing incidents | `incident-pattern-analyst` |
+| Check postmortem actions really landed | `action-item-tracker` |
 | Rehearse an incident without breaking anything | `wheel-of-misfortune` |
 | Test a failure or a restore for real, safely | `game-day-planner` |
 | See where error budgets stand | `error-budget-digest` |
+| Check your SLOs still match what users feel | `slo-review-facilitator` |
 | Find repetitive manual work to remove | `toil-finder` |
 | Set SLOs for a data pipeline | `data-pipeline-slo-designer` |
 | Apply a session to your own service | `try-it-this-week-coach` |
 
-More are proposed in [`IDEAS.md`](IDEAS.md), ranked, with how each would work.
+Have an idea for another? [`IDEAS.md`](IDEAS.md) says how to propose one.
 
 ## What every skill promises
 

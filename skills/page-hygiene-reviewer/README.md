@@ -34,10 +34,11 @@ A Markdown report: a summary with the estimated reduction in pages, ranked findi
 evidence, a table of every paging monitor, and draft changes (Pulumi, illustrative) and playbook
 outlines.
 
-Every output also has a Mermaid diagram (a flowchart from each of the noisiest monitors to its
-finding and suggested fix), ranked next steps, and the documentation worth creating or updating,
-with an offer to draft it. It reads the code and configuration as well as logs and metrics, because
-telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a bar chart of pages
+a month from the five noisiest monitors, each named on the axis), ranked next steps, and the
+documentation worth creating or updating. It reads the code and configuration as well as logs and
+metrics, because telemetry doesn't show everything, and it never writes to any tool: drafts stay in
+the conversation.
 
 ## Limits
 

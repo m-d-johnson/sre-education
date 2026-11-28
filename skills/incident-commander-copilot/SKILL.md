@@ -1,7 +1,7 @@
 ---
 name: incident-commander-copilot
 description: Supports the incident commander during a live incident - keeping the incident state document and timeline current, drafting regular status updates, answering "what changed?" from deploys, flags, config and traffic (via the Datadog and GitHub MCP servers), and prompting for roles, updates and handover. Use when an incident is in progress and someone asks for help coordinating, an update, a timeline, a handover note or "what changed?". It coordinates; it never debugs or changes production itself.
-version: 1.2.0
+version: 1.2.1
 ---
 
 # Incident commander co-pilot
@@ -16,6 +16,8 @@ changed?", so the commander can think.
 - During an incident, by the incident commander or the communications lead.
 - When someone asks for a status update, the timeline so far, or a handover note.
 - When responders ask "what changed in the last few hours?".
+
+For updates to customers, support or leaders, suggest `stakeholder-comms-drafter`.
 
 Not for: debugging or fixing the problem itself, or the postmortem afterwards (use
 `postmortem-drafter`, which can start from this skill's timeline).

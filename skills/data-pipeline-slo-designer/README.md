@@ -31,10 +31,10 @@ Ask Claude Code, naming the pipeline or dataset. For example:
 A Markdown design: SLIs with good and valid events in plain English, today's performance,
 targets with reasons, missing metrics to emit, alerts, and draft Pulumi (illustrative).
 
-Every output also has a Mermaid diagram (a flowchart of the pipeline from its sources to its
-consumers, marking where each SLI is measured), ranked next steps, and the documentation worth
-creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
-and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a flowchart of the pipeline from its sources
+to its consumers, marking where each SLI is measured), ranked next steps, and the documentation
+worth creating or updating. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything, and it never writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

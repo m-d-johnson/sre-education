@@ -30,10 +30,10 @@ A two-minute Markdown digest: the headline trend, the load against last period, 
 it, the comparison with Google's reference levels, and the two or three fixes that would help
 most. Optionally, one line for leaders.
 
-Every output also has a Mermaid diagram (a pie chart of the period's pages, by monitor or by cause),
-ranked next steps, and the documentation worth creating or updating, with an offer to draft it. It
-reads the code and configuration as well as logs and metrics, because telemetry doesn't show
-everything.
+Where they help, outputs also have a Mermaid diagram (a bar chart of pages
+per week over the period, so the trend shows at a glance), ranked next steps, and the documentation
+worth creating or updating. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything, and it never writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

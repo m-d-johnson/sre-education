@@ -1,7 +1,7 @@
 ---
 name: incident-pattern-analyst
 description: Finds patterns across many incidents and postmortems - tagging each consistently by trigger, detection, service and contributing factor from Datadog incidents and events and postmortems in GitHub, then showing what repeats, how incidents are found, which kinds of change cause them, where error budget went, and which postmortem actions are still open. Use when someone asks for an incident review across a quarter or year, what keeps causing outages, or which reliability work would help most. Blameless; reports on systems, never people.
-version: 1.2.0
+version: 1.2.1
 ---
 
 # Incident pattern analyst
@@ -75,7 +75,8 @@ it, then stop or carry on with what you have, marking each assumption.
 3. **Count the patterns:** triggers, detection methods, repeat services and factors, and how
    times to detect and mitigate are trending.
 4. **Link to error budgets:** which incidents used the most budget, and what kind they were.
-5. **Check the actions:** postmortem actions that are open, overdue or quietly dropped, and
+5. **Check the actions** (for a full follow-up of each one, suggest `action-item-tracker`):
+   postmortem actions that are open, overdue or quietly dropped, and
    repeat incidents whose action was never done.
 6. **Check the documentation:** postmortems that are missing or have no actions, and playbooks for
    the patterns that repeat. Note what's missing, out of date or contradicts what you found, for the

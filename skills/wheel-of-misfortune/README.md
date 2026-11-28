@@ -39,10 +39,11 @@ A Markdown facilitator pack (see [`templates/facilitator-pack.md`](templates/fac
    what good looks like, and a timebox.
 4. A debrief: questions, the gaps to look for, and an actions table.
 
-Every output also has a Mermaid diagram (a flowchart of the scenario for the facilitator: the
-opening page, the reveals and the mitigation paths), ranked next steps, and the documentation worth
-creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
-and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a flowchart of the scenario (the opening page,
+the reveals and the mitigation paths), in the facilitator-only section because it gives the scenario
+away), ranked next steps, and the documentation worth creating or updating. It reads the code and
+configuration as well as logs and metrics, because telemetry doesn't show everything, and it never
+writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

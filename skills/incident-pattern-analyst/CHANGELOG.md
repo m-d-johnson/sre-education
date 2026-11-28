@@ -1,5 +1,9 @@
 # Changelog: incident-pattern-analyst
 
+## 1.2.1
+
+2026-11-28. Suggests `action-item-tracker`, one of the new skills, where it fits.
+
 ## 1.2.0
 
 2026-11-28. After a review: read-only now covers every connected tool, and no secrets are quoted; a

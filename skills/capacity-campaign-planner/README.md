@@ -31,10 +31,10 @@ It asks for the demand if you don't give it, and plans for the top of any range.
 A Markdown capacity plan: whether it'll cope and with what margin, the forecast with the working
 shown, headroom against limits, dependencies to warn, a load-test brief, and actions with dates.
 
-Every output also has a Mermaid diagram (a flowchart of the request path at peak, each hop labelled
-with its current limit and the forecast load), ranked next steps, and the documentation worth
-creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
-and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a flowchart of the request path at peak, each
+hop labelled with its current limit and the forecast load), ranked next steps, and the documentation
+worth creating or updating. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything, and it never writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

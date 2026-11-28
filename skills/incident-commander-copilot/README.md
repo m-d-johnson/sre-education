@@ -31,10 +31,11 @@ A live incident state document (see [`templates/incident-state.md`](templates/in
 a timeline with sources and confidence, status updates in two versions, "what changed?" lists,
 and handover and closing notes. At the end, the timeline is ready for `postmortem-drafter`.
 
-Every output also has a Mermaid diagram (a timeline of the incident so far, on request or at
-handover), ranked next steps, and the documentation worth creating or updating, with an offer to
-draft it. It reads the code and configuration as well as logs and metrics, because telemetry doesn't
-show everything.
+Where they help, outputs also have a Mermaid diagram (a timeline of the incident, at handover or at
+the end, not while it's live), ranked next steps, and the
+documentation worth creating or updating. It reads the code and configuration as well as logs and
+metrics, because telemetry doesn't show everything, and it never writes to any tool: drafts stay in
+the conversation.
 
 ## Limits
 

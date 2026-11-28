@@ -31,10 +31,11 @@ request if you ask it to.
 A short Markdown review: overall risk with the reason, each risk with what would reduce it, a
 rollback signal, the error budget now, and a rollout plan for riskier changes.
 
-Every output also has a Mermaid diagram (a flowchart of the suggested rollout: its stages, the
-rollback signal checked at each, and the way back), ranked next steps, and the documentation worth
-creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
-and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a flowchart of the suggested rollout for a
+medium or high risk change: its stages, the rollback signal checked at each, and the way back),
+ranked next steps, and the documentation worth creating or updating. It reads the code and
+configuration as well as logs and metrics, because telemetry doesn't show everything, and it never
+writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

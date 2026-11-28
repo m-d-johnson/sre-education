@@ -1,0 +1,104 @@
+---
+name: handover-brief
+description: Writes a one-screen on-call handover brief from the Datadog and GitHub MCPs (and a paging tool if connected) - what's open, what changed during the shift, what's muted, how the error budgets stand, and what to watch next, so the next person starts with context instead of a blank screen. Use when an on-call shift is ending or starting, or when someone asks what happened overnight. Read-only.
+version: 1.0.0
+---
+
+# Handover brief
+
+The first hour of an on-call shift is often spent working out what the last person already knew. A
+good handover takes two minutes to read and saves that hour. This skill drafts one from the data, so
+the person handing over only has to add what the data can't know.
+
+## When to use it
+
+- At the end of an on-call shift, to hand over.
+- At the start of one, when there was no handover, or to check what's changed since.
+- When someone asks "what happened overnight?"
+
+Not for: managing a live incident (use `incident-commander-copilot`), or judging whether on-call is
+sustainable (use `on-call-health-digest`).
+
+## What it needs
+
+- **Required:** the team or rotation, or the services it covers.
+- **Asked for if missing:** the shift's start and end (default: the last 24 hours).
+- **MCP servers:** Datadog (alerts and pages in the shift, open incidents, muted or silenced
+  monitors and when they expire, SLO status and burn, deploy events) and GitHub (merges and deploys
+  during the shift, open pull requests marked as fixes). A paging tool's MCP, if connected, for
+  acknowledgements and the schedule.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
+
+## Ground rules
+
+- **One screen.** The brief is for someone starting a shift: two minutes to read. Detail goes in
+  links.
+- **Roles, never names,** and no per-person figures: "the previous on-call", not who it was.
+- **What the data can't know, ask for:** a short list of questions for the person handing over
+  ("anything you were watching that didn't page?"), rather than guesses.
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
+  merges and configuration changes deployed during the shift, especially anything marked as a fix or
+  rolled back, so the brief says what changed and not only what alerted. Say where the code and the
+  data disagree.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
+
+## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
+
+1. **Scope:** the rotation or services, and the shift's start and end.
+2. **What's open:** incidents still open, alerts still firing, and pages acknowledged but not
+   resolved.
+3. **What changed:** deploys, merges, rollbacks and configuration changes during the shift, and any
+   linked to an alert.
+4. **What's quiet on purpose:** muted or silenced monitors, who-by-role muted them if recorded, and
+   when each expires. A mute that outlives the shift is worth a line.
+5. **How the budgets stand:** SLOs burning faster than usual, and any with little budget left.
+6. **Check the documentation:** playbooks for the alerts that fired, and whether any step proved
+   wrong or missing during the shift. Note it for the output.
+7. **Write the brief** in the order the next person needs it: open, watch, changed, quiet, budgets.
+   Then the questions for the person handing over.
+
+## Output
+
+A one-screen Markdown brief:
+
+1. Open now: incidents, alerts and unresolved pages, each with a link and the next check.
+2. Watch: SLOs burning fast, flapping alerts, anything that recovered without a known cause.
+3. Changed during the shift: deploys, merges, rollbacks and configuration changes.
+4. Quiet on purpose: muted monitors and when they expire.
+5. Questions for the person handing over.
+6. Further reading: SRE book chapter 11 (Being on-call); Being on-call, session 2.
+
+Where they add something, also:
+
+- **A Mermaid diagram:** a small flowchart from each open thread to its next check, so the next
+  person sees where to start.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
+
+## Before you hand it over
+
+- [ ] It fits on one screen; detail is linked, not pasted.
+- [ ] Every open item has a next check.
+- [ ] Muted monitors show when they expire.
+- [ ] Roles only: no names, no per-person figures.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

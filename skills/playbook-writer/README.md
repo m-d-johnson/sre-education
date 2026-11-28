@@ -30,10 +30,11 @@ A one-screen playbook (see [`templates/playbook.md`](templates/playbook.md)), th
 that links to it, and the gaps your team needs to fill. For a review: a scored checklist and
 specific edits.
 
-Every output also has a Mermaid diagram (a flowchart of the playbook's decision path: check, decide,
-mitigate, escalate), ranked next steps, and the documentation worth creating or updating, with an
-offer to draft it. It reads the code and configuration as well as logs and metrics, because
-telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a flowchart of the playbook's decision path
+(check, decide, mitigate, escalate), as a page linked from the playbook rather than inside it),
+ranked next steps, and the documentation worth creating or updating. It reads the code and
+configuration as well as logs and metrics, because telemetry doesn't show everything, and it never
+writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

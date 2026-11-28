@@ -31,10 +31,11 @@ A Markdown report: the patterns with counts, detection and mitigation trends, wh
 went, the state of postmortem actions, ranked recommendations with evidence, and every
 incident's tags in an appendix so you can correct them.
 
-Every output also has a Mermaid diagram (a flowchart from the top triggers to the services and
-contributing factors they share, with counts in the labels), ranked next steps, and the
-documentation worth creating or updating, with an offer to draft it. It reads the code and
-configuration as well as logs and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a flowchart from the top triggers to the
+services and contributing factors they share, with counts in the labels), ranked next steps, and the
+documentation worth creating or updating. It reads the code and configuration as well as logs and
+metrics, because telemetry doesn't show everything, and it never writes to any tool: drafts stay in
+the conversation.
 
 ## Limits
 

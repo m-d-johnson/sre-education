@@ -30,10 +30,11 @@ A Markdown report: a dependency table with each client's timeout, retries, break
 file references), retry multiplication, "what if it's slow?" for each dependency, and ranked
 defences with illustrative drafts.
 
-Every output also has a Mermaid diagram (a graph of the service and its dependencies, each edge
-labelled with its timeout and retries, and the riskiest path named in its labels), ranked next
-steps, and the documentation worth creating or updating, with an offer to draft it. It reads the
-code and configuration as well as logs and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a graph of the service and its dependencies,
+each edge labelled with its timeout and retries, and the riskiest path named in its labels), ranked
+next steps, and the documentation worth creating or updating. It reads the code and configuration as
+well as logs and metrics, because telemetry doesn't show everything, and it never writes to any
+tool: drafts stay in the conversation.
 
 ## Limits
 

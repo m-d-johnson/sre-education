@@ -30,9 +30,10 @@ Ask Claude Code, naming the team or domain. For example:
 A Markdown digest: the headline, a table of SLOs with budget and trend, what spent the budget
 (with links), outliers (nearly spent, never moving, broken), and optionally a leaders' version.
 
-Every output also has a Mermaid diagram (a pie chart of what spent the budget, by cause), ranked
-next steps, and the documentation worth creating or updating, with an offer to draft it. It reads
-the code and configuration as well as logs and metrics, because telemetry doesn't show everything.
+Where they help, outputs also have a Mermaid diagram (a bar chart of the
+budget spent by cause, each bar named on the axis), ranked next steps, and the documentation worth
+creating or updating. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything, and it never writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

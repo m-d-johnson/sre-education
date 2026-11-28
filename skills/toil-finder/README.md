@@ -30,10 +30,11 @@ Ask Claude Code, naming the team. For example:
 A Markdown toil log: estimated toil per week, each item with its frequency, time, growth,
 evidence and suggested next step, and how the estimates were made.
 
-Every output also has a Mermaid diagram (a quadrant chart of the toil items by hours a week and
-growth), ranked next steps, and the documentation worth creating or updating, with an offer to draft
-it. It reads the code and configuration as well as logs and metrics, because telemetry doesn't show
-everything.
+Where they help, outputs also have a Mermaid diagram (a quadrant chart of
+the toil items by hours a week and growth, both scaled from 0 to 1 against the largest item), ranked
+next steps, and the documentation worth creating or updating. It reads the code and configuration as
+well as logs and metrics, because telemetry doesn't show everything, and it never writes to any
+tool: drafts stay in the conversation.
 
 ## Limits
 
