@@ -103,6 +103,8 @@ A slide change usually touches more than the deck:
 - `PRESENTER-GUIDE.md`: slide numbers, the timing table, notes on changed slides.
 - `package.json` (`"sreEducation"`), `CURRICULUM.md` (module table, learning paths, coverage),
   `TODO.md` (Acme gaps, module status) and the root `README.md` when sessions or status change.
+- **AI skills in `skills/`** follow [`skills/README.md`](../../../skills/README.md): change the
+  version in `SKILL.md`, add a `CHANGELOG.md` entry and update the index, in the same change.
 - **The SLO module is different:** its sessions take slides from the source deck
   `slo-intro.md` by number. Add new slides at the **end** of that file and give each its own
   `src:` block in the session (Slidev sorts numbers within one `src:` list). Session-only slides

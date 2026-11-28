@@ -77,6 +77,18 @@ for (const name of skills) {
     last = Math.max(last, at)
   }
 
+  for (const f of readdirSync(dir, { recursive: true }).filter(f => String(f).endsWith('.md'))) {
+    const content = readFileSync(join(dir, String(f)), 'utf8')
+    if (/\p{Extended_Pictographic}/u.test(content))
+      fail(`${dir}/${f}`, 'emoji: use words (screen readers and the house style)')
+    for (const [, ref] of content.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)) {
+      if (/-(drafter|reviewer|planner|mapper|advisor|digest|writer|copilot|analyst|finder|designer|coach|prep)$|^wheel-of-misfortune$/.test(ref) && !skills.includes(ref))
+        fail(`${dir}/${f}`, `mentions a skill that doesn't exist: ${ref}`)
+    }
+  }
+  if (!index.includes(`| \`${name}\` |`))
+    fail('skills/README.md', `"Which skill do I need?" doesn't mention ${name}`)
+
   if (existsSync(join(dir, 'CHANGELOG.md'))) {
     const top = readFileSync(join(dir, 'CHANGELOG.md'), 'utf8').match(/^## (\S+)/m)?.[1]
     if (top !== meta.version)
