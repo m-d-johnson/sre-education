@@ -12,6 +12,8 @@
   },
   "slidev": {
     "defaults": {
+      "course": "SRE education",
+      "courseTagline": "A course in site reliability engineering",
       "fonts": {
         "sans": "Inter Variable",
         "mono": "JetBrains Mono Variable",
@@ -31,8 +33,10 @@
   },
   "files": [
     "components",
+    "global-bottom.vue",
     "layouts",
+    "setup",
     "styles",
-    "global-bottom.vue"
+    "utils"
   ]
 }

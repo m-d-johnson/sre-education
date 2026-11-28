@@ -10,14 +10,22 @@ const { slides, currentPage, total, currentSlideRoute } = useNav()
 const parts = computed(() => {
   const starts = slides.value
     .filter(s => s.meta.slide?.frontmatter.part)
-    .map(s => ({ no: s.no, name: String(s.meta.slide.frontmatter.part) }))
+    .map(s => ({
+      no: s.no,
+      name: String(s.meta.slide?.frontmatter.part),
+    }))
   if (!starts.length || starts[0].no > 1)
     starts.unshift({ no: 1, name: '' })
   return starts.map((p, i) => {
     const end = (starts[i + 1]?.no ?? total.value + 1) - 1
     const size = end - p.no + 1
     const done = Math.max(0, Math.min(currentPage.value - p.no + 1, size))
-    return { ...p, size, done: done / size, current: currentPage.value >= p.no && currentPage.value <= end }
+    return {
+      ...p,
+      size,
+      done: done / size,
+      current: currentPage.value >= p.no && currentPage.value <= end,
+    }
   })
 })
 const current = computed(() => parts.value.find(p => p.current))
@@ -48,8 +56,7 @@ const hidden = computed(() => ['cover', 'end'].includes(layout.value))
   bottom: 0;
   color: var(--sre-muted);
 }
-.sre-footer.inverse { color: var(--sre-on-primary); }
-html.dark .sre-footer.inverse { color: #ffffff; }
+.sre-footer.inverse { color: var(--sre-on-section); }
 .row {
   @apply flex justify-between px-4 pb-1 text-xs;
 }

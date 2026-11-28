@@ -48,6 +48,11 @@
   --sre-radius: 10px;
   --sre-shadow: 0 1px 2px rgb(15 27 45 / 6%), 0 4px 14px rgb(15 27 45 / 5%);
 
+  /* Section slides: a gradient between two shades of primary, with text on it. */
+  --sre-section-from: #0a5e5d;
+  --sre-section-to: #0d7776;
+  --sre-on-section: #ffffff;
+
   --sre-cover: #0f1b2d;
   --sre-on-cover: #ffffff;
   --sre-on-cover-muted: #c9d1dc;
@@ -84,6 +89,10 @@ html.dark {
   --sre-danger-soft: #3a1716;
 
   --sre-shadow: none;
+
+  --sre-section-from: #0b4f4c;
+  --sre-section-to: #0e6d69;
+  --sre-on-section: #ffffff;
 
   --sre-cover: #08101d;
   --sre-on-cover: #eef1f6;

@@ -13,13 +13,9 @@
   display: grid;
   position: relative;
   overflow: hidden;
-  background-color: var(--sre-primary-strong);
-  background-image: linear-gradient(135deg, var(--sre-primary-strong) 0%, var(--sre-primary) 100%);
-  color: var(--sre-on-primary);
-}
-html.dark .slidev-layout.section {
-  background-image: linear-gradient(135deg, #0b4f4c 0%, #0e6d69 100%);
-  color: #ffffff;
+  background-color: var(--sre-section-from);
+  background-image: linear-gradient(135deg, var(--sre-section-from) 0%, var(--sre-section-to) 100%);
+  color: var(--sre-on-section);
 }
 .slidev-layout.section :deep(h1) {
   @apply text-sm uppercase font-700 mb-3;

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 // A short in-session activity: something the room does, not just hears.
 //   <Activity minutes="2" kind="pairs">Which of these does your team still do?</Activity>
 // kind: pairs (talk to a neighbour), solo (think or write alone), room (the whole room),
 //       predict (commit to an answer before the reveal). Keep activities to 1–4 minutes.
-import { computed } from 'vue'
 
 const props = defineProps<{ minutes?: number | string, kind?: 'pairs' | 'solo' | 'room' | 'predict', title?: string }>()
 
@@ -22,7 +23,9 @@ const k = computed(() => kinds[props.kind ?? 'pairs'])
       <span :class="k.icon" class="mr-1" />{{ title ?? k.label }}
       <span v-if="minutes" class="time"><span class="i-carbon-timer mr-1" />{{ minutes }} min</span>
     </div>
-    <div class="body"><slot /></div>
+    <div class="body">
+      <slot />
+    </div>
   </div>
 </template>
 

@@ -1,32 +1,31 @@
 <script setup lang="ts">
-import { useSlideContext } from '@slidev/client'
 import { computed } from 'vue'
+import { useDeckSetting } from '../utils/deck'
 
 // Title slide. It shows three levels, from the course down to this session:
 //
-//   SRE EDUCATION      A course in site reliab…    ← the course (`course`, `courseTagline`; defaults below)
+//   SRE EDUCATION      A course in site reliab…    ← the course (`course`, `courseTagline`)
 //   MODULE · Service level objectives              ← the module (headmatter `module`)
 //   <the slide's # title>                          ← the session or presentation
 //   <the paragraph under it>                       ← one-line summary
 //   Session 1 of 2                    45 minutes   ← headmatter `session`, and Slidev's `duration`
 //
-// Values come from the slide's front matter, or the deck's headmatter.
-const COURSE = 'SRE education'
-const TAGLINE = 'A course in site reliability engineering'
-
-const { $frontmatter, $slidev } = useSlideContext()
-const pick = (key: string) => computed(() => ($frontmatter as any)?.[key] ?? ($slidev.configs as any)?.[key])
-const course = computed(() => pick('course').value ?? COURSE)
-const tagline = computed(() => pick('courseTagline').value ?? TAGLINE)
-const module = pick('module')
-const session = pick('session')
-const rawDuration = pick('duration')
+// Values come from the slide's front matter, or the deck's headmatter. The course and its tagline
+// are set once, for every deck, in the theme's package.json (`slidev.defaults`).
+const setting = useDeckSetting()
+const course = computed(() => setting('course'))
+const tagline = computed(() => setting('courseTagline'))
+const module = computed(() => setting('module'))
+const session = computed(() => setting('session'))
+// Slidev's duration ("45min") as words ("45 minutes").
 const duration = computed(() => {
-  const d = rawDuration.value
-  if (d == null || d === '')
+  const value = setting('duration')
+  if (value == null || value === '')
     return ''
-  const m = String(d).match(/^(\d+)\s*min$/)
-  return m ? `${m[1]} minutes` : String(d)
+  const minutes = String(value).match(/^(\d+)\s*min$/)
+  return minutes
+    ? `${minutes[1]} minutes`
+    : String(value)
 })
 </script>
 
@@ -48,6 +47,7 @@ const duration = computed(() => {
 
     <footer class="meta">
       <span v-if="session" class="item"><span class="i-carbon-presentation-file" />{{ session }}</span>
+      <!-- An empty span keeps the duration on the right when there's no session. -->
       <span v-else />
       <span v-if="duration" class="item"><span class="i-carbon-time" />{{ duration }}</span>
     </footer>

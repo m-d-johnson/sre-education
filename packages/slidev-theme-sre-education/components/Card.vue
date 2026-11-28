@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import type { Tone } from '../utils/tone'
 import { computed } from 'vue'
+import { toneVars } from '../utils/tone'
 
 // A card for grids of related ideas: a hairline box with a coloured top stripe.
 //   <Card title="SLO" icon="i-carbon-target" tone="primary">The target for an SLI.</Card>
@@ -10,24 +12,24 @@ const props = defineProps<{
   title?: string
   eyebrow?: string
   icon?: string
-  tone?: 'primary' | 'accent' | 'ok' | 'warn' | 'danger' | 'muted'
+  tone?: Tone
 }>()
 
-const tone = computed(() => props.tone ?? 'primary')
-const stripe = computed(() => tone.value === 'muted' ? 'var(--sre-line)' : `var(--sre-${tone.value})`)
-const soft = computed(() => tone.value === 'muted' ? 'var(--sre-surface)' : `var(--sre-${tone.value}-soft)`)
-// Text in the tone's colour: accent has a darker "-ink" shade for text (see tokens.css).
-const ink = computed(() => tone.value === 'muted' ? 'var(--sre-muted)' : tone.value === 'accent' ? 'var(--sre-accent-ink)' : `var(--sre-${tone.value})`)
+const colours = computed(() => toneVars(props.tone ?? 'primary'))
 </script>
 
 <template>
-  <div class="sre-card" :style="{ '--stripe': stripe, '--soft': soft, '--tone': ink }">
-    <div v-if="eyebrow" class="eyebrow-label">{{ eyebrow }}</div>
+  <div class="sre-card" :style="colours">
+    <div v-if="eyebrow" class="eyebrow-label">
+      {{ eyebrow }}
+    </div>
     <div v-if="title || icon" class="head">
       <span v-if="icon" class="icon"><span :class="icon" /></span>
       <span v-if="title" class="title">{{ title }}</span>
     </div>
-    <div class="body"><slot /></div>
+    <div class="body">
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -43,7 +45,7 @@ const ink = computed(() => tone.value === 'muted' ? 'var(--sre-muted)' : tone.va
 .eyebrow-label {
   @apply text-xs uppercase font-650 mb-1;
   letter-spacing: 0.08em;
-  color: var(--tone);
+  color: var(--ink);
 }
 .head { @apply flex items-center gap-2 mb-1; }
 .icon {
@@ -51,7 +53,7 @@ const ink = computed(() => tone.value === 'muted' ? 'var(--sre-muted)' : tone.va
   width: 1.75rem;
   height: 1.75rem;
   background: var(--soft);
-  color: var(--tone);
+  color: var(--ink);
 }
 .title {
   @apply text-lg font-650 leading-snug;

@@ -12,18 +12,33 @@ const windowOptions = [7, 30, 90] // the windows Datadog SLOs support
 
 const budgetFraction = computed(() => (100 - slo.value) / 100)
 const budgetMin = computed(() => budgetFraction.value * windowDays.value * 24 * 60)
-const failures = computed(() => Math.round(budgetFraction.value * requests.value))
+// An emptied or negative field counts as no requests, rather than showing NaN.
+const failures = computed(() => Math.round(budgetFraction.value * Math.max(0, Number(requests.value) || 0)))
 const perDayMin = computed(() => budgetMin.value / windowDays.value)
-const hoursAt = (rate: number) => (windowDays.value * 24) / rate
+const minutesAt = (rate: number) => (windowDays.value * 24 * 60) / rate
+
+// The burn rates of the usual multiwindow alerts (Google's SRE workbook): the fast one spends
+// 2% of a 30-day budget in an hour, the slow one 5% in six hours.
+const FAST_BURN = 14.4
+const SLOW_BURN = 6
+
+function optionClass(selected: boolean) {
+  return selected
+    ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]'
+    : 'border-[var(--sre-muted)]'
+}
 
 function duration(min: number) {
   const totalS = Math.round(min * 60)
   const h = Math.floor(totalS / 3600)
   const m = Math.floor((totalS % 3600) / 60)
   const s = totalS % 60
-  if (h >= 24) return `${Math.floor(h / 24)}d ${h % 24}h`
-  if (h > 0) return `${h}h ${m}m`
-  if (m > 0) return `${m}m ${s}s`
+  if (h >= 24)
+    return `${Math.floor(h / 24)}d ${h % 24}h`
+  if (h > 0)
+    return `${h}h ${m}m`
+  if (m > 0)
+    return `${m}m ${s}s`
   return `${s}s`
 }
 </script>
@@ -38,9 +53,11 @@ function duration(min: number) {
             v-for="o in sloOptions" :key="o" type="button"
             class="px-3 py-1 rounded border"
             :aria-pressed="o === slo"
-            :class="o === slo ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-muted)]'"
+            :class="optionClass(o === slo)"
             @click="slo = o"
-          >{{ o }}%</button>
+          >
+            {{ o }}%
+          </button>
         </div>
       </div>
       <div class="flex flex-col gap-1" role="group" aria-labelledby="calc-window">
@@ -50,9 +67,11 @@ function duration(min: number) {
             v-for="o in windowOptions" :key="o" type="button"
             class="px-3 py-1 rounded border"
             :aria-pressed="o === windowDays"
-            :class="o === windowDays ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-muted)]'"
+            :class="optionClass(o === windowDays)"
             @click="windowDays = o"
-          >{{ o }} days</button>
+          >
+            {{ o }} days
+          </button>
         </div>
       </div>
       <label class="flex flex-col gap-1">
@@ -66,17 +85,27 @@ function duration(min: number) {
 
     <div class="flex flex-col gap-3" aria-live="polite">
       <div>
-        <div class="text-sm text-muted">Error budget</div>
-        <div class="text-4xl font-bold text-[var(--sre-primary)]">{{ duration(budgetMin) }}</div>
-        <div class="text-sm text-muted">of full outage, or about {{ duration(perDayMin) }} a day</div>
+        <div class="text-sm text-muted">
+          Error budget
+        </div>
+        <div class="text-4xl font-bold text-[var(--sre-primary)]">
+          {{ duration(budgetMin) }}
+        </div>
+        <div class="text-sm text-muted">
+          of full outage, or about {{ duration(perDayMin) }} a day
+        </div>
       </div>
       <div>
-        <div class="text-sm text-muted">Failed requests allowed</div>
-        <div class="text-3xl font-bold">{{ failures.toLocaleString() }}</div>
+        <div class="text-sm text-muted">
+          Failed requests allowed
+        </div>
+        <div class="text-3xl font-bold">
+          {{ failures.toLocaleString() }}
+        </div>
       </div>
       <div class="text-sm">
-        Burning at <b>14.4×</b>, the whole budget is gone in <b>{{ duration(hoursAt(14.4) * 60) }}</b>;
-        at <b>6×</b>, in <b>{{ duration(hoursAt(6) * 60) }}</b>.
+        Burning at <b>{{ FAST_BURN }}×</b>, the whole budget is gone in <b>{{ duration(minutesAt(FAST_BURN)) }}</b>;
+        at <b>{{ SLOW_BURN }}×</b>, in <b>{{ duration(minutesAt(SLOW_BURN)) }}</b>.
       </div>
     </div>
   </div>

@@ -8,7 +8,9 @@ import { computed } from 'vue'
 const props = defineProps<{ book: 'sre-book' | 'workbook', ch: string | number, slug: string, title: string }>()
 
 const href = computed(() => `https://sre.google/${props.book}/${props.slug}/`)
-const label = computed(() => props.book === 'sre-book' ? 'SRE book' : 'SRE workbook')
+const label = computed(() => props.book === 'sre-book'
+  ? 'SRE book'
+  : 'SRE workbook')
 </script>
 
 <template>

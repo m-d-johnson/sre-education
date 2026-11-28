@@ -6,8 +6,12 @@ defineProps<{ label?: string }>()
 
 <template>
   <div class="placeholder">
-    <div class="label"><span class="i-carbon-pen mr-1" />{{ label ?? 'Placeholder: to be written' }}</div>
-    <div class="content"><slot /></div>
+    <div class="label">
+      <span class="i-carbon-pen mr-1" />{{ label ?? 'Placeholder: to be written' }}
+    </div>
+    <div class="content">
+      <slot />
+    </div>
   </div>
 </template>
 

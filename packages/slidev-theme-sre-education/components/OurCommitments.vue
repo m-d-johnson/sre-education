@@ -9,14 +9,16 @@ defineProps<{ compact?: boolean }>()
 const items = [
   { icon: 'i-carbon-rocket', text: 'Keep you shipping fast, and remove friction' },
   { icon: 'i-carbon-idea', text: 'Explain the reasoning behind every standard' },
-  { icon: 'i-carbon-chat', text: "Change a standard that doesn't work for you, or explain why not" },
+  { icon: 'i-carbon-chat', text: 'Change a standard that doesn\'t work for you, or explain why not' },
   { icon: 'i-carbon-user-favorite', text: 'You own your service. We\'re here to help' },
 ]
 </script>
 
 <template>
   <div class="commitments" :class="{ compact }">
-    <div class="label"><span class="i-carbon-partnership mr-1" />How we'll work with you</div>
+    <div class="label">
+      <span class="i-carbon-partnership mr-1" />How we'll work with you
+    </div>
     <div class="items">
       <div v-for="i in items" :key="i.text" class="item">
         <span :class="i.icon" class="icon" />

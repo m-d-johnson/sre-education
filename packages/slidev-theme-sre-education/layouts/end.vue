@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { useSlideContext } from '@slidev/client'
 import { computed } from 'vue'
+import { useDeckSetting } from '../utils/deck'
 
 // Closing slide, usually "# Questions?". Matches the cover: the course and the module at the foot.
-const { $frontmatter, $slidev } = useSlideContext()
-const pick = (key: string) => ($frontmatter as any)?.[key] ?? ($slidev.configs as any)?.[key]
-const course = computed(() => pick('course') ?? 'SRE education')
-const module = computed(() => pick('module'))
+const setting = useDeckSetting()
+const course = computed(() => setting('course'))
+const module = computed(() => setting('module'))
 </script>
 
 <template>
@@ -17,7 +16,9 @@ const module = computed(() => pick('module'))
     <div class="brand">
       <SreLogo :size="28" />
       <span class="course-name">{{ course }}</span>
-      <template v-if="module"><span class="sep">·</span><span>{{ module }}</span></template>
+      <template v-if="module">
+        <span class="sep">·</span><span>{{ module }}</span>
+      </template>
     </div>
   </div>
 </template>
