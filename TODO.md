@@ -17,7 +17,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Postmortems](modules/postmortems/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Releasing safely](modules/release-engineering/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Handling overload](modules/overload/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
-| [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | placeholder | Write it |
+| [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | placeholder | Write it |
 | [Working with the platform](modules/working-with-platform/) | Foundations | 1 | draft | Acme facts, dry run, review |
 | [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | draft | Acme facts, dry run, review |
@@ -112,6 +112,8 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 - [ ] Incidents that can be shared: a misleading cause, a cascade. *Used in: Managing incidents
       (S2); Handling overload (S2).*
 - [ ] A real transcript of the AI skill on a real service. *Used in: SLO module (slide 25).*
+- [ ] An Acme-like system, with real numbers if they can be shared, for the design examples.
+      *Used in: Capacity planning (S2, slides 9 and 12).*
 
 ### The platform team's commitments and ways of working
 

@@ -3,8 +3,9 @@
 The `capacity-planning` module of [SRE education](../../README.md), in the **Build and run reliably** track.
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
-> **Status: placeholder.** The sessions below are outlines. Each deck follows the 45-minute
-> session template, with dashed "Placeholder" boxes where the content is still to be written.
+> **Status: draft.** Every session is written and checked in a browser. It hasn't been
+> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> [Before it's ready](#before-its-ready).
 
 Forecasting demand, provisioning for it, and designing systems with real numbers.
 
@@ -26,73 +27,23 @@ npm run build       # every session, into dist/
 npm run check       # one heading and speaker notes per slide
 ```
 
-## Outline
+Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
-### Session 1: Planning for demand
+## What's in each session
 
-**By the end, people can:**
+**Session 1** (17 slides): 1. Planning for demand · 2. What you'll be able to do · 3. The next 45 minutes · 4. When is your peak? · 5. Part 1 · 6. Two kinds of demand · 7. Where the numbers come from · 8. Part 2 · 9. Headroom · 10. Cost · 11. Part 3 · 12. Load testing · 13. Launches and campaigns · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-- Forecast organic and inorganic demand
-- Provision with headroom for failures and peaks
-- Use load tests to check capacity
-- Plan capacity for launches and campaigns
+**Session 2** (17 slides): 1. Designing for scale · 2. What you'll be able to do · 3. The next 45 minutes · 4. Napkin maths · 5. Part 1 · 6. Non-abstract design · 7. Useful numbers · 8. Part 2 · 9. Start simple · 10. Scale it · 11. Part 3 · 12. Design with numbers · 13. Debrief · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-**Hook (5 minutes):** Black Friday, insurance edition
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
 
-**Part 1 (10 minutes): Forecasting**
+## Before it's ready
 
-- Two kinds of demand: Organic: natural growth; Inorganic: launches, campaigns, partners, comparison sites; Forecast both, with a long enough horizon
-- Where the numbers come from: Traffic history and business plans; Ask product and marketing about events; Review forecasts against reality
+- [ ] **Peaks:** session 1, slide 4 (speaker notes): Acme's seasonal and campaign peaks.
+- [ ] **Cost owners:** session 1, slide 10: who owns cloud cost and capacity at Acme.
+- [ ] **Design example:** session 2, slides 9 and 12: an Acme-like system, with real numbers if
+      they can be shared.
+- [ ] Dry-run each session with a small audience and time it.
+- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
 
-**Part 2 (10 minutes): Provisioning**
-
-- Headroom: Plan for peak load, plus failures: N+2 as a rule of thumb; Autoscaling helps, within limits; Dependencies need capacity too
-- Cost: Spare capacity costs money; Balance cost against risk, using the SLO; TODO (maintainers): Acme's cloud cost and capacity owners
-
-**Part 3 (10 minutes): Testing capacity**
-
-- Load testing: Test to the breaking point, not only to the forecast; Test in a production-like environment; Repeat after big changes
-- Launches: Capacity is part of the launch checklist; Gradual rollouts protect capacity; Link to the Releasing safely module
-
-**Try it this week:** Find your service's busiest hour last month. How close to its limit was it?
-
-**Reference:** [SRE book, ch. 1: Introduction](https://sre.google/sre-book/introduction/); [SRE workbook, ch. 11: Managing Load](https://sre.google/workbook/managing-load/)
-
-### Session 2: Designing for scale
-
-**By the end, people can:**
-
-- Explain non-abstract large system design (NALSD)
-- Estimate resources with back-of-the-envelope numbers
-- Iterate a design from basic to scalable
-- Use estimates to compare designs
-
-**Hook (5 minutes):** Napkin maths
-
-**Part 1 (10 minutes): The method**
-
-- Non-abstract design: Design with real numbers, not boxes and arrows; Is it possible? Can it be done better?; Is it feasible within budget? Is it resilient?
-- Useful numbers: Latency of common operations; Throughput of disks, networks and databases; Keep the numbers rough but explicit
-
-**Part 2 (10 minutes): A worked example**
-
-- Start simple: One machine: what are its limits?; Where does it break first?; TODO (maintainers): pick an Acme-like example
-- Scale it: Shard, replicate, cache; Recalculate after each change; Check against SLOs and cost
-
-**Part 3 (10 minutes): Exercise**
-
-- Your turn: Small groups design one system with real numbers; 15 minutes, then compare; Facilitator notes: TODO
-- Debrief: Which assumptions mattered most?; Where did the designs differ?; How would you test the estimates?
-
-**Try it this week:** Write down the three numbers that limit your service's capacity, and how you know them.
-
-**Reference:** [SRE workbook, ch. 12: Introducing Non-Abstract Large System Design](https://sre.google/workbook/non-abstract-design/)
-
-## Writing it
-
-1. Replace each `<Placeholder>` with real slides. Keep to the 45-minute template: about 15 to
-   18 slides, and no more than 10 minutes per part.
-2. Fill every `TODO (maintainers)` with Acme facts from the maintainers. Don't invent them.
-3. Write speaker notes for every slide, and a presenter guide.
-4. Dry-run each session, time it, and ask a domain SRE to review it.
-5. Change the module's `"status"` in `package.json` to `"draft"`, then `"ready"`.
+Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/capacity-planning/*.md`.
