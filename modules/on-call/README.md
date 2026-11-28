@@ -3,8 +3,9 @@
 The `on-call` module of [SRE education](../../README.md), in the **Observe and respond** track.
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
-> **Status: placeholder.** The sessions below are outlines. Each deck follows the 45-minute
-> session template, with dashed "Placeholder" boxes where the content is still to be written.
+> **Status: draft.** Every session is written and checked in a browser. It hasn't been
+> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> [Before it's ready](#before-its-ready).
 
 On-call that is sustainable, safe and fair, and how to handle the interrupts that come with it.
 
@@ -26,73 +27,23 @@ npm run build       # every session, into dist/
 npm run check       # one heading and speaker notes per slide
 ```
 
-## Outline
+Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
-### Session 1: Sustainable on-call
+## What's in each session
 
-**By the end, people can:**
+**Session 1** (17 slides): 1. Sustainable on-call · 2. What you'll be able to do · 3. The next 45 minutes · 4. How many is too many? · 5. Part 1 · 6. The job · 7. What on-call is not · 8. Part 2 · 9. Quantity · 10. Quality · 11. Part 3 · 12. Support when it matters · 13. Operational overload · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-- Describe what an on-call engineer is responsible for
-- Balance the quantity and quality of on-call work
-- Know the support available when things go wrong
-- Recognise and fix operational overload
+**Session 2** (17 slides): 1. Interrupts, playbooks and handovers · 2. What you'll be able to do · 3. The next 45 minutes · 4. Death by a thousand pings · 5. Part 1 · 6. Pages, tickets and ongoing work · 7. The cost of interrupts · 8. Part 2 · 9. One person takes the interrupts · 10. Reducing them · 11. Part 3 · 12. Playbooks that help · 13. Good handovers · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-**Hook (5 minutes):** Your first page
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
 
-**Part 1 (10 minutes): What on-call involves**
+## Before it's ready
 
-- The job: Respond within an agreed time, triage, mitigate, escalate; Primary and secondary roles; TODO (maintainers): Acme's on-call tooling and response times
-- What on-call is not: Fixing everything alone; Working through the night without relief; A substitute for fixing the underlying problems
+- [ ] **On-call tooling and response times:** session 1, slide 6.
+- [ ] **Compensation and rest:** session 1, slide 10: Acme's on-call compensation and rest
+      policy.
+- [ ] **Request channels:** session 2, slide 10: Acme's ticketing and request channels.
+- [ ] Dry-run each session with a small audience and time it.
+- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
 
-**Part 2 (10 minutes): Balanced on-call**
-
-- Quantity: How much of an engineer's time on-call should take; Enough people in the rotation, across time zones if needed; Check the limits suggested in the SRE book against Acme's policy
-- Quality: How many incidents a shift can handle well; Time to follow up: postmortems, fixes; TODO (maintainers): Acme's on-call compensation and rest policy
-
-**Part 3 (10 minutes): Feeling safe**
-
-- Support when it matters: Clear escalation paths; Incident management procedures; A blameless culture: mistakes are learning
-- Operational overload: Signs: too many pages, no time for project work; Fixes: reduce alerts, hand work back, improve the service; Too little on-call is a risk too: skills fade
-
-**Try it this week:** Count your team's pages per shift over the last month. Is the load sustainable?
-
-**Reference:** [SRE book, ch. 11: Being On-Call](https://sre.google/sre-book/being-on-call/); [SRE workbook, ch. 8: On-Call](https://sre.google/workbook/on-call/)
-
-### Session 2: Interrupts, playbooks and handovers
-
-**By the end, people can:**
-
-- Classify the interrupts on-call engineers face
-- Protect focus time while staying responsive
-- Write a playbook entry that helps at 3 a.m.
-- Hand over a shift without losing context
-
-**Hook (5 minutes):** Death by a thousand pings
-
-**Part 1 (10 minutes): Kinds of interrupt**
-
-- Pages, tickets and ongoing work: Pages: urgent, need a response in minutes; Tickets: requests with a deadline in days; Ongoing operational responsibilities: rollouts, flag flips
-- The cost of interrupts: Context switching destroys focus; Flow state for project work versus responsiveness; Measure interrupts like any other load
-
-**Part 2 (10 minutes): Managing them**
-
-- One person takes the interrupts: A rotating "interrupt handler" protects the rest of the team; Clear the queue, don't start big projects; Hand over what's unfinished
-- Reducing them: Fix the root cause of repeated tickets; Self-service for common requests; TODO (maintainers): Acme's ticketing and request channels
-
-**Part 3 (10 minutes): Playbooks and handovers**
-
-- Playbooks that help: Written for someone tired and unfamiliar; Steps, not essays: what to check, what to do, who to call; Linked from the alert itself
-- Good handovers: What happened, what's ongoing, what to watch; A written handover note; Training new people: shadowing and reverse shadowing
-
-**Try it this week:** Pick your noisiest alert. Does it link to a playbook? Would a new team member know what to do?
-
-**Reference:** [SRE book, ch. 29: Dealing with Interrupts](https://sre.google/sre-book/dealing-with-interrupts/); [SRE book, ch. 28: Accelerating SREs to On-Call and Beyond](https://sre.google/sre-book/accelerating-sre-on-call/)
-
-## Writing it
-
-1. Replace each `<Placeholder>` with real slides. Keep to the 45-minute template: about 15 to
-   18 slides, and no more than 10 minutes per part.
-2. Fill every `TODO (maintainers)` with Acme facts from the maintainers. Don't invent them.
-3. Write speaker notes for every slide, and a presenter guide.
-4. Dry-run each session, time it, and ask a domain SRE to review it.
-5. Change the module's `"status"` in `package.json` to `"draft"`, then `"ready"`.
+Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/on-call/*.md`.

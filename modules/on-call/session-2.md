@@ -13,12 +13,10 @@ layout: cover
 
 # Interrupts, playbooks and handovers
 
-On-call that is sustainable, safe and fair, and how to handle the interrupts that come with it.
+Handling the interrupts that come with on-call, and passing on what you know.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Session goal: by the end, people can classify the interrupts on-call engineers face; protect focus time while staying responsive; write a playbook entry that helps at 3 a.m.; hand over a shift without losing context.
+Session goal: by the end, people can classify the interrupts on-call engineers face, protect focus time while staying responsive, write a playbook entry that helps at 3 a.m., and hand over a shift without losing context.
 -->
 
 ---
@@ -35,9 +33,7 @@ Session goal: by the end, people can classify the interrupts on-call engineers f
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Retrieval warm-up from session 1: "what are the four parts of the on-call job?" (Respond, triage, mitigate, escalate.)
 -->
 
 ---
@@ -52,7 +48,7 @@ Read the objectives out. Come back to them in the recap.
 | Part 1 · Kinds of interrupt | 10 |
 | Part 2 · Managing them | 10 |
 | Part 3 · Playbooks and handovers | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,27 +56,24 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you" briefly, then move on.
 -->
 
 ---
 
 # Death by a thousand pings
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Guess first">How many times were you interrupted yesterday? Write a number, then count properly: messages, pings, "quick questions".</Activity>
 
-- Ask: how many times were you interrupted yesterday?
-
-</Placeholder>
+<div v-click class="mt-6 grid grid-cols-2 gap-4">
+<Card title="Most people underestimate" icon="i-carbon-chart-line" tone="muted">The count is usually higher than the guess.</Card>
+<Card title="Each one costs more than its minutes" icon="i-carbon-time" tone="muted">Getting back into focus takes time too.</Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Give people a minute to guess, then a minute to count from their chat history. Ask for a few numbers. Most are surprised.
 
-Five minutes. Get the room talking before teaching anything.
+The cost of an interruption isn't just the time it takes: research on office work finds that getting back to the interrupted task takes time, and people often switch to something else first. That's the problem this session addresses.
 -->
 
 ---
@@ -93,41 +86,54 @@ part: "Part 1 · Kinds of interrupt"
 ## Kinds of interrupt
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the three kinds, and what they cost.
 -->
 
 ---
 
 # Pages, tickets and ongoing work
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Pages" icon="i-carbon-notification" tone="danger">Urgent. A response in minutes.</Card>
+<Card v-click title="Tickets" icon="i-carbon-task" tone="warn">Requests with a deadline in days.</Card>
+<Card v-click title="Ongoing duties" icon="i-carbon-renew">Rollouts, flag flips, routine checks.</Card>
+</div>
 
-- Pages: urgent, need a response in minutes
-- Tickets: requests with a deadline in days
-- Ongoing operational responsibilities: rollouts, flag flips
-
-</Placeholder>
+<Activity v-click minutes="2" kind="pairs">Sort your last five interrupts into these three. Which kind took most time?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These three come from chapter 29 of the SRE book, "Dealing with Interrupts". Each needs different handling: pages need an immediate response, tickets a response within days, and ongoing duties a schedule.
+
+In the activity, most people find tickets and ongoing duties take more time than pages, but feel less visible.
 -->
 
 ---
 
 # The cost of interrupts
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Context switching destroys focus
-- Flow state for project work versus responsiveness
-- Measure interrupts like any other load
+<v-clicks>
 
-</Placeholder>
+- **Context switching** breaks focus, and focus is slow to rebuild
+- **Project work needs long blocks** of uninterrupted time
+- **Measure interrupts** like any other load: count them
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Callout kind="key">A team where everyone takes some interrupts is a team where nobody gets deep work done.</Callout>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Chapter 29 of the SRE book uses the idea of "flow": the state of deep focus where hard problems get solved. Interrupts break it, and it takes time to get back.
+
+If everyone takes a share of interrupts, everyone's day is fragmented. Part 2 shows the alternative.
 -->
 
 ---
@@ -140,41 +146,59 @@ part: "Part 2 · Managing them"
 ## Managing them
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: one person takes the interrupts, and the team works to reduce them.
 -->
 
 ---
 
 # One person takes the interrupts
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- A rotating "interrupt handler" protects the rest of the team
-- Clear the queue, don't start big projects
-- Hand over what's unfinished
+<v-clicks>
 
-</Placeholder>
+- **A rotating interrupt handler** takes the pages, tickets and questions
+- **Everyone else gets focus time**
+- **The handler clears the queue,** and doesn't start big projects
+- **Hand over** what's unfinished
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="2" kind="pairs">Could your team try this for one week? What would get in the way?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+This is the core recommendation of chapter 29: concentrate interrupts on one person at a time, so the rest of the team can focus. The handler's week is about responsiveness; their project work waits.
+
+Common obstacles in the activity: people message whoever they know, not the handler. A team channel, or a pinned "who's on interrupts" note, helps.
 -->
 
 ---
 
 # Reducing them
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Fix repeat causes" icon="i-carbon-tool-kit">The same ticket every week is a bug.</Card>
+<Card v-click title="Self-service" icon="i-carbon-user">Let people do common requests themselves.</Card>
+<Card v-click title="Better docs" icon="i-carbon-document">Answer the question once, in writing.</Card>
+</div>
 
-- Fix the root cause of repeated tickets
-- Self-service for common requests
+<Placeholder v-click label="To add: Acme's request channels">
+
 - TODO (maintainers): Acme's ticketing and request channels
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The interrupt handler should spend some of their week reducing interrupts, not just handling them. That's the link to the Toil and automation module: repeated interrupts are toil.
+
+TODO (maintainers): Acme's ticketing and request channels.
 -->
 
 ---
@@ -187,41 +211,64 @@ part: "Part 3 · Playbooks and handovers"
 ## Playbooks and handovers
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: playbooks that help, and handovers that keep context.
 -->
 
 ---
 
 # Playbooks that help
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Written for someone tired and unfamiliar
-- Steps, not essays: what to check, what to do, who to call
-- Linked from the alert itself
+<v-clicks>
 
-</Placeholder>
+- **Written for someone tired** and new to the service
+- **Steps, not essays:** what to check, what to do, who to call
+- **Linked from the alert,** so it's one click away
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+### Worked example <span class="text-sm text-subtle">(illustrative)</span>
+
+<div class="text-sm">
+
+1. Check the quote error dashboard: is it one partner or all?
+2. One partner: disable it with the flag `partner-x-enabled`.
+3. All partners: roll back the last deploy.
+4. Still failing after 15 minutes? Call the secondary.
+
+</div>
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Chapter 1 of the SRE book notes that playbooks speed up response a lot: Google found that recording best practices in a playbook gives roughly a 3x improvement in time to repair. Attribute it to Google.
+
+The example is illustrative. Point out what makes it good: every step is an action, with a decision and a time limit.
 -->
 
 ---
 
 # Good handovers
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="What happened" icon="i-carbon-time">Incidents and pages this shift.</Card>
+<Card v-click title="What's ongoing" icon="i-carbon-renew">Open issues, and who owns them.</Card>
+<Card v-click title="What to watch" icon="i-carbon-view">Risky changes, known problems.</Card>
+</div>
 
-- What happened, what's ongoing, what to watch
-- A written handover note
-- Training new people: shadowing and reverse shadowing
+<div v-click class="mt-4 text-center">New people learn by <b>shadowing</b>, then <b>reverse shadowing</b>: they lead, an expert watches.</div>
 
-</Placeholder>
+<Activity v-click minutes="2" kind="solo">Write the three lines you'd hand over if your shift ended now.</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+A written handover note takes five minutes and saves the next person from rediscovering everything.
+
+Shadowing and reverse shadowing are from chapter 28 of the SRE book. Reverse shadowing is the step teams skip: the new person leads, with an expert watching, before they're on their own.
 -->
 
 ---
@@ -230,31 +277,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Pick your noisiest alert. Does it link to a playbook? Would a new team member know what to do?</Callout>
+<Callout kind="key" title="Your turn">Pick your noisiest alert. Does it link to a playbook? Would a new team member know what to do? If not, write the first four steps.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+One alert, four steps. Under an hour, and it helps the next person paged at 3 a.m.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Classify the interrupts on-call engineers face
-- Protect focus time while staying responsive
-- Write a playbook entry that helps at 3 a.m.
-- Hand over a shift without losing context
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. Name the three kinds of interrupt." icon="i-carbon-help"><div v-click class="text-muted">Pages, tickets and ongoing duties.</div></Card>
+<Card title="2. Why give interrupts to one person at a time?" icon="i-carbon-help"><div v-click class="text-muted">So everyone else gets focus time for project work.</div></Card>
+<Card title="3. What makes a playbook useful at 3 a.m.?" icon="i-carbon-help"><div v-click class="text-muted">Short action steps, written for someone tired, linked from the alert.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later.
 -->
 
 ---
@@ -265,15 +305,9 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="sre-book" ch="28" slug="accelerating-sre-on-call" title="Accelerating SREs to On-Call and Beyond" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
+<SreRef book="sre-book" ch="11" slug="being-on-call" title="Being On-Call" />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -286,5 +320,9 @@ layout: end
 Session 2 of 2 · Interrupts, playbooks and handovers
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "People still message me directly." Point them to the handler, kindly, every time. It takes a few weeks to stick.
+- "Who writes the playbooks?" Whoever handles the alert next, while it's fresh. Improve them after each use.
+- "Can the AI skill help?" It can draft a playbook from an alert and past incidents. AI drafts; you decide.
 -->

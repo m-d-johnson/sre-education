@@ -12,7 +12,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Service level objectives](modules/sli-slo/) | Foundations | 2 (+ 60- and 90-minute decks) | draft | Acme facts ([launch TODO](modules/sli-slo/LAUNCH-TODO.md)), dry run, review |
 | [Toil and automation](modules/toil-automation/) | Foundations | 2 | draft | Acme facts, dry run, review |
 | [Monitoring and alerting](modules/monitoring-alerting/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
-| [Being on-call](modules/on-call/) | Observe and respond | 2 | placeholder | Write it |
+| [Being on-call](modules/on-call/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Managing incidents](modules/incident-response/) | Observe and respond | 3 | draft | Acme facts, dry run, review |
 | [Postmortems](modules/postmortems/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Releasing safely](modules/release-engineering/) | Build and run reliably | 2 | placeholder | Write it |

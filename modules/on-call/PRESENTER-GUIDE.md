@@ -1,36 +1,77 @@
 # Presenter guide: Being on-call
 
-> **Placeholder.** Write this guide once the sessions have content. Use
-> [the SLO module's guide](../sli-slo/PRESENTER-GUIDE.md) as the model: preparation, timing,
-> section-by-section notes, likely questions and follow-up.
+For whoever delivers "Being on-call". It has two 45-minute sessions, best run a week apart:
 
-Each session runs for 45 minutes and stands alone, but they are designed to be delivered in
-order. The timings below are the session template's, not measured.
+1. **Sustainable on-call:** what the job involves, the quantity and quality of on-call, support,
+   and operational overload.
+2. **Interrupts, playbooks and handovers:** kinds of interrupt, one person taking them,
+   playbooks that help at 3 a.m., and good handovers.
+
+Both are part of the on-call add-on path, for anyone who is or will be on call, and their
+managers. Every session follows the template in
+[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in
+each part, "Try it this week" (slide 14) and "Check yourself" (slide 15).
+
+## Before the module
+
+- [ ] Fill the placeholders: on-call tooling and response times (session 1, slide 6),
+      compensation and rest (session 1, slide 10), and ticketing and request channels
+      (session 2, slide 10). See the README.
+- [ ] Read SRE book chapter 11 and workbook chapter 8 (session 1); chapters 29, 28 and 1
+      (session 2).
+- [ ] If you can, bring each team's pages per shift from the paging tool.
+
+## Running the decks
+
+Install once at the repository root, then from `modules/on-call`: `npm run dev:1` or
+`npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes and the timer.
+
+## Timing (every session)
+
+| Segment | Slides | Minutes |
+|---|---|---|
+| Cover, objectives, plan and commitments | 1–3 | 1 |
+| Hook: a prediction | 4 | 4 |
+| Part 1 | 5–7 | 10 |
+| Part 2 | 8–10 | 10 |
+| Part 3 | 11–13 | 10 |
+| Try it this week, Check yourself | 14–15 | 3 |
+| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
 
 ## Session 1: Sustainable on-call
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: Your first page | 4 | 4 |
-| Part 1: What on-call involves | 5–7 | 10 |
-| Part 2: Balanced on-call | 8–10 | 10 |
-| Part 3: Feeling safe | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
-
-Notes: to be written.
+- **Slide 4:** most guess higher than 2. Explain the 6 hours per incident. Then ask someone about
+  their first page.
+- **Slide 6:** escalating is part of the job, not a failure.
+- **Slide 9:** these are Google's numbers. Acme's teams are smaller; the point is to measure
+  the load.
+- **Slide 12:** people think clearly when they feel safe.
+- **Slide 13:** too little on-call is a risk too. Point to Managing incidents, session 3.
 
 ## Session 2: Interrupts, playbooks and handovers
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: Death by a thousand pings | 4 | 4 |
-| Part 1: Kinds of interrupt | 5–7 | 10 |
-| Part 2: Managing them | 8–10 | 10 |
-| Part 3: Playbooks and handovers | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
+- **Slide 4:** give people a minute to count from their chat history. Most are surprised.
+- **Slide 6:** tickets and ongoing duties usually take more time than pages.
+- **Slide 9:** the interrupt handler is the core idea. Expect "people message me directly".
+- **Slide 12:** the worked example is illustrative. Every step is an action with a decision.
+- **Slide 13:** reverse shadowing is the step teams skip.
 
-Notes: to be written.
+## Questions you'll get
+
+| Question | Suggested answer |
+|---|---|
+| "Our team is too small for a rotation of 8." | Most are. Measure the load, keep it low, and consider sharing a rotation with a related team. |
+| "Should developers be on call for their own services?" | At Acme, teams own their services. The aim is to make that sustainable. |
+| "People still message me directly." | Point them to the handler, kindly, every time. It takes a few weeks to stick. |
+| "Can the AI skill write playbooks?" | It can draft one from an alert and past incidents. AI drafts; you decide. |
+
+## Things not to say
+
+- Don't present Google's limits (25%, 8 people, 2 incidents per shift) as Acme policy.
+- Don't promise compensation, rest or staffing changes. Those are for Acme's policy.
+- Don't make heroics sound admirable: the aim is on-call nobody dreads.
+
+## After each session
+
+- [ ] Send the further-reading links and the "Try it this week" task.
+- [ ] A week later, send the three "Check yourself" questions again.
