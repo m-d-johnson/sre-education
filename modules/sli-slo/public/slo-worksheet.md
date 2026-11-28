@@ -44,7 +44,7 @@ domain SRE.
 
 - **Type:** availability / latency / quality (services); freshness / correctness / coverage (data and pipelines); completion (scheduled jobs); durability (storage)
 - **Good events, in plain English:** (e.g. availability: "quote requests answered without an error, 2xx or 3xx"; latency: "answered in under 2 s")
-- **Valid events, in plain English:** (e.g. "requests to the quote endpoint, minus load tests and 4xx other than 429")
+- **Valid events, in plain English:** (e.g. "requests to the quote endpoint, minus load tests and 4xx that are the caller's mistake, such as 400 and 404"; count 429, 408 and 499 as bad)
 - **For a pipeline or a scheduled job,** count items, not requests. For example (freshness):
   good: "renewals priced by 06:00 with today's tariffs"; valid: "every renewal due that night,
   minus cancelled policies". Count what you *expected* to process, so missing input shows up as

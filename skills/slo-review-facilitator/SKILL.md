@@ -2,7 +2,7 @@
 name: slo-review-facilitator
 description: Prepares a team's periodic SLO review with its product manager - from 90 days of SLI data and incidents in the Datadog MCP, user reports from a ticket tracker if connected, and the SLO definitions in GitHub, it finds incidents users felt that the SLO missed and budget burned that users didn't notice, and writes an agenda and the questions worth asking. Use when a quarterly SLO review is coming, an SLO feels wrong, or users complain but the SLO looks fine. Read-only; any redesign goes to Acme's SLI/SLO designer.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # SLO review facilitator
@@ -82,6 +82,8 @@ safely, suggest `sre-skills-setup`.
    - incidents and user reports when the budget barely moved (the SLO missed what users felt);
    - budget burned with no incident or user report (the SLO counts something users don't feel);
    - parts of the service the SLI doesn't cover (new endpoints, jobs, regions);
+   - valid events that hide failures: 429, 408 or 499 left out as if they were the caller's
+     mistake, or 401, 403 and 404 excluded with nothing watching for a jump;
    - critical user journeys with no SLI: the aim is one SLI per journey (if the journeys aren't
      written down, suggest `critical-user-journey-mapper`).
 5. **Check the target:** a budget never touched suggests the target is lower than what users get;

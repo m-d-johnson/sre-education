@@ -871,7 +871,7 @@ The closer to the user, the more honest the SLI. If the load balancer returns 50
 ### A service: quote availability and latency
 
 - **Good:** the response isn't an error (2xx or 3xx); for latency, it came back in **under 2 seconds**
-- **Valid:** requests to the **quote endpoint**, minus health checks, load tests and 4xx other than 429 (the caller sent a bad request)
+- **Valid:** requests to the **quote endpoint**, minus health checks, load tests, and 4xx that are the caller's mistake (400 Bad Request, 404 for a quote that doesn't exist)
 
 </div>
 <div v-click>
@@ -884,7 +884,7 @@ The closer to the user, the more honest the SLI. If the load balancer returns 50
 </div>
 </div>
 
-<Callout v-click kind="warn" title="Watch out" class="mt-4">429 Too Many Requests means <i>we</i> refused the user: count it as bad. A fast error isn't good. Timeouts and files that never arrive don't reach your logs: measure at the edge, or against what you expected.</Callout>
+<Callout v-click kind="warn" title="Watch out" class="mt-4">429 Too Many Requests means <i>we</i> turned the user away: count it as bad, like timeouts (408, or 499 where the user gave up). A fast error isn't good. Files that never arrive don't reach your logs: measure against what you expected.</Callout>
 
 <AiTip v-click tool="Acme AI skill" prompt="Draft good and valid event definitions for quote-api's availability SLI. Which edge cases should I exclude?" />
 
@@ -896,6 +896,8 @@ The service example: two SLIs, two SLOs. Availability and latency share the same
 The pipeline example is for the data engineers in the room, and it's illustrative. The same method works: what does the user of the data need (prices ready by the morning, from current tariffs), and which items should count (renewals due, not cancelled policies)? The valid events are what you expected to process, so missing input shows up as bad, not as nothing.
 
 The warning: 429s, fast errors and missing input are the three most common ways an SLI looks healthier than users feel.
+
+On 4xx: leave out only the ones that mean the caller asked for something wrong, such as 400 Bad Request (a malformed quote request) or 404 for a quote that doesn't exist. Count as bad the ones where we failed the user: 429 Too Many Requests (we turned them away), 408 Request Timeout, and 499 where a proxy records that the user gave up waiting. And watch 401, 403 and 404 for a sudden jump: callers rarely all go wrong at once, so a jump usually means our bug, such as a broken sign-in service or a bad route after a deploy.
 -->
 
 ---
@@ -1020,7 +1022,7 @@ Metric-based covers most cases. Time slice checks a condition every 1 or 5 minut
 
 # Step 5 · The final version, in Pulumi <span class="text-sm text-subtle">(illustrative)</span>
 
-```python {3-6|8-9|14|15-18|19|20|all}{lines:false}
+```python {3-6|8-11|16|17-20|21|22|all}{lines:false}
 import pulumi_datadog as datadog
 
 # Requests to quote-api's quote endpoint, counted by HTTP status
@@ -1029,7 +1031,9 @@ scope = "service:quote-api,resource_name:post_/quote"
 def count(status): return f"{m}{{{scope},{status}}}.as_count()"
 
 good = f"{count('http.status_class:2xx')} + {count('http.status_class:3xx')}"
-bad = f"{count('http.status_class:5xx')} + {count('http.status_code:429')}"
+# Bad: our errors, plus requests we turned away (429) or that timed out or were given up on
+bad = " + ".join(count(s) for s in ["http.status_class:5xx", "http.status_code:429",
+                                     "http.status_code:408", "http.status_code:499"])
 
 quote_slo = datadog.ServiceLevelObjective(
     "quote-availability",
@@ -1037,21 +1041,21 @@ quote_slo = datadog.ServiceLevelObjective(
     type="metric",
     query=datadog.ServiceLevelObjectiveQueryArgs(
         numerator=good,
-        denominator=f"{good} + {bad}",  # valid: other 4xx are the caller's mistake
+        denominator=f"{good} + {bad}",  # valid: other 4xx (400, 404) are the caller's
     ),
     thresholds=[datadog.ServiceLevelObjectiveThresholdArgs(timeframe="30d", target=99.9)],
     tags=["service:quote-api", "team:quotes"],
 )
 ```
 
-<div class="text-sm text-muted"><b>Illustrative: never copy code from a slide.</b> Your code comes from <b>the AI skill</b> or the <b>Backstage SLO generator</b>, in our format. Here, good = 2xx and 3xx; bad = 5xx and 429; other 4xx don't count.</div>
+<div class="text-sm text-muted"><b>Illustrative: never copy code from a slide.</b> Your code comes from <b>the AI skill</b> or the <b>Backstage SLO generator</b>, in our format. Here, good = 2xx and 3xx; bad = 5xx, 429, 408 and 499; other 4xx are the caller's mistake and don't count.</div>
 
 <!--
 Say first: this code is illustrative. Nobody copies code from a slide: the AI skill or the Backstage SLO generator writes it, in Acme's format. The slide just shows what's in it.
 
 Don't read the code out. It starts on what we count: requests to quote-api's quote endpoint, by HTTP status. Measuring one endpoint also keeps health checks out.
 
-[click] Good is 2xx and 3xx. Bad is 5xx, plus 429: we refused the caller. Other 4xx are the caller's mistake, so they're neither.
+[click] Good is 2xx and 3xx. Bad is 5xx, plus 429 (we turned the caller away), 408 (the request timed out) and 499 (where a proxy records that the user gave up waiting). Other 4xx, such as 400 and 404, are usually the caller's mistake, so they're neither. Watch 401, 403 and 404 for a jump, though: that usually means our bug.
 
 [click] The type: metric-based, counting events.
 

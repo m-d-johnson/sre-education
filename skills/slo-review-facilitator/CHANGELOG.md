@@ -1,5 +1,10 @@
 # Changelog: slo-review-facilitator
 
+## 1.2.1
+
+2026-11-28. Looks for valid events that hide failures: 429, 408 or 499 excluded as if they were the
+caller's mistake, or 401, 403 and 404 excluded with nothing watching for a jump.
+
 ## 1.2.0
 
 2026-11-28. Checks that every critical user journey has an SLI, the aim being one per journey, and

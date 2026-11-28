@@ -241,7 +241,10 @@ this out alone.**
   the prompt out. It shows people how little effort the first draft takes.
 - **Slide 29, good and valid:** two worked examples side by side: a service (quote availability
   and latency) and a pipeline (nightly renewal pricing, freshness; illustrative). For pipelines,
-  valid events are what you *expected* to process, so missing input counts as bad.
+  valid events are what you *expected* to process, so missing input counts as bad. For services,
+  leave out only the 4xx that are the caller's mistake (400, 404 for something that doesn't exist);
+  429 Too Many Requests, 408 and 499 are failures to count as bad, and a jump in 401, 403 or 404
+  usually means our bug.
 - **Slide 31, the target:** the dependency maths works both ways: your SLO is also what the
   teams that depend on you can plan around.
 - **Slide 32, prototype then Pulumi:** give the reasons, not just the default. Prototyping in
