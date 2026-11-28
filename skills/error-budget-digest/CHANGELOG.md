@@ -1,5 +1,9 @@
 # Changelog: error-budget-digest
 
+## 1.3.2
+
+2026-11-28. Suggests `error-budget-policy-drafter`, new skills, where they fit.
+
 ## 1.3.1
 
 2026-11-28. Suggests `production-meeting-prep`, one of the new skills, where it fits.

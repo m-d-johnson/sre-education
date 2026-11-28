@@ -1,5 +1,9 @@
 # Changelog: on-call-health-digest
 
+## 1.3.1
+
+2026-11-28. Suggests `interrupt-load-analyser`, new skills, where they fit.
+
 ## 1.3.0
 
 2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as

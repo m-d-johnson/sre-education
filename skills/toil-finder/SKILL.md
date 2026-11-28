@@ -2,7 +2,7 @@
 name: toil-finder
 description: Finds a team's toil - manual, repetitive operational work that grows with the service - in GitHub (repeated manual pull requests, scripts run by hand, issues and requests that recur) and Datadog (alerts that are fixed the same way each time, manual restarts and actions in events), then builds a toil log ranked by hours and growth, and suggests the next step for each item, from "stop doing it" to automation. Use when a team asks where its time goes, wants to measure or reduce toil, or is planning automation work. Read-only.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Toil finder
@@ -18,6 +18,9 @@ automate.
 - A team wants to know where its operational time goes, or to start a toil log.
 - Planning automation or platform work, and choosing what to tackle first.
 - After "Recognising toil" (Toil and automation, session 1), as a head start on its task.
+
+To decide what to automate next, suggest `automation-ladder-reviewer`; for interruptions
+from other teams, `interrupt-load-analyser`.
 
 Not for: alert noise on its own (use `page-hygiene-reviewer`), or individual productivity.
 

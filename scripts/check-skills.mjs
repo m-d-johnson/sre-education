@@ -69,6 +69,8 @@ for (const row of indexRows) {
   if (!(row.stage in SKILL_STAGES))
     report.error(INDEX, `${row.name} has stage "${row.stage}": use one of ${Object.keys(SKILL_STAGES).join(', ')}`)
 }
+// "Skills and the SRE book" in the index: every skill is mapped to the book there.
+const bookSection = index.slice(index.indexOf('## Skills and the SRE book'), index.indexOf('## What every skill promises'))
 const chooser = new Set([
   ...index.matchAll(/^\|[^\n]*\| `([a-z0-9-]+)` \|$/gm),
 ].map(([, name]) => name))
@@ -78,6 +80,7 @@ const chooser = new Set([
 // deleted skill still fails. Add a word here when a new skill's name ends in a new one.
 const SKILL_ENDINGS = new Set([
   'advisor',
+  'analyser',
   'analyst',
   'auditor',
   'brief',
@@ -173,6 +176,8 @@ function checkSkill(name) {
     report.error(INDEX, `doesn't list ${name}`)
   else if (listed[name] !== version)
     report.error(INDEX, `lists ${name} as ${listed[name]}, but SKILL.md says ${version}`)
+  if (!bookSection.includes(`\`${name}\``))
+    report.error(INDEX, `"Skills and the SRE book" doesn't mention ${name}: add it to the chapter it puts into practice`)
   if (!chooser.has(name))
     report.error(INDEX, `"Which skill do I need?" doesn't mention ${name}`)
 

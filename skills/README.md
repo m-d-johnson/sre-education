@@ -67,16 +67,16 @@ you what it read.
 | [release-risk-advisor](release-risk-advisor/) | 1.3.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
 | [capacity-campaign-planner](capacity-campaign-planner/) | 1.3.1 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
 | [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.3.1 | On call | Finds the noise in a team's pages, ranks it by pain, and specifies fixes such as burn-rate alerts for the generators | "Review the quotes team's pages from the last 30 days" |
-| [on-call-health-digest](on-call-health-digest/) | 1.3.0 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
+| [on-call-health-digest](on-call-health-digest/) | 1.3.1 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
 | [playbook-writer](playbook-writer/) | 1.3.0 | On call | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
 | [incident-commander-copilot](incident-commander-copilot/) | 1.3.1 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
 | [postmortem-drafter](postmortem-drafter/) | 1.3.0 | After | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
 | [incident-pattern-analyst](incident-pattern-analyst/) | 1.3.0 | After | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
 | [wheel-of-misfortune](wheel-of-misfortune/) | 1.3.1 | Practice | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
-| [game-day-planner](game-day-planner/) | 1.3.0 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
-| [error-budget-digest](error-budget-digest/) | 1.3.1 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
-| [toil-finder](toil-finder/) | 1.3.0 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
-| [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.3.0 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, specified for the generators | "Design SLOs for the nightly renewal pricing pipeline" |
+| [game-day-planner](game-day-planner/) | 1.3.1 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
+| [error-budget-digest](error-budget-digest/) | 1.3.2 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
+| [toil-finder](toil-finder/) | 1.3.1 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
+| [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.3.1 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, specified for the generators | "Design SLOs for the nightly renewal pricing pipeline" |
 | [try-it-this-week-coach](try-it-this-week-coach/) | 1.3.0 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
 | [slo-alert-tester](slo-alert-tester/) | 1.1.0 | On call | Replays 90 days of an SLO's history against its burn-rate alerts: incidents caught, missed and caught late | "Would quote-api's burn-rate alerts have caught last quarter's incidents?" |
 | [handover-brief](handover-brief/) | 1.1.0 | On call | A one-screen on-call handover: what's open, what changed, what's muted and until when, what to watch | "I'm starting on-call for claims. What happened overnight?" |
@@ -89,15 +89,21 @@ you what it read.
 | [troubleshooting-partner](troubleshooting-partner/) | 1.0.0 | On call | A methodical partner while debugging: hypotheses, the cheapest check for each, and a log of what was tried | "Quote errors jumped five minutes ago. Help me work out why." |
 | [on-call-onboarding-planner](on-call-onboarding-planner/) | 1.0.0 | Practice | Plans someone's ramp-up onto a rotation: learn, shadow, practise, reverse shadow, from what really pages it | "Sam joins the quotes rotation next month. Plan their onboarding." |
 | [production-meeting-prep](production-meeting-prep/) | 1.0.0 | Ongoing | Prepares the weekly production meeting: changes, SLOs, incidents, pages and actions, with a question for each | "Prepare the quotes team's production meeting for this week." |
+| [reliability-test-gap-finder](reliability-test-gap-finder/) | 1.0.0 | Before | Maps how a service can fail, and how it has failed, to the tests that would catch it, and ranks the gaps | "Would quote-api's tests catch the failures that matter?" |
+| [error-budget-policy-drafter](error-budget-policy-drafter/) | 1.0.0 | Ongoing | Helps a team and its product manager draft their own error budget policy, from their SLO history | "Help the quotes team draft an error budget policy with its product manager" |
+| [scheduled-job-reviewer](scheduled-job-reviewer/) | 1.0.0 | Ongoing | Checks cron and batch jobs for overlaps, repeated side effects, missed runs and no alert when they don't run | "Review the claims team's scheduled jobs" |
+| [simplicity-finder](simplicity-finder/) | 1.0.0 | Ongoing | Finds stale flags, unused endpoints and configuration, duplicate paths and unowned scripts, with evidence | "What could quote-api remove?" |
+| [interrupt-load-analyser](interrupt-load-analyser/) | 1.0.0 | Ongoing | Measures a team's interrupts by type, without names, and what a rotation or self-service would give back | "How interrupted is the platform team, and what would help most?" |
+| [automation-ladder-reviewer](automation-ladder-reviewer/) | 1.0.0 | Ongoing | Places operational tasks on the automation ladder and suggests the next rung, with its safety limits | "Where does the quotes team's operational work sit on the automation ladder?" |
 
 ```mermaid
 flowchart LR
   S["Get started<br/>set-up and connections"] --> B
-  B["Before<br/>readiness, backups, dependencies,<br/>overload, release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, debugging, comms"]
+  B["Before<br/>readiness, backups, dependencies,<br/>overload, tests, release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, debugging, comms"]
   O --> A["After<br/>postmortems, actions,<br/>incident patterns"]
   A --> P["Practice<br/>wheel of misfortune,<br/>game days, onboarding"]
   P --> B
-  G["Ongoing<br/>production meetings, error budgets,<br/>SLO reviews, Pulumi drift, toil,<br/>data pipeline SLOs, coach"] -.-> B
+  G["Ongoing<br/>production meetings, error budgets and policies,<br/>SLO reviews, Pulumi drift, toil, automation,<br/>interrupts, simplicity, scheduled jobs,<br/>data pipeline SLOs, coach"] -.-> B
 ```
 
 *The skills follow a service's life: before a change, on call, after an incident, and practice
@@ -112,6 +118,7 @@ in between; the ongoing skills run alongside all four.*
 | Know whether your data could really be restored | `backup-restore-auditor` |
 | Know what a slow dependency would do to your service | `dependency-cascade-mapper` |
 | Know whether your service would cope with a surge | `overload-protection-reviewer` |
+| Know whether your tests would catch the failures that matter | `reliability-test-gap-finder` |
 | Check whether a change is risky, and how to release it safely | `release-risk-advisor` |
 | Know whether you'll cope with a campaign or peak | `capacity-campaign-planner` |
 | Cut noisy pages | `page-hygiene-reviewer` |
@@ -129,14 +136,68 @@ in between; the ongoing skills run alongside all four.*
 | Test a failure or a restore for real, safely | `game-day-planner` |
 | Bring someone new onto an on-call rotation | `on-call-onboarding-planner` |
 | See where error budgets stand | `error-budget-digest` |
+| Agree what to do as the error budget runs out | `error-budget-policy-drafter` |
 | Prepare the weekly production meeting | `production-meeting-prep` |
 | Check your SLOs still match what users feel | `slo-review-facilitator` |
 | Find SLOs and monitors that aren't in Pulumi, or were changed by hand | `pulumi-drift-finder` |
 | Find repetitive manual work to remove | `toil-finder` |
+| Decide what to automate next, safely | `automation-ladder-reviewer` |
+| Cut the interruptions to your team's work | `interrupt-load-analyser` |
+| Make a service simpler by removing what it no longer needs | `simplicity-finder` |
+| Check your cron and batch jobs | `scheduled-job-reviewer` |
 | Set SLOs for a data pipeline | `data-pipeline-slo-designer` |
 | Apply a session to your own service | `try-it-this-week-coach` |
 
 Have an idea for another? [`IDEAS.md`](IDEAS.md) says how to propose one.
+
+## Skills and the SRE book
+
+Every chapter of Google's [SRE book](https://sre.google/sre-book/table-of-contents/) from chapter
+3 on, and the skills that help a team put it into practice. Chapters 1 and 2 introduce SRE and
+Google's own production environment.
+
+| Chapter | Principle | Skills |
+| --- | --- | --- |
+| 3 | [Embracing risk](https://sre.google/sre-book/embracing-risk/) | [`error-budget-digest`](error-budget-digest/), [`error-budget-policy-drafter`](error-budget-policy-drafter/), [`release-risk-advisor`](release-risk-advisor/) |
+| 4 | [Service level objectives](https://sre.google/sre-book/service-level-objectives/) | [`slo-review-facilitator`](slo-review-facilitator/), [`slo-alert-tester`](slo-alert-tester/), [`data-pipeline-slo-designer`](data-pipeline-slo-designer/) (and Acme's SLI/SLO designer) |
+| 5 | [Eliminating toil](https://sre.google/sre-book/eliminating-toil/) | [`toil-finder`](toil-finder/), [`interrupt-load-analyser`](interrupt-load-analyser/) |
+| 6 | [Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/) | [`page-hygiene-reviewer`](page-hygiene-reviewer/) (and Acme's Observability audit) |
+| 7 | [The evolution of automation](https://sre.google/sre-book/automation-at-google/) | [`automation-ladder-reviewer`](automation-ladder-reviewer/), [`toil-finder`](toil-finder/) |
+| 8 | [Release engineering](https://sre.google/sre-book/release-engineering/) | [`release-risk-advisor`](release-risk-advisor/) |
+| 9 | [Simplicity](https://sre.google/sre-book/simplicity/) | [`simplicity-finder`](simplicity-finder/) |
+| 10 | [Practical alerting](https://sre.google/sre-book/practical-alerting/) | [`page-hygiene-reviewer`](page-hygiene-reviewer/), [`slo-alert-tester`](slo-alert-tester/), [`pulumi-drift-finder`](pulumi-drift-finder/) |
+| 11 | [Being on-call](https://sre.google/sre-book/being-on-call/) | [`on-call-health-digest`](on-call-health-digest/), [`handover-brief`](handover-brief/), [`playbook-writer`](playbook-writer/) |
+| 12 | [Effective troubleshooting](https://sre.google/sre-book/effective-troubleshooting/) | [`troubleshooting-partner`](troubleshooting-partner/) |
+| 13 | [Emergency response](https://sre.google/sre-book/emergency-response/) | [`game-day-planner`](game-day-planner/), [`wheel-of-misfortune`](wheel-of-misfortune/) |
+| 14 | [Managing incidents](https://sre.google/sre-book/managing-incidents/) | [`incident-commander-copilot`](incident-commander-copilot/), [`stakeholder-comms-drafter`](stakeholder-comms-drafter/) |
+| 15 | [Postmortem culture](https://sre.google/sre-book/postmortem-culture/) | [`postmortem-drafter`](postmortem-drafter/), [`action-item-tracker`](action-item-tracker/) |
+| 16 | [Tracking outages](https://sre.google/sre-book/tracking-outages/) | [`incident-pattern-analyst`](incident-pattern-analyst/) |
+| 17 | [Testing for reliability](https://sre.google/sre-book/testing-reliability/) | [`reliability-test-gap-finder`](reliability-test-gap-finder/), [`game-day-planner`](game-day-planner/) |
+| 18 | [Software engineering in SRE](https://sre.google/sre-book/software-engineering-in-sre/) | None: how SRE teams build tools is organisational |
+| 19 | [Load balancing at the frontend](https://sre.google/sre-book/load-balancing-frontend/) | [`dependency-cascade-mapper`](dependency-cascade-mapper/), [`capacity-campaign-planner`](capacity-campaign-planner/) (in part) |
+| 20 | [Load balancing in the datacenter](https://sre.google/sre-book/load-balancing-datacenter/) | [`dependency-cascade-mapper`](dependency-cascade-mapper/), [`capacity-campaign-planner`](capacity-campaign-planner/) (in part) |
+| 21 | [Handling overload](https://sre.google/sre-book/handling-overload/) | [`overload-protection-reviewer`](overload-protection-reviewer/), [`capacity-campaign-planner`](capacity-campaign-planner/) |
+| 22 | [Addressing cascading failures](https://sre.google/sre-book/addressing-cascading-failures/) | [`dependency-cascade-mapper`](dependency-cascade-mapper/) |
+| 23 | [Managing critical state](https://sre.google/sre-book/managing-critical-state/) | None: distributed consensus is a platform concern |
+| 24 | [Distributed periodic scheduling with cron](https://sre.google/sre-book/distributed-periodic-scheduling/) | [`scheduled-job-reviewer`](scheduled-job-reviewer/) |
+| 25 | [Data processing pipelines](https://sre.google/sre-book/data-processing-pipelines/) | [`data-pipeline-slo-designer`](data-pipeline-slo-designer/), [`scheduled-job-reviewer`](scheduled-job-reviewer/) |
+| 26 | [Data integrity](https://sre.google/sre-book/data-integrity/) | [`backup-restore-auditor`](backup-restore-auditor/) |
+| 27 | [Reliable product launches](https://sre.google/sre-book/reliable-product-launches/) | [`readiness-review-prep`](readiness-review-prep/), [`capacity-campaign-planner`](capacity-campaign-planner/), [`release-risk-advisor`](release-risk-advisor/) |
+| 28 | [Accelerating SREs to on-call](https://sre.google/sre-book/accelerating-sre-on-call/) | [`on-call-onboarding-planner`](on-call-onboarding-planner/), [`wheel-of-misfortune`](wheel-of-misfortune/), [`try-it-this-week-coach`](try-it-this-week-coach/) |
+| 29 | [Dealing with interrupts](https://sre.google/sre-book/dealing-with-interrupts/) | [`interrupt-load-analyser`](interrupt-load-analyser/), [`on-call-health-digest`](on-call-health-digest/) |
+| 30 | [Embedding an SRE to recover from operational overload](https://sre.google/sre-book/operational-overload/) | [`on-call-health-digest`](on-call-health-digest/), [`toil-finder`](toil-finder/), [`interrupt-load-analyser`](interrupt-load-analyser/) (the evidence; embedding is organisational) |
+| 31 | [Communication and collaboration](https://sre.google/sre-book/communication-and-collaboration/) | [`production-meeting-prep`](production-meeting-prep/), [`stakeholder-comms-drafter`](stakeholder-comms-drafter/) |
+| 32 | [The evolving SRE engagement model](https://sre.google/sre-book/evolving-sre-engagement-model/) | [`readiness-review-prep`](readiness-review-prep/) (the engagement itself is organisational) |
+| 33 | [Lessons learned from other industries](https://sre.google/sre-book/lessons-learned/) | None: culture and context |
+
+Two more come from the [SRE workbook](https://sre.google/workbook/table-of-contents/): [Implementing
+SLOs](https://sre.google/workbook/implementing-slos/) and its [example error budget
+policy](https://sre.google/workbook/error-budget-policy/)
+([`error-budget-policy-drafter`](error-budget-policy-drafter/)), and [Alerting on
+SLOs](https://sre.google/workbook/alerting-on-slos/) ([`slo-alert-tester`](slo-alert-tester/),
+[`page-hygiene-reviewer`](page-hygiene-reviewer/)). [`sre-skills-setup`](sre-skills-setup/) and
+[`try-it-this-week-coach`](try-it-this-week-coach/) aren't tied to one chapter: they set the skills
+up, and connect them to the curriculum's sessions.
 
 ## What every skill promises
 

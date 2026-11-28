@@ -8,7 +8,7 @@
     {
       "name": "sre-practice",
       "source": "./",
-      "description": "27 skills that help teams practise SRE with their own Datadog and GitHub data. Read-only: they draft, people decide.",
+      "description": "Skills that help teams practise SRE with their own Datadog and GitHub data. Read-only: they draft, people decide.",
       "category": "operations",
       "tags": ["sre", "reliability", "incidents", "slo", "on-call", "datadog", "github"]
     }

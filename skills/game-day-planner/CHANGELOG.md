@@ -1,5 +1,9 @@
 # Changelog: game-day-planner
 
+## 1.3.1
+
+2026-11-28. Suggests `reliability-test-gap-finder`, new skills, where they fit.
+
 ## 1.3.0
 
 2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as

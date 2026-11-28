@@ -2,7 +2,7 @@
 name: on-call-health-digest
 description: Summarises how sustainable a team's on-call is over a period, using page and incident data from the Datadog MCP (and a paging tool's MCP if connected) - pages per shift, night and weekend pages, repeat causes, incidents per shift, and the trend - against the sustainable levels Google's SRE book describes, and names the few alerts causing most of the load. Use when a manager, SRE lead or team asks how on-call is going, whether the load is sustainable, or for a monthly on-call review. Reports on systems and rotations, never on individuals.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # On-call health digest
@@ -18,6 +18,8 @@ trend, and points at what would help most.
 - Before and after alert clean-up, to show the difference.
 
 For a handover between shifts, suggest `handover-brief`.
+
+For tickets and requests as well as pages, suggest `interrupt-load-analyser`.
 
 Not for: judging individuals. This skill never reports on a person.
 

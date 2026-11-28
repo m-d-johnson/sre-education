@@ -14,7 +14,8 @@
         "error-budget-digest",
         "incident-pattern-analyst",
         "on-call-health-digest",
-        "stakeholder-comms-drafter"
+        "stakeholder-comms-drafter",
+        "error-budget-policy-drafter"
       ]
     },
     {
@@ -46,7 +47,11 @@
         "readiness-review-prep",
         "capacity-campaign-planner",
         "stakeholder-comms-drafter",
-        "try-it-this-week-coach"
+        "try-it-this-week-coach",
+        "error-budget-policy-drafter",
+        "interrupt-load-analyser",
+        "simplicity-finder",
+        "automation-ladder-reviewer"
       ]
     },
     {
@@ -90,7 +95,12 @@
         "wheel-of-misfortune",
         "pulumi-drift-finder",
         "stakeholder-comms-drafter",
-        "try-it-this-week-coach"
+        "try-it-this-week-coach",
+        "error-budget-policy-drafter",
+        "interrupt-load-analyser",
+        "automation-ladder-reviewer",
+        "reliability-test-gap-finder",
+        "scheduled-job-reviewer"
       ]
     },
     {
@@ -130,7 +140,12 @@
         "slo-review-facilitator",
         "pulumi-drift-finder",
         "toil-finder",
-        "try-it-this-week-coach"
+        "try-it-this-week-coach",
+        "reliability-test-gap-finder",
+        "simplicity-finder",
+        "scheduled-job-reviewer",
+        "error-budget-policy-drafter",
+        "automation-ladder-reviewer"
       ]
     },
     {
@@ -170,7 +185,11 @@
         "slo-review-facilitator",
         "pulumi-drift-finder",
         "toil-finder",
-        "try-it-this-week-coach"
+        "try-it-this-week-coach",
+        "scheduled-job-reviewer",
+        "reliability-test-gap-finder",
+        "simplicity-finder",
+        "error-budget-policy-drafter"
       ]
     }
   ],
