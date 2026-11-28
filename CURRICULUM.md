@@ -55,7 +55,7 @@ What SRE is, and the ideas everything else builds on: risk, SLOs and toil.
 |---|---|---|---|---|
 | [What SRE is](modules/sre-foundations/) | 1. SRE in a nutshell<br>2. Embracing risk | 90 min | SRE book 1, Workbook 1, SRE book 3, SRE book A | draft |
 | [Service level objectives](modules/sli-slo/) | 1. What they are, and why<br>2. How to set one up | 90 min | SRE book 4, Workbook 2, Workbook 5 | draft |
-| [Toil and automation](modules/toil-automation/) | 1. Recognising toil<br>2. Automating it away | 90 min | SRE book 5, Workbook 6, SRE book 7, SRE book 9, Workbook 7 | placeholder |
+| [Toil and automation](modules/toil-automation/) | 1. Recognising toil<br>2. Automating it away | 90 min | SRE book 5, Workbook 6, SRE book 7, SRE book 9, Workbook 7 | draft |
 ### Observe and respond
 
 Knowing when users are hurting, and what to do about it: monitoring, on-call, incidents and postmortems.

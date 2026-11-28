@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Toil and automation: Automating it away"
 module: "Toil and automation"
-session: "Session 2 of 2 \u00b7 Automating it away"
+session: "Session 2 of 2 · Automating it away"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -13,12 +13,12 @@ layout: cover
 
 # Automating it away
 
-Recognising toil, measuring it, and automating it away without building something worse.
+What automation is worth, how far to take it, when not to, and how to keep systems simple.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Session goal: by the end, people can explain what automation is worth beyond saving time, place a task on the scale from manual to autonomous, recognise when automation is a bad idea, and keep systems simple as they're automated.
 
-Session goal: by the end, people can explain what automation is worth beyond saving time; place a task on the scale from manual to autonomous; recognise when automation is a bad idea; keep systems simple as they are automated.
+This follows "Recognising toil". Ask who brought a toil log: you'll use one in the exercise.
 -->
 
 ---
@@ -27,7 +27,7 @@ Session goal: by the end, people can explain what automation is worth beyond sav
 
 <v-clicks>
 
-- Explain what automation is worth beyond saving time
+- Explain what automation is worth, beyond saving time
 - Place a task on the scale from manual to autonomous
 - Recognise when automation is a bad idea
 - Keep systems simple as they are automated
@@ -35,8 +35,6 @@ Session goal: by the end, people can explain what automation is worth beyond sav
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 Read the objectives out. Come back to them in the recap.
 -->
 
@@ -48,7 +46,7 @@ Read the objectives out. Come back to them in the recap.
 
 | | Minutes |
 |---|---|
-| The script that ran the world | 5 |
+| The script that ran everything | 5 |
 | Part 1 · Why automate | 10 |
 | Part 2 · How far to go | 10 |
 | Part 3 · Keeping it simple | 10 |
@@ -58,31 +56,35 @@ Read the objectives out. Come back to them in the recap.
 </div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
+Don't read the table. Three parts, ten minutes each, then questions.
 -->
 
 ---
 
-# The script that ran the world
+# The script that ran everything
 
-<Placeholder label="Placeholder: the hook">
+<div class="grid grid-cols-4 gap-3 mt-6 text-sm">
+<Card v-click title="Year 1" icon="🌱" tone="ok">Someone writes a handy script to fix a recurring problem.</Card>
+<Card v-click title="Year 2" icon="🌿" tone="primary">Everyone uses it. It grows flags, special cases and a cron job.</Card>
+<Card v-click title="Year 3" icon="🌳" tone="accent">Its author leaves. It still runs, every night, as them.</Card>
+<Card v-click title="Year 4" icon="🔥" tone="danger">It breaks. Nobody knows what it did, or why.</Card>
+</div>
 
-- A story of a script that grew until nobody understood it
-- TODO (maintainers): an Acme example, if there is one
+<div v-click class="mt-8 text-xl text-center">Who has a script like this?</div>
 
-</Placeholder>
+<div v-click class="mt-2 text-center opacity-70 text-sm">A composite story, not a real incident.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Tell the story card by card, then ask the question and wait. Most rooms have at least one.
 
-Five minutes. Get the room talking before teaching anything.
+The point isn't that the script was bad. It removed toil, which was right. The trouble is that it became critical without anyone treating it as software: no owner, no tests, no review.
+
+That's today's theme: automation is worth a lot, but it's software, and it needs looking after like software.
 -->
 
 ---
 layout: section
-part: "Part 1 \u00b7 Why automate"
+part: "Part 1 · Why automate"
 ---
 
 # Part 1
@@ -90,46 +92,70 @@ part: "Part 1 \u00b7 Why automate"
 ## Why automate
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: what automation buys you, which is more than saved time, and what it costs.
 -->
 
 ---
 
 # What automation buys
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-3 mt-4 text-sm">
+<Card v-click title="Consistency" icon="🎯">A machine does it the same way every time. People skip steps when tired.</Card>
+<Card v-click title="A platform" icon="🧱">Fix a bug once and every run gets the fix. Others can build on it.</Card>
+<Card v-click title="Faster repairs" icon="🩹" tone="ok">Common failures are fixed in seconds, not when someone notices.</Card>
+<Card v-click title="Faster action" icon="⚡" tone="ok">Machines react quicker than people, at any hour.</Card>
+<Card v-click title="Time saved" icon="⏱️" tone="accent">The obvious one, and often not the biggest.</Card>
+</div>
 
-- Consistency: computers don't skip steps
-- A platform others can build on
-- Faster repairs and time saved
-
-</Placeholder>
+<div v-click class="mt-6 text-center text-lg">Automation is a <b>force multiplier</b>: it makes good processes better, and bad ones fail faster.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+From chapter 7 of the SRE book. Most people start and end with "it saves time". Click through the others.
+
+Consistency is often the biggest win: manual processes drift, and people under pressure skip steps.
+
+The platform point is the one engineers underrate: once a process is code, fixing it fixes it for everyone, and other tools can build on it.
+
+The closing line sets up the next slide: automation multiplies whatever you give it, including mistakes.
 -->
 
 ---
 
-# The cost
+# What automation costs
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
 
-- Automation is software: it needs tests, owners and maintenance
-- Badly automated work fails faster and wider
-- Estimate the payback before you start
+<Card v-click title="It's software" icon="🧑‍💻" tone="muted">
 
-</Placeholder>
+- It needs an **owner**, **tests** and **review**
+- It needs maintaining as the system changes
+- It needs monitoring: silent failure is the worst kind
+
+</Card>
+
+<Card v-click title="It fails fast and wide" icon="💥" tone="danger">
+
+A manual mistake hits one machine. An automation bug can hit **all of them**, in seconds.
+
+At Google, decommissioning automation once wiped the disks of far more machines than intended.
+
+</Card>
+
+</div>
+
+<Callout v-click kind="tip" title="Before you build it">Estimate the payback: time saved per run × how often it runs, against the time to build and maintain it.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The cost side. Automation is software, with everything that implies.
+
+The second card is the important one. The SRE book ends its automation chapter with a story: a bug in Google's machine-decommissioning automation sent far more machines than intended to have their disks wiped, and it did so quickly. Recovery took days. Use the story to make the point that automation needs safety limits: rate limits, sanity checks on how much it's about to change, and a way to stop it.
+
+The callout is a simple payback check. Don't skip it, but don't overdo it either: consistency and safety have value beyond the time saved.
 -->
 
 ---
 layout: section
-part: "Part 2 \u00b7 How far to go"
+part: "Part 2 · How far to go"
 ---
 
 # Part 2
@@ -137,46 +163,69 @@ part: "Part 2 \u00b7 How far to go"
 ## How far to go
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: automation isn't on or off. There's a scale, and the best end of it is a system that doesn't need the automation at all.
 -->
 
 ---
 
 # From manual to autonomous
 
-<Placeholder>
+<div class="text-sm mt-2">Example: failing over a database when its primary dies</div>
 
-- Manual, then documented, then scripted, then run by the system itself
-- Each step reduces toil and risk
-- Aim for systems that don't need the automation at all
-
-</Placeholder>
+<div class="grid grid-cols-5 gap-2 mt-4 items-end text-sm">
+<div v-click><Card title="1 · Manual" tone="danger"><div style="min-height:4.5rem">An engineer fails it over by hand, following a runbook.</div></Card></div>
+<div v-click><Card title="2 · My script" tone="warn"><div style="min-height:6.5rem">One engineer has a failover script on their laptop.</div></Card></div>
+<div v-click><Card title="3 · Our script" tone="accent"><div style="min-height:8.5rem">A shared, generic failover tool everyone uses and maintains.</div></Card></div>
+<div v-click><Card title="4 · Built in" tone="primary"><div style="min-height:10.5rem">The database ships with its own failover automation, maintained by its owners.</div></Card></div>
+<div v-click><Card title="5 · Autopilot" tone="ok"><div style="min-height:12.5rem">The system notices the failure and fails over by itself. No automation needed.</div></Card></div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+This is the scale from chapter 7 of the SRE book, using its own example: database failover.
+
+Click up the staircase. Each step removes toil and risk. Step 2 is the script from the hook: better than manual, but fragile. Step 3 shares it. Step 4 puts the automation with the system it controls, so the people who change the system also change the automation. Step 5 is the goal: a system designed so the automation isn't needed.
+
+The question to ask about any toil: which step is it on, and what's the next one up?
 -->
 
 ---
 
 # Where Acme stands
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
 
-- TODO (maintainers): examples of Acme automation at each level
-- Infrastructure as code: Pulumi as the default
-- The AI skill as a helper, not a replacement for ownership
+<Card v-click title="Infrastructure as code" icon="🧱">
+
+Acme manages its Datadog SLOs and alerts with **Pulumi**: reviewed, versioned and repeatable, not clicked by hand.
+
+</Card>
+
+<Card v-click title="AI as a helper" icon="🤖" tone="accent">
+
+The Acme AI skill drafts code and queries Datadog for you. **AI drafts; you decide:** the team still owns the result.
+
+</Card>
+
+</div>
+
+<Placeholder v-click label="To add: Acme examples">
+
+- TODO (maintainers): an Acme example at each step of the scale, and the shared tools teams should build on
+- TODO (maintainers): whether Pulumi is the standard for all infrastructure, or only some
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Ground the scale in Acme. Two things are already true: Datadog SLOs and alerts are managed in Pulumi (the Service level objectives module covers this), and the Acme AI skill helps write code and query Datadog, with the team owning the result.
+
+TODO (maintainers): add real Acme examples for each step of the scale, and say which shared automation teams should use rather than writing their own.
+
+Don't claim more than the slide says until the placeholders are filled.
 -->
 
 ---
 layout: section
-part: "Part 3 \u00b7 Keeping it simple"
+part: "Part 3 · Keeping it simple"
 ---
 
 # Part 3
@@ -184,41 +233,71 @@ part: "Part 3 \u00b7 Keeping it simple"
 ## Keeping it simple
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the best toil to remove is the toil that never needed to exist. Simple systems need less automation.
 -->
 
 ---
 
 # Boring is good
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-8 mt-2">
+<div>
 
-- Essential versus accidental complexity
-- Remove code and features nobody needs
-- Small, simple releases
+<v-clicks>
 
-</Placeholder>
+- **Essential complexity** comes from the problem itself
+- **Accidental complexity** comes from how we built it: remove it
+- **Delete code** and features nobody uses: every line is something to maintain
+- **Small, simple releases** are easier to understand and roll back
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Callout kind="key" title="Before you automate">
+
+Ask whether the task should exist at all. Automating unnecessary work just makes it **faster and harder to see**.
+
+</Callout>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+From chapter 9 of the SRE book. A reliable system is a boring one: predictable, easy to reason about.
+
+Essential complexity can't be removed: insurance pricing is complicated. Accidental complexity can: three ways of deploying, a cache nobody remembers adding.
+
+The callout links back to session 1's order: stop it, self-serve it, engineer it out, then automate. Automation is the last resort, not the first.
 -->
 
 ---
 
 # Simplicity as a habit
 
-<Placeholder>
+<div class="text-sm mt-2">Signs a system is getting too complex <span class="opacity-60">(from the SRE workbook)</span>:</div>
 
-- Review designs for complexity
-- Measure complexity: time to onboard, number of moving parts
-- Prefer deleting to automating
+<div class="text-sm mt-2">
 
-</Placeholder>
+| Measure | Ask |
+|---|---|
+| <span v-click="1">**Training time**</span> | <span v-click="1">How long until a new team member can go on-call for it?</span> |
+| <span v-click="2">**Explanation time**</span> | <span v-click="2">Can someone explain how it works in a few minutes?</span> |
+| <span v-click="3">**Administrative diversity**</span> | <span v-click="3">How many different ways are there to do the same thing?</span> |
+| <span v-click="4">**Deployed configurations**</span> | <span v-click="4">How many versions and variants are running in production?</span> |
+| <span v-click="5">**Age**</span> | <span v-click="5">How much of it is old, and understood by nobody still here?</span> |
+
+</div>
+
+<div v-click="6" class="mt-4 text-center">Track them, and treat <b>simplification as real work</b> that gets planned and funded.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+From chapter 7 of the workbook. These are rough measures, not precise metrics, but they're enough to spot a system that's drifting.
+
+Ask the room which of the five their own service would score worst on. Training time usually gets a laugh.
+
+The closing line matters for engineering managers: simplification projects need time on the roadmap, like features. The toil log from session 1 is the evidence that justifies them.
 -->
 
 ---
@@ -227,31 +306,35 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Take the biggest item from your toil log. Where is it on the manual-to-autonomous scale, and what is the next step?</Callout>
+<Callout kind="key" title="Your turn">Take the biggest item from your toil log. Can you stop doing it? If not, which step of the scale is it on, and what would move it one step up?</Callout>
+
+<div class="mt-6 opacity-80">
+One step is enough. A shared script beats a script on a laptop.
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The exercise should take under an hour to plan. The order of questions matters: first ask whether the task should exist, then how to automate it.
 
-Make the exercise small enough to do in under an hour.
+If someone didn't do the toil log, they can pick any repetitive task they did last week.
 -->
 
 ---
 
 # What to remember
 
-<Placeholder label="Placeholder: one line per objective">
+<v-clicks>
 
-- Explain what automation is worth beyond saving time
-- Place a task on the scale from manual to autonomous
-- Recognise when automation is a bad idea
-- Keep systems simple as they are automated
+- **Automation buys consistency, a platform and faster repairs,** not just time
+- **Move one step at a time,** from manual towards a system that needs no automation
+- **Automation is software:** it needs an owner, tests, and limits on how much it can break
+- **Simplify first.** The best toil is the toil that doesn't need to exist
 
-</Placeholder>
+</v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+One line per objective. Read them slowly.
 
-Three or four lines, one per objective. Read them slowly.
+That's the end of the module. Suggest "Monitoring and alerting" next.
 -->
 
 ---
@@ -264,16 +347,18 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="7" slug="simplicity" title="Simplicity" />
 
-<Placeholder label="Placeholder: Acme links">
+<SreRef book="workbook" ch="6" slug="eliminating-toil" title="Eliminating Toil" />
 
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
+<Placeholder label="To add: Acme links">
+
+- TODO (maintainers): Acme's shared automation and infrastructure-as-code guides
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+An appendix: don't present it. Share it in the follow-up email.
 
-An appendix: share it in the follow-up email.
+Chapter 7 of the SRE book has the automation scale and the decommissioning story. Chapter 9 of the SRE book and chapter 7 of the workbook cover simplicity, including the complexity measures.
 -->
 
 ---
@@ -285,5 +370,11 @@ layout: end
 Session 2 of 2 · Automating it away
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Seven minutes of questions. Common ones:
+
+- "We don't have time to automate." Use the toil log: hours a week, and the growth trend. Toil that grows will take more time next year, not less.
+- "Should we buy a tool or build one?" Prefer existing and shared tools. Build only what's specific to your system, and give it an owner.
+- "Can the AI skill automate this for us?" It can draft the code. The team still owns it, reviews it and maintains it.
+
+If you don't know an answer, say so and follow up.
 -->
