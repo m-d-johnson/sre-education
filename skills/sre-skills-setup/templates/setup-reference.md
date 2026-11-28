@@ -1,0 +1,148 @@
+# Set-up reference
+
+Commands and configuration for each tool, for the `sre-skills-setup` skill. Every token is a
+variable name, never a value: the person creates the token, stores it in their keychain, a
+password manager or their shell profile, and the configuration refers to it. Replace `<site>`
+with the Datadog site (`datadoghq.com` for US1, `datadoghq.eu` for EU1, `us3.datadoghq.com`, and
+so on).
+
+Checked against the tools' documentation in November 2026. Tools change: if a command fails,
+check the tool's current documentation.
+
+## Install the skills
+
+| Tool | For one person | For a team's repository |
+| --- | --- | --- |
+| Claude Code | `/plugin marketplace add m-d-johnson/sre-education`, then `/plugin install sre-practice@sre-education` | The same, with `--scope project` on the marketplace, so teammates are offered it |
+| Copilot in VS Code | Settings: `"chat.plugins.enabled": true` and `"chat.plugins.marketplaces": ["m-d-johnson/sre-education"]` | `npm run skills:install -- --project --dir <repo> --tool copilot` (copies into `.github/skills/`) |
+| Codex | `npm run skills:install -- --tool codex` (into `~/.agents/skills/`) | `npm run skills:install -- --project --dir <repo> --tool codex` (into `.agents/skills/`) |
+| ChatGPT | Plugins > Skills > Upload, with `sre-skills.zip` from the latest release (Business, Enterprise or Edu, once an administrator enables skills) | Share or publish the uploaded skills to the workspace |
+
+The `npm run skills:install` commands run in a checkout of the SRE education repository.
+
+## Datadog MCP server, read-only
+
+- **Endpoint:** `https://mcp.<site>/v1/mcp`. The old `/api/unstable/mcp-server/mcp` is deprecated.
+- **Best:** OAuth, choosing read-only access when asked.
+- **Otherwise:** a personal or service-account access token with read scopes only, in
+  `DD_ACCESS_TOKEN`.
+- **Administrators can also** give the role `mcp_read` without `mcp_write`, or turn off "MCP Write
+  Access" for the organisation.
+
+Claude Code, `.mcp.json` (a team's shared file; or `claude mcp add --transport http datadog
+https://mcp.<site>/v1/mcp` for OAuth):
+
+```json
+{
+  "mcpServers": {
+    "datadog": {
+      "type": "http",
+      "url": "https://mcp.<site>/v1/mcp",
+      "headers": { "Authorization": "Bearer ${DD_ACCESS_TOKEN}" }
+    }
+  }
+}
+```
+
+VS Code, `.vscode/mcp.json` (VS Code asks for the token and stores it securely):
+
+```json
+{
+  "inputs": [
+    { "type": "promptString", "id": "dd-token", "description": "Datadog access token (read-only)", "password": true }
+  ],
+  "servers": {
+    "datadog": {
+      "type": "http",
+      "url": "https://mcp.<site>/v1/mcp",
+      "headers": { "Authorization": "Bearer ${input:dd-token}" }
+    }
+  }
+}
+```
+
+Codex, `~/.codex/config.toml`, then `codex mcp login datadog` for OAuth:
+
+```toml
+[mcp_servers.datadog]
+url = "https://mcp.<site>/v1/mcp"
+```
+
+ChatGPT: install Datadog's plugin and connect with OAuth (US1 only while it's in preview).
+
+## GitHub MCP server, read-only
+
+- **Remote:** `https://api.githubcopilot.com/mcp/`, with the header `X-MCP-Readonly: true` (or the
+  `/readonly` URL). OAuth, or a fine-grained token in `GITHUB_PAT`.
+- **Local:** `ghcr.io/github/github-mcp-server` with `GITHUB_READ_ONLY=1` and
+  `GITHUB_PERSONAL_ACCESS_TOKEN`.
+- **Fine-grained token:** only the team's repositories; read access to Contents, Pull requests,
+  Issues, Actions and Metadata; an expiry date.
+
+Claude Code, `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}",
+        "X-MCP-Readonly": "true"
+      }
+    }
+  }
+}
+```
+
+VS Code, `.vscode/mcp.json` (add to `servers`; with no token configured, VS Code signs in with
+OAuth):
+
+```json
+"github": {
+  "type": "http",
+  "url": "https://api.githubcopilot.com/mcp/readonly"
+}
+```
+
+## Block the write tools (Claude Code)
+
+`.claude/settings.json`, so a write needs a person even if something asks for one:
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "mcp__github__create_*",
+      "mcp__github__update_*",
+      "mcp__github__delete_*",
+      "mcp__github__merge_*",
+      "mcp__github__push_*",
+      "mcp__github__add_*",
+      "mcp__github__assign_*",
+      "mcp__github__fork_*",
+      "mcp__github__request_*",
+      "mcp__github__submit_*",
+      "mcp__github__dismiss_*",
+      "mcp__github__mark_*",
+      "mcp__github__run_*",
+      "mcp__github__rerun_*",
+      "mcp__github__cancel_*",
+      "mcp__datadog__create_*",
+      "mcp__datadog__upsert_*",
+      "mcp__datadog__delete_*",
+      "mcp__datadog__edit_*",
+      "mcp__datadog__recover_*",
+      "mcp__datadog__execute_code_write"
+    ]
+  }
+}
+```
+
+List the servers' tools first (`/mcp` in Claude Code) and add any other write tool by name.
+Servers installed through a plugin are named `mcp__plugin_<plugin>_<server>__<tool>`.
+
+## Check each connection
+
+One harmless read each: list one Datadog monitor; read one repository's README through GitHub.
