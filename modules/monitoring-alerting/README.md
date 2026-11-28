@@ -3,8 +3,9 @@
 The `monitoring-alerting` module of [SRE education](../../README.md), in the **Observe and respond** track.
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
-> **Status: placeholder.** The sessions below are outlines. Each deck follows the 45-minute
-> session template, with dashed "Placeholder" boxes where the content is still to be written.
+> **Status: draft.** Every session is written and checked in a browser. It hasn't been
+> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> [Before it's ready](#before-its-ready).
 
 What to measure, and how to page people only when users are hurting.
 
@@ -26,73 +27,23 @@ npm run build       # every session, into dist/
 npm run check       # one heading and speaker notes per slide
 ```
 
-## Outline
+Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
-### Session 1: What to monitor
+## What's in each session
 
-**By the end, people can:**
+**Session 1** (17 slides): 1. What to monitor · 2. What you'll be able to do · 3. The next 45 minutes · 4. Is it broken, or just red? · 5. Part 1 · 6. Four jobs for monitoring · 7. Good monitoring is simple · 8. Part 2 · 9. The four golden signals · 10. Worked example: a quote service · 11. Part 3 · 12. Symptoms versus causes · 13. Black-box and white-box · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-- Explain what monitoring is for
-- Use the four golden signals to monitor a service
-- Tell symptoms from causes, and black-box from white-box monitoring
-- Design a dashboard that answers a question
+**Session 2** (17 slides): 1. Alerts that matter · 2. What you'll be able to do · 3. The next 45 minutes · 4. The 3 a.m. test · 5. Part 1 · 6. A good page · 7. The cost of noise · 8. Part 2 · 9. Burn rate · 10. Two windows · 11. Part 3 · 12. Review every page · 13. Pages, tickets and dashboards · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-**Hook (5 minutes):** Is it broken, or is it just red?
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
 
-**Part 1 (10 minutes): Why we monitor**
+## Before it's ready
 
-- Four reasons: Alerting: tell a human something needs fixing now; Debugging: find out why; Trends and capacity: plan ahead; Comparison: before and after a change
-- Good monitoring is simple: Every metric should earn its place; Rules that are easy to understand and predict; TODO (maintainers): Acme's monitoring stack: Datadog, and what is standard
+- [ ] **Monitoring standards:** session 1, slides 7 and 16: what every Acme service is expected
+      to have in Datadog (dashboards, monitors, tags), with links.
+- [ ] **Page volume (optional):** session 2, slide 7: page volume and the share that needed
+      action, for teams that track it.
+- [ ] Dry-run each session with a small audience and time it.
+- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
 
-**Part 2 (10 minutes): The four golden signals**
-
-- Latency and traffic: Latency: how long requests take; separate successes from errors; Traffic: how much demand the system is serving; Use distributions and percentiles, not averages
-- Errors and saturation: Errors: explicit, implicit and policy failures; Saturation: how full the service is; Which signal fails first for your service?
-
-**Part 3 (10 minutes): Symptoms and causes**
-
-- Symptoms versus causes: Symptom: what users feel. Cause: why it happens; Alert on symptoms; use causes to debug; Link back to SLIs: they are symptom measurements
-- Black-box and white-box: Black-box: tests from outside, like a user; White-box: the system's own metrics and logs; You need both. Note: synthetic tests can't yet run inside Acme's Kubernetes clusters
-
-**Try it this week:** Check your service's dashboard. Can you read all four golden signals from it in under a minute?
-
-**Reference:** [SRE book, ch. 6: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/); [SRE workbook, ch. 4: Monitoring](https://sre.google/workbook/monitoring/)
-
-### Session 2: Alerts that matter
-
-**By the end, people can:**
-
-- Say what makes a page worth waking up for
-- Alert on SLO burn rate instead of causes
-- Cut noisy alerts without losing coverage
-- Route each alert to a page, a ticket or a dashboard
-
-**Hook (5 minutes):** The 3 a.m. test
-
-**Part 1 (10 minutes): Every page must matter**
-
-- A good page: Urgent, actionable and visible to users; Needs intelligence, not a robotic response; If a runbook says "acknowledge and ignore", delete the alert
-- The cost of noise: Alert fatigue: real problems get missed; Pages that need no action train people to ignore pages; TODO (maintainers): Acme data on page volume, if available
-
-**Part 2 (10 minutes): Alerting on SLOs**
-
-- Burn rate: How fast the error budget is being spent; Page on fast burn, ticket on slow burn; See the Service level objectives module for the details
-- Multiwindow, multi-burn-rate alerts: A long window proves it's real; a short window lets it reset; Typical starting points: 14.4× over 1 hour, 6× over 6 hours; Generated by Acme's tools, managed in Pulumi
-
-**Part 3 (10 minutes): Cutting the noise**
-
-- Reviewing alerts: Track every page: was it actionable? Did it need a human?; Delete or demote alerts that fail the test; Review regularly, as a team
-- Pages, tickets and dashboards: Page: users are hurting now; Ticket: needs attention this week; Dashboard: useful for debugging, never wakes anyone
-
-**Try it this week:** List your team's alerts from last month. Mark each one: actionable page, should be a ticket, or delete.
-
-**Reference:** [SRE book, ch. 10: Practical Alerting](https://sre.google/sre-book/practical-alerting/); [SRE workbook, ch. 5: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
-
-## Writing it
-
-1. Replace each `<Placeholder>` with real slides. Keep to the 45-minute template: about 15 to
-   18 slides, and no more than 10 minutes per part.
-2. Fill every `TODO (maintainers)` with Acme facts from the maintainers. Don't invent them.
-3. Write speaker notes for every slide, and a presenter guide.
-4. Dry-run each session, time it, and ask a domain SRE to review it.
-5. Change the module's `"status"` in `package.json` to `"draft"`, then `"ready"`.
+Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/monitoring-alerting/*.md`.

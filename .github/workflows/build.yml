@@ -49,6 +49,14 @@ jobs:
       - name: Install Chromium for the PDF export
         run: npx playwright install --with-deps chromium
 
+      # The PDFs committed by earlier runs may be newer than this run's checkout: start from them,
+      # so only the modules that really changed are re-exported.
+      - name: Start from the latest PDFs on main
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git fetch --depth=1 origin main
+          git checkout FETCH_HEAD -- pdf
+
       - name: Export PDFs of the modules that changed
         run: npm run pdf -- ${{ inputs.all_pdfs && '--all' || '' }}
 
@@ -80,7 +88,8 @@ jobs:
             exit 0
           fi
           git commit -m "Update PDF copies [skip ci]" -m "Exported from ${GITHUB_SHA::7}."
-          git pull --rebase origin main
+          # If another run committed PDFs meanwhile, keep this run's: it exported newer sources.
+          git pull --rebase -X theirs origin main
           git push origin HEAD:main
 
   publish:
