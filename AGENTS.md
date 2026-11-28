@@ -34,6 +34,7 @@ npm run check        # every module: one heading and speaker notes per slide
 npm run build        # every module's decks
 npm run build:site   # one combined site in site/, with an index page (about a minute)
 npm run serve:site   # serve site/ at http://localhost:8770
+npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` for every module)
 ```
 
 In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
@@ -125,7 +126,10 @@ credibility and trust, so it persuades:
    `PRESENTER-GUIDE.md` and handouts, including slide numbers. When a module's status or
    sessions change, update its `package.json` (`"sreEducation"`), [`CURRICULUM.md`](CURRICULUM.md),
    [`TODO.md`](TODO.md) and the root [`README.md`](README.md).
-8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`.
+8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs outside `pdf/`) or
+   `node_modules/`. The PDFs in `pdf/` are the exception: CI maintains them. Don't edit them by
+   hand, and you don't need to regenerate them in a change: CI re-exports any module whose
+   sources, theme or Slidev version changed, and commits the result to `main`.
 
 ## Visual style
 
@@ -227,7 +231,14 @@ slides. The rules that matter most:
   `packages/*/package.json` and `modules/*/package.json` to an empty folder, run
   `npm install --package-lock-only --ignore-scripts` there, and copy the lockfile back.
   Afterwards, check it lists every `@rolldown/binding-*` package.
-- **CI builds every module's site** (about two minutes). A change that breaks any module fails it.
+- **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks, exports
+  PDFs of changed modules and builds the site, uploading both as artifacts. On `main` it also
+  commits updated PDFs (as `github-actions[bot]`, so pull before your next push) and refreshes the
+  "latest" GitHub Release with the site and PDF bundles. A change that breaks any module fails it.
+- **PDF export needs Chromium:** `npx playwright install chromium` once, locally. Export uses
+  Slidev's default mode (not `--per-slide`, which triples the size), shows every slide with all
+  its clicks revealed, and adds a PDF outline (`--with-toc`). `pdf/manifest.json` holds a hash of
+  each module's inputs, which is how unchanged modules are skipped.
 
 ## Before you finish a change
 

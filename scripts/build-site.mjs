@@ -25,10 +25,22 @@ for (const dir of readdirSync('modules').sort()) {
   console.log(`site/${dir}/ <- ${built}/`)
 }
 
+// The PDF copies (npm run pdf), so the hosted site links to them too.
+const hasPdfs = existsSync('pdf')
+if (hasPdfs)
+  cpSync('pdf', join(out, 'pdf'), { recursive: true })
+const pdfFor = (dir, deck) => deck && existsSync(join('pdf', dir, deck.replace(/\.md$/, '.pdf')))
+  ? `pdf/${dir}/${deck.replace(/\.md$/, '.pdf')}`
+  : null
+
 const tracks = [...TRACKS, ...new Set(modules.map(m => m.meta.track).filter(t => t && !TRACKS.includes(t)))]
 const card = ({ dir, pkg, meta }) => {
   const links = (meta.links ?? [{ label: 'Open', path: '' }])
-    .map(l => `<a href="${escape(`${dir}/${l.path}`)}">${escape(l.label)}</a>`).join('')
+    .map((l) => {
+      const pdf = pdfFor(dir, l.deck)
+      const pdfLink = pdf ? ` <a class="pdf" href="${escape(pdf)}" title="PDF copy">PDF</a>` : ''
+      return `<div class="link"><a href="${escape(`${dir}/${l.path}`)}">${escape(l.label)}</a>${pdfLink}</div>`
+    }).join('')
   const status = meta.status ?? 'placeholder'
   const sessions = meta.sessions ? `${meta.sessions} × 45 minutes` : ''
   return `<article>
@@ -82,6 +94,9 @@ writeFileSync(join(out, 'index.html'), `<!doctype html>
   nav { display: flex; flex-direction: column; gap: .25rem; margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--line); }
   a { color: var(--primary); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .link { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
+  a.pdf { font-size: .7rem; font-weight: 700; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 .35rem; }
+  a.pdf:hover { color: var(--primary); border-color: var(--primary); text-decoration: none; }
   footer { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem 2.5rem; color: var(--muted); font-size: .85rem; }
 </style>
 </head>
@@ -94,7 +109,7 @@ writeFileSync(join(out, 'index.html'), `<!doctype html>
 <main>
 ${sections}
 </main>
-<footer>Reference: Google's <a href="https://sre.google/sre-book/table-of-contents/">SRE book</a> and <a href="https://sre.google/workbook/table-of-contents/">SRE workbook</a>.</footer>
+<footer>${hasPdfs ? '<a href="pdf/README.md">All PDF copies</a> · ' : ''}Reference: Google's <a href="https://sre.google/sre-book/table-of-contents/">SRE book</a> and <a href="https://sre.google/workbook/table-of-contents/">SRE workbook</a>.</footer>
 </body>
 </html>
 `)

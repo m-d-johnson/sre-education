@@ -11,19 +11,23 @@
     "links": [
       {
         "label": "Session 1: From DevOps to SRE",
-        "path": "session-1/"
+        "path": "session-1/",
+        "deck": "session-1.md"
       },
       {
         "label": "Session 2: Reviewing SLOs and readiness",
-        "path": "session-2/"
+        "path": "session-2/",
+        "deck": "session-2.md"
       },
       {
         "label": "Session 3: Facilitating learning",
-        "path": "session-3/"
+        "path": "session-3/",
+        "deck": "session-3.md"
       },
       {
         "label": "Session 4: Influence and teaching",
-        "path": "session-4/"
+        "path": "session-4/",
+        "deck": "session-4.md"
       }
     ]
   },

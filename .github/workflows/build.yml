@@ -1,16 +1,40 @@
-name: Build
+# CI and CD for the SRE education decks.
+#
+# Every push and pull request: check the decks, export PDFs of any module that changed, build
+# the combined site, and upload both as workflow artifacts (download them from the run's page).
+#
+# Pushes to main, in addition:
+#   1. commit the updated PDFs back to pdf/ (as github-actions[bot], with [skip ci]);
+#   2. publish the site and all PDFs to the "latest" GitHub Release, a stable private download.
+#
+# Hosting: when a host is chosen (see TODO.md, "Delivery"), add a deploy step to the publish job
+# that uploads the downloaded site/ folder. It works at any path.
+name: Build and publish
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      all_pdfs:
+        description: Re-export every PDF, not only the modules that changed
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: Check, export PDFs, build the site
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +42,83 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+
       - name: Every slide has one heading and speaker notes
         run: npm run check
+
+      - name: Install Chromium for the PDF export
+        run: npx playwright install --with-deps chromium
+
+      - name: Export PDFs of the modules that changed
+        run: npm run pdf -- ${{ inputs.all_pdfs && '--all' || '' }}
+
       - name: Build every module and the combined site
         run: npm run build:site
+
+      - name: Upload the site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          retention-days: 30
+
+      - name: Upload the PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf
+          path: pdf
+          retention-days: 30
+
+      - name: Commit updated PDFs to main
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf
+          if git diff --cached --quiet; then
+            echo "The PDFs are up to date."
+            exit 0
+          fi
+          git commit -m "Update PDF copies [skip ci]" -m "Exported from ${GITHUB_SHA::7}."
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  publish:
+    name: Publish the latest site and PDFs
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: pdf
+          path: pdf
+
+      - name: Bundle the site and the PDFs
+        run: |
+          (cd site && zip -qr ../sre-education-site.zip .)
+          (cd pdf && zip -qr ../sre-education-pdfs.zip .)
+          ls -lh sre-education-*.zip
+
+      - name: Update the "latest" release
+        run: |
+          notes="The current build of main, from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
+
+          - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`python3 -m http.server\`.
+          - **sre-education-pdfs.zip**: a PDF of every deck. The same PDFs are in the repository's \`pdf/\` folder."
+          if gh release view latest > /dev/null 2>&1; then
+            gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/latest" -f sha="${GITHUB_SHA}" -F force=true > /dev/null
+            gh release edit latest --title "Latest build" --notes "$notes"
+          else
+            gh release create latest --target "${GITHUB_SHA}" --title "Latest build" --notes "$notes" --latest
+          fi
+          gh release upload latest sre-education-site.zip sre-education-pdfs.zip --clobber

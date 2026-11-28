@@ -6,6 +6,8 @@ dist/
 dist-*/
 site/
 *.pdf
+# ...except the PDF copies CI maintains in pdf/
+!/pdf/**/*.pdf
 
 # Slidev and Vite caches
 .slidev/

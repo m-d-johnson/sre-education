@@ -11,7 +11,8 @@
     "links": [
       {
         "label": "Session 1: Paved roads",
-        "path": "session-1/"
+        "path": "session-1/",
+        "deck": "session-1.md"
       }
     ]
   },

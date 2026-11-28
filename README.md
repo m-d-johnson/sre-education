@@ -62,6 +62,19 @@ presenter mode.
 For a live session, present from your laptop (`npm run serve` in the module's folder), so the
 network can't stop you.
 
+## PDFs and the latest build
+
+- **[`pdf/`](pdf/)** has a PDF of every deck, each slide with all its content revealed, for
+  reading and reference. CI keeps them up to date: you never need to commit them yourself.
+- **The ["latest" release](../../releases/tag/latest)** always holds the current build of `main`:
+  `sre-education-site.zip` (the whole site, ready to host or to serve locally) and
+  `sre-education-pdfs.zip`.
+- **Every CI run** uploads the site and PDFs as artifacts, so a pull request's changes can be
+  reviewed as PDFs before merging.
+
+To regenerate PDFs locally: `npx playwright install chromium` once, then `npm run pdf` (only
+the modules that changed) or `npm run pdf -- --all`.
+
 ## Repository layout
 
 ```
@@ -72,10 +85,12 @@ modules/
   …                       one folder per module
 packages/
   slidev-theme-sre-education/   the shared theme: colours, fonts, layouts, footer, components
+pdf/                      PDF copies of every deck, maintained by CI
 scripts/
   build-site.mjs          assembles every module's site/ into one site with an index page
+  export-pdfs.mjs         exports PDFs of the modules whose inputs changed
   check-notes.sh          checks a deck has one heading and speaker notes per slide
-.github/workflows/        CI: runs the checks and builds the site on every push
+.github/workflows/        CI/CD: checks, PDFs, the site, and the "latest" release
 package.json              npm workspaces: one install for every module
 AGENTS.md                 instructions for AI coding agents working on this repository
 ```

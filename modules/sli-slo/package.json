@@ -11,19 +11,23 @@
     "links": [
       {
         "label": "Session 1: what they are, and why",
-        "path": "session-1/"
+        "path": "session-1/",
+        "deck": "session-1.md"
       },
       {
         "label": "Session 2: how to set one up",
-        "path": "session-2/"
+        "path": "session-2/",
+        "deck": "session-2.md"
       },
       {
         "label": "Full deck (90 minutes)",
-        "path": ""
+        "path": "",
+        "deck": "slo-intro.md"
       },
       {
         "label": "Short deck (60 minutes)",
-        "path": "60/"
+        "path": "60/",
+        "deck": "slo-intro-60.md"
       },
       {
         "label": "Worksheet",
