@@ -56,12 +56,12 @@ npm run build:site   # writes site/: site/session-1/, site/session-2/ and the wo
 the repository README. For the talk itself, present from your laptop, so the network can't stop
 you.
 
-To export a PDF (with every click step as its own page):
+To export PDFs of both sessions (every slide with all its clicks revealed), from the repository
+root:
 
 ```bash
 npx playwright install chromium   # once
-npm run export:1   # session 1
-npm run export:2   # session 2
+npm run pdf -- sli-slo            # writes pdf/sli-slo/
 ```
 
 ### Presenting keys

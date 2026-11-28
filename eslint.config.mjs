@@ -1,0 +1,26 @@
+// Lints the scripts, the theme and the modules' components (npm run lint; part of npm run check).
+// Markdown, JSON and YAML have their own checks, so they're off here.
+import antfu from '@antfu/eslint-config'
+
+export default antfu({
+  vue: true,
+  typescript: true,
+  markdown: false,
+  jsonc: false,
+  yaml: false,
+  ignores: [
+    '**/site/**',
+    '**/dist/**',
+    '**/dist-*/**',
+    '**/.slidev/**',
+    'pdf/**',
+    '**/*.md',
+  ],
+}, {
+  // Scripts are command-line tools: printing and exiting are their job.
+  files: ['scripts/**', '.claude/**'],
+  rules: {
+    'no-console': 'off',
+    'node/prefer-global/process': 'off',
+  },
+})

@@ -4,8 +4,10 @@
 // context (a pronoun may refer to a named person). For a genuine exception, such as a direct
 // quotation, put `language-check: ignore` on the same line (in an HTML comment on slides).
 // The rules are in AGENTS.md, "Respectful, inclusive language".
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { readdirSync, readFileSync } from 'node:fs'
+import { isFence, reporter, ROOT, walk } from './lib.mjs'
+
+process.chdir(ROOT)
 
 // [pattern, suggestion]. Patterns are case-insensitive, matched on word boundaries.
 const ERRORS = [
@@ -40,51 +42,47 @@ const WARNINGS = [
   ['hero(es|ic|ics)?', 'Fine when the point is that heroics are unsustainable; otherwise "expert".'],
 ]
 
-const files = []
-const walk = (dir) => {
-  for (const name of readdirSync(dir)) {
-    if (['node_modules', 'site', 'dist', '.git', 'pdf'].includes(name) || name.startsWith('dist-'))
-      continue
-    const p = join(dir, name)
-    if (statSync(p).isDirectory())
-      walk(p)
-    else if (/\.(md|vue)$/.test(name))
-      files.push(p)
-  }
-}
-for (const d of ['modules', 'packages', 'skills', '.claude/skills'])
-  existsSync(d) && walk(d)
-for (const f of readdirSync('.'))
-  /\.md$/.test(f) && files.push(f)
+const isProse = name => /\.(?:md|vue)$/.test(name)
+const files = [
+  ...[
+    'modules',
+    'packages',
+    'skills',
+    'templates',
+    '.claude/skills',
+  ].flatMap(dir => walk(dir, isProse)),
+  ...readdirSync('.').filter(name => name.endsWith('.md')),
+]
 
-const compile = list => list.map(([p, s]) => [new RegExp(`\\b(?:${p})\\b`, 'gi'), s])
-const errs = compile(ERRORS)
-const warns = compile(WARNINGS)
-let errors = 0
-let warnings = 0
-for (const f of files) {
-  const lines = readFileSync(f, 'utf8').split('\n')
+// Each term matches as a whole word, in any case.
+function compile(list) {
+  return list.map(([pattern, advice]) => [
+    new RegExp(`\\b(?:${pattern})\\b`, 'gi'),
+    advice,
+  ])
+}
+const errorTerms = compile(ERRORS)
+const warningTerms = compile(WARNINGS)
+
+const report = reporter()
+for (const file of files) {
   let inCode = false
-  lines.forEach((line, i) => {
-    if (line.startsWith('```'))
+  readFileSync(file, 'utf8').split('\n').forEach((line, index) => {
+    if (isFence(line))
       inCode = !inCode
     if (inCode || line.includes('language-check: ignore'))
       return
-    // Ignore URLs and code spans: identifiers and links aren't prose.
-    const text = line.replace(/https?:\/\/\S+/g, '').replace(/`[^`]*`/g, '')
-    for (const [re, suggestion] of errs) {
-      for (const m of text.matchAll(re)) {
-        console.log(`ERROR ${f}:${i + 1}: "${m[0]}". Try: ${suggestion}`)
-        errors++
-      }
+    // URLs and code spans are identifiers, not prose.
+    const prose = line.replace(/https?:\/\/\S+/g, '').replace(/`[^`]*`/g, '')
+    const where = `${file}:${index + 1}`
+    for (const [pattern, suggestion] of errorTerms) {
+      for (const [term] of prose.matchAll(pattern))
+        report.error(where, `"${term}". Try: ${suggestion}`)
     }
-    for (const [re, advice] of warns) {
-      for (const m of text.matchAll(re)) {
-        console.log(`warn  ${f}:${i + 1}: "${m[0]}". ${advice}`)
-        warnings++
-      }
+    for (const [pattern, advice] of warningTerms) {
+      for (const [term] of prose.matchAll(pattern))
+        report.warn(where, `"${term}". ${advice}`)
     }
   })
 }
-console.log(`Language: ${files.length} files, ${errors} error(s), ${warnings} warning(s).`)
-process.exit(errors ? 1 : 0)
+report.done(`Language: ${files.length} files`)

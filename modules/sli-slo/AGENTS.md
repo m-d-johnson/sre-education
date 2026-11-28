@@ -30,7 +30,6 @@ Run `npm install` once at the repository root, then these from this folder:
 npm run dev:1        # session 1, live preview with hot reload (dev:2 for session 2)
 npm run dev:source   # the whole source deck, for editing any slide
 npm run build        # both sessions, into dist/session-1 and dist/session-2
-npm run export:1     # session 1 as a PDF (export:2 for session 2); needs Chromium
 npm run check        # one heading and one speaker-notes comment per slide, in every file
 ```
 

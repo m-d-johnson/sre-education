@@ -71,7 +71,7 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Every slide has one heading and speaker notes
+      - name: Check the code, decks, theme and skills
         run: npm run check
 
       - name: Install Chromium for the PDF export

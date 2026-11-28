@@ -2,200 +2,159 @@
 //   node scripts/check-sessions.mjs            every module
 //   node scripts/check-sessions.mjs on-call    one module (or several)
 //
-// Errors (exit 1): a session's plan adds up to more than 45 minutes; a required slide is missing;
-// a part has no activity; "Check yourself" doesn't have three questions; emoji, raw Tailwind
-// colours or opacity utilities on a slide; a Carbon icon that doesn't exist; an ok, warn or
-// danger card without an icon (colour alone mustn't carry meaning).
-// Warnings: no prediction or vote in the hook; a part's activities take over 7 minutes; mandate
-// words ("must", "enforce"…) on slides or in notes, which may be fine in context: read them.
-//
-// Sessions that are built from other files with `src:` (the SLO module) are checked through the
-// files they import, so their own start and end files count.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+// Errors (exit 1): a plan over 45 minutes; a missing required slide; a part with no activity;
+// "Check yourself" without three questions; emoji, raw Tailwind colours or opacity utilities on
+// a slide; a Carbon icon that doesn't exist; an ok, warn or danger card without an icon.
+// Warnings: no prediction or vote in the hook; a part with a lot of activity time; mandate words
+// on slides or in notes (which may be fine in context: read them).
+// Sessions built from other files with `src:` (the SLO module) are checked through their imports.
+import { existsSync, readFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { deckSlides, frontmatterOf, notesText, readModules, reporter, ROOT, sessionsOf, slideTitle, visibleText } from './lib.mjs'
+
+process.chdir(ROOT)
 
 const MAX_MINUTES = 45
-const SINGLE_ROLE = new Set(['reliability-for-leaders', 'practising-sre'])
-const REQUIRED = ['What you\'ll be able to do', 'The next 45 minutes', 'Try it this week', 'Check yourself', 'Questions?']
-const MANDATE = /\b(must|required|the rule|enforced?|enforcement|not allowed|mandatory)\b/gi
+// More activity time than this in one 10-minute part leaves too little for its content.
+const MAX_PART_ACTIVITY_MINUTES = 7
+const REQUIRED = [
+  'What you\'ll be able to do',
+  'The next 45 minutes',
+  'Try it this week',
+  'Check yourself',
+  'Questions?',
+]
+const MANDATE = /\b(?:must|required|the rule|enforced?|enforcement|not allowed|mandatory)\b/gi
+const RAW_COLOUR = /\b(?:text|bg|border)-(?:red|blue|green|yellow|orange|gray|slate|zinc|neutral|stone|amber|lime|emerald|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/
+const ICONS = 'node_modules/@iconify-json/carbon/icons.json'
 
-const icons = (() => {
-  const p = 'node_modules/@iconify-json/carbon/icons.json'
-  if (!existsSync(p))
+const report = reporter()
+
+function loadIcons() {
+  if (!existsSync(ICONS)) {
+    const say = process.env.CI ? report.error : report.warn
+    say(ICONS, 'not installed, so icon names can\'t be checked: run npm install')
     return null
-  const d = JSON.parse(readFileSync(p, 'utf8'))
-  return new Set([...Object.keys(d.icons), ...Object.keys(d.aliases ?? {})])
-})()
+  }
+  const { icons, aliases = {} } = JSON.parse(readFileSync(ICONS, 'utf8'))
+  return new Set([
+    ...Object.keys(icons),
+    ...Object.keys(aliases),
+  ])
+}
 
-// Split a deck into slides: [{ frontmatter, body, file, line }], following `src:` imports.
-// A piece between `---` lines is front matter if it has YAML keys and no speaker notes (every
-// slide in this repository has notes); anything else is a slide.
-function slidesOf(file, seen = new Set()) {
-  if (seen.has(file))
-    return []
-  seen = new Set(seen).add(file)
-  const lines = readFileSync(file, 'utf8').split('\n')
-  const pieces = []
-  let cur = { start: 1, lines: [] }
-  let inCode = false
-  lines.forEach((l, n) => {
-    if (l.startsWith('```'))
-      inCode = !inCode
-    if (!inCode && l === '---') {
-      pieces.push(cur)
-      cur = { start: n + 2, lines: [] }
-    }
-    else {
-      cur.lines.push(l)
-    }
-  })
-  pieces.push(cur)
-  const isFrontmatter = (p) => {
-    const body = p.lines.join('\n')
-    const content = p.lines.filter(l => l.trim())
-    return content.length > 0 && !body.includes('<!--')
-      && content.every(l => /^[a-zA-Z][\w-]*:/.test(l) || /^#[^#]/.test(l) || /^\s/.test(l))
-      && content.some(l => /^[a-zA-Z][\w-]*:/.test(l))
-  }
-  const out = []
-  let fm = null
-  const flush = () => {
-    const src = fm?.match(/^src:\s*(\S+)/m)?.[1]
-    if (src) {
-      const [path, range] = src.split('#')
-      const imported = slidesOf(join(dirname(file), path), seen)
-      out.push(...(range ? pick(imported, range) : imported))
-    }
-    fm = null
-  }
-  for (const p of pieces) {
-    const body = p.lines.join('\n')
-    if (!body.trim())
-      continue
-    if (isFrontmatter(p)) {
-      flush()
-      fm = body
+const isSection = slide => /^layout:\s*section\s*$/m.test(slide.frontmatter)
+
+// Minutes in the plan slide's table: the last column of each row that ends in a number.
+function planMinutes(slides) {
+  const plan = slides.find(slide => slideTitle(slide) === 'The next 45 minutes')
+  return plan && [
+    ...visibleText(plan).matchAll(/^\|[^|\n]+\|\s*(\d+)\s*\|\s*$/gm),
+  ].map(match => Number(match[1]))
+}
+
+// Activities per part: Map(part name -> { count, minutes }). A part runs from its section slide
+// to the next section slide, or to the wrap-up.
+function activitiesByPart(slides) {
+  const parts = new Map()
+  let part = null
+  for (const slide of slides) {
+    if (isSection(slide)) {
+      part = slide.frontmatter.match(/^part:\s*"?([^"\n]+)"?/m)?.[1] ?? slideTitle(slide)
+      parts.set(part, { count: 0, minutes: 0 })
       continue
     }
-    if (fm?.match(/^src:/m))
-      flush()
-    out.push({ frontmatter: fm ?? '', body, file, line: p.start })
-    fm = null
+    if (/^part:\s*(?:Wrap-up|Close)/m.test(slide.frontmatter))
+      part = null
+    if (!part)
+      continue
+    for (const [, minutes] of slide.body.matchAll(/<Activity\s[^>]*?\bminutes="(\d+)"/g)) {
+      parts.get(part).count++
+      parts.get(part).minutes += Number(minutes)
+    }
   }
-  flush()
-  return out
+  return parts
 }
-function pick(slides, range) {
-  const wanted = []
-  for (const part of range.split(',')) {
-    const [a, b] = part.split('-').map(Number)
-    for (let n = a; n <= (b || a); n++) wanted.push(n)
-  }
-  return [...new Set(wanted)].sort((x, y) => x - y).map(n => slides[n - 1]).filter(Boolean)
-}
-const titleOf = s => s.body.match(/^# (.+)$/m)?.[1]?.trim() ?? ''
-const visible = s => s.body.replace(/<!--[\s\S]*?-->/g, '')
-const notes = s => (s.body.match(/<!--([\s\S]*?)-->/g) ?? []).join('\n')
 
-let errors = 0
-let warnings = 0
-const report = (kind, where, msg) => {
-  console.log(`${kind === 'error' ? 'ERROR' : 'warn '} ${where}: ${msg}`)
-  kind === 'error' ? errors++ : warnings++
+function checkSession(module, file, icons) {
+  const where = relative(ROOT, file)
+  const head = frontmatterOf(readFileSync(file, 'utf8'))
+  if (head.theme !== 'sre-education')
+    report.error(where, 'headmatter needs `theme: sre-education`')
+  if (head.duration !== '45min')
+    report.error(where, 'headmatter needs `duration: 45min`')
+  if (!head.module || !head.session)
+    report.error(where, 'headmatter needs `module:` and `session:` for the title page')
+
+  const slides = deckSlides(file)
+  const titles = slides.map(slideTitle)
+  for (const title of REQUIRED) {
+    if (!titles.includes(title))
+      report.error(where, `no "${title}" slide`)
+  }
+  if (!module.meta.singleRole && !titles.includes('What this means for you'))
+    report.error(where, 'no "What this means for you" slide (or set "singleRole": true in package.json)')
+
+  const minutes = planMinutes(slides)
+  if (minutes && !minutes.length)
+    report.error(where, 'the plan slide has no minutes column')
+  const total = (minutes ?? []).reduce((sum, m) => sum + m, 0)
+  if (total > MAX_MINUTES)
+    report.error(where, `the plan adds up to ${total} minutes: the cap is ${MAX_MINUTES}`)
+
+  if (!slides.slice(0, 5).some(slide => /<Activity\s[^>]*\bkind="(?:predict|room)"/.test(slide.body)))
+    report.warn(where, 'no prediction or vote (`<Activity kind="predict">`) in the hook')
+
+  for (const [part, { count, minutes: partMinutes }] of activitiesByPart(slides)) {
+    if (!count)
+      report.error(where, `"${part}" has no activity`)
+    else if (partMinutes > MAX_PART_ACTIVITY_MINUTES && !/workshop|your turn/i.test(part))
+      report.warn(where, `"${part}" has ${partMinutes} minutes of activities: check the part still fits`)
+  }
+
+  const checkYourself = slides.find(slide => slideTitle(slide) === 'Check yourself')
+  const answers = checkYourself
+    ? visibleText(checkYourself).match(/\bv-click(?=[\s>="])/g) ?? []
+    : []
+  if (checkYourself && answers.length < 3)
+    report.error(where, '"Check yourself" needs three questions, each answer in a v-click')
+
+  for (const slide of slides)
+    checkSlide(slide, where, icons)
+}
+
+function checkSlide(slide, session, icons) {
+  const at = `${session} (${relative(ROOT, slide.file)}:${slide.line}, "${slideTitle(slide)}")`
+  const text = visibleText(slide)
+  if (/\p{Extended_Pictographic}/u.test(text))
+    report.error(at, 'emoji on a slide: use a Carbon icon')
+  if (RAW_COLOUR.test(text))
+    report.error(at, 'a raw Tailwind colour: use the theme\'s classes or tokens')
+  if (/\bopacity-\d+\b/.test(text))
+    report.error(at, '`opacity-*` greys out text below accessible contrast: use text-muted or text-subtle')
+  for (const [card, tone] of text.matchAll(/<Card\s[^>]*\btone="(ok|warn|danger)"[^>]*>/g)) {
+    if (!/\bicon=/.test(card))
+      report.error(at, `a "${tone}" card without an icon: status colours never carry meaning alone`)
+  }
+  for (const [, name] of text.matchAll(/i-carbon-([a-z0-9-]+)/g)) {
+    if (icons && !icons.has(name))
+      report.error(at, `no Carbon icon called "${name}"`)
+  }
+  const words = new Set([
+    ...`${text}\n${notesText(slide)}`.matchAll(MANDATE),
+  ].map(([word]) => word.toLowerCase()))
+  if (words.size)
+    report.warn(at, `mandate words: ${[...words].join(', ')}. Persuade, don't mandate (fine in a quote or a fact)`)
 }
 
 const wanted = process.argv.slice(2)
-const modules = readdirSync('modules').filter(m => existsSync(join('modules', m, 'package.json')))
-  .filter(m => !wanted.length || wanted.includes(m))
+const modules = readModules().filter(module => !wanted.length || wanted.includes(module.dir))
+const icons = loadIcons()
 let sessions = 0
-for (const m of modules) {
-  const decks = readdirSync(join('modules', m)).filter(f => /^session-\d+\.md$/.test(f)).sort()
-  for (const deck of decks) {
+for (const module of modules) {
+  for (const session of sessionsOf(module.path)) {
     sessions++
-    const where = `${m}/${deck}`
-    const head = readFileSync(join('modules', m, deck), 'utf8').split('\n---\n')[0]
-    if (!/^theme: sre-education$/m.test(head))
-      report('error', where, 'headmatter needs `theme: sre-education`')
-    if (!/^duration: 45min$/m.test(head))
-      report('error', where, 'headmatter needs `duration: 45min`')
-    if (!/^module: /m.test(head) || !/^session: /m.test(head))
-      report('error', where, 'headmatter needs `module:` and `session:` for the title page')
-
-    const slides = slidesOf(join('modules', m, deck))
-    const titles = slides.map(titleOf)
-    for (const r of REQUIRED) {
-      if (!titles.includes(r))
-        report('error', where, `no "${r}" slide`)
-    }
-    if (!SINGLE_ROLE.has(m) && !titles.includes('What this means for you'))
-      report('error', where, 'no "What this means for you" slide (one line per role)')
-
-    // The plan: the minutes column must add up to 45 or less.
-    const plan = slides.find(s => titleOf(s) === 'The next 45 minutes')
-    if (plan) {
-      const minutes = [...visible(plan).matchAll(/^\|[^|\n]+\|\s*(\d+)\s*\|\s*$/gm)].map(x => Number(x[1]))
-      const total = minutes.reduce((a, b) => a + b, 0)
-      if (!minutes.length)
-        report('error', where, 'the plan slide has no minutes column')
-      else if (total > MAX_MINUTES)
-        report('error', where, `the plan adds up to ${total} minutes: the cap is ${MAX_MINUTES}`)
-    }
-
-    // The hook: a prediction or a vote in the first five slides.
-    if (!slides.slice(0, 5).some(s => /<Activity[^>]*kind="(predict|room)"/.test(s.body)))
-      report('warn', where, 'no prediction or vote (`<Activity kind="predict">`) in the hook')
-
-    // Every part has an activity; activities in a part fit its time.
-    let part = null
-    const parts = new Map()
-    for (const s of slides) {
-      if (/layout: section/.test(s.frontmatter))
-        part = s.frontmatter.match(/part:\s*"?([^"\n]+)"?/)?.[1] ?? titleOf(s)
-      else if (/^part:\s*(Wrap-up|Close)/m.test(s.frontmatter))
-        part = null
-      if (part && !/layout: section/.test(s.frontmatter)) {
-        const acts = [...s.body.matchAll(/<Activity[^>]*?minutes="(\d+)"/g)].map(x => Number(x[1]))
-        const p = parts.get(part) ?? { count: 0, minutes: 0 }
-        p.count += acts.length
-        p.minutes += acts.reduce((a, b) => a + b, 0)
-        parts.set(part, p)
-      }
-    }
-    for (const [name, p] of parts) {
-      if (!p.count)
-        report('error', where, `"${name}" has no activity`)
-      else if (p.minutes > 7 && !/workshop|your turn/i.test(name))
-        report('warn', where, `"${name}" has ${p.minutes} minutes of activities: check the part still fits`)
-    }
-
-    const check = slides.find(s => titleOf(s) === 'Check yourself')
-    if (check && (check.body.match(/v-click/g) ?? []).length < 3)
-      report('error', where, '"Check yourself" needs three questions, each answer in a v-click')
-
-    for (const s of slides) {
-      const at = `${where} (${s.file.replace(/^modules\//, '')}:${s.line}, "${titleOf(s)}")`
-      const text = visible(s)
-      if (/\p{Extended_Pictographic}/u.test(text))
-        report('error', at, 'emoji on a slide: use a Carbon icon')
-      if (/\b(?:text|bg|border)-(?:red|blue|green|yellow|orange|gray|slate|zinc|neutral|stone|amber|lime|emerald|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/.test(text))
-        report('error', at, 'a raw Tailwind colour: use the theme\'s classes or tokens')
-      if (/\bopacity-\d+\b/.test(text))
-        report('error', at, '`opacity-*` greys out text below accessible contrast: use text-muted or text-subtle')
-      for (const card of text.matchAll(/<Card\b[^>]*\btone="(ok|warn|danger)"[^>]*>/g)) {
-        if (!/\bicon=/.test(card[0]))
-          report('error', at, `a "${card[1]}" card without an icon: status colours never carry meaning alone`)
-      }
-      if (icons) {
-        for (const [, name] of text.matchAll(/i-carbon-([a-z0-9-]+)/g)) {
-          if (!icons.has(name))
-            report('error', at, `no Carbon icon called "${name}"`)
-        }
-      }
-      const words = new Set([...`${text}\n${notes(s)}`.matchAll(MANDATE)].map(x => x[0].toLowerCase()))
-      if (words.size)
-        report('warn', at, `mandate words: ${[...words].join(', ')}. Persuade, don't mandate (fine if it's a quote or a fact)`)
-    }
+    checkSession(module, join(module.path, session), icons)
   }
 }
-console.log(`${sessions} sessions in ${modules.length} module(s): ${errors} error(s), ${warnings} warning(s).`)
-process.exit(errors ? 1 : 0)
+report.done(`Sessions: ${sessions} in ${modules.length} module(s)`)

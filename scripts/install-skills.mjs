@@ -1,78 +1,124 @@
-// Install the AI skills in skills/ for Claude Code, by linking them (so a `git pull` updates them).
+// Install the AI skills in skills/ for Claude Code, by linking them (so `git pull` updates them).
 //
 //   npm run skills:install                         every skill, for you (~/.claude/skills)
 //   npm run skills:install -- --project            for this repository only (.claude/skills)
 //   npm run skills:install -- wheel-of-misfortune  one skill (or several, by name)
 //   npm run skills:install -- --list               list the skills and whether they're installed
-//   npm run skills:install -- --uninstall          remove the links this script made
+//   npm run skills:install -- --uninstall          remove what this script installed
 //
-// It never overwrites a folder it didn't make: if a skill of the same name is already installed
-// as a real folder, it says so and leaves it alone. Where links aren't possible, it copies.
-import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, statSync, appendFileSync } from 'node:fs'
+// It never touches a skill folder it didn't install. Where links aren't possible (some Windows
+// set-ups), it copies, and marks each copy so it can update or remove it later.
+import { execFileSync } from 'node:child_process'
+import { appendFileSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { isAbsolute, join, relative, resolve } from 'node:path'
+import { ROOT, usage } from './lib.mjs'
+
+const FLAGS = ['--project', '--list', '--uninstall']
+const MARKER = '.installed-by-sre-education'
 
 const args = process.argv.slice(2)
-const flags = new Set(args.filter(a => a.startsWith('--')))
-const names = args.filter(a => !a.startsWith('--'))
-const source = resolve('skills')
-const target = flags.has('--project') ? resolve('.claude/skills') : join(homedir(), '.claude', 'skills')
+const flags = new Set(args.filter(arg => arg.startsWith('--')))
+const unknownFlags = [...flags].filter(flag => !FLAGS.includes(flag))
+if (unknownFlags.length)
+  usage(`Unknown option ${unknownFlags.join(', ')}. Options: ${FLAGS.join(', ')}`)
 
-const all = readdirSync(source).filter(n => statSync(join(source, n)).isDirectory()).sort()
-const unknown = names.filter(n => !all.includes(n))
-if (unknown.length) {
-  console.error(`No skill called ${unknown.join(', ')}. Available: ${all.join(', ')}`)
-  process.exit(1)
+const source = join(ROOT, 'skills')
+const target = flags.has('--project')
+  ? join(ROOT, '.claude/skills')
+  : join(homedir(), '.claude/skills')
+const all = readdirSync(source, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
+const names = args.filter(arg => !arg.startsWith('--'))
+const unknownNames = names.filter(name => !all.includes(name))
+if (unknownNames.length)
+  usage(`No skill called ${unknownNames.join(', ')}. Available: ${all.join(', ')}`)
+
+const versionOf = name => readFileSync(join(source, name, 'SKILL.md'), 'utf8').match(/^version:\s*"?([^"\s]+)/m)?.[1] ?? '?'
+function isInside(path, folder) {
+  const rel = relative(folder, path)
+  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel)
 }
-const chosen = names.length ? names : all
-const versionOf = n => readFileSync(join(source, n, 'SKILL.md'), 'utf8').match(/^version:\s*(\S+)/m)?.[1] ?? '?'
-const ours = (p) => {
+// Installed by this script: a link into skills/, or a copy carrying the marker file.
+function installedByUs(path) {
+  if (!existsSync(path) && !isLink(path))
+    return false
+  if (isLink(path))
+    return isInside(resolve(target, readlinkSync(path)), source)
+  return existsSync(join(path, MARKER))
+}
+function isLink(path) {
   try {
-    return lstatSync(p).isSymbolicLink() && resolve(target, readlinkSync(p)).startsWith(source)
+    return lstatSync(path).isSymbolicLink()
   }
   catch {
     return false
   }
 }
 
-if (flags.has('--list')) {
-  for (const n of all)
-    console.log(`${n.padEnd(30)} ${versionOf(n).padEnd(8)} ${existsSync(join(target, n)) ? `installed in ${target}` : 'not installed'}`)
-  process.exit(0)
+// Keep project installs out of git: they point at skills/, which is already committed.
+function excludeFromGit(name) {
+  const exclude = execFileSync('git', ['rev-parse', '--git-path', 'info/exclude'], { cwd: ROOT, encoding: 'utf8' }).trim()
+  const path = resolve(ROOT, exclude)
+  const line = `.claude/skills/${name}`
+  const current = existsSync(path)
+    ? readFileSync(path, 'utf8')
+    : ''
+  if (!current.split('\n').includes(line)) {
+    mkdirSync(join(path, '..'), { recursive: true })
+    appendFileSync(path, `${current && !current.endsWith('\n')
+      ? '\n'
+      : ''}${line}\n`)
+  }
 }
 
-mkdirSync(target, { recursive: true })
-for (const n of chosen) {
-  const dest = join(target, n)
-  if (flags.has('--uninstall')) {
-    if (ours(dest)) {
-      rmSync(dest)
-      console.log(`removed  ${n}`)
-    }
-    continue
+function install(name) {
+  const dest = join(target, name)
+  const ours = installedByUs(dest)
+  if ((existsSync(dest) || isLink(dest)) && !ours) {
+    console.log(`skipped  ${name}: ${dest} exists, and this script didn't install it`)
+    return
   }
-  if (existsSync(dest) || ours(dest)) {
-    if (!ours(dest)) {
-      console.log(`skipped  ${n}: ${dest} already exists and wasn't installed by this script`)
-      continue
-    }
-    rmSync(dest)
-  }
+  if (ours)
+    rmSync(dest, { recursive: true, force: true })
   try {
-    symlinkSync(join(source, n), dest, 'dir')
-    console.log(`linked   ${n} ${versionOf(n)}`)
+    symlinkSync(join(source, name), dest, 'dir')
+    console.log(`linked   ${name} ${versionOf(name)}`)
   }
   catch {
-    cpSync(join(source, n), dest, { recursive: true })
-    console.log(`copied   ${n} ${versionOf(n)} (links aren't available here: re-run after updating)`)
+    cpSync(join(source, name), dest, { recursive: true })
+    writeFileSync(join(dest, MARKER), 'Installed by npm run skills:install. Re-run it after updating.\n')
+    console.log(`copied   ${name} ${versionOf(name)} (links aren't available here: re-run after updating)`)
   }
-  // Keep project installs out of git: they're links to skills/, which is already committed.
-  if (flags.has('--project') && existsSync('.git/info')) {
-    const exclude = readFileSync('.git/info/exclude', 'utf8')
-    const line = `.claude/skills/${n}`
-    if (!exclude.split('\n').includes(line))
-      appendFileSync('.git/info/exclude', `${exclude.endsWith('\n') ? '' : '\n'}${line}\n`)
+  if (flags.has('--project'))
+    excludeFromGit(name)
+}
+
+function uninstall(name) {
+  const dest = join(target, name)
+  if (installedByUs(dest)) {
+    rmSync(dest, { recursive: true, force: true })
+    console.log(`removed  ${name}`)
   }
 }
-if (!flags.has('--uninstall'))
+
+const chosen = names.length ? names : all
+if (flags.has('--list')) {
+  for (const name of all) {
+    const dest = join(target, name)
+    const state = installedByUs(dest)
+      ? 'installed'
+      : existsSync(dest)
+        ? 'another skill of this name is installed'
+        : 'not installed'
+    console.log(`${name.padEnd(30)} ${versionOf(name).padEnd(8)} ${state}`)
+  }
+  console.log(`\nSkills folder: ${target}`)
+}
+else if (flags.has('--uninstall')) {
+  chosen.forEach(uninstall)
+}
+else {
+  mkdirSync(target, { recursive: true })
+  chosen.forEach(install)
   console.log(`\nDone. Start a new Claude Code session to pick them up. Skills are in ${target}.`)
+}

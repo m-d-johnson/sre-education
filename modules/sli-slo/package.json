@@ -29,14 +29,12 @@
     "node": ">=22.22"
   },
   "scripts": {
-    "dev:1": "slidev session-1.md --open",
-    "dev:2": "slidev session-2.md --open",
+    "dev:1": "node ../../scripts/module.mjs dev 1",
+    "dev:2": "node ../../scripts/module.mjs dev 2",
     "dev:source": "slidev slo-intro.md --open",
-    "build": "slidev build session-1.md --out dist/session-1 && slidev build session-2.md --out dist/session-2",
-    "build:site": "rm -rf site && slidev build session-1.md --base ./ --out site/session-1 && slidev build session-2.md --base ./ --out site/session-2 && cp public/slo-worksheet.md site/",
-    "export:1": "slidev export session-1.md --with-clicks --output session-1.pdf",
-    "export:2": "slidev export session-2.md --with-clicks --output session-2.pdf",
-    "check": "sh ../../scripts/check-notes.sh slo-intro.md && sh ../../scripts/check-notes.sh session-1-start.md && sh ../../scripts/check-notes.sh session-1-end.md && sh ../../scripts/check-notes.sh session-2-start.md && sh ../../scripts/check-notes.sh session-2-activity.md && sh ../../scripts/check-notes.sh session-2-end.md"
+    "build": "node ../../scripts/module.mjs build",
+    "build:site": "node ../../scripts/module.mjs site",
+    "check": "node ../../scripts/module.mjs check"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0",

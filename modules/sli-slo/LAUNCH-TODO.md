@@ -102,7 +102,7 @@ generator. These checks only keep the illustration from being misleading.
 - [ ] **Accessibility:** check colour contrast, and that nothing relies on colour alone.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated versions.
 - [ ] **PDF export** for people who missed a session: `npx playwright install chromium`, then
-      `npm run export:1` and `npm run export:2`. Off in CI for now (see the repository README).
+      `npm run pdf -- sli-slo` from the repository root. Off in CI for now (see the repository README).
 - [ ] **Hosting:** tracked for the whole curriculum in the repository's
       [`TODO.md`](../../TODO.md#3-delivery).
 - [ ] **Dry run** of both sessions with at least one domain SRE and one engineering manager.

@@ -2,110 +2,120 @@
 //
 // Every skill is a folder, skills/<name>/, with:
 //   SKILL.md      what Claude loads. Front matter: name (the folder's name), description (what it
-//                 does and when to use it), version (semver). Body: the sections in REQUIRED.
-//   README.md     for people: what it's for, how to use it, what it needs, limits.
+//                 does, and "Use when…"), version (semver). Body: the sections in SECTIONS, in order.
+//   README.md     for people, with a "## How to use it" section.
 //   CHANGELOG.md  newest first; its first "## x.y.z" entry matches the version.
-// skills/README.md lists every skill with its current version.
-// Markdown formatting is checked separately by markdownlint (npm run lint:skills).
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+// skills/README.md lists every skill, with its version, in the main table and in "Which skill do I
+// need?". Markdown formatting is checked separately (npm run lint:skills).
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { frontmatterOf, reporter, ROOT, walk } from './lib.mjs'
 
-const ROOT = 'skills'
-const REQUIRED = ['## When to use it', '## What it needs', '## Ground rules', '## Steps', '## Output', '## Before you hand it over']
-const KEYS = new Set(['name', 'description', 'version'])
+process.chdir(ROOT)
+
+const SECTIONS = [
+  '## When to use it',
+  '## What it needs',
+  '## Ground rules',
+  '## Steps',
+  '## Output',
+  '## Before you hand it over',
+]
+const KEYS = ['name', 'description', 'version']
 const SEMVER = /^\d+\.\d+\.\d+$/
+const INDEX = 'skills/README.md'
 
-let errors = 0
-const fail = (where, msg) => {
-  console.log(`ERROR ${where}: ${msg}`)
-  errors++
+const report = reporter()
+const skills = readdirSync('skills', { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
+
+if (!existsSync(INDEX)) {
+  report.error(INDEX, 'missing: it\'s the index of every skill')
+  report.done('Skills')
+  process.exit()
 }
+// The index's main table: { name: version }, and the names in "Which skill do I need?".
+const index = readFileSync(INDEX, 'utf8')
+const listed = Object.fromEntries([
+  ...index.matchAll(/^\| \[([a-z0-9-]+)\]\(\1\/\) \| ([^|]+?) \|/gm),
+].map(([, name, version]) => [name, version]))
+const chooser = new Set([
+  ...index.matchAll(/^\|[^\n]*\| `([a-z0-9-]+)` \|$/gm),
+].map(([, name]) => name))
 
-if (!existsSync(ROOT)) {
-  console.log('No skills/ folder.')
-  process.exit(0)
-}
-const index = existsSync(join(ROOT, 'README.md')) ? readFileSync(join(ROOT, 'README.md'), 'utf8') : ''
-if (!index)
-  fail('skills/README.md', 'missing: it\'s the index of every skill')
+// A backticked name ending in the last word of an existing skill's name ("-drafter", "-coach")
+// is treated as a skill reference, so a mistyped or removed skill is caught.
+const skillEndings = new Set(skills.map(name => name.split('-').at(-1)))
+const looksLikeSkill = name => name.includes('-') && skillEndings.has(name.split('-').at(-1))
 
-const skills = readdirSync(ROOT).filter(n => statSync(join(ROOT, n)).isDirectory()).sort()
-for (const name of skills) {
-  const dir = join(ROOT, name)
-  for (const f of ['SKILL.md', 'README.md', 'CHANGELOG.md']) {
-    if (!existsSync(join(dir, f)))
-      fail(dir, `missing ${f}`)
+function checkSkill(name) {
+  const dir = join('skills', name)
+  for (const file of ['SKILL.md', 'README.md', 'CHANGELOG.md']) {
+    if (!existsSync(join(dir, file)))
+      report.error(dir, `missing ${file}`)
   }
   if (!existsSync(join(dir, 'SKILL.md')))
-    continue
-  const text = readFileSync(join(dir, 'SKILL.md'), 'utf8')
-  const fm = text.match(/^---\n([\s\S]*?)\n---\n/)
-  if (!fm) {
-    fail(`${dir}/SKILL.md`, 'no front matter')
-    continue
-  }
-  const meta = Object.fromEntries(fm[1].split('\n').filter(l => /^\w/.test(l)).map((l) => {
-    const i = l.indexOf(':')
-    return [l.slice(0, i).trim(), l.slice(i + 1).trim()]
-  }))
-  for (const k of Object.keys(meta)) {
-    if (!KEYS.has(k))
-      fail(`${dir}/SKILL.md`, `unknown front matter key "${k}" (allowed: ${[...KEYS].join(', ')})`)
+    return
+
+  const where = join(dir, 'SKILL.md')
+  const text = readFileSync(where, 'utf8')
+  const meta = frontmatterOf(text)
+  for (const key of Object.keys(meta)) {
+    if (!KEYS.includes(key))
+      report.error(where, `unknown front matter key "${key}" (allowed: ${KEYS.join(', ')})`)
   }
   if (meta.name !== name)
-    fail(`${dir}/SKILL.md`, `name "${meta.name}" should match its folder, "${name}"`)
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name))
-    fail(dir, 'folder names are lower-case words joined by hyphens')
-  const desc = meta.description ?? ''
-  if (desc.length < 80 || desc.length > 1024)
-    fail(`${dir}/SKILL.md`, `description is ${desc.length} characters: say what it does and when to use it, in 80 to 1024`)
-  if (!/\buse (it )?(when|for)\b/i.test(desc))
-    fail(`${dir}/SKILL.md`, 'description should say when to use it ("Use when…")')
-  if (!SEMVER.test(meta.version ?? ''))
-    fail(`${dir}/SKILL.md`, `version "${meta.version}" isn't semver (x.y.z)`)
+    report.error(where, `name "${meta.name}" should match its folder, "${name}"`)
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name))
+    report.error(dir, 'folder names are lower-case words joined by hyphens')
+  const description = String(meta.description ?? '')
+  if (description.length < 80 || description.length > 1024)
+    report.error(where, `description is ${description.length} characters: say what it does and when to use it, in 80 to 1024`)
+  if (!/\buse (?:it )?(?:when|for)\b/i.test(description))
+    report.error(where, 'description should say when to use it ("Use when…")')
+  const version = String(meta.version ?? '')
+  if (!SEMVER.test(version))
+    report.error(where, `version "${version}" isn't semver (x.y.z)`)
 
-  const body = text.slice(fm[0].length)
+  const body = text.replace(/^---\n[\s\S]*?\n---\n/, '')
   if ((body.match(/^# /gm) ?? []).length !== 1)
-    fail(`${dir}/SKILL.md`, 'needs exactly one "# " title')
-  let last = -1
-  for (const h of REQUIRED) {
-    const at = body.indexOf(`\n${h}\n`)
-    if (at < 0)
-      fail(`${dir}/SKILL.md`, `missing section "${h}"`)
-    else if (at < last)
-      fail(`${dir}/SKILL.md`, `section "${h}" is out of order (expected: ${REQUIRED.join(', ')})`)
-    last = Math.max(last, at)
-  }
+    report.error(where, 'needs exactly one "# " title')
+  const positions = SECTIONS.map(section => body.indexOf(`\n${section}\n`))
+  SECTIONS.forEach((section, i) => {
+    if (positions[i] < 0)
+      report.error(where, `missing section "${section}"`)
+    else if (positions.slice(0, i).some(earlier => earlier > positions[i]))
+      report.error(where, `section "${section}" is out of order (expected: ${SECTIONS.join(', ')})`)
+  })
 
-  for (const f of readdirSync(dir, { recursive: true }).filter(f => String(f).endsWith('.md'))) {
-    const content = readFileSync(join(dir, String(f)), 'utf8')
+  const changelog = join(dir, 'CHANGELOG.md')
+  const newest = existsSync(changelog) && readFileSync(changelog, 'utf8').match(/^## (\S+)/m)?.[1]
+  if (existsSync(changelog) && newest !== version)
+    report.error(changelog, `newest entry is ${newest}, but SKILL.md says ${version}`)
+  const readme = join(dir, 'README.md')
+  if (existsSync(readme) && !/^## How to use it$/m.test(readFileSync(readme, 'utf8')))
+    report.error(readme, 'needs a "## How to use it" section')
+
+  if (!(name in listed))
+    report.error(INDEX, `doesn't list ${name}`)
+  else if (listed[name] !== version)
+    report.error(INDEX, `lists ${name} as ${listed[name]}, but SKILL.md says ${version}`)
+  if (!chooser.has(name))
+    report.error(INDEX, `"Which skill do I need?" doesn't mention ${name}`)
+
+  for (const file of walk(dir, file => file.endsWith('.md'))) {
+    const content = readFileSync(file, 'utf8')
     if (/\p{Extended_Pictographic}/u.test(content))
-      fail(`${dir}/${f}`, 'emoji: use words (screen readers and the house style)')
-    for (const [, ref] of content.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)) {
-      if (/-(drafter|reviewer|planner|mapper|advisor|digest|writer|copilot|analyst|finder|designer|coach|prep)$|^wheel-of-misfortune$/.test(ref) && !skills.includes(ref))
-        fail(`${dir}/${f}`, `mentions a skill that doesn't exist: ${ref}`)
+      report.error(file, 'emoji: use words (screen readers and the house style)')
+    for (const [, reference] of content.matchAll(/`([a-z]+(?:-[a-z]+)+)`/g)) {
+      if (looksLikeSkill(reference) && !skills.includes(reference))
+        report.error(file, `mentions a skill that doesn't exist: ${reference}`)
     }
   }
-  if (!index.includes(`| \`${name}\` |`))
-    fail('skills/README.md', `"Which skill do I need?" doesn't mention ${name}`)
+}
 
-  if (existsSync(join(dir, 'CHANGELOG.md'))) {
-    const top = readFileSync(join(dir, 'CHANGELOG.md'), 'utf8').match(/^## (\S+)/m)?.[1]
-    if (top !== meta.version)
-      fail(`${dir}/CHANGELOG.md`, `newest entry is ${top}, but SKILL.md says ${meta.version}`)
-  }
-  if (existsSync(join(dir, 'README.md')) && !/^## (How to use it|Usage)/m.test(readFileSync(join(dir, 'README.md'), 'utf8')))
-    fail(`${dir}/README.md`, 'needs a "## How to use it" section')
-  const row = index.split('\n').find(l => l.includes(`](${name}/)`))
-  if (!row)
-    fail('skills/README.md', `doesn't list ${name}`)
-  else if (!row.includes(`| ${meta.version} |`))
-    fail('skills/README.md', `lists ${name} with a different version from ${meta.version}`)
+skills.forEach(checkSkill)
+for (const name of Object.keys(listed)) {
+  if (!skills.includes(name))
+    report.error(INDEX, `lists ${name}, which has no folder`)
 }
-for (const line of index.split('\n')) {
-  const listed = line.match(/\]\(([a-z0-9-]+)\/\)/)?.[1]
-  if (listed && !skills.includes(listed))
-    fail('skills/README.md', `lists ${listed}, which has no folder`)
-}
-console.log(`Skills: ${skills.length} checked, ${errors} error(s).`)
-process.exit(errors ? 1 : 0)
+report.done(`Skills: ${skills.length} checked`)

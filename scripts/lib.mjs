@@ -1,0 +1,274 @@
+// Shared helpers for the scripts in this folder.
+//
+// Conventions every script follows:
+//   - Scripts that work across the repository start with `process.chdir(ROOT)`, so they work from
+//     any folder and use paths relative to the root. Helpers here use absolute paths internally.
+//   - Findings go to stderr through reporter(); summaries go to stdout.
+//   - Exit codes: 0 all good, 1 findings (a check failed), 2 usage error.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { parse as parseYaml } from 'yaml'
+
+export const ROOT = resolve(import.meta.dirname, '..')
+
+export const THEME_DIR = join(ROOT, 'packages/slidev-theme-sre-education')
+const themeDefaults = readJson(join(THEME_DIR, 'package.json')).slidev.defaults
+/** The course's name and tagline, set once in the theme's package.json (`slidev.defaults`). */
+export const COURSE = themeDefaults.course
+export const COURSE_TAGLINE = themeDefaults.courseTagline
+
+/** The core SRE tracks, in order. Modules in any other track are an organisation's own. */
+export const CORE_TRACKS = [
+  'Foundations',
+  'Observe and respond',
+  'Build and run reliably',
+  'For specific roles',
+]
+
+export function readJson(path) {
+  return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+/** Exit with a usage message (exit code 2). */
+export function usage(message) {
+  console.error(message)
+  process.exit(2)
+}
+
+/**
+ * Collects findings and sets the exit code. Errors fail the run; warnings don't.
+ *   const report = reporter()
+ *   report.error('file.md:3', 'what is wrong')
+ *   report.done('Checked 12 files')   // prints "Checked 12 files: 1 error(s), 0 warning(s)."
+ */
+export function reporter() {
+  let errors = 0
+  let warnings = 0
+  return {
+    error(where, message) {
+      console.error(`ERROR ${where}: ${message}`)
+      errors++
+    },
+    warn(where, message) {
+      console.error(`warn  ${where}: ${message}`)
+      warnings++
+    },
+    get errors() {
+      return errors
+    },
+    done(summary) {
+      console.log(`${summary}: ${errors} error(s), ${warnings} warning(s).`)
+      process.exitCode = errors ? 1 : 0
+    },
+  }
+}
+
+const SKIP = new Set([
+  'node_modules',
+  'site',
+  'dist',
+  'pdf',
+  '.git',
+  '.slidev',
+  '.vercel',
+])
+
+/** Every file under `dir` whose name matches `match`, sorted. Doesn't follow symbolic links. */
+export function walk(dir, match = () => true) {
+  if (!existsSync(dir))
+    return []
+  const found = []
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (SKIP.has(entry.name) || entry.name.startsWith('dist-'))
+      continue
+    const path = join(dir, entry.name)
+    if (entry.isDirectory())
+      found.push(...walk(path, match))
+    else if (entry.isFile() && match(entry.name))
+      found.push(path)
+  }
+  return found.sort()
+}
+
+/**
+ * Every module: { dir, path, pkg, meta }. `dir` is its folder name, `path` its absolute path, and
+ * `meta` its package.json's "sreEducation" block.
+ */
+export function readModules() {
+  const modules = join(ROOT, 'modules')
+  return readdirSync(modules).sort().filter(dir => existsSync(join(modules, dir, 'package.json'))).map((dir) => {
+    const pkg = readJson(join(modules, dir, 'package.json'))
+    return {
+      dir,
+      path: join(modules, dir),
+      pkg,
+      meta: pkg.sreEducation ?? {},
+    }
+  })
+}
+
+/** A module's sessions: its session-<n>.md files, in number order. */
+export function sessionsOf(moduleDir) {
+  return readdirSync(moduleDir)
+    .filter(file => /^session-\d+\.md$/.test(file))
+    .sort((a, b) => Number.parseInt(a.slice('session-'.length)) - Number.parseInt(b.slice('session-'.length)))
+}
+
+/** Sort modules by track (core tracks first, in order; then others by name), then by `order`. */
+export function byTrackAndOrder(a, b) {
+  const rank = (track) => {
+    const core = CORE_TRACKS.indexOf(track)
+    return core >= 0
+      ? `0${core}`
+      : `1${track}`
+  }
+  return rank(a.meta.track).localeCompare(rank(b.meta.track))
+    || (a.meta.order ?? 99) - (b.meta.order ?? 99)
+}
+
+/** A Markdown code fence: ``` or ~~~, optionally indented. */
+export const isFence = line => /^\s*(?:```|~~~)/.test(line)
+
+/**
+ * The theme's colour tokens, light and dark, from tokens.css: { light, dark, problems }.
+ * Dark inherits every light value it doesn't override. `problems` lists declarations that aren't
+ * a six-digit hex colour (other values aren't checked).
+ */
+export function readTokens() {
+  const css = readFileSync(join(THEME_DIR, 'styles/tokens.css'), 'utf8')
+  const problems = []
+  const block = (selector) => {
+    const body = css.match(new RegExp(`^${selector}\\s*\\{([\\s\\S]*?)^\\}`, 'm'))?.[1] ?? ''
+    const tokens = {}
+    for (const [, name, value] of body.matchAll(/--sre-([a-z-]+):\s*([^;\s][^;]*);/g)) {
+      if (/^#[0-9a-f]{6}$/i.test(value.trim()))
+        tokens[name] = value.trim()
+      else if (!value.includes('var(') && !value.includes('px') && !/rgb|shadow|none/.test(value))
+        problems.push(`--sre-${name}: ${value.trim()}`)
+    }
+    return tokens
+  }
+  const light = block(':root')
+  const dark = {
+    ...light,
+    ...block('html\\.dark'),
+  }
+  return { light, dark, problems }
+}
+
+/** A Markdown file's front matter (the YAML between the first two `---` lines), or {}. */
+export function frontmatterOf(text) {
+  const match = text.match(/^---\n([\s\S]*?)\n---\n/)
+  return match
+    ? (parseYaml(match[1]) ?? {})
+    : {}
+}
+
+// --- Slidev decks ------------------------------------------------------------------------------
+
+// Split a deck's text on `---` lines outside code fences: [{ start, lines }].
+function splitPieces(text) {
+  const pieces = []
+  let current = { start: 1, lines: [] }
+  let inCode = false
+  text.split('\n').forEach((line, index) => {
+    if (isFence(line))
+      inCode = !inCode
+    if (!inCode && line === '---') {
+      pieces.push(current)
+      current = { start: index + 2, lines: [] }
+    }
+    else {
+      current.lines.push(line)
+    }
+  })
+  pieces.push(current)
+  return pieces
+}
+
+// Front matter is YAML: key lines, indented lines, and YAML comments (`# …`, which look like
+// Markdown titles, hence the check for a key line and for no speaker notes: every slide in this
+// repository has notes, and front matter never does).
+function isFrontmatter(lines) {
+  const content = lines.filter(line => line.trim())
+  return content.length > 0
+    && !lines.join('\n').includes('<!--')
+    && content.some(line => /^[a-z][\w-]*:/i.test(line))
+    && content.every(line => /^[a-z][\w-]*:/i.test(line) || /^#[^#]/.test(line) || /^\s/.test(line))
+}
+
+// Resolve "src: ./other.md#2-5,7" to the slides it imports. Slidev imports the numbers in order.
+function importedSlides(fromFile, src, seen) {
+  const [path, range] = src.split('#')
+  const slides = deckSlides(join(fromFile, '..', path), seen)
+  if (!range)
+    return slides
+  const numbers = new Set()
+  for (const part of range.split(',')) {
+    const [first, last = first] = part.split('-').map(Number)
+    for (let n = first; n <= last; n++)
+      numbers.add(n)
+  }
+  return [...numbers].sort((a, b) => a - b).map(n => slides[n - 1]).filter(Boolean)
+}
+
+/**
+ * A deck's slides, following `src:` imports: [{ frontmatter, body, file, line }].
+ * `frontmatter` is the slide's raw YAML text; `body` includes its speaker notes.
+ */
+export function deckSlides(file, seen = new Set()) {
+  if (seen.has(file))
+    return []
+  seen = new Set(seen).add(file)
+  const slides = []
+  let frontmatter = null
+  const flush = () => {
+    const src = frontmatter?.match(/^src:\s*(\S+)/m)?.[1]
+    if (src)
+      slides.push(...importedSlides(file, src, seen))
+    frontmatter = null
+  }
+  for (const piece of splitPieces(readFileSync(file, 'utf8'))) {
+    const body = piece.lines.join('\n')
+    if (!body.trim())
+      continue
+    if (isFrontmatter(piece.lines)) {
+      flush()
+      frontmatter = body
+      continue
+    }
+    if (frontmatter?.match(/^src:/m))
+      flush()
+    slides.push({
+      frontmatter: frontmatter ?? '',
+      body,
+      file,
+      line: piece.start,
+    })
+    frontmatter = null
+  }
+  flush()
+  return slides
+}
+
+/** A slide without its HTML comments (speaker notes and checker markers). */
+export const visibleText = slide => slide.body.replace(/<!--[\s\S]*?-->/g, '')
+
+/** A slide's `# ` titles, outside code fences and speaker notes. */
+export function slideTitles(slide) {
+  const titles = []
+  let inCode = false
+  for (const line of visibleText(slide).split('\n')) {
+    if (isFence(line))
+      inCode = !inCode
+    else if (!inCode && line.startsWith('# '))
+      titles.push(line.slice(2).trim())
+  }
+  return titles
+}
+
+/** A slide's `# ` title, or '' if it has none. */
+export const slideTitle = slide => slideTitles(slide)[0] ?? ''
+
+/** A slide's speaker notes: its HTML comments, joined. */
+export const notesText = slide => (slide.body.match(/<!--[\s\S]*?-->/g) ?? []).join('\n')
