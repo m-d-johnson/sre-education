@@ -17,6 +17,8 @@ const themeDefaults = readJson(join(THEME_DIR, 'package.json')).slidev.defaults
 /** The course's name and tagline, set once in the theme's package.json (`slidev.defaults`). */
 export const COURSE = themeDefaults.course
 export const COURSE_TAGLINE = themeDefaults.courseTagline
+/** The organisation the curriculum is for ("Acme" in the generic version): the theme's default. */
+export const ORGANISATION = themeDefaults.organisation ?? 'Your organisation'
 
 /** The core SRE tracks, in order. Modules in any other track are an organisation's own. */
 export const CORE_TRACKS = [
@@ -176,8 +178,26 @@ export function readTokens() {
 /** Text with Windows line endings (CRLF) turned into LF, which every parser here expects. */
 export const toLf = text => text.replace(/\r\n/g, '\n')
 
+/**
+ * Who each session and skill is for, from audiences.json: [{ id, label, sessions, skills }], where
+ * sessions are "module/session-n" and either list may be "all". `rolesOf(kind, key)` gives the
+ * role ids for one session or skill.
+ */
+export function readAudiences() {
+  const { roles } = readJson(join(ROOT, 'audiences.json'))
+  const has = (list, key) => list === 'all' || list.includes(key)
+  return {
+    roles,
+    rolesOf: (kind, key) => roles.filter(role => has(role[kind], key)).map(role => role.id),
+  }
+}
+
+/** A skill's version, from `metadata.version` in its SKILL.md front matter (the Agent Skills format). */
+export const skillVersion = frontmatter => String(frontmatter?.metadata?.version ?? '')
+
 /** The stages the skills index groups skills by, with the heading each gets on the site. */
 export const SKILL_STAGES = {
+  'Get started': 'Getting started',
   'Before': 'Before things go wrong',
   'On call': 'On call and during incidents',
   'After': 'After incidents',

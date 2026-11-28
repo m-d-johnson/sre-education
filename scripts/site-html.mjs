@@ -66,6 +66,13 @@ const CSS = `
   .prose pre { background: var(--sre-surface); padding: .8rem 1rem; border-radius: 8px; overflow-x: auto; }
   .prose pre code { padding: 0; }
   .prose blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--sre-primary); background: var(--sre-primary-soft); }
+  .audience { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin-top: .5rem; padding: .9rem 1.1rem; background: var(--sre-paper); border: 1px solid var(--sre-line); border-radius: var(--radius); }
+  .audience label { font-weight: 650; color: var(--sre-ink); }
+  .audience select { font: inherit; padding: .35rem .6rem; border: 1px solid var(--sre-muted); border-radius: 6px; background: var(--sre-paper); color: var(--sre-text); min-height: 2.5rem; }
+  .audience select:focus-visible { outline: 3px solid var(--sre-accent); outline-offset: 2px; }
+  .audience .meta { margin: 0; flex-basis: 100%; }
+  .note { margin: 1rem 0 0; padding: .7rem 1rem; border-left: 4px solid var(--sre-primary); background: var(--sre-primary-soft); border-radius: 0 var(--radius) var(--radius) 0; max-width: 52rem; }
+  [hidden] { display: none !important; }
   footer { padding: 0 1.5rem 2.5rem; color: var(--sre-muted); font-size: .85rem; }
 `
 

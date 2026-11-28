@@ -139,6 +139,8 @@ for each such track here, in the same format, and add the modules to the learnin
 ## Learning paths
 
 The material serves very different roles. Each role has a path: start at the top and work down.
+The site's "Show what's for" menu filters to a path, from [`audiences.json`](audiences.json),
+which lists each role's sessions and AI skills; keep the two in step.
 
 | Role | Path | Sessions |
 |---|---|---|
@@ -146,6 +148,7 @@ The material serves very different roles. Each role has a path: start at the top
 | **Engineering managers** | What SRE is · Service level objectives · Working with the platform · Reliability for leaders · Being on-call (session 1) · Toil and automation (session 1) · Postmortems (session 2) · Production readiness (session 1) | 11 |
 | **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 10 |
 | **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 9 |
+| **SRE managers** | Practising SRE · Reliability for leaders · What SRE is · Service level objectives · Being on-call · Toil and automation · Postmortems · Production readiness · Capacity planning (session 1) · Working with the platform | 20 |
 | **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 32 |
 
 ### What each path covers

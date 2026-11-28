@@ -8,7 +8,7 @@
 // SRE_EDUCATION_VERSION (set by CI on main) is shown on the index and written to version.txt.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
-import { byTrackAndOrder, CORE_TRACKS, COURSE_TAGLINE, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage } from './lib.mjs'
+import { byTrackAndOrder, CORE_TRACKS, COURSE_TAGLINE, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage } from './lib.mjs'
 import { escape, page, renderedPath, renderMarkdown } from './site-html.mjs'
 
 process.chdir(ROOT)
@@ -38,6 +38,15 @@ for (const { dir, meta } of modules) {
 }
 const trackOf = module => module.meta.track ?? 'Other'
 
+// Who each session and skill is for, so the index can filter by role. Material that no role
+// lists (an organisation's own modules, until they're added to audiences.json) shows for everyone.
+const audiences = readAudiences()
+function rolesAttr(roles) {
+  return roles.length
+    ? ` data-roles="${escape(roles.join(' '))}"`
+    : ''
+}
+
 // PDF copies, if they've been exported (npm run pdf), so the site links to them too.
 const hasPdfs = existsSync('pdf')
 if (hasPdfs)
@@ -57,10 +66,18 @@ function moduleCard({ dir, pkg, meta }) {
     const pdfLink = pdf
       ? ` <a class="pdf" href="${escape(pdf)}" title="PDF copy">PDF</a>`
       : ''
-    return `<div class="link"><a href="${escape(`${dir}/${link.path}`)}">${escape(link.label)}</a>${pdfLink}</div>`
+    // Sessions are tagged with their roles; other links (a worksheet) follow their module's card.
+    const roles = link.path.startsWith('session-')
+      ? audiences.rolesOf('sessions', `${dir}/${link.path.replace(/\/$/, '')}`)
+      : []
+    return `<div class="link"${rolesAttr(roles)}><a href="${escape(`${dir}/${link.path}`)}">${escape(link.label)}</a>${pdfLink}</div>`
   }).join('')
+  const moduleRoles = [
+    ...new Set((meta.links ?? [])
+      .flatMap(link => audiences.rolesOf('sessions', `${dir}/${link.path.replace(/\/$/, '')}`))),
+  ]
   const status = meta.status ?? 'placeholder'
-  return `<article>
+  return `<article${rolesAttr(moduleRoles)}>
   <header><h4>${escape(meta.title ?? dir)}</h4><span class="tag ${escape(status)}">${escape(status)}</span></header>
   <p>${escape(pkg.description ?? '')}</p>
   <p class="meta">${meta.sessions
@@ -100,7 +117,7 @@ ${trackSections(ownTracks)}
 const skills = readSkillsIndex(readFileSync('skills/README.md', 'utf8')).rows
 
 function skillCard(skill) {
-  return `<article>
+  return `<article${rolesAttr(audiences.rolesOf('skills', skill.name))}>
   <header><h4>${escape(skill.name)}</h4><span class="tag">${escape(skill.version)}</span></header>
   <p>${escape(skill.what)}</p>
   <p class="meta">Try: ${escape(skill.trySaying)}</p>
@@ -199,6 +216,53 @@ const toolsSection = `<section class="group" id="tools">
 </div>
 </section>`
 
+// --- Filtering by role ---------------------------------------------------------------------------
+
+// Hidden until the script runs, so without JavaScript the page simply shows everything.
+const roleFilter = `<div class="audience" hidden>
+<label for="role">Show what's for</label>
+<select id="role">
+<option value="">Everyone: show everything</option>
+${audiences.roles.map(role => `<option value="${escape(role.id)}">${escape(role.label)}</option>`).join('\n')}
+</select>
+<p id="role-status" class="meta" aria-live="polite"></p>
+</div>`
+
+const notGoogle = `<p class="note">${escape(ORGANISATION)} isn't Google. Our scale, our teams and our needs are different, so the numbers and the details will differ. The principles are the same, and they're what we take from Google's books.</p>`
+
+const ROLE_FILTER_SCRIPT = `<script>
+(() => {
+  const box = document.querySelector('.audience')
+  const select = document.getElementById('role')
+  const status = document.getElementById('role-status')
+  const tagged = [...document.querySelectorAll('[data-roles]')]
+  const show = (role) => {
+    for (const el of tagged)
+      el.hidden = Boolean(role) && !el.dataset.roles.split(' ').includes(role)
+    // Hide a track or stage heading, and a whole section, when nothing in it is left.
+    for (const group of document.querySelectorAll('.cards'))
+      group.hidden = ![...group.querySelectorAll('article')].some(card => !card.hidden)
+    for (const section of document.querySelectorAll('section.group'))
+      section.hidden = ![...section.querySelectorAll('article')].some(card => !card.hidden)
+    const count = selector => document.querySelectorAll(selector).length
+    const label = select.selectedOptions[0].textContent
+    status.textContent = role
+      ? \`Showing \${count('#curriculum .link[data-roles]:not([hidden])')} sessions and \${count('#ai-skills article:not([hidden])')} skills for \${label}.\`
+      : 'Showing everything.'
+    const url = new URL(location.href)
+    if (role) url.searchParams.set('for', role)
+    else url.searchParams.delete('for')
+    history.replaceState(null, '', url)
+  }
+  const wanted = new URL(location.href).searchParams.get('for')
+  if (wanted && [...select.options].some(option => option.value === wanted))
+    select.value = wanted
+  select.addEventListener('change', () => show(select.value))
+  box.hidden = false
+  show(select.value)
+})()
+</script>`
+
 // --- The index page ----------------------------------------------------------------------------
 
 const footer = [
@@ -210,7 +274,7 @@ writeFileSync(join(OUT, 'index.html'), page({
   title: COURSE_TAGLINE,
   heading: 'Reliability, one session at a time',
   intro: 'Talks for every role, following Google\'s SRE methodology, and AI skills to put it into practice. Every session is 45 minutes.',
-  body: `${curriculum}\n${skillsSection}\n${toolsSection}`,
+  body: `${roleFilter}\n${notGoogle}\n${curriculum}\n${skillsSection}\n${toolsSection}\n${ROLE_FILTER_SCRIPT}`,
   footer,
 }))
 if (version)

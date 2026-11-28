@@ -1,0 +1,205 @@
+{
+  "$comment": "Who each session and skill is for. The site's role filter reads it, and npm run check keeps it complete and in step with the learning paths in CURRICULUM.md. Sessions are module/session-n; \"all\" means everything. The add-ons are the curriculum's On-call and Service owner add-ons, for any role.",
+  "roles": [
+    {
+      "id": "leader",
+      "label": "VP-level leader or above",
+      "sessions": [
+        "reliability-for-leaders/session-1",
+        "reliability-for-leaders/session-2",
+        "sre-foundations/session-2",
+        "working-with-platform/session-1"
+      ],
+      "skills": [
+        "error-budget-digest",
+        "incident-pattern-analyst",
+        "on-call-health-digest",
+        "stakeholder-comms-drafter"
+      ]
+    },
+    {
+      "id": "engineering-manager",
+      "label": "Engineering Manager",
+      "sessions": [
+        "sre-foundations/session-1",
+        "sre-foundations/session-2",
+        "sli-slo/session-1",
+        "sli-slo/session-2",
+        "working-with-platform/session-1",
+        "reliability-for-leaders/session-1",
+        "reliability-for-leaders/session-2",
+        "on-call/session-1",
+        "toil-automation/session-1",
+        "postmortems/session-2",
+        "production-readiness/session-1"
+      ],
+      "skills": [
+        "sre-skills-setup",
+        "error-budget-digest",
+        "slo-review-facilitator",
+        "production-meeting-prep",
+        "on-call-health-digest",
+        "on-call-onboarding-planner",
+        "action-item-tracker",
+        "incident-pattern-analyst",
+        "toil-finder",
+        "readiness-review-prep",
+        "capacity-campaign-planner",
+        "stakeholder-comms-drafter",
+        "try-it-this-week-coach"
+      ]
+    },
+    {
+      "id": "sre-manager",
+      "label": "SRE Manager",
+      "sessions": [
+        "practising-sre/session-1",
+        "practising-sre/session-2",
+        "practising-sre/session-3",
+        "practising-sre/session-4",
+        "reliability-for-leaders/session-1",
+        "reliability-for-leaders/session-2",
+        "sre-foundations/session-1",
+        "sre-foundations/session-2",
+        "sli-slo/session-1",
+        "sli-slo/session-2",
+        "on-call/session-1",
+        "on-call/session-2",
+        "toil-automation/session-1",
+        "toil-automation/session-2",
+        "postmortems/session-1",
+        "postmortems/session-2",
+        "production-readiness/session-1",
+        "production-readiness/session-2",
+        "capacity-planning/session-1",
+        "working-with-platform/session-1"
+      ],
+      "skills": [
+        "sre-skills-setup",
+        "production-meeting-prep",
+        "on-call-health-digest",
+        "on-call-onboarding-planner",
+        "page-hygiene-reviewer",
+        "action-item-tracker",
+        "incident-pattern-analyst",
+        "error-budget-digest",
+        "slo-review-facilitator",
+        "toil-finder",
+        "readiness-review-prep",
+        "game-day-planner",
+        "wheel-of-misfortune",
+        "pulumi-drift-finder",
+        "stakeholder-comms-drafter",
+        "try-it-this-week-coach"
+      ]
+    },
+    {
+      "id": "software-engineer",
+      "label": "Software Engineer",
+      "sessions": [
+        "sre-foundations/session-1",
+        "sre-foundations/session-2",
+        "sli-slo/session-1",
+        "sli-slo/session-2",
+        "working-with-platform/session-1",
+        "monitoring-alerting/session-1",
+        "monitoring-alerting/session-2",
+        "incident-response/session-1",
+        "postmortems/session-1",
+        "release-engineering/session-1"
+      ],
+      "skills": [
+        "sre-skills-setup",
+        "readiness-review-prep",
+        "backup-restore-auditor",
+        "dependency-cascade-mapper",
+        "overload-protection-reviewer",
+        "release-risk-advisor",
+        "capacity-campaign-planner",
+        "page-hygiene-reviewer",
+        "slo-alert-tester",
+        "handover-brief",
+        "playbook-writer",
+        "incident-commander-copilot",
+        "troubleshooting-partner",
+        "postmortem-drafter",
+        "action-item-tracker",
+        "wheel-of-misfortune",
+        "game-day-planner",
+        "error-budget-digest",
+        "slo-review-facilitator",
+        "pulumi-drift-finder",
+        "toil-finder",
+        "try-it-this-week-coach"
+      ]
+    },
+    {
+      "id": "sre",
+      "label": "SRE",
+      "sessions": "all",
+      "skills": "all"
+    },
+    {
+      "id": "data-engineer",
+      "label": "Data Engineer",
+      "sessions": [
+        "sre-foundations/session-1",
+        "sre-foundations/session-2",
+        "working-with-platform/session-1",
+        "sli-slo/session-1",
+        "data-pipelines/session-1",
+        "data-pipelines/session-2",
+        "incident-response/session-1",
+        "postmortems/session-1",
+        "release-engineering/session-1"
+      ],
+      "skills": [
+        "sre-skills-setup",
+        "data-pipeline-slo-designer",
+        "backup-restore-auditor",
+        "release-risk-advisor",
+        "slo-alert-tester",
+        "handover-brief",
+        "playbook-writer",
+        "incident-commander-copilot",
+        "troubleshooting-partner",
+        "postmortem-drafter",
+        "action-item-tracker",
+        "wheel-of-misfortune",
+        "error-budget-digest",
+        "slo-review-facilitator",
+        "pulumi-drift-finder",
+        "toil-finder",
+        "try-it-this-week-coach"
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "label": "On-call",
+      "for": "Anyone joining an on-call rotation",
+      "sessions": [
+        "on-call/session-1",
+        "on-call/session-2",
+        "incident-response/session-2",
+        "incident-response/session-3"
+      ]
+    },
+    {
+      "label": "Service owner",
+      "for": "Tech leads and engineers who own a service",
+      "sessions": [
+        "toil-automation/session-1",
+        "toil-automation/session-2",
+        "release-engineering/session-1",
+        "release-engineering/session-2",
+        "overload/session-1",
+        "overload/session-2",
+        "capacity-planning/session-1",
+        "capacity-planning/session-2",
+        "production-readiness/session-1",
+        "production-readiness/session-2"
+      ]
+    }
+  ]
+}
