@@ -21,12 +21,19 @@ Ask Claude Code, naming the monitor. For example:
 - The **Datadog MCP**: the monitor, its history, the service's dashboards and past incidents.
 - The **GitHub MCP**: the service's code, flags, deploy and rollback process, and existing
   runbooks.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A one-screen playbook (see [`templates/playbook.md`](templates/playbook.md)), the alert message
 that links to it, and the gaps your team needs to fill. For a review: a scored checklist and
 specific edits.
+
+Every output also has a Mermaid diagram (a flowchart of the playbook's decision path: check, decide,
+mitigate, escalate), ranked next steps, and the documentation worth creating or updating, with an
+offer to draft it. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything.
 
 ## Limits
 

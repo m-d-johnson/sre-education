@@ -5,6 +5,9 @@
 //                 does, and "Use when…"), version (semver). Body: the sections in SECTIONS, in order.
 //   README.md     for people, with a "## How to use it" section.
 //   CHANGELOG.md  newest first; its first "## x.y.z" entry matches the version.
+// Every SKILL.md also covers the practices every skill shares (PRACTICES): reading the code as
+// well as the telemetry, actionable suggestions, Mermaid diagrams, other connected tools, and
+// prompting for documentation.
 // skills/README.md lists every skill, with its version, in the main table and in "Which skill do I
 // need?". Markdown formatting is checked separately (npm run lint:skills).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -20,6 +23,14 @@ const SECTIONS = [
   '## Steps',
   '## Output',
   '## Before you hand it over',
+]
+// What every skill does, and a pattern that shows its SKILL.md says so.
+const PRACTICES = [
+  ['read the code and configuration, not only logs and metrics', /Read the code and configuration/i],
+  ['make suggestions actionable', /actionable/i],
+  ['draw diagrams in Mermaid', /\bMermaid\b/],
+  ['use the other MCP servers and skills connected', /other MCP servers and skills/i],
+  ['prompt for documentation to create or update', /\bdocumentation\b/i],
 ]
 const KEYS = ['name', 'description', 'version']
 const SEMVER = /^\d+\.\d+\.\d+$/
@@ -86,6 +97,11 @@ function checkSkill(name) {
     else if (positions.slice(0, i).some(earlier => earlier > positions[i]))
       report.error(where, `section "${section}" is out of order (expected: ${SECTIONS.join(', ')})`)
   })
+
+  for (const [practice, pattern] of PRACTICES) {
+    if (!pattern.test(body))
+      report.error(where, `doesn't say how it will ${practice} (see "What every skill promises" in ${INDEX})`)
+  }
 
   const changelog = join(dir, 'CHANGELOG.md')
   const newest = existsSync(changelog) && readFileSync(changelog, 'utf8').match(/^## (\S+)/m)?.[1]

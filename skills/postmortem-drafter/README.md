@@ -25,12 +25,19 @@ postmortem meeting. Ask it to save the draft to a file, or to use your team's te
 - The **Datadog MCP**, for the monitors that fired, events, metrics and the error budget.
 - The **GitHub MCP**, for deploys, merged pull requests and config changes around the incident.
 - Optionally, your incident notes or channel export, and your team's postmortem template.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown draft (see [`templates/postmortem.md`](templates/postmortem.md)): summary, impact,
 timeline with sources, contributing factors, what went well, where you got lucky, action items
 (prevent, detect, mitigate), questions for the meeting, and the evidence it used.
+
+Every output also has a Mermaid diagram (a timeline of the incident, and a flowchart of its
+contributing factors), ranked next steps, and the documentation worth creating or updating, with an
+offer to draft it. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything.
 
 ## Limits
 

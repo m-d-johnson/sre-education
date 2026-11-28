@@ -1,5 +1,12 @@
 # Changelog: toil-finder
 
+## 1.1.0
+
+2026-11-28. Reads the code and configuration as well as logs and metrics; makes every suggestion a
+ranked, actionable next step; uses the other MCP servers and skills you have connected; draws a
+Mermaid diagram (a quadrant chart of the toil items by hours a week and
+growth); and offers to create or update the documentation it finds missing or out of date.
+
 ## 1.0.0
 
 2026-11-28. First version: repeated manual work from GitHub and Datadog, sized and ranked by

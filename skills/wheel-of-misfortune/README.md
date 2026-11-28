@@ -26,6 +26,8 @@ It shows you three candidate failures with the evidence for each, and recommends
   dashboards.
 - The **GitHub MCP**, to read recent pull requests and the repository's playbooks. Without it,
   the scenario is based on Datadog alone, and says so.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
@@ -36,6 +38,11 @@ A Markdown facilitator pack (see [`templates/facilitator-pack.md`](templates/fac
 3. For the facilitator: ground truth, opening page, reveal table, injects, mitigation paths,
    what good looks like, and a timebox.
 4. A debrief: questions, the gaps to look for, and an actions table.
+
+Every output also has a Mermaid diagram (a flowchart of the scenario for the facilitator: the
+opening page, the reveals and the mitigation paths), ranked next steps, and the documentation worth
+creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
+and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

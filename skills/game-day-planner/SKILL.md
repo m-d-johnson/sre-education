@@ -1,7 +1,7 @@
 ---
 name: game-day-planner
 description: Plans a safe game day or recovery test for a service - a real, controlled failure such as losing an instance, slowing a dependency, failing over or restoring from backup - with a hypothesis, the smallest useful blast radius, who to tell, a stop button with agreed stop criteria, what to measure in Datadog, and a write-up template, based on the service's real architecture from the Datadog and GitHub MCP servers. Use when a team wants to run a game day, chaos experiment, failover test or restore drill. It plans; it never injects a failure.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Game day planner
@@ -31,6 +31,10 @@ outside a planned exercise.
   and restore procedures, feature flags and the tools available to inject or stop the failure).
 - **Acme's rules for testing in production,** and who to involve. Ask; if unknown, plan outside
   production and mark the gap.
+- **Other tools:** check which other MCP servers and skills are connected, and use them where they
+  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
+  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
+  what it would add.
 
 ## Ground rules
 
@@ -46,6 +50,16 @@ outside a planned exercise.
 - **Blameless:** findings are about the system. No names in the write-up.
 - **Don't invent Acme facts:** rules for testing in production, approval or notification
   channels. Leave marked gaps.
+- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
+  system would do next time. Read the code and configuration too, through the GitHub MCP: the
+  failure handling under test (timeouts, retries, failover, restore scripts and feature flags), so
+  the hypothesis matches what the code would really do. Say where the code and the data disagree.
+- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
+  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
+  it's worth it. Rank them. They're suggestions for the team to decide on.
+- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
+  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
+  meaning, and one sentence describing each diagram for anyone who can't see it.
 
 ## Steps
 
@@ -65,6 +79,10 @@ outside a planned exercise.
    present, dashboards open.
 8. **Write the write-up template:** hypothesis, what happened, what was learned, recovery time,
    and actions.
+9. **Check the documentation:** the playbooks and restore procedures the game day exercises, which
+   it should update afterwards. If something is missing, out of date or contradicts what you found,
+   say so, and ask whether the team would like you to draft or update it, as a draft for them to
+   review.
 
 ## Output
 
@@ -81,6 +99,13 @@ A Markdown game day plan:
 9. Gaps: Acme rules and tools to confirm.
 10. Further reading: SRE book chapter 17; Managing incidents, session 3.
 
+Every output also has:
+
+- **A Mermaid diagram:** a flowchart of the game day: its steps, the checks between them and the
+  stop points, with a one-sentence description.
+- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
+- **Documentation** to create or update, with an offer to draft it.
+
 ## Before you hand it over
 
 - [ ] There's a clear hypothesis, and a way to disprove it.
@@ -88,3 +113,8 @@ A Markdown game day plan:
 - [ ] The blast radius is the smallest that still teaches something, with reasons.
 - [ ] Recovery is tested, not just failure.
 - [ ] Nothing was injected or changed; Acme rules not found are marked as gaps.
+- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
+- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
+- [ ] Other connected MCP servers and skills were used where they helped, and named.
+- [ ] There's a Mermaid diagram, with a one-sentence description.
+- [ ] Missing or out-of-date documentation is named, with an offer to draft it.

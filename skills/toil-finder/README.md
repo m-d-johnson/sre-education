@@ -22,11 +22,18 @@ Ask Claude Code, naming the team. For example:
 - The **GitHub MCP**: pull requests, issues and scripts in the team's repositories.
 - The **Datadog MCP**: alerts, how they were resolved, and events showing manual actions.
 - Optionally, your request queue or channel, if it has an MCP connected.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown toil log: estimated toil per week, each item with its frequency, time, growth,
 evidence and suggested next step, and how the estimates were made.
+
+Every output also has a Mermaid diagram (a quadrant chart of the toil items by hours a week and
+growth), ranked next steps, and the documentation worth creating or updating, with an offer to draft
+it. It reads the code and configuration as well as logs and metrics, because telemetry doesn't show
+everything.
 
 ## Limits
 

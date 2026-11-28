@@ -23,11 +23,18 @@ It asks for the demand if you don't give it, and plans for the top of any range.
 - The **Datadog MCP**: traffic, latency and saturation history, and the dependencies' traffic.
 - The **GitHub MCP**: autoscaling limits, instance sizes, resource limits and rate limits.
 - From you: the event, its date, and the expected extra demand.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown capacity plan: whether it'll cope and with what margin, the forecast with the working
 shown, headroom against limits, dependencies to warn, a load-test brief, and actions with dates.
+
+Every output also has a Mermaid diagram (a flowchart of the request path at peak, each hop labelled
+with its current limit and the forecast load), ranked next steps, and the documentation worth
+creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
+and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

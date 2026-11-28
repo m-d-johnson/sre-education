@@ -22,11 +22,18 @@ Ask Claude Code, naming the service. For example:
 - The **Datadog MCP**: service map, APM, monitors, SLOs, dashboards and capacity metrics.
 - The **GitHub MCP**: CI and deploy configuration, infrastructure code, playbooks and README.
 - Optionally, Acme's readiness checklist, if there is one.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown review pack: scores by area with evidence, ranked questions for the review, a
 one-hour agenda with who to invite, suggested first actions, and what couldn't be checked.
+
+Every output also has a Mermaid diagram (an architecture flowchart of the service, its dependencies
+and its users, with the gaps found named in the labels), ranked next steps, and the documentation
+worth creating or updating, with an offer to draft it. It reads the code and configuration as well
+as logs and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

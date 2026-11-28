@@ -23,11 +23,18 @@ Ask Claude Code, naming the pipeline or dataset. For example:
 - The **Datadog MCP**: pipeline metrics, any freshness or quality metrics, monitors, incidents.
 - The **GitHub MCP**: the pipeline code, schedule, validation checks, and your Pulumi.
 - From you: who uses the data, and when. It asks about your data platform if it can't tell.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown design: SLIs with good and valid events in plain English, today's performance,
 targets with reasons, missing metrics to emit, alerts, and draft Pulumi (illustrative).
+
+Every output also has a Mermaid diagram (a flowchart of the pipeline from its sources to its
+consumers, marking where each SLI is measured), ranked next steps, and the documentation worth
+creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
+and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

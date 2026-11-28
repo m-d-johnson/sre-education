@@ -1,7 +1,7 @@
 ---
 name: toil-finder
 description: Finds a team's toil - manual, repetitive operational work that grows with the service - in GitHub (repeated manual pull requests, scripts run by hand, issues and requests that recur) and Datadog (alerts that are fixed the same way each time, manual restarts and actions in events), then builds a toil log ranked by hours and growth, and suggests the next step for each item, from "stop doing it" to automation. Use when a team asks where its time goes, wants to measure or reduce toil, or is planning automation work. Read-only.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Toil finder
@@ -29,6 +29,10 @@ Not for: alert noise on its own (use `page-hygiene-reviewer`), or individual pro
 - **MCP servers:** GitHub (pull requests and issues, scripts in repositories, commit patterns)
   and Datadog (alerts and the actions that resolved them, events for manual restarts, scaling or
   deploys).
+- **Other tools:** check which other MCP servers and skills are connected, and use them where they
+  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
+  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
+  what it would add.
 
 ## Ground rules
 
@@ -39,6 +43,16 @@ Not for: alert noise on its own (use `page-hygiene-reviewer`), or individual pro
   invite the team to correct it. A one-week self-reported log beats any estimate.
 - **Not all toil is bad.** A little is fine. Say so, and focus on what grows.
 - **Show the evidence** for each item: the issues, pull requests, alerts or events behind it.
+- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
+  system would do next time. Read the code and configuration too, through the GitHub MCP: the
+  scripts, scheduled jobs and manual workflows in the repositories, which show toil that never
+  appears in metrics. Say where the code and the data disagree.
+- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
+  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
+  it's worth it. Rank them. They're suggestions for the team to decide on.
+- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
+  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
+  meaning, and one sentence describing each diagram for anyone who can't see it.
 
 ## Steps
 
@@ -61,6 +75,10 @@ Not for: alert noise on its own (use `page-hygiene-reviewer`), or individual pro
    one step up the scale from manual to autonomous, as shared, owned software.
 7. **Total it:** estimated toil hours per week, and as a share of the team's time if team size
    is known, against the 50% cap Google's SRE teams use (labelled as Google's).
+8. **Check the documentation:** runbooks for each manual task: a task without one is a quick win
+   before anyone automates it. If something is missing, out of date or contradicts what you found,
+   say so, and ask whether the team would like you to draft or update it, as a draft for them to
+   review.
 
 ## Output
 
@@ -74,6 +92,13 @@ A Markdown toil log:
 5. Further reading: SRE book chapters 5 and 7; workbook chapter 6; Toil and automation,
    sessions 1 and 2.
 
+Every output also has:
+
+- **A Mermaid diagram:** a quadrant chart of the toil items by hours a
+  week and growth, with a one-sentence description.
+- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
+- **Documentation** to create or update, with an offer to draft it.
+
 ## Before you hand it over
 
 - [ ] Every item has evidence and a stated way of estimating its time.
@@ -81,3 +106,8 @@ A Markdown toil log:
 - [ ] Ranked by hours, then growth; growth is named for each item.
 - [ ] Suggestions start with "can we stop it?" before automation.
 - [ ] Google's 50% cap is labelled as Google's.
+- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
+- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
+- [ ] Other connected MCP servers and skills were used where they helped, and named.
+- [ ] There's a Mermaid diagram, with a one-sentence description.
+- [ ] Missing or out-of-date documentation is named, with an offer to draft it.

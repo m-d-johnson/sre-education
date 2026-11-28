@@ -23,11 +23,18 @@ request if you ask it to.
 - Claude Code, with the skill installed (see [the skills index](../README.md#install)).
 - The **GitHub MCP**: the diff, CI and deploy configuration.
 - The **Datadog MCP**: the service's SLOs, error budget and recent deploys.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A short Markdown review: overall risk with the reason, each risk with what would reduce it, a
 rollback signal, the error budget now, and a rollout plan for riskier changes.
+
+Every output also has a Mermaid diagram (a flowchart of the suggested rollout: its stages, the
+rollback signal checked at each, and the way back), ranked next steps, and the documentation worth
+creating or updating, with an offer to draft it. It reads the code and configuration as well as logs
+and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

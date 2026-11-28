@@ -22,11 +22,17 @@ Ask Claude Code, naming the team or domain. For example:
 - The **Datadog MCP**: SLOs, error budget history, burn-rate alerts, incidents and events.
 - The **GitHub MCP**: deploys and merged pull requests, to explain what spent the budget.
 - Your team's error budget policy, if it's written down: it asks.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown digest: the headline, a table of SLOs with budget and trend, what spent the budget
 (with links), outliers (nearly spent, never moving, broken), and optionally a leaders' version.
+
+Every output also has a Mermaid diagram (a pie chart of what spent the budget, by cause), ranked
+next steps, and the documentation worth creating or updating, with an offer to draft it. It reads
+the code and configuration as well as logs and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

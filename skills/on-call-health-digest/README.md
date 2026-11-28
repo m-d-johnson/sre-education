@@ -21,12 +21,19 @@ Ask Claude Code, naming the team or rotation. For example:
 - Claude Code, with the skill installed (see [the skills index](../README.md#install)).
 - The **Datadog MCP**: monitors, alert history and incidents.
 - Optionally, your paging tool's MCP, for schedules, acknowledgements and escalations.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A two-minute Markdown digest: the headline trend, the load against last period, what's driving
 it, the comparison with Google's reference levels, and the two or three fixes that would help
 most. Optionally, one line for leaders.
+
+Every output also has a Mermaid diagram (a pie chart of the period's pages, by monitor or by cause),
+ranked next steps, and the documentation worth creating or updating, with an offer to draft it. It
+reads the code and configuration as well as logs and metrics, because telemetry doesn't show
+everything.
 
 ## Limits
 

@@ -25,11 +25,18 @@ Ask Claude Code, naming the service and what to test. For example:
   injecting failures.
 - Acme's rules for testing in production, if there are any: it asks, and plans outside
   production if not.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown game day plan: hypothesis, scope, steps with undo, stop criteria and owner, what to
 watch, people and notifications, a pre-flight checklist, a write-up template, and gaps to confirm.
+
+Every output also has a Mermaid diagram (a flowchart of the game day: its steps, the checks between
+them and the stop points), ranked next steps, and the documentation worth creating or updating, with
+an offer to draft it. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything.
 
 ## Limits
 

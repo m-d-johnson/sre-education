@@ -20,12 +20,19 @@ checkout of the repository, or tell it where the repository is.
 - Claude Code, with the skill installed (see [the skills index](../README.md#install)).
 - The SRE education repository (this one), locally or through the GitHub MCP.
 - The **Datadog** and **GitHub MCPs**, for your own service's data.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A short conversation that does the first step of the task with you, and a note of what you found,
 what you decided and one dated next action. When you come back, a quiz on the session's three
 "Check yourself" questions, asked one at a time.
+
+Every output also has a Mermaid diagram (a small diagram where it helps them see their own service,
+such as what the SLI measures along the request path), ranked next steps, and the documentation
+worth creating or updating, with an offer to draft it. It reads the code and configuration as well
+as logs and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

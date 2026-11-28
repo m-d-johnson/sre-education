@@ -21,12 +21,19 @@ Ask Claude Code, naming the service. For example:
 - The **Datadog MCP**: service map, per-dependency latency and errors.
 - The **GitHub MCP**: the code and configuration that create HTTP, database, cache and queue
   clients, and any mesh or proxy settings in the repository.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown report: a dependency table with each client's timeout, retries, breaker and pool (with
 file references), retry multiplication, "what if it's slow?" for each dependency, and ranked
 defences with illustrative drafts.
+
+Every output also has a Mermaid diagram (a graph of the service and its dependencies, each edge
+labelled with its timeout and retries, and the riskiest path named in its labels), ranked next
+steps, and the documentation worth creating or updating, with an offer to draft it. It reads the
+code and configuration as well as logs and metrics, because telemetry doesn't show everything.
 
 ## Limits
 

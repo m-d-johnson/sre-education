@@ -1,7 +1,7 @@
 ---
 name: dependency-cascade-mapper
 description: Maps what a service depends on and how it would behave if each dependency became slow, not just down, by combining the Datadog service map and latency data with the HTTP, database and queue client settings in the GitHub code - flagging missing timeouts, retries at several layers, no backoff, no circuit breaker and shared pools. Use when a team asks how a service could cascade, what happens if a dependency is slow, or wants to harden it against overload. Read-only.
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Dependency and cascade mapper
@@ -26,6 +26,10 @@ injection (use `game-day-planner`).
 - **MCP servers:** Datadog (service map, per-dependency latency and errors, traffic) and GitHub
   (the code and configuration that create clients: HTTP, gRPC, database, cache, queues, and any
   service mesh or proxy settings).
+- **Other tools:** check which other MCP servers and skills are connected, and use them where they
+  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
+  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
+  what it would add.
 
 ## Ground rules
 
@@ -36,6 +40,16 @@ injection (use `game-day-planner`).
 - **Defaults count.** Where a client library's default applies (some HTTP clients wait forever),
   say which default and how sure you are, and suggest the team checks.
 - **About systems, not people.** No names.
+- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
+  system would do next time. Read the code and configuration too, through the GitHub MCP: the client
+  set-up for each dependency (timeouts, retries, circuit breakers, pools and fallbacks), which no
+  metric shows until it fails. Say where the code and the data disagree.
+- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
+  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
+  it's worth it. Rank them. They're suggestions for the team to decide on.
+- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
+  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
+  meaning, and one sentence describing each diagram for anyone who can't see it.
 
 ## Steps
 
@@ -55,6 +69,9 @@ injection (use `game-day-planner`).
 7. **Suggest defences** for the top risks: a timeout, a retry budget or a single retry layer,
    backoff with jitter, a circuit breaker, a separate pool (bulkhead), a fallback or degraded
    mode. Draft code or configuration changes, labelled illustrative.
+8. **Check the documentation:** the service's architecture or dependency documentation. If something
+   is missing, out of date or contradicts what you found, say so, and ask whether the team would
+   like you to draft or update it, as a draft for them to review.
 
 ## Output
 
@@ -69,6 +86,13 @@ A Markdown report:
 6. What couldn't be found (settings that may live elsewhere).
 7. Further reading: SRE book chapters 21 and 22; Handling overload, sessions 1 and 2.
 
+Every output also has:
+
+- **A Mermaid diagram:** a graph of the service and its dependencies, each edge labelled with its
+  timeout and retries, and the riskiest path named in its labels, with a one-sentence description.
+- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
+- **Documentation** to create or update, with an offer to draft it.
+
 ## Before you hand it over
 
 - [ ] Every timeout and retry setting cites its file, or is marked "not found".
@@ -76,3 +100,8 @@ A Markdown report:
 - [ ] Each dependency has a "what if it's slow?" answer in user terms.
 - [ ] Retry multiplication is shown wherever retries stack.
 - [ ] Drafts are labelled illustrative; nothing was changed.
+- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
+- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
+- [ ] Other connected MCP servers and skills were used where they helped, and named.
+- [ ] There's a Mermaid diagram, with a one-sentence description.
+- [ ] Missing or out-of-date documentation is named, with an offer to draft it.

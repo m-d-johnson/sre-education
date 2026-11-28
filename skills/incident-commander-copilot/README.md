@@ -22,12 +22,19 @@ Start it as soon as an incident is declared, and keep pasting what people report
 - The **Datadog MCP**: monitors firing, metrics, events, deploy markers and SLO burn.
 - The **GitHub MCP**: recent deploys, merged pull requests, config and flag changes.
 - Your incident process (severity levels, update cadence, channels), if you have one: it asks.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A live incident state document (see [`templates/incident-state.md`](templates/incident-state.md)),
 a timeline with sources and confidence, status updates in two versions, "what changed?" lists,
 and handover and closing notes. At the end, the timeline is ready for `postmortem-drafter`.
+
+Every output also has a Mermaid diagram (a timeline of the incident so far, on request or at
+handover), ranked next steps, and the documentation worth creating or updating, with an offer to
+draft it. It reads the code and configuration as well as logs and metrics, because telemetry doesn't
+show everything.
 
 ## Limits
 

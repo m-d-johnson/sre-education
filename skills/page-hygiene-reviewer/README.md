@@ -25,12 +25,19 @@ changes in Datadog: the drafts are for your team to review and merge.
 - The **Datadog MCP**: monitors, alert history, SLOs and events.
 - Optionally, your paging tool's MCP, for acknowledgements and resolution times.
 - Optionally, the repository where your monitors live in Pulumi, so drafts match its style.
+- Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
+  checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown report: a summary with the estimated reduction in pages, ranked findings with
 evidence, a table of every paging monitor, and draft changes (Pulumi, illustrative) and playbook
 outlines.
+
+Every output also has a Mermaid diagram (a flowchart from each of the noisiest monitors to its
+finding and suggested fix), ranked next steps, and the documentation worth creating or updating,
+with an offer to draft it. It reads the code and configuration as well as logs and metrics, because
+telemetry doesn't show everything.
 
 ## Limits
 
