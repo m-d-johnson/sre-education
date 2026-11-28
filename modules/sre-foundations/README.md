@@ -18,7 +18,7 @@ What site reliability engineering is, where it came from, and why "100% reliable
 
 ## Commands
 
-Install once at the repository root (`npm install`), then from this folder:
+Install once at the repository root (`npm ci`), then from this folder:
 
 ```bash
 npm run dev:1       # session 1, live preview
@@ -35,7 +35,7 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 **Session 2** (18 slides): 1. Embracing risk · 2. What you'll be able to do · 3. The next 45 minutes · 4. How reliable should our quote service be? · 5. Part 1 · 6. Each nine costs more, and buys less · 7. Measuring risk · 8. Part 2 · 9. Services our customers use · 10. Services other teams use · 11. Part 3 · 12. Forming an error budget · 13. Why it works · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-The objectives, hook and exercise for each session are on its slides 2, 4 and 14.
+The objectives, hook and exercise for each session are on its slides 2, 4 and 15.
 
 ## Before it's ready
 

@@ -152,8 +152,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 
 ### Links for "Further reading"
 
-- [ ] Each placeholder module's "Further reading" slide asks for Acme's policies, runbooks and
-      tools for its topic (17 sessions). Collect them while writing the module.
+- [ ] Each module's "Further reading" slide asks for Acme's policies, runbooks and tools for its
+      topic. Collect them as they're confirmed.
 
 ## 2. Module content
 
@@ -214,8 +214,7 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       should live there.
 - [x] **Deploy from CI:** the `publish` job deploys the public version to Vercel when its token is
       set. A fork hosting internally replaces that step with one for its own host.
-- [ ] **A scaffold for new modules** (optional): a script that creates a module from the
-      45-minute template, instead of copying a placeholder module by hand.
+- [x] **A scaffold for new modules:** `npm run new-module` creates one from `templates/module/`.
 - [ ] **Upgrade Slidev deliberately.** `@slidev/cli` is pinned to 53.1.0 in every module. To
       upgrade, change every module together, regenerate the lockfile from clean manifests
       (see [`AGENTS.md`](AGENTS.md#tooling-gotchas)), rebuild every module and re-check the

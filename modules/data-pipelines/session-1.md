@@ -326,7 +326,7 @@ part: Wrap-up
 </div>
 
 <!--
-One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+One line per role. Don't read them all: ask people to find their own row, then invite one or two volunteers from different roles to say what they'll do first. About a minute.
 -->
 
 ---

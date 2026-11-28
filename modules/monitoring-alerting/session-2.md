@@ -280,7 +280,7 @@ A simple routine: every page gets four questions, and any "no" leads to a change
 <!--
 Three destinations, and most alerts belong in the last two. Moving an alert down isn't losing coverage: the information is still there when you need it.
 
-Ask two or three people to share their alert. Each is a small, real improvement.
+Invite two or three volunteers to share their alert. Each is a small, real improvement.
 -->
 
 ---
@@ -302,7 +302,7 @@ part: Wrap-up
 </div>
 
 <!--
-One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+One line per role. Don't read them all: ask people to find their own row, then invite one or two volunteers from different roles to say what they'll do first. About a minute.
 -->
 
 ---

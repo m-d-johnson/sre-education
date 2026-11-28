@@ -216,7 +216,7 @@ Leaving the road is legitimate. The point is to do it knowingly: you pick up the
 
 The third point turns workarounds into improvements. Many platform defaults change because one team explained why it didn't fit.
 
-After the activity, ask one or two people to share. Note them down.
+After the activity, invite one or two volunteers to share. Note them down.
 -->
 
 ---
@@ -286,7 +286,7 @@ part: Wrap-up
 </div>
 
 <!--
-One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+One line per role. Don't read them all: ask people to find their own row, then invite one or two volunteers from different roles to say what they'll do first. About a minute.
 -->
 
 ---

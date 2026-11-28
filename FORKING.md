@@ -72,13 +72,14 @@ The slides say how things work at Acme. Every one of these must come from your o
 
 - [ ] **Replace Acme's confirmed facts,** listed in `AGENTS.md` under "What the maintainers have
       confirmed". The decks present these as true, so check each against your organisation:
-  - [ ] **Datadog and its MCP server** for monitoring (about 40 files). If you use something
-        else, the SLO module's steps, code and prompts change most.
-  - [ ] **Pulumi** as the default for managing SLOs and alerts (about 30 files), and its reasons.
-  - [ ] **The Acme AI skill** and the **Backstage SLO generator** (about 35 and 13 files). Name
-        your own tools, or remove the references.
+  - [ ] **Datadog and its MCP server** for monitoring. If you use something else, the SLO
+        module's steps, code and prompts change most. (`npm run fork:status` counts the files for
+        each of these.)
+  - [ ] **Pulumi** as the default for managing SLOs and alerts, and its reasons.
+  - [ ] **The Acme AI skill**, the **Backstage SLO generator**, the **Observability audit** and the
+        **SLI/SLO designer**. Name your own tools, or remove the references.
   - [ ] **The SLO policy** and where it lives.
-  - [ ] **Domain SREs** who advise teams (about 40 files). If your SRE model differs (a central
+  - [ ] **Domain SREs** who advise teams. If your SRE model differs (a central
         team, embedded SREs, none yet), the "How we'll work with you" slides and many speaker
         notes change.
   - [ ] **Synthetic tests can't run inside the clusters yet:** a known limit at Acme, stated in

@@ -253,7 +253,7 @@ Three columns are easy to fill in from a week's log. The last one, "grows withâ€
 
 Measuring doesn't need to be precise. A rough number, tracked over time, is enough to make the case for fixing it.
 
-Activity (2 minutes, solo): people fill in one row for their own team. Ask one or two to read theirs out. It's a rehearsal for this week's toil log.
+Activity (2 minutes, solo): people fill in one row for their own team. Invite one or two volunteers to read theirs out. It's a rehearsal for this week's toil log.
 -->
 
 ---
@@ -368,14 +368,14 @@ part: Wrap-up
 </div>
 
 <!--
-One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+One line per role. Don't read them all: ask people to find their own row, then invite one or two volunteers from different roles to say what they'll do first. About a minute.
 -->
 
 ---
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Log your team's toil for one week: the task, how long it took, how often it happens, and what makes it grow.</Callout>
+<Callout kind="key" title="Your turn">Start your team's toil log: list five toil tasks from the last week, with how long each takes, how often it happens, and what makes it grow. Then add to it as the week goes on.</Callout>
 
 <div class="mt-6 text-muted">
 Bring it to session 2: we'll decide what to do with the biggest item.
@@ -384,7 +384,7 @@ Bring it to session 2: we'll decide what to do with the biggest item.
 <QrCode deck="toil-automation/session-1" />
 
 <!--
-The log can be a shared spreadsheet or a chat thread. One week is enough to see the pattern.
+The log can be a shared spreadsheet or a chat thread. Starting it takes under an hour; adding to it for the rest of the week is enough to see the pattern.
 
 If anyone did the exercise from "What SRE is" (listing last week's operational work), they can start from that list.
 -->

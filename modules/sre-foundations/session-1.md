@@ -385,7 +385,7 @@ part: Wrap-up
 </div>
 
 <!--
-One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+One line per role. Don't read them all: ask people to find their own row, then invite one or two volunteers from different roles to say what they'll do first. About a minute.
 -->
 
 ---
@@ -432,7 +432,7 @@ Then point at the next session: "Next time: how reliable should a service be? Hi
 
 <div class="mt-6">
 
-- **SLO policy on the Acme wiki:** Acme's rules for SLOs and error budgets
+- **SLO policy on the Acme wiki:** Acme's shared guidance on SLOs and error budgets
 - **Next session:** Embracing risk
 
 </div>

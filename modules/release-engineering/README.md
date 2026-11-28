@@ -18,7 +18,7 @@ Building, configuring and rolling out changes so that releases are routine, not 
 
 ## Commands
 
-Install once at the repository root (`npm install`), then from this folder:
+Install once at the repository root (`npm ci`), then from this folder:
 
 ```bash
 npm run dev:1       # session 1, live preview

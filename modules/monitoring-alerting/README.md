@@ -18,7 +18,7 @@ What to measure, and how to page people only when users are hurting.
 
 ## Commands
 
-Install once at the repository root (`npm install`), then from this folder:
+Install once at the repository root (`npm ci`), then from this folder:
 
 ```bash
 npm run dev:1       # session 1, live preview

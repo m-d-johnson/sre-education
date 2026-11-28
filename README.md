@@ -135,7 +135,8 @@ the module's built `site/` folder), so the network can't stop you.
 
 ## Releases and PDFs
 
-- **Every push to `main` makes a release,** numbered `yyyymmddnn`: the date in UTC, then a
+- **Every push to `main` makes a release** (when pushes come quickly, GitHub cancels the older
+  waiting runs and only the newest is released), numbered `yyyymmddnn`: the date in UTC, then a
   two-digit number that starts at `01` each day and goes up by one per release (so
   `2026112801`, `2026112802`, then `2026112901` the next day). The number is the release's tag,
   and it appears at the foot of the site's index page and in `version.txt`. Each release holds

@@ -44,7 +44,7 @@ layout: center
 </v-click>
 
 <!--
-Ask the room, and actually wait for answers. Ask two or three people about the same service.
+Ask the room, and actually wait for answers. Invite two or three volunteers to answer about the same service.
 
 Click to show the typical answers. Point out that every answer is a feeling or an anecdote, and different people give different answers about the same service. Nobody is wrong, we just have no shared definition of "reliable".
 -->
@@ -458,6 +458,8 @@ Engineers get fewer pages and a licence to ship. Engineering managers get a rule
 
 # Why this matters at Acme
 
+<div class="text-xs text-subtle -mt-2">Examples (illustrative)</div>
+
 <div class="grid grid-cols-2 gap-x-10 gap-y-6 mt-6">
 
 <div v-click>
@@ -491,7 +493,8 @@ A customer at the roadside needs their policy documents **now**, not after a ret
 </div>
 
 <div v-click class="mt-8 text-xl text-center">
-Customers judge us on these moments, not on our CPU graphs. <b>Every service behind them needs an SLO.</b>
+Customers judge us on these moments, not on our CPU graphs. <b>That's what SLOs measure</b>, one
+service at a time.
 </div>
 
 <!--
@@ -821,7 +824,7 @@ Pick by **what kind of thing your service is**:
 
 <div class="text-sm">
 
-| If your service… | Measure | Example SLI |
+| If your service… | Measure | Example SLI (illustrative) |
 |---|---|---|
 | Answers requests | **Availability** | % of quote requests without a 5xx |
 | Answers requests | **Latency** | % of comparison-site quotes answered within their timeout |
@@ -868,7 +871,7 @@ The closer to the user, the more honest the SLI. If the load balancer returns 50
 ### A service: quote availability and latency
 
 - **Good:** the response isn't an error (2xx or 3xx); for latency, it came back in **under 2 seconds**
-- **Valid:** requests to the **quote endpoint**, minus health checks, load tests and 4xx (the caller sent a bad request)
+- **Valid:** requests to the **quote endpoint**, minus health checks, load tests and 4xx other than 429 (the caller sent a bad request)
 
 </div>
 <div v-click>

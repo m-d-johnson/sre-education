@@ -281,7 +281,7 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Pick one platform service your team runs. Draft one SLO for it, using the same steps we'll ask teams to use, and share it with one team that depends on it: does it match what they feel?</Callout>
+<Callout kind="key" title="Your turn">Pick one platform service your team runs. Draft its SLI (good and valid events, in a sentence each), using the same steps we'll ask teams to use, and ask one team that depends on it: does it match what they feel?</Callout>
 
 <div class="mt-6 text-muted">
 Bring it to session 2, where we'll review SLOs.

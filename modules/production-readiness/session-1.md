@@ -76,7 +76,7 @@ Point at "How we'll work with you": readiness reviews are something teams ask fo
 <div v-click class="mt-5 text-center text-lg">Your worries are a readiness checklist. <b>A review finds them before users do.</b></div>
 
 <!--
-Take a vote, then ask two or three people in the middle or right-hand group what worries them. Write the worries down: they'll usually map onto the review areas in Part 2. Come back to the list then.
+Take a vote, then invite two or three volunteers from the middle or right-hand group to say what worries them. Write the worries down: they'll usually map onto the review areas in Part 2. Come back to the list then.
 -->
 
 ---
@@ -276,7 +276,7 @@ part: Wrap-up
 </div>
 
 <!--
-One line per role. Don't read them all: ask people to find their own row, then ask one or two people from different roles what they'll do first. About a minute.
+One line per role. Don't read them all: ask people to find their own row, then invite one or two volunteers from different roles to say what they'll do first. About a minute.
 -->
 
 ---

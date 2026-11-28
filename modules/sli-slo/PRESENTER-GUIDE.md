@@ -96,7 +96,8 @@ The same toolbar has **fullscreen** and a **drawing pen**: use the pen to circle
 sketch on the burn-down chart. The audience sees what you draw.
 
 **The footer** on every slide shows the part of the talk, the slide number and a progress bar.
-When someone asks a question later, they can say "slide 19".
+When someone asks a question later, they can say the number on the footer: that's the
+session's slide number, not the source-deck number this guide uses.
 
 To edit any slide with live reload, `npm run dev:source` opens the whole source deck.
 
@@ -171,7 +172,7 @@ the calculator (14) if you want to add it back.
 
 ### Hook (1–4)
 
-- **Slide 2:** really ask the question, and wait. Ask two or three people about the *same*
+- **Slide 2:** really ask the question, and wait. Invite two or three volunteers to answer about the *same*
   service. The answers will differ, which is the point.
 - **Slide 3:** ask for a show of hands on each pain point. If people nod, you're halfway there.
 - **Slide 4:** say the one sentence, then pause. Then click for "How we'll work with you" and say it
@@ -236,7 +237,7 @@ this out alone.**
 - **Session 2's activity (in place of slide 26, step 1):** say the scope again: one service, and
   what its users (customers or other services) need from it. See the session's notes for what to
   listen for.
-- **Slides 27–36, the steps:** each step has a 🤖 callout with an example prompt. Read
+- **Slides 27–36, the steps:** each step has an AI tip callout with an example prompt. Read
   the prompt out. It shows people how little effort the first draft takes.
 - **Slide 29, good and valid:** two worked examples side by side: a service (quote availability
   and latency) and a pipeline (nightly renewal pricing, freshness; illustrative). For pipelines,

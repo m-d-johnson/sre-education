@@ -20,7 +20,7 @@ Session goal: by the end, people can review a team's SLO constructively, run a p
 
 Teams will ask this room for reviews. In a company of autonomous teams, a review that feels like a gate won't be asked for twice.
 
-Ask people to have the platform SLO they drafted after session 1 to hand: it's used in "Try it this week".
+Ask people to have the platform SLI they drafted after session 1 to hand: it's used in "Try it this week".
 -->
 
 ---
@@ -303,7 +303,7 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Review one SLO this week: a team's, or the platform SLO you drafted after session 1, with a colleague. Afterwards, ask the owner what would have made the review easier.</Callout>
+<Callout kind="key" title="Your turn">Review one SLO or SLI this week with a colleague: a team's, or the platform SLI you drafted after session 1. Afterwards, ask the owner what would have made the review easier.</Callout>
 
 <QrCode deck="practising-sre/session-2" />
 

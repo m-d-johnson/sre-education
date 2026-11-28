@@ -24,7 +24,7 @@ launch TODO list are written to stay in step with each other.
 
 ## Commands
 
-Run `npm install` once at the repository root, then these from this folder:
+Run `npm ci` once at the repository root, then these from this folder:
 
 ```bash
 npm run dev:1        # session 1, live preview with hot reload (dev:2 for session 2)

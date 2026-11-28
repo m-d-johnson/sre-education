@@ -31,7 +31,7 @@ You need [Node.js](https://nodejs.org) 22.22 or later. Install once at the repos
 then run everything else from this folder (`modules/sli-slo`):
 
 ```bash
-npm install        # at the repository root
+npm ci             # at the repository root
 npm run dev:1      # session 1: live preview with hot reload
 npm run dev:2      # session 2
 npm run dev:source # the whole source deck, for editing any slide

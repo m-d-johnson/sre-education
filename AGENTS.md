@@ -10,7 +10,7 @@ organisation, following Google's SRE methodology. The audiences are VPs and seni
 engineering managers, software engineers, data engineers, and SREs and platform engineers (many
 of whom came from DevOps and are new to the SRE methodology themselves). Each role has a learning
 path in `CURRICULUM.md`. It's made of **modules**, grouped into
-three **tracks**, and every module is made of **45-minute sessions**: [Slidev](https://sli.dev)
+four **tracks**, and every module is made of **45-minute sessions**: [Slidev](https://sli.dev)
 decks with speaker notes, a presenter guide, and handouts. All decks share one theme.
 
 | File or folder | What it is |

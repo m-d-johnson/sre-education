@@ -78,7 +78,7 @@ Point at "How we'll work with you": these are the commitments the platform and S
 <div v-click class="mt-5 text-center text-lg">None of them says whether reliability is <b>good enough</b>.</div>
 
 <!--
-Give the room a minute to write, then ask two or three people to read theirs out. Then reveal the three common answers. Most rooms' answers fall into these buckets.
+Give the room a minute to write, then invite two or three volunteers to read theirs out. Then reveal the three common answers. Most rooms' answers fall into these buckets.
 
 The point: we usually measure reliability by its failures, after the fact, and nobody agrees what "good enough" means.
 -->
