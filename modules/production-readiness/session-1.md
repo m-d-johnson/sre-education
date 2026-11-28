@@ -13,12 +13,12 @@ layout: cover
 
 # What production-ready means
 
-What "ready for production" means, and how to review a service against it.
+Why teams review readiness, what a review covers, and the practices that make a service ready.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Session goal: by the end, people can explain the purpose of a production readiness review (PRR), name the areas a review covers, use best practices for production services, and know how SREs work with teams at Acme.
 
-Session goal: by the end, people can explain the purpose of a production readiness review (PRR); name the areas a review covers; use best practices for production services; know how SREs engage with teams at Acme.
+This session is for software engineers, engineering managers and SREs.
 -->
 
 ---
@@ -27,17 +27,15 @@ Session goal: by the end, people can explain the purpose of a production readine
 
 <v-clicks>
 
-- Explain the purpose of a production readiness review (PRR)
+- Explain the purpose of a production readiness review
 - Name the areas a review covers
 - Use best practices for production services
-- Know how SREs engage with teams at Acme
+- Know how SREs work with teams at Acme
 
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 -->
 
 ---
@@ -48,11 +46,11 @@ Read the objectives out. Come back to them in the recap.
 
 | | Minutes |
 |---|---|
-| Would you be on-call for it? | 5 |
+| Would you carry the pager? | 5 |
 | Part 1 · Why review readiness | 10 |
 | Part 2 · What a review covers | 10 |
 | Part 3 · Best practices | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,27 +58,25 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you": readiness reviews are something teams ask for, not a gate. Domain SREs can review a service with you, if you ask.
 -->
 
 ---
 
-# Would you be on-call for it?
+# Would you carry the pager?
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Vote">Would you happily be on call, tonight, for the last service your team launched?</Activity>
 
-- Ask: would you happily carry the pager for the last service your team launched? Why or why not?
+<div class="grid grid-cols-3 gap-3 mt-4 text-center">
+<Card tone="muted"><div class="text-xl font-bold">Yes, happily</div></Card>
+<Card tone="muted"><div class="text-xl font-bold">With some worries</div></Card>
+<Card tone="muted"><div class="text-xl font-bold">Please, no</div></Card>
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">Your worries are a readiness checklist. <b>A review finds them before users do.</b></div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Five minutes. Get the room talking before teaching anything.
+Take a vote, then ask two or three people in the middle or right-hand group what worries them. Write the worries down: they'll usually map onto the review areas in Part 2. Come back to the list then.
 -->
 
 ---
@@ -93,41 +89,60 @@ part: "Part 1 · Why review readiness"
 ## Why review readiness
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the purpose of a review, and how SREs engage.
 -->
 
 ---
 
 # The purpose
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Find risks early" icon="i-carbon-search">Before users find them, when they're cheap to fix.</Card>
+<Card v-click title="Agree what &quot;ready&quot; means" icon="i-carbon-partnership">Monitoring, on-call, rollback: who has what.</Card>
+<Card v-click title="Spread good practice" icon="i-carbon-share">What one team learned, the next one uses.</Card>
+</div>
 
-- Find risks before users do
-- Agree what "supported" means
-- Spread good practice between teams
-
-</Placeholder>
+<Callout v-click kind="key">A review is a conversation between people who want the service to work, not an exam.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Chapter 32 of the SRE book describes the production readiness review at Google: SREs and the development team go through the service together before SREs take on responsibility for it.
+
+At Acme, teams own their services, so the review is for the team's own benefit. It's offered, not imposed.
 -->
 
 ---
 
 # How SREs engage
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- From advice, through reviews, to shared ownership
-- Engage early: design, not the week before launch
-- TODO (maintainers): Acme's SRE engagement model
+<v-clicks>
+
+- **At Acme, teams own their services.** Domain SREs advise and, when asked, review
+- **Early is cheaper:** at design time, not the week before launch
+- **The practice is new:** the SREs are learning alongside teams
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Placeholder label="To add: Acme's SRE engagement model">
+
+- TODO (maintainers): how domain SREs engage with teams, from advice to reviews, and who the domain SREs are
 
 </Placeholder>
 
+</div>
+</div>
+
 <!--
-PLACEHOLDER: speaker notes to be written.
+Google's chapter 32 describes three ways SREs engage: a simple review before taking a service on, early engagement during design, and shared frameworks that make services ready by default. The third scales best: the paved road.
+
+At Acme, the confirmed facts are: teams own their services; each domain has an SRE who advises and reviews when asked. Be candid that the practice is still being built.
+
+TODO (maintainers): Acme's SRE engagement model, and the domain SREs' names.
 -->
 
 ---
@@ -140,41 +155,43 @@ part: "Part 2 · What a review covers"
 ## What a review covers
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the areas of a review.
 -->
 
 ---
 
 # Design and dependencies
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Architecture" icon="i-carbon-flow">How it fails. Single points of failure.</Card>
+<Card v-click title="Dependencies" icon="i-carbon-data-share">What it calls, and what happens when they're slow.</Card>
+<Card v-click title="Capacity" icon="i-carbon-growth">Expected load, limits, and headroom.</Card>
+</div>
 
-- Architecture and failure modes
-- Dependencies and their SLOs
-- Capacity and scaling
-
-</Placeholder>
+<Activity v-click minutes="2" kind="room">Back to your worries from the vote. Which belong here?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These three areas are about whether the service can work: its structure, what it depends on, and how much load it can take. The Handling overload and Capacity planning modules go deeper.
+
+Map the room's worries from the opening vote onto the cards.
 -->
 
 ---
 
 # Operations
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="SLOs and alerts" icon="i-carbon-chart-line">Do we know when users are hurting?</Card>
+<Card v-click title="On-call and playbooks" icon="i-carbon-notification">Who responds, and do they know what to do?</Card>
+<Card v-click title="Release and rollback" icon="i-carbon-deploy">Can we ship safely, and undo quickly?</Card>
+</div>
 
-- SLOs, monitoring and alerting
-- On-call, playbooks and incident response
-- Release, rollback and configuration
-
-</Placeholder>
+<Activity v-click minutes="2" kind="pairs">Which of these six areas would worry you most for your own service?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These three are about whether the team can run the service. Each has its own module: SLIs and SLOs, Monitoring and alerting, Being on-call, Releasing safely.
+
+In the activity, pairs pick one of all six areas. It's usually SLOs and alerts, or playbooks.
 -->
 
 ---
@@ -187,41 +204,53 @@ part: "Part 3 · Best practices"
 ## Best practices
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: Google's best practices, and Acme's checklist.
 -->
 
 ---
 
-# A checklist
+# A checklist from Google
 
-<Placeholder>
-
-- Walk through the SRE book's best practices for production services
-- Fail sanely; progressive rollouts; define SLOs
-- Minimise dependencies; plan capacity
-
-</Placeholder>
+<div class="grid grid-cols-3 gap-3 mt-2 text-sm">
+<Card v-click title="Fail sanely" icon="i-carbon-security">Bad input or config keeps the last good state.</Card>
+<Card v-click title="Roll out progressively" icon="i-carbon-deploy">Canaries, then more.</Card>
+<Card v-click title="Define SLOs" icon="i-carbon-chart-line">From what users need.</Card>
+<Card v-click title="Alert on what matters" icon="i-carbon-notification">Pages for users, not for noise.</Card>
+<Card v-click title="Plan capacity" icon="i-carbon-growth">With headroom, and load tests.</Card>
+<Card v-click title="Write postmortems" icon="i-carbon-document">Blameless, with actions.</Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+A selection from appendix B of the SRE book, "A Collection of Best Practices for Production Services". Each card links to a module in this curriculum, so a review can point teams to the right session.
 -->
 
 ---
 
 # Acme's checklist
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- TODO (maintainers): Acme's production readiness checklist, if there is one
-- Links to the other modules in this curriculum
-- Who signs it off
+<Placeholder v-click label="To add: Acme's readiness checklist">
+
+- TODO (maintainers): Acme's production readiness checklist, if there is one, and who signs it off
 
 </Placeholder>
 
+</div>
+<div v-click>
+
+<Activity minutes="3" kind="solo">Score one of your services from 1 to 5 on each of the six areas from Part 2. Which is weakest?</Activity>
+
+</div>
+</div>
+
 <!--
-PLACEHOLDER: speaker notes to be written.
+If Acme has no checklist yet, the six areas from Part 2 are a reasonable start, and the SRE book's appendix B is a fuller one.
+
+TODO (maintainers): Acme's production readiness checklist, if there is one, and who signs it off.
+
+The self-score is the start of this week's task.
 -->
 
 ---
@@ -230,31 +259,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Score one of your services against the checklist areas. Which area is weakest?</Callout>
+<Callout kind="key" title="Your turn">Score one of your services against the six areas. Share the weakest one with your team, and pick one thing to improve.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+Fifteen minutes of scoring, one conversation, one improvement. Session 2 runs a full review.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Explain the purpose of a production readiness review (PRR)
-- Name the areas a review covers
-- Use best practices for production services
-- Know how SREs engage with teams at Acme
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. What is a readiness review for?" icon="i-carbon-help"><div v-click class="text-muted">Finding risks before users do, agreeing what "ready" means, and spreading good practice.</div></Card>
+<Card title="2. Name four areas a review covers." icon="i-carbon-help"><div v-click class="text-muted">Architecture, dependencies, capacity, SLOs and alerts, on-call and playbooks, release and rollback.</div></Card>
+<Card title="3. When is the best time to involve an SRE?" icon="i-carbon-help"><div v-click class="text-muted">Early, at design time: changes are cheaper then.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later, before session 2.
 -->
 
 ---
@@ -267,15 +289,7 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="18" slug="engagement-model" title="SRE Engagement Model" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -288,5 +302,9 @@ layout: end
 Session 1 of 2 · What production-ready means
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "Is a review required before launch?" At Acme, teams decide. A review is an offer, and it usually saves time later.
+- "Who does the review?" The team, with its domain SRE if it asks.
+- "Our service is already in production. Too late?" No: review it now. Most risks are still worth finding.
 -->

@@ -18,7 +18,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Releasing safely](modules/release-engineering/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Handling overload](modules/overload/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
-| [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | placeholder | Write it |
+| [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Working with the platform](modules/working-with-platform/) | Foundations | 1 | draft | Acme facts, dry run, review |
 | [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | draft | Acme facts, dry run, review |
 | [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | draft | Acme facts, dry run, review |
@@ -150,7 +150,7 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 
 ## 2. Module content
 
-- [ ] **Write the placeholder modules.** Suggested order, following the rollout in
+- [x] **Write the placeholder modules.** Done: every module is now a draft. The order used, following the rollout in
       [`CURRICULUM.md`](CURRICULUM.md#rolling-it-out):
   1. **Practising SRE**, because the SREs and platform engineers go through the material first,
      and **Working with the platform**, which every role takes.
@@ -174,7 +174,10 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
 - [ ] **Overlap between modules:** "What SRE is" (session 2) and the SLO module both cover why
       100% is the wrong target and what an error budget is. The SLO presenter guide says how to
-      recap instead of repeating. Check for similar overlap as each new module is written.
+      recap instead of repeating. Check for similar overlap as each new module is written. Known so far: Postmortems and
+      Practising SRE (session 3) both cover postmortems, the first for writing them, the second for
+      facilitating; Releasing safely (session 2) and Production readiness (session 1) both use a
+      launch or readiness checklist; Handling overload and Capacity planning both cover load tests.
 - [ ] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services.
 
