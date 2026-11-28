@@ -347,7 +347,7 @@ Every failure **spends** some of it. As old failures leave the 30-day window, it
 </div>
 
 <div v-click class="mt-8 text-lg text-center">
-It pays for deploys, experiments, migrations and the incidents you can't avoid.<br>
+It's a <b>resource to spend</b>: on deploys, experiments, migrations and the incidents you can't avoid.<br>
 <b>When it's gone, the SLO is missed</b>, and the team slows down to fix reliability.
 </div>
 
@@ -358,20 +358,9 @@ Analogy: a mobile data allowance. You don't aim to use zero data; you use it for
 
 Stress that failure here means anything that misses the SLI: errors, but also responses that were too slow.
 
+This is the most important reframe in the deck: the error budget is permission to fail, not a failure allowance to feel guilty about. It's what lets us deploy on a Friday, run an experiment, or do a risky migration, as long as we've got budget left.
+
 Don't go into policies yet: Part 2 shows what teams do as the budget runs low.
--->
-
----
-layout: fact
----
-
-# 43 minutes
-
-The error budget for 99.9% over 30 days.<br>
-**Not a failure allowance to feel guilty about: a resource to spend.**
-
-<!--
-This is the most important reframe in the deck. The error budget is permission to fail. It's what lets us deploy on a Friday, run an experiment, or do a risky migration, as long as we've got budget left.
 -->
 
 ---
@@ -381,12 +370,14 @@ This is the most important reframe in the deck. The error budget is permission t
 <BurnDown />
 
 <div class="text-sm opacity-80 mt-2">
-A line steeper than the dashed one means we're spending faster than we can afford.
+The dashed line is a <b>burn rate of 1×</b>: the pace that uses up the budget exactly on day 30. Steeper means we're spending faster than we can afford.
 <span v-click="3">Here, two incidents used most of the budget, but we finished the month with 10% left: <b>SLO met</b>.</span>
 </div>
 
 <!--
-The chart builds over three clicks. We start the month with 100% of the budget. For 11 days, background errors nibble away slowly: we're well above the dashed line.
+The chart builds over three clicks. First, name the dashed line: a burn rate of 1×, spending at exactly the pace the budget allows. "Burn rate" comes back in the calculator and in the alerting step, so make sure it lands.
+
+We start the month with 100% of the budget. For 11 days, background errors nibble away slowly: we're well above the dashed line.
 
 [click] The bad deploy on day 12 takes 42% in one go, and puts us below the dashed line: we've spent more than 12 days' worth. Stop here and ask: with 47% left and 18 days to go, should we ship the big risky migration? Let people disagree. That's exactly the decision the error budget helps you make.
 
@@ -509,50 +500,6 @@ The examples are illustrative: swap in the journeys your audience owns.
 
 ---
 
-# What changes when you have SLOs
-
-<div class="grid grid-cols-2 gap-x-10 gap-y-6 mt-6">
-
-<div v-click>
-
-### 😴 On-call
-Get paged when **users are hurting**, not when CPU spikes. Fewer pages, and every one matters.
-
-</div>
-
-<div v-click>
-
-### 🚀 Engineers
-A clear licence to ship. **Budget left? Move fast.** No more guessing whether it's safe.
-
-</div>
-
-<div v-click>
-
-### 📋 Product
-Reliability becomes **data in prioritisation**, side by side with features, not a vague worry.
-
-</div>
-
-<div v-click>
-
-### 📈 Leadership
-One number per service that says **"is it good enough?"**, comparable across teams.
-
-</div>
-
-</div>
-
-<!--
-The room is engineers and engineering managers, so spend the time on the top row. The bottom row is what you can offer product and leadership when you ask for their support:
-
-On-call: less noise. Engineers: permission. Product: a way to weigh reliability. Leadership: visibility.
-
-Nobody here is being asked to do something only for someone else's benefit.
--->
-
----
-
 # 1. Fewer, better pages
 
 <div class="grid grid-cols-2 gap-10 mt-6">
@@ -658,39 +605,6 @@ This is why engineers should want SLOs, even if they're cynical about process. I
 
 ---
 
-# 4. A shared language between teams
-
-<div class="mt-6">
-
-```mermaid {scale: 0.75}
-flowchart LR
-  U((Customers)) --> Q["Quote flow<br>SLO 99.9%"]
-  A["Comparison sites"] --> Q
-  Q --> P["Pricing<br>SLO 99.95%"]
-  Q --> V["Vehicle data<br>third party"]
-  P --> D[("Database<br>SLO 99.99%")]
-```
-
-</div>
-
-<v-clicks>
-
-- Your SLO is a **promise to the teams that depend on you**
-- Their SLOs tell you **what you can realistically promise** yourself
-- Incidents get triaged by impact on SLOs, not by who shouts loudest
-
-</v-clicks>
-
-<!--
-Internal services have users too: other teams. An SLO lets the quote team know what to expect from pricing, and design for it.
-
-Third parties like a vehicle-data provider: you can't set their SLO, but you can measure them as an SLI and design around them with caching and fallbacks.
-
-Rule of thumb: a service can't be more reliable than the things it depends on, without extra work like retries or caching. We'll do the maths in Part 3.
--->
-
----
-
 # "But…"
 
 <div class="text-sm">
@@ -729,6 +643,29 @@ part: "Part 3 · How to do it"
 This is where adoption is won or lost. Say up front: you won't do this alone, and you won't write the code by hand.
 
 Spend the time you saved on definitions here.
+-->
+
+---
+
+# The whole process on one slide
+
+<div class="grid grid-cols-4 gap-4 mt-8 text-lg">
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 1</div><b>Pick a user journey</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 2</div><b>Choose the SLI</b><div class="text-xs opacity-70 mt-1">AI skill</div></div>
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 3</div><b>Measure today</b><div class="text-xs opacity-70 mt-1">AI skill, via Datadog MCP</div></div>
+<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 4</div><b>Set the target</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
+<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 5</div><b>Prototype, then Pulumi</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
+<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 6</div><b>Add burn-rate alerts</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
+<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 7</div><b>Agree the policy</b><div class="text-xs opacity-70 mt-1">wiki policy</div></div>
+<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 8</div><b>Review monthly ↺</b><div class="text-xs opacity-70 mt-1">domain SRE</div></div>
+</div>
+
+<div class="mt-6 text-center opacity-80">
+Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your product manager. Step 8 is 15 minutes a month.
+</div>
+
+<!--
+Show the whole journey first, so the tools on the next slides make sense: each one helps with some of these steps. Then each step gets its own slides. There's a worksheet at the end that walks through all eight.
 -->
 
 ---
@@ -828,29 +765,6 @@ Better still, if you have the 90-minute slot: replace this slide with a live dem
 
 ---
 
-# The whole process on one slide
-
-<div class="grid grid-cols-4 gap-4 mt-8 text-lg">
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 1</div><b>Pick a user journey</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 2</div><b>Choose the SLI</b><div class="text-xs opacity-70 mt-1">AI skill</div></div>
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 3</div><b>Measure today</b><div class="text-xs opacity-70 mt-1">AI skill, via Datadog MCP</div></div>
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 4</div><b>Set the target</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
-<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 5</div><b>Prototype, then Pulumi</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
-<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 6</div><b>Add burn-rate alerts</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
-<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 7</div><b>Agree the policy</b><div class="text-xs opacity-70 mt-1">wiki policy</div></div>
-<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 8</div><b>Review monthly ↺</b><div class="text-xs opacity-70 mt-1">domain SRE</div></div>
-</div>
-
-<div class="mt-6 text-center opacity-80">
-Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your product manager. Step 8 is 15 minutes a month.
-</div>
-
-<!--
-The next slides go into the steps. There's a worksheet at the end that walks through all eight.
--->
-
----
-
 # Step 1 · Pick one user journey
 
 Start with what users **do**, not with your architecture.
@@ -920,7 +834,7 @@ People ask "which one should I pick?" Use this table. If in doubt, availability 
 
 ---
 
-# Step 2 · Measure as close to the user as you can
+# Step 2 · Where to measure it
 
 The closer to the user you measure, the more honest the SLI.
 
@@ -1040,7 +954,7 @@ If the quote flow calls three services, each at 99.9%:
 99.9% × 99.9% × 99.9% ≈ <b class="text-red-500">99.7%</b>
 </div>
 
-<div class="mt-4 opacity-80 text-sm">You can't promise 99.99% on top of them without extra work: retries, caching, fallbacks.</div>
+<div class="mt-4 opacity-80 text-sm">You can't promise 99.99% on top of them without extra work: retries, caching, fallbacks. And it works both ways: <b>your SLO is what the teams that depend on you can plan around.</b></div>
 
 </div>
 </div>
@@ -1049,6 +963,8 @@ If the quote flow calls three services, each at 99.9%:
 
 <!--
 If today you're at 99.95%, a 99.9% SLO is a great starting point. You'll meet it most months, and when you don't, it'll be because something genuinely went wrong.
+
+Dependencies: ask the teams you depend on for their SLOs, and design for them. For third parties like a vehicle-data provider, you can't set their SLO, but you can measure them as an SLI of your own and design around them with caching and fallbacks.
 -->
 
 ---
@@ -1358,7 +1274,26 @@ Hand this out, or put the worksheet link in the meeting chat. If there's time, d
 -->
 
 ---
-part: The ask
+layout: center
+class: text-center
+part: Close
+---
+
+# Four things to remember
+
+<div class="text-2xl mt-10 flex flex-col gap-6">
+<div v-click>📏 <b>Measure what users feel</b>, as a ratio of good to valid events</div>
+<div v-click>🎯 <b>100% is the wrong target.</b> Aim for "good enough", and spend the rest</div>
+<div v-click>💰 <b>The error budget decides</b>: ship when there's budget, fix when there isn't</div>
+<div v-click>🤖 <b>You don't start from a blank page</b>: AI drafts; you decide</div>
+</div>
+
+<!--
+Read the four lines slowly, one click each. Don't add to them.
+
+The fourth is the AI message. The next slide, the ask, names the tools and the people who help.
+-->
+
 ---
 
 # What we're asking of each team
@@ -1385,26 +1320,20 @@ You're not on your own: the <b>AI skill</b>, the <b>Datadog MCP</b> and the <b>B
 Be explicit about the ask and about the support. Set a date that suits your organisation, and say it out loud.
 
 Volunteer teams first: one success story sells it to the rest far better than this deck can.
+
+This is the last slide before questions: end on the ask.
 -->
 
 ---
-layout: center
-class: text-center
+layout: end
 ---
 
-# Four things to remember
-
-<div class="text-2xl mt-10 flex flex-col gap-6">
-<div v-click>📏 <b>Measure what users feel</b>, as a ratio of good to valid events</div>
-<div v-click>🎯 <b>100% is the wrong target.</b> Aim for "good enough", and spend the rest</div>
-<div v-click>💰 <b>The error budget decides</b>: ship when there's budget, fix when there isn't</div>
-<div v-click>🤖 <b>You don't start from a blank page</b>: the AI skill, the Datadog MCP, Backstage and your domain SRE are there to help</div>
-</div>
+# Questions?
 
 <!--
-Read the four lines slowly, one click each. Don't add to them.
+Go back to the prompts slide and leave it up while you take questions.
 
-The fourth is the AI message: AI drafts; you decide.
+If you don't know an answer, say so and follow up afterwards. Send SLO-design questions to the domain SRE.
 -->
 
 ---
@@ -1419,19 +1348,7 @@ The fourth is the AI message: AI drafts; you decide.
 - [Datadog: SLO burn rate alerts](https://docs.datadoghq.com/service_management/service_level_objectives/burn_rate/)
 
 <!--
-Don't read these out. Point at the first one: the SLO policy on the Acme wiki is the place to start, and it's the source of truth for Acme's rules.
+An appendix after the questions: don't present it. Share it in the follow-up email, or show it if someone asks where to read more. Point at the first one: the SLO policy on the Acme wiki is the place to start, and it's the source of truth for Acme's rules.
 
 If someone asks where 14.4× and 6× come from, it's the SRE Workbook chapter on alerting.
--->
-
----
-layout: end
----
-
-# Questions?
-
-<!--
-Go back to the prompts slide and leave it up while you take questions.
-
-If you don't know an answer, say so and follow up afterwards. Send SLO-design questions to the domain SRE.
 -->

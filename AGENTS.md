@@ -85,7 +85,7 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 - **Content overflowing the slide is silent.** Slidev clips anything below the footer area
   without a warning. Check each changed slide with all clicks shown. Usual fixes:
   - wrap a table in `<div class="text-sm">`;
-  - add a slide-scoped `<style>` that cuts table padding (see slides 24 and 42);
+  - add a slide-scoped `<style>` that cuts table padding (see slides 21 and 39);
   - shorten text, or split the slide.
 - **Check a slide with every click revealed:** open `http://localhost:8767/#/<n>?clicks=<k>`,
   then reload the page. The hash route alone doesn't re-render a slide you've already visited.
@@ -100,14 +100,14 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 - **Click-highlighted code ends on its last step.** End the highlight sequence with `all`
   (`{3-4|9|…|all}`), or the code stays dimmed after the last click.
 - **`[click]` markers in speaker notes must match the slide's clicks.** Presenter mode highlights
-  the notes after the nth marker on the nth click. If you add or remove a click on slides 10, 14,
-  36 or 38, update the markers.
+  the notes after the nth marker on the nth click. If you add or remove a click on slides 10, 13,
+  33 or 35, update the markers.
 - **`BurnDown` reads the slide's click count** but can't register clicks itself. Its slide needs
   an element with `v-click="3"`, or the chart stops at its first stage.
 - **The footer takes about 24 pixels at the bottom.** Content that used to fit just above the
   edge can now collide with it: check dense slides.
 - **`part:` in a slide's front matter** starts a new segment of the footer's progress bar and
-  names it. The three section slides and the ask have one.
+  names it. The three section slides and "Four things to remember" (the close) have one.
 - **`p` and `f` are not shortcuts in this Slidev version.** Presenter mode and fullscreen are
   toolbar buttons; presenter mode is also at `/#/presenter`.
 - The router uses hash mode (`routerMode: hash`), so the built `dist/` can be served from any

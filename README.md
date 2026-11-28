@@ -1,7 +1,7 @@
 # Reliability you can measure: SLOs at Acme
 
 A talk that introduces SLIs, SLOs and error budgets to Acme software engineers and engineering
-managers who don't know SRE. It comes in two versions: the full 47-slide deck for a 90-minute
+managers who don't know SRE. It comes in two versions: the full 44-slide deck for a 90-minute
 session, and a 30-slide selection for a 60-minute one. It does three things:
 
 1. **Explains** the ideas in plain language, with Netflix as a familiar example.
@@ -86,10 +86,10 @@ is also at `/#/presenter`.
 | Part | Slides | What it covers |
 |---|---|---|
 | Hook | 1–4 | "Is your service reliable?" and the pain everyone recognises |
-| 1 · What they are | 5–16 | SLI = good ÷ valid events; Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; different targets for different journeys |
-| 2 · Why it's worth it | 17–24 | Why it matters at Acme; fewer and better pages; ending the features-versus-reliability argument; getting reliability work funded; objections answered |
-| 3 · How to do it | 25–43 | The Acme toolkit; an AI walkthrough; 8 steps from user journey to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
-| Close | 44–47 | The ask of each team, four things to remember, further reading, Q&A |
+| 1 · What they are | 5–15 | SLI = good ÷ valid events; Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; different targets for different journeys |
+| 2 · Why it's worth it | 16–21 | Why it matters at Acme; fewer and better pages; ending the features-versus-reliability argument; getting reliability work funded; objections answered |
+| 3 · How to do it | 22–40 | The 8 steps at a glance; the Acme toolkit; an AI walkthrough; each step from user journey to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
+| Close | 41–44 | Four things to remember, the ask of each team, Q&A, then further reading as an appendix |
 
 Slide numbers here and in the other documents are the full deck's. The 60-minute version keeps
 30 of these slides; the presenter guide lists which, with their numbers in that version.
@@ -108,12 +108,12 @@ Two rules the talk makes a point of:
 slo-intro.md            the full deck (90 minutes): all slides and speaker notes
 slo-intro-60.md         the 60-minute version: a list of slides taken from slo-intro.md
 components/
-  BudgetCalculator.vue  live error-budget calculator (slide 15)
-  BurnDown.vue          error-budget burn-down chart that builds over three clicks (slide 14)
+  BudgetCalculator.vue  live error-budget calculator (slide 14)
+  BurnDown.vue          error-budget burn-down chart that builds over three clicks (slide 13)
   AiTip.vue             the 🤖 example-prompt callouts on the how-to steps
 global-bottom.vue       footer on every slide: the current part, slide number and progress bar
 public/
-  slo-worksheet.md      worksheet teams fill in for each SLO; linked from slide 43
+  slo-worksheet.md      worksheet teams fill in for each SLO; linked from slide 40
 PRESENTER-GUIDE.md      how to deliver the talk
 LAUNCH-TODO.md          what's left before the first real delivery
 AGENTS.md               instructions for AI coding agents working on this repo
@@ -147,10 +147,10 @@ package.json            Slidev and npm scripts
 - **Acme** service names (`quote-api`, `team:quotes`, `@oncall-quotes`), the vehicle-data
   provider and the numbers on the burn-down and AI conversation slides are placeholders. Replace
   them with real ones before launch (see `LAUNCH-TODO.md`).
-- The **Pulumi code** on slides 36 and 38 was checked against the `pulumi_datadog` Python package's
+- The **Pulumi code** on slides 33 and 35 was checked against the `pulumi_datadog` Python package's
   API but hasn't been run against a Datadog account. Replace it with real output from the AI
   skill or the Backstage generator.
-- The error budget policy thresholds on slide 39 are an example. The
+- The error budget policy thresholds on slide 36 are an example. The
   **SLO policy on the Acme wiki** is the source of truth; make sure the deck agrees with it.
 
 ## Further reading

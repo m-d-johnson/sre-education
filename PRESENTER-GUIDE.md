@@ -32,22 +32,22 @@ number we agreed on before anything broke.
 
 - [ ] Find out who's coming and which services they own. Pick **one real service** from the
       audience to use as the running example and the live demo.
-- [ ] Know the **domain SRE** for each domain in the room, and name them on slide 26.
+- [ ] Know the **domain SRE** for each domain in the room, and name them on slide 24.
 - [ ] Run the live AI demo (below) on that service. Save screenshots or a transcript as a
       fallback.
-- [ ] Use the Datadog MCP to pull **one real number** for slide 18 ("Why this matters at
+- [ ] Use the Datadog MCP to pull **one real number** for slide 17 ("Why this matters at
       Acme"): for example, last month's quote error rate, or an incident customers noticed.
-- [ ] Check the links on slides 26 and 46 work for the audience: AI skill, Backstage
+- [ ] Check the links on slides 24 and 44 work for the audience: AI skill, Backstage
       template, wiki policy, Datadog MCP setup.
-- [ ] Tell the engineering managers that slides 21 and 39 are theirs: the error budget policy
+- [ ] Tell the engineering managers that slides 19 and 36 are theirs: the error budget policy
       is what they'll agree with their product manager afterwards.
 
 **On the day**
 
 - [ ] Build and serve the deck (see "Running the deck"). Open presenter mode on your screen.
-- [ ] Click through slide 14 (the burn-down), slide 15 (the calculator) and slide 27 (the AI
+- [ ] Click through slide 13 (the burn-down), slide 14 (the calculator) and slide 25 (the AI
       conversation) once.
-- [ ] Have the worksheet link ready to paste into the meeting chat (slide 43).
+- [ ] Have the worksheet link ready to paste into the meeting chat (slide 40).
 - [ ] Have your AI tools signed in and the Datadog MCP connected, if you're doing the live demo.
 
 ## Running the deck
@@ -78,7 +78,7 @@ plain deck on the shared screen: they stay in step. Presenter mode gives you:
 
 - **A countdown timer** set to your slot: 90 or 60 minutes. Start it when you start talking. It
   turns red when you're over.
-- **Notes that follow your clicks.** On the busiest slides (10, 14, 36 and 38) the notes are
+- **Notes that follow your clicks.** On the busiest slides (10, 13, 33 and 35) the notes are
   split by click, and the part for the click you're on is highlighted.
 - **A click counter** under the slide, so you know how many reveals are left.
 
@@ -86,7 +86,7 @@ The same toolbar has **fullscreen** and a **drawing pen**: use the pen to circle
 sketch on the burn-down chart. The audience sees what you draw.
 
 **The footer** on every slide shows the part of the talk, the slide number and a progress bar.
-When someone asks a question later, they can say "slide 21".
+When someone asks a question later, they can say "slide 19".
 
 For a dev server with live editing: `npm run dev` (or `npm run dev:60`).
 
@@ -95,26 +95,29 @@ For a dev server with live editing: `npm run dev` (or `npm run dev:60`).
 Pick the version that fits your slot. Both include 10 minutes of Q&A. The minutes are estimates
 from the amount of material, not from a rehearsal: time your dry run and adjust.
 
-### The 90-minute version (`slo-intro.md`, 47 slides)
+### The 90-minute version (`slo-intro.md`, 44 slides)
 
 | Section | Slides | Minutes | Key message |
 |---|---|---|---|
 | Hook | 1–4 | 6 | We have no shared answer to "is it reliable?" |
-| Part 1 · What they are | 5–16 | 20 | SLI = good ÷ valid; 100% is the wrong target; the budget is there to spend |
-| Part 2 · Why it's worth it | 17–24 | 14 | Fewer pages, faster shipping, funded reliability work; objections answered |
-| Part 3 · How to do it | 25–43 | 36 | **The tools do the heavy lifting**; 8 steps; AI drafts, you decide |
-| Close | 44–46 | 4 | The ask, four things to remember |
-| Q&A | 47 | 10 | |
+| Part 1 · What they are | 5–15 | 18 | SLI = good ÷ valid; 100% is the wrong target; the budget is there to spend |
+| Part 2 · Why it's worth it | 16–21 | 11 | Fewer pages, faster shipping, funded reliability work; objections answered |
+| Part 3 · How to do it | 22–40 | 36 | **The tools do the heavy lifting**; 8 steps; AI drafts, you decide |
+| Close | 41–42 | 3 | Four things to remember, then the ask |
+| Q&A | 43 | 10 | |
 
-Check the clock at the start of each part: you should reach Part 2 at about 0:26, Part 3 at
-0:40 and the ask at 1:16.
+That's 84 minutes, leaving about 6 spare: room for the live demo or a good discussion. Slide 44
+(further reading) is an appendix after the questions: don't present it.
+
+Check the clock at the start of each part: you should reach Part 2 at about 0:24, Part 3 at
+0:35 and the close at 1:11.
 
 - Part 3 is 19 slides in 36 minutes: under 2 minutes each. Don't read the tables or the code
   aloud.
-- **If you do the live AI demo** (below), keep it to 5 minutes and skip slides 27, 36 and 38:
+- **If you do the live AI demo** (below), keep it to 5 minutes and skip slides 25, 33 and 35:
   the demo shows the same conversation and code.
-- **If you're running late,** skip slides 13, 14, 23 and 41 as you go (press `o` and jump).
-  Never cut the ask (44) or Q&A.
+- **If you're running late,** skip slides 14, 20 and 38 as you go (press `o` and jump).
+  Never cut the ask (42) or Q&A.
 
 ### The 60-minute version (`slo-intro-60.md`, 30 slides)
 
@@ -122,23 +125,23 @@ Check the clock at the start of each part: you should reach Part 2 at about 0:26
 |---|---|---|---|
 | Hook | 1–4 | 1–4 | 5 |
 | Part 1 · What they are | 5–12 | 5–12 | 14 |
-| Part 2 · Why it's worth it | 13–17 | 17, 18, 20, 21, 24 | 8 |
-| Part 3 · How to do it | 18–26 | 25–28, 35, 37, 39, 42, 43 | 18 |
-| Close | 27–29 | 44–46 | 4 |
-| Q&A | 30 | 47 | 10 |
+| Part 2 · Why it's worth it | 13–17 | 16–19, 21 | 8 |
+| Part 3 · How to do it | 18–26 | 22–25, 32, 34, 36, 39, 40 | 18 |
+| Close | 27–28 | 41–42 | 3 |
+| Q&A | 29 | 43 | 10 |
 
-That leaves a minute spare. You should reach Part 2 at about 0:19, Part 3 at 0:27 and the ask
-at 0:45.
+That leaves 2 minutes spare. Slide 30 (further reading) is an appendix after the questions. You
+should reach Part 2 at about 0:19, Part 3 at 0:27 and the close at 0:45.
 
 What it leaves out, and what to say instead:
 
-- **The "43 minutes" slide, the burn-down, the calculator and "different targets" (13–16).**
-  Slide 12 already gives the budget in requests and minutes. Say once that less critical
-  journeys get looser targets.
-- **Three of the "why" slides (19, 22, 23).** Mention on slide 21 that the budget is also the
-  evidence that gets reliability work prioritised.
-- **The detail of steps 1–4, 6 and 8 (29–34, 36, 38, 40) and common mistakes (41).** The process
-  slide (28), the prompts (42) and the worksheet cover them. Tell people the full deck and the
+- **The burn-down, the calculator and "different targets" (13–15).** Slide 12 already gives
+  the budget in requests and minutes. Say once that less critical journeys get looser targets.
+- **One of the "why" slides: reliability work gets funded (20).** Mention on the
+  features-versus-reliability slide that the budget is also the evidence that gets reliability
+  work prioritised.
+- **The detail of steps 1–4, 6 and 8 (26–31, 33, 35, 37) and common mistakes (38).** The process
+  slide (23), the prompts (39) and the worksheet cover them. Tell people the full deck and the
   worksheet have the detail.
 
 To keep to time in this version:
@@ -147,25 +150,23 @@ To keep to time in this version:
 - **Slide 3:** one show of hands for the whole list, not one per line.
 - **Slide 10, Netflix:** have the room guess one or two rows, not all six.
 - **Objections:** click through them; don't ask the room for more until Q&A.
-- **Burn-rate alerts:** explain the table, skip the query.
+- **Burn-rate alerts:** explain the table, skip the query. "Burn rate" isn't introduced earlier
+  in this version: say it's how fast the budget is being spent, where 1× uses it up exactly at
+  the end of the 30 days.
 
 Slide by slide, the 60-minute version is:
 
 | 60-min | Full deck | Slide |
 |---|---|---|
 | 1–12 | 1–12 | Title to "The gap below 100% is your error budget" |
-| 13 | 17 | Part 2 |
-| 14 | 18 | Why this matters at Acme |
-| 15 | 20 | Fewer, better pages |
-| 16 | 21 | It ends the "features vs. reliability" argument |
-| 17 | 24 | "But…" |
-| 18–21 | 25–28 | Part 3, the toolkit, the AI conversation, the whole process |
-| 22 | 35 | Step 5 · Prototype, then put it in Pulumi |
-| 23 | 37 | Step 6 · Alert on burn rate |
-| 24 | 39 | Step 7 · Write the error budget policy |
-| 25 | 42 | Prompts to get you started |
-| 26 | 43 | Your SLO on one page |
-| 27–30 | 44–47 | The ask, four things to remember, further reading, questions |
+| 13–16 | 16–19 | Part 2, why Acme, fewer pages, the features-versus-reliability argument |
+| 17 | 21 | "But…" |
+| 18–21 | 22–25 | Part 3, the whole process, the toolkit, the AI conversation |
+| 22 | 32 | Step 5 · Prototype, then put it in Pulumi |
+| 23 | 34 | Step 6 · Alert on burn rate |
+| 24 | 36 | Step 7 · Write the error budget policy |
+| 25–26 | 39–40 | Prompts to get you started; your SLO on one page |
+| 27–30 | 41–44 | Four things to remember, the ask, questions, further reading |
 
 ## Section by section
 
@@ -176,65 +177,74 @@ Slide by slide, the 60-minute version is:
 - **Slide 3:** ask for a show of hands on each pain point. If people nod, you're halfway there.
 - **Slide 4:** say the one sentence, then pause.
 
-### Part 1 · What they are (5–16)
+### Part 1 · What they are (5–15)
 
 - **Slide 6, trains:** nobody expects 100% punctuality. Use this analogy throughout.
 - **Slide 10, Netflix:** have the room guess the "good" event before you reveal each row.
   Buffering is the crowd-pleaser. Draw out the recommendations fallback (degraded, not down)
   and payments (a card the bank declines isn't a valid event).
 - **Slide 12, the error budget:** this is where the idea is properly introduced; slide 7
-  only named it. Use the mobile-data-allowance analogy: you don't aim to use none, you spend it
+  only named it. Land the reframe: it's a resource to spend, not a failure allowance to feel
+  guilty about. Use the mobile-data-allowance analogy: you don't aim to use none, you spend it
   on things you value and change behaviour when it runs low. Failure means anything that misses
   the SLI, including slow responses.
-- **Slide 14, the burn-down:** the chart builds over three clicks. After the first (the bad
-  deploy), stop and ask: "47% left, 18 days to go: do we ship the risky migration?" Let people
-  disagree before you click on. The next two clicks answer it.
-- **Slide 15, the calculator:** ask people to guess the 99.99% budget before you click. Then
+- **Slide 13, the burn-down:** start by naming the dashed line: a burn rate of 1×. The term
+  comes back on the calculator and in the alerting step. The chart then builds over three
+  clicks. After the first (the bad deploy), stop and ask: "47% left, 18 days to go: do we ship
+  the risky migration?" Let people disagree before you click on. The next two clicks answer it.
+- **Slide 14, the calculator:** ask people to guess the 99.99% budget before you click. Then
   enter real traffic for the audience's service.
-- **Slide 16, different targets:** the instinct is to give everything 99.99%. Use Netflix to
+- **Slide 15, different targets:** the instinct is to give everything 99.99%. Use Netflix to
   show the target depends on how much a failure hurts. The claims-versus-renewal-email
   example brings it home to Acme.
 - The Netflix targets are **illustrative**. Say so if anyone asks; never present them as
   Netflix's real numbers.
 
-### Part 2 · Why it's worth it (17–24)
+### Part 2 · Why it's worth it (16–21)
 
-- **Slide 18:** make it concrete with the real number you pulled. This slide is why *Acme*
+- **Slide 17:** make it concrete with the real number you pulled. This slide is why *Acme*
   cares, not why Google does.
-- **Slide 19:** spend the time on on-call and engineers. Product and leadership are what the
-  room can offer others when asking for support.
-- **Slide 21:** the slide for engineering managers: it's the rule they take to their product
+- **Slides 18–20:** three benefits: fewer pages, an end to the features-versus-reliability
+  argument, and evidence that gets reliability work funded.
+- **Slide 19:** the slide for engineering managers: it's the rule they take to their product
   manager. Point out the green box: SLOs also stop us over-investing in reliability.
-- **Slide 24, objections:** ask for objections **before** clicking through. On "we'll be
+- **Slide 21, objections:** ask for objections **before** clicking through. On "we'll be
   blamed", be explicit, and get leadership in the room to back you: an SLO is not a
   performance review. If SLOs become a stick, teams set them too low to be useful.
 
-### Part 3 · How to do it (25–43): lean on the tools
+### Part 3 · How to do it (22–40): lean on the tools
 
 This is where adoption is won or lost. The message on every slide: **you don't have to work
 this out alone.**
 
-- **Slide 26, the toolkit:** go through all five cards. Name each domain SRE if you can. If
+- **Slide 23, the whole process:** show the eight steps first, so the tools on the next slide
+  have something to hang on.
+- **Slide 24, the toolkit:** go through all five cards. Name each domain SRE if you can. If
   you only remember one slide in Part 3, make it this one.
-- **Slide 27, the AI conversation:** better still, **replace it with a live demo** (below).
+- **Slide 25, the AI conversation:** better still, **replace it with a live demo** (below).
   Stress the closing line: **AI drafts; you decide.** The team owns the SLO.
-- **Slides 29–40, the steps:** each step has a 🤖 callout with an example prompt. Read
+- **Slides 26–37, the steps:** each step has a 🤖 callout with an example prompt. Read
   the prompt out. It shows people how little effort the first draft takes.
-- **Slide 35, prototype then Pulumi:** state the rule plainly. Prototyping in Datadog through
+- **Slide 31, the target:** the dependency maths works both ways: your SLO is also what the
+  teams that depend on you can plan around.
+- **Slide 32, prototype then Pulumi:** state the rule plainly. Prototyping in Datadog through
   the AI skill is encouraged, but **every SLO and alert must end up managed with Pulumi**, and the
   prototype is deleted afterwards.
-- **Slides 36 and 38, Pulumi code:** don't read the code line by line. The point is "the AI skill
+- **Slides 33 and 35, Pulumi code:** don't read the code line by line. The point is "the AI skill
   writes this for you in our format, and it's reviewed like any other change".
-- **Slide 42, prompts cheat sheet:** leave it up during Q&A, and paste it into the chat.
+- **Slide 39, prompts cheat sheet:** go back to it for Q&A, and paste it into the chat.
 
-### Close (44–47)
+### Close (41–44)
 
-- **Slide 44, the ask:** say the deadline out loud, and say who to go to for help (domain SRE).
-- **Slide 45:** read the four lines slowly. The fourth is the AI message.
+- **Slide 41:** read the four lines slowly. The fourth is the AI message.
+- **Slide 42, the ask:** the last slide before questions, so the ask is what people leave with.
+  Say the deadline out loud, and say who to go to for help (domain SRE).
+- **Slide 43, questions:** go back to the prompts slide (39) and leave it up.
+- **Slide 44, further reading:** an appendix. Don't present it; it goes in the follow-up email.
 
 ## The live AI demo (90-minute version only, 5 minutes)
 
-Do it in place of slide 27, and skip the code slides (36 and 38) afterwards. Use a real service
+Do it in place of slide 25, and skip the code slides (33 and 35) afterwards. Use a real service
 owned by someone in the room, and ask that person first.
 
 1. **Acme AI skill:** "I own `<service>`. Help me choose SLIs and an SLO for it." Let the room
@@ -277,13 +287,13 @@ fine to show to this audience.
 | "Should we delete our CPU alerts?" | Not straight away. Move them from paging to dashboards once the burn-rate alerts are trusted. |
 | "Our service is internal." | Other teams are its users. Measure what they experience. |
 | "How long will it take?" | An afternoon for the first draft with the tools, plus a conversation with product about the policy. |
-| "Where do the 14.4× and 6× come from?" | The Google SRE Workbook, "Alerting on SLOs" (slide 46). |
+| "Where do the 14.4× and 6× come from?" | The Google SRE Workbook, "Alerting on SLOs" (slide 44). |
 
 If you don't know an answer, say so and follow up. Refer SLO-design questions to the domain SRE.
 
 ## Things not to say
 
-- Don't present illustrative numbers as Acme facts or Netflix facts. Slides 10, 14, 16 and 27
+- Don't present illustrative numbers as Acme facts or Netflix facts. Slides 10, 13, 15 and 25
   are illustrative.
 - Don't imply teams will be measured or ranked on their SLOs.
 - Don't promise a tool does something you haven't seen it do. Demo it or describe it carefully.
