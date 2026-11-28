@@ -41,6 +41,7 @@ you what it read.
 | [capacity-campaign-planner](capacity-campaign-planner/) | 1.0.0 | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
 | [on-call-health-digest](on-call-health-digest/) | 1.0.0 | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
 | [playbook-writer](playbook-writer/) | 1.0.0 | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
+| [incident-commander-copilot](incident-commander-copilot/) | 1.0.0 | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
 
 ## What every skill promises
 
