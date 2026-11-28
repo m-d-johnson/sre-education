@@ -44,6 +44,7 @@ you what it read.
 | [incident-commander-copilot](incident-commander-copilot/) | 1.0.0 | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
 | [incident-pattern-analyst](incident-pattern-analyst/) | 1.0.0 | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
 | [error-budget-digest](error-budget-digest/) | 1.0.0 | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
+| [toil-finder](toil-finder/) | 1.0.0 | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
 
 ## What every skill promises
 
