@@ -306,6 +306,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Time your team's path from merge to production. Which step is slowest, and which is riskiest?</Callout>
 
+<QrCode deck="release-engineering/session-1" />
+
 <!--
 One measurement. The slowest and riskiest steps are often the same, and often a manual one.
 -->

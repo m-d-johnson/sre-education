@@ -305,6 +305,8 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">Review one SLO this week: a team's, or the platform SLO you drafted after session 1, with a colleague. Afterwards, ask the owner what would have made the review easier.</Callout>
 
+<QrCode deck="practising-sre/session-2" />
+
 <!--
 The question at the end is the important part: it's how reviewers improve, and how teams learn that we want their feedback.
 -->

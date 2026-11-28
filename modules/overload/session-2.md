@@ -283,6 +283,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Draw your service's dependencies. For each, write what happens to your service if it becomes slow, not down.</Callout>
 
+<QrCode deck="overload/session-2" />
+
 <!--
 A sketch on paper is enough. The "slow, not down" question is the one that finds the risks.
 -->

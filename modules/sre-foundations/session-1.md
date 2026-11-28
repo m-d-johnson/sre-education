@@ -398,6 +398,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 Keep the list: session 2 and the Toil and automation module use it.
 </div>
 
+<QrCode deck="sre-foundations/session-1" />
+
 <!--
 The exercise should take under an hour. A rough list is fine: the point is to see how much time goes on operational work, and to compare it with the 50% rule.
 

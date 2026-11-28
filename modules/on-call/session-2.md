@@ -299,6 +299,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Pick your noisiest alert. Does it link to a playbook? Would a new team member know what to do? If not, write the first four steps.</Callout>
 
+<QrCode deck="on-call/session-2" />
+
 <!--
 One alert, four steps. Under an hour, and it helps the next person paged at 3 a.m.
 -->

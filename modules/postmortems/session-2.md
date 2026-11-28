@@ -313,6 +313,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">List your team's open postmortem action items. For each, decide: do it, re-rank it, or consciously drop it.</Callout>
 
+<QrCode deck="postmortems/session-2" />
+
 <!--
 One list, one decision per item. It usually takes 20 minutes, and clears a lot of guilt.
 -->

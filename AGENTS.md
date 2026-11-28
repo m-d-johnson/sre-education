@@ -19,7 +19,7 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
 | [`FORKING.md`](FORKING.md) | What another organisation customises when it forks this; `npm run fork:status` counts what's left |
 | `modules/<name>/` | One module: `session-N.md` decks, `README.md`, `PRESENTER-GUIDE.md`, its own `AGENTS.md`, `package.json` |
-| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments` and `SreLogo` components |
+| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments`, `QrCode`, `NameWheel` and `SreLogo` components |
 | `scripts/lib.mjs` | Shared helpers every script uses: modules, decks, slides, tokens, reporting. Read it before writing a script |
 | `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
 | `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
@@ -152,7 +152,8 @@ When writing one:
   software engineers, data engineers, SREs), specific to the session. Not needed in modules for
   one role.
 - **"Try it this week" is one small, specific task** on their own service, doable in under an
-  hour.
+  hour. The slide ends with `<QrCode deck="<module>/session-<n>" />`, so people can take it away
+  on their phone (organisations that don't use phones in sessions turn it off: `qrCodes`).
 - **Speaker notes say how to run each activity:** the instruction, the timing, and what to listen
   for in the answers.
 

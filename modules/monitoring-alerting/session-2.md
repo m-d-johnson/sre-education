@@ -311,6 +311,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">List your team's alerts from last month. Mark each one: page, ticket, dashboard or delete. Change one this week.</Callout>
 
+<QrCode deck="monitoring-alerting/session-2" />
+
 <!--
 One list, one change. The Acme AI skill can pull the alert history from Datadog through the Datadog MCP.
 -->

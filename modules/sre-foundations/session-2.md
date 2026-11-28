@@ -373,6 +373,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 Next: the <b>Service level objectives</b> module turns your answer into an SLO.
 </div>
 
+<QrCode deck="sre-foundations/session-2" />
+
 <!--
 The exercise should take under an hour. The guess-then-check part is the useful bit: most people are surprised, in one direction or the other.
 

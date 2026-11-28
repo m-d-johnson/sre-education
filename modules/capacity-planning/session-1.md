@@ -311,6 +311,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Find your service's busiest hour last month. How close to its limit was it? If you don't know the limit, that's the next thing to find.</Callout>
 
+<QrCode deck="capacity-planning/session-1" />
+
 <!--
 The busiest hour is in Datadog. The limit needs a load test, or at least the saturation metrics at that peak.
 -->

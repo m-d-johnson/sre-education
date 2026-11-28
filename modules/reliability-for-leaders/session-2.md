@@ -320,6 +320,8 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">Pick one row from "All the asks". In your next team review, ask its question, and listen to the answer.</Callout>
 
+<QrCode deck="reliability-for-leaders/session-2" />
+
 <!--
 One question, one meeting. The answers tell the leader where their teams are, and the question itself is the sponsorship.
 -->

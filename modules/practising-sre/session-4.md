@@ -278,6 +278,8 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">Pick one platform standard. Write down the problem it solves, what it costs teams, and what they take on if they leave it. Share it where teams will see it.</Callout>
 
+<QrCode deck="practising-sre/session-4" />
+
 <!--
 This turns Part 2 into something real. Collect the results: together they're the start of a published "why" for every platform default.
 -->

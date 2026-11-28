@@ -290,6 +290,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Find out when your pipeline's data was last restored from a backup. If never, book a restore test, into a scratch location.</Callout>
 
+<QrCode deck="data-pipelines/session-2" />
+
 <!--
 A restore into a scratch location is safe and teaches a lot. Domain SREs can help plan it, if asked.
 -->

@@ -296,6 +296,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Count your team's pages per on-call shift over the last month. Is the load sustainable? Share the number with your team.</Callout>
 
+<QrCode deck="on-call/session-1" />
+
 <!--
 One number, from the paging tool. Sharing it starts the conversation about whether it's acceptable.
 -->

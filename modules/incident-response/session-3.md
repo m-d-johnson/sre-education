@@ -270,6 +270,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Book a 30-minute wheel of misfortune or tabletop with your team in the next two weeks, using the failure you just wrote down.</Callout>
 
+<QrCode deck="incident-response/session-3" />
+
 <!--
 A date in the calendar is the commitment. Domain SREs can help facilitate the first one: offer it.
 -->

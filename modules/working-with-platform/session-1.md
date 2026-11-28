@@ -301,6 +301,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 </Placeholder>
 
+<QrCode deck="working-with-platform/session-1" />
+
 <!--
 One thing, with an example, this week. The example is what makes it actionable.
 -->

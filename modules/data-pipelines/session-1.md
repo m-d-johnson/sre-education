@@ -335,6 +335,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Pick one dataset your team produces. Find out who uses it, and ask them how late it can be before they notice.</Callout>
 
+<QrCode deck="data-pipelines/session-1" />
+
 <!--
 One conversation with one consumer. Their answer is the first SLO target. It's also often the first time the consumer and producer have talked about it.
 -->

@@ -342,6 +342,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 One step is enough. A shared script beats a script on a laptop.
 </div>
 
+<QrCode deck="toil-automation/session-2" />
+
 <!--
 The exercise should take under an hour to plan. The order of questions matters: first ask whether the task should exist, then how to automate it.
 

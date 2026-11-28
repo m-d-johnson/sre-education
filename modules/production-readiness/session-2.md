@@ -288,6 +288,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Share today's top three findings with your team, and put the first one in your backlog. If you'd like, ask your domain SRE to join a full review.</Callout>
 
+<QrCode deck="production-readiness/session-2" />
+
 <!--
 The findings are already written. Putting one in the backlog is the commitment. The domain SRE offer is an offer.
 -->

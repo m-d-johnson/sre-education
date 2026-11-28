@@ -295,6 +295,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Open your service's main dashboard. Can you read all four golden signals in under a minute? If one is missing, add it.</Callout>
 
+<QrCode deck="monitoring-alerting/session-1" />
+
 <!--
 One dashboard, one minute, one fix. The Acme AI skill can help find the right Datadog metrics through the Datadog MCP.
 -->

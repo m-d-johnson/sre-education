@@ -297,6 +297,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Check one outbound call in your service. Does it have a timeout, a retry limit, and backoff with jitter?</Callout>
 
+<QrCode deck="overload/session-1" />
+
 <!--
 One call, three checks. Often under an hour to fix too. The most valuable call to check is the one to your slowest dependency.
 -->

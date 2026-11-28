@@ -3,9 +3,11 @@
 // anything, because some of what it counts (Datadog, Pulumi) may be right for your organisation.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { COURSE, ROOT } from './lib.mjs'
+import { COURSE, readJson, ROOT, THEME_DIR } from './lib.mjs'
 
 process.chdir(ROOT)
+
+const themeDefaults = readJson(`${THEME_DIR}/package.json`).slidev.defaults
 
 const SEARCHED = /\.(?:md|vue|mjs|ts|json|jsonc|yml|css)$/
 const NOT_SEARCHED = ['FORKING.md', 'scripts/fork-status.mjs', 'package-lock.json']
@@ -38,6 +40,7 @@ const checks = [
     count(/\bAcme\b/g),
   ],
   ['2', 'Course name still "SRE education"', COURSE === 'SRE education'],
+  ['2', 'Site address (siteUrl) still the example\'s', themeDefaults.siteUrl === 'https://sre-education.vercel.app'],
   [
     '4',
     'TODO (maintainers) gaps in the decks',

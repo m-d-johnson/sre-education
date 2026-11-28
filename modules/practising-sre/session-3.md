@@ -270,6 +270,8 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">Pick a recent incident with a postmortem, and book a 30-minute wheel of misfortune with the team that handled it.</Callout>
 
+<QrCode deck="practising-sre/session-3" />
+
 <!--
 Booking it is the commitment: a date in the calendar this week. Offer to co-facilitate the first one with anyone who's nervous.
 -->

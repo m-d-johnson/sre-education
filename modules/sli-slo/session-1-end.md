@@ -30,6 +30,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 Bring the answer to session 2: it's step 1 of setting up your first SLO.
 </div>
 
+<QrCode deck="sli-slo/session-1" />
+
 <!--
 This slide is only in session 1 of the 45-minute version. Its task should take under an hour. The guess-then-check habit matters more than the exact number.
 

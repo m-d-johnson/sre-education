@@ -294,6 +294,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Take a past incident. Write down the hypotheses the team tested, in order. Which trap, if any, slowed you down? What would you try first next time?</Callout>
 
+<QrCode deck="incident-response/session-2" />
+
 <!--
 A short retrospective on one incident. It's also good practice for the postmortem's timeline.
 -->

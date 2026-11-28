@@ -260,6 +260,8 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">In your next team review, ask: "Which service matters most to our customers, and how would we know if it got worse?" Listen to the answer.</Callout>
 
+<QrCode deck="reliability-for-leaders/session-1" />
+
 <!--
 One question, one meeting, this week. The answer tells the leader how ready the team is, and asking it is the most useful sponsorship they can give.
 -->

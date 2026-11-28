@@ -314,6 +314,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Find your team's last incident. Was there an incident commander? Was it written down? Agree who would be commander if it happened again tomorrow.</Callout>
 
+<QrCode deck="incident-response/session-1" />
+
 <!--
 A quick look back, and one decision: a name. That's the smallest step that changes the next incident.
 -->

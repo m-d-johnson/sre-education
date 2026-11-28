@@ -298,6 +298,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Write down the three numbers that limit your service's capacity, and how you know each one.</Callout>
 
+<QrCode deck="capacity-planning/session-2" />
+
 <!--
 For example: CPU per request, connections to the database, and the partner's rate limit. "How you know" is the important part: measured, documented, or guessed.
 -->

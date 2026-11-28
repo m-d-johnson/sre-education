@@ -26,6 +26,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Finish the SLI you drafted today. Ask the Acme AI skill for its last 30 days in Datadog and a suggested target, then show the draft to one teammate.</Callout>
 
+<QrCode deck="sli-slo/session-2" />
+
 <!--
 This slide is only in session 2 of the 45-minute version. One small task, under an hour, on their own service. The invitation at the end is the bigger ask: this is the first step towards it.
 -->

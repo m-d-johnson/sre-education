@@ -33,6 +33,9 @@ it. Work top to bottom: the early items affect everything after them.
       engineering"): set `course` and `courseTagline` once, in
       `packages/slidev-theme-sre-education/package.json` under `slidev.defaults`. The cover, the
       end slide and the site's index page all read them.
+- [ ] **The site's address** (`siteUrl`, in the same place): where your site is published. The
+      QR codes on "Try it this week" slides link there. **No phones in your sessions?** Set
+      `qrCodes` to `false` there, and every QR code disappears.
 - [ ] **The repository and package names** (`sre-education` in the root `package.json`, the
       theme's package name if you rename it, and links in `README.md`).
 - [ ] **The repository URL** under `"repository"` in the root `package.json`. The site links to

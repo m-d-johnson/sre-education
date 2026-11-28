@@ -187,6 +187,8 @@ How to run the activity, and what to listen for.
 
 <Callout kind="key" title="Your turn">One small, specific task on their own service or team, doable in under an hour.</Callout>
 
+<QrCode deck="{{SLUG}}/session-{{N}}" />
+
 <!--
 Why this task, and what people should bring back.
 -->

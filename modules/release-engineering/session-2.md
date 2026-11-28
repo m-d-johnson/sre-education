@@ -300,6 +300,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">For your next release, write down which metric would tell you to roll back, and how quickly you could.</Callout>
 
+<QrCode deck="release-engineering/session-2" />
+
 <!--
 Two lines, before the release. Deciding in advance makes the decision easy under pressure.
 -->

@@ -295,6 +295,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Read your team's last postmortem. Find any sentence about a person rather than a system, and rewrite it.</Callout>
 
+<QrCode deck="postmortems/session-1" />
+
 <!--
 A small, concrete edit. It also builds the habit for the next postmortem.
 -->

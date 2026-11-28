@@ -287,6 +287,8 @@ part: Wrap-up
 Bring it to session 2, where we'll review SLOs.
 </div>
 
+<QrCode deck="practising-sre/session-1" />
+
 <!--
 This is the implementation intention: one service, one SLO, one conversation, this week. It also gives everyone a real SLO to use in session 2's review practice.
 -->

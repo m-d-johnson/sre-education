@@ -381,6 +381,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 Bring it to session 2: we'll decide what to do with the biggest item.
 </div>
 
+<QrCode deck="toil-automation/session-1" />
+
 <!--
 The log can be a shared spreadsheet or a chat thread. One week is enough to see the pattern.
 

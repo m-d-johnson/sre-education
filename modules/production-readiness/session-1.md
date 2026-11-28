@@ -285,6 +285,8 @@ One line per role. Don't read them all: ask people to find their own row, then a
 
 <Callout kind="key" title="Your turn">Score one of your services against the six areas. Share the weakest one with your team, and pick one thing to improve.</Callout>
 
+<QrCode deck="production-readiness/session-1" />
+
 <!--
 Fifteen minutes of scoring, one conversation, one improvement. Session 2 runs a full review.
 -->
