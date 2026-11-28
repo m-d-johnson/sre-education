@@ -2,7 +2,8 @@
 
 Finds the noise in a team's pages: alerts that needed no action, alerts on causes (CPU, memory)
 rather than what users feel, duplicates, flapping, and pages with no playbook. It ranks them by
-pain, night pages first, and drafts the fixes, including burn-rate alerts as Pulumi.
+pain, night pages first, and specifies the fixes, including burn-rate alerts, for the Acme AI skill
+or the Backstage SLO generator to write.
 
 It complements Acme's Observability audit: that checks instrumentation; this checks the pages
 people actually receive. The Monitoring and alerting and Being on-call modules explain why it
@@ -24,15 +25,15 @@ changes in Datadog: the drafts are for your team to review and merge.
 - Claude Code, with the skill installed (see [the skills index](../README.md#install)).
 - The **Datadog MCP**: monitors, alert history, SLOs and events.
 - Optionally, your paging tool's MCP, for acknowledgements and resolution times.
-- Optionally, the repository where your monitors live in Pulumi, so drafts match its style.
+- Optionally, the repository where your monitors live in Pulumi, so any fallback drafts match its style.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 
 ## What you get
 
 A Markdown report: a summary with the estimated reduction in pages, ranked findings with
-evidence, a table of every paging monitor, and draft changes (Pulumi, illustrative) and playbook
-outlines.
+evidence, a table of every paging monitor, and the changes specified for the Acme AI skill or the
+Backstage SLO generator, and playbook outlines.
 
 Where they help, outputs also have a Mermaid diagram (a bar chart of pages
 a month from the five noisiest monitors, each named on the axis), ranked next steps, and the

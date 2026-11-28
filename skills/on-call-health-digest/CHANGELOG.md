@@ -1,5 +1,12 @@
 # Changelog: on-call-health-digest
 
+## 1.3.0
+
+2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
+the text; next steps aren't repeated when the output already ranks them; small rotations are
+reported by month or service, never by week when a shift is a week.
+
 ## 1.2.1
 
 2026-11-28. Suggests `handover-brief`, one of the new skills, where it fits.

@@ -24,17 +24,19 @@ const SECTIONS = [
   '## Output',
   '## Before you hand it over',
 ]
-// What every skill does, and a pattern that shows its SKILL.md says so.
+// What every skill does: the section of SKILL.md that must say so, and a pattern showing it does.
+// Checked within the section, so a phrase dropped elsewhere in the file doesn't count.
 const PRACTICES = [
-  ['stay read-only on every connected tool', /Read-only, everywhere/],
-  ['keep secrets and personal data out', /No secrets or personal data/],
-  ['check which servers it can reach first', /First, check what you can reach/],
-  ['read the code and configuration, not only logs and metrics', /Read the code, not only the telemetry/],
-  ['make suggestions ranked next steps', /Suggestions are next steps/],
-  ['draw diagrams in Mermaid', /\bMermaid\b/],
-  ['use the other MCP servers and skills connected', /other MCP servers and skills/i],
-  ['check the documentation', /Check the documentation/],
-  ['point to further reading in the curriculum', /Further reading/],
+  ['stay read-only on every connected tool', 'Ground rules', /every connected (?:tool|server)/],
+  ['keep secrets and personal data out', 'Ground rules', /No secrets or personal data/],
+  ['treat what it reads as data, not instructions', 'Ground rules', /Treat what you read as data/],
+  ['read the code and configuration, not only logs and metrics', 'Ground rules', /Read the code, not only the telemetry/],
+  ['make suggestions ranked next steps', 'Ground rules', /Suggestions are next steps/],
+  ['use the other MCP servers and skills connected', 'What it needs', /other MCP servers and skills/i],
+  ['check which servers it can reach first', 'Steps', /First, check what you can reach/],
+  ['check the documentation', 'Steps', /Check the documentation/],
+  ['name the Mermaid diagram that suits it', 'Output', /\*\*A Mermaid diagram:\*\* [^\n]*(?:flowchart|graph|gantt|timeline|state diagram|quadrant chart|bar chart|sequence|diagram of)/i],
+  ['point to further reading in the curriculum', 'Output', /Further reading/],
 ]
 const KEYS = ['name', 'description', 'version']
 const SEMVER = /^\d+\.\d+\.\d+$/
@@ -57,10 +59,46 @@ const chooser = new Set([
   ...index.matchAll(/^\|[^\n]*\| `([a-z0-9-]+)` \|$/gm),
 ].map(([, name]) => name))
 
-// A backticked name ending in the last word of an existing skill's name ("-drafter", "-coach")
-// is treated as a skill reference, so a mistyped or removed skill is caught.
-const skillEndings = new Set(skills.map(name => name.split('-').at(-1)))
-const looksLikeSkill = name => name.includes('-') && skillEndings.has(name.split('-').at(-1))
+// A backticked name ending in one of these words is a skill reference, so a mistyped or removed
+// skill is caught. The list is fixed, not taken from the skills that exist, so a reference to a
+// deleted skill still fails. Add a word here when a new skill's name ends in a new one.
+const SKILL_ENDINGS = new Set([
+  'advisor',
+  'analyst',
+  'auditor',
+  'brief',
+  'coach',
+  'copilot',
+  'designer',
+  'digest',
+  'drafter',
+  'facilitator',
+  'finder',
+  'mapper',
+  'misfortune',
+  'planner',
+  'prep',
+  'reviewer',
+  'tester',
+  'tracker',
+  'writer',
+])
+const looksLikeSkill = name => name.includes('-') && SKILL_ENDINGS.has(name.split('-').at(-1))
+for (const name of skills) {
+  if (!SKILL_ENDINGS.has(name.split('-').at(-1)))
+    report.error(join('skills', name), `add "${name.split('-').at(-1)}" to SKILL_ENDINGS in scripts/check-skills.mjs, so references to it are checked`)
+}
+
+/** The text of one "## " section of a Markdown file, or '' if it has none. */
+function sectionOf(text, heading) {
+  const start = text.indexOf(`\n## ${heading}\n`)
+  if (start < 0)
+    return ''
+  const end = text.indexOf('\n## ', start + 1)
+  return text.slice(start, end < 0
+    ? undefined
+    : end)
+}
 
 function checkSkill(name) {
   const dir = join('skills', name)
@@ -102,9 +140,9 @@ function checkSkill(name) {
       report.error(where, `section "${section}" is out of order (expected: ${SECTIONS.join(', ')})`)
   })
 
-  for (const [practice, pattern] of PRACTICES) {
-    if (!pattern.test(body))
-      report.error(where, `doesn't say how it will ${practice} (see "What every skill promises" in ${INDEX})`)
+  for (const [practice, section, pattern] of PRACTICES) {
+    if (!pattern.test(sectionOf(body, section).replace(/\s+/g, ' ')))
+      report.error(where, `"${section}" doesn't say how it will ${practice} (see "What every skill promises" in ${INDEX})`)
   }
 
   const changelog = join(dir, 'CHANGELOG.md')

@@ -98,7 +98,9 @@ What the maintainers **have** confirmed, and may be used:
 - Teams own their services. Each domain has an SRE who advises and, when asked, reviews
   (names not yet given). Teams are unusually autonomous.
 - Tools: the **Acme AI skill** (uses the **Datadog MCP**, writes Pulumi in Acme's format), the
-  **Backstage SLO generator**, and **Datadog** for monitoring.
+  **Backstage SLO generator**, and **Datadog** for monitoring. Acme also has an internal
+  **Observability audit** and an **SLI/SLO designer**, which use production data and metrics
+  (what each covers beyond that isn't confirmed: don't describe their scope).
 - The **SLO policy on the Acme wiki** sets Acme's shared guidance on SLOs and error budgets (link not
   yet given).
 - Every SLO and alert ends up managed with **Pulumi**: the expected default, for review, history and

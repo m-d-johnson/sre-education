@@ -1,5 +1,12 @@
 # Changelog: slo-review-facilitator
 
+## 1.1.0
+
+2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
+the text; next steps aren't repeated when the output already ranks them; points to slo-alert-tester,
+cites Practising SRE session 2, and its chart uses counts rather than a made-up pain score.
+
 ## 1.0.0
 
 2026-11-28. First version: prepares a periodic SLO review from 90 days of SLI data, incidents and

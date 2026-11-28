@@ -1,5 +1,11 @@
 # Changelog: release-risk-advisor
 
+## 1.3.0
+
+2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
+the text; next steps aren't repeated when the output already ranks them.
+
 ## 1.2.0
 
 2026-11-28. After a review: read-only now covers every connected tool, and no secrets are quoted; a

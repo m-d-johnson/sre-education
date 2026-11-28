@@ -1,5 +1,13 @@
 # Changelog: page-hygiene-reviewer
 
+## 1.3.0
+
+2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
+the text; next steps aren't repeated when the output already ranks them; specifies fixes for the
+Acme AI skill or the Backstage SLO generator, with Pulumi only as the fallback, and the alert tiers
+match the curriculum.
+
 ## 1.2.0
 
 2026-11-28. After a review: read-only now covers every connected tool, and no secrets are quoted; a

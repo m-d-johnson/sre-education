@@ -3,7 +3,9 @@
 SLOs for data: freshness, completeness, correctness and coverage, measured on the output users
 rely on rather than on whether the job succeeded. It starts from who uses the data and when, sets
 targets from the pipeline's real history, drafts burn-rate alerts that ignore retries that worked,
-and writes the SLOs and alerts as Pulumi for review, plus any metrics the pipeline needs to emit.
+and writes the SLOs and alerts as a specification for the Acme AI skill or the Backstage SLO
+generator (illustrative Pulumi only if they can't do data SLOs yet), plus any metrics the pipeline
+needs to emit.
 
 It complements Acme's SLI/SLO designer, which focuses on request-driven services. The
 Reliability for data pipelines module explains the practice.
@@ -29,7 +31,7 @@ Ask Claude Code, naming the pipeline or dataset. For example:
 ## What you get
 
 A Markdown design: SLIs with good and valid events in plain English, today's performance,
-targets with reasons, missing metrics to emit, alerts, and draft Pulumi (illustrative).
+targets with reasons, missing metrics to emit, alerts, and the specification for the generators.
 
 Where they help, outputs also have a Mermaid diagram (a flowchart of the pipeline from its sources
 to its consumers, marking where each SLI is measured), ranked next steps, and the documentation

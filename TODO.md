@@ -56,6 +56,10 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 
 ### Policies
 
+- [ ] The security and privacy incident process: who owns it, and who approves external wording
+      when an incident may involve personal data. *Used in: the `stakeholder-comms-drafter`
+      skill.*
+
 - [ ] The SLO policy on the Acme wiki: its link, and a check that the decks agree with it (error
       budget thresholds, alert thresholds, the 30-day window, monthly review, tags and naming).
       *Used in: SLO module; What SRE is (both further-reading slides).*

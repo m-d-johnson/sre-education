@@ -57,7 +57,17 @@ function isLink(path) {
 
 // Keep project installs out of git: they point at skills/, which is already committed.
 function excludeFromGit(name) {
-  const exclude = execFileSync('git', ['rev-parse', '--git-path', 'info/exclude'], { cwd: ROOT, encoding: 'utf8' }).trim()
+  let exclude
+  try {
+    exclude = execFileSync('git', ['rev-parse', '--git-path', 'info/exclude'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+  }
+  catch {
+    return // Not a git checkout: there's nothing to keep the links out of.
+  }
   const path = resolve(ROOT, exclude)
   const line = `.claude/skills/${name}`
   const current = existsSync(path)

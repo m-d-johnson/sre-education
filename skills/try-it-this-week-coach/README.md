@@ -29,7 +29,7 @@ A short conversation that does the first step of the task with you, and a note o
 what you decided and one dated next action. When you come back, a quiz on the session's three
 "Check yourself" questions, asked one at a time.
 
-Where they help, outputs also have a Mermaid diagram (a small diagram where it helps them see their
+Where they help, outputs also have a Mermaid diagram (a small flowchart where it helps them see their
 own service, such as what the SLI measures along the request path), ranked next steps, and the
 documentation worth creating or updating. It reads the code and configuration as well as logs and
 metrics, because telemetry doesn't show everything, and it never writes to any tool: drafts stay in

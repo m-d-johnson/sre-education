@@ -1,5 +1,13 @@
 # Changelog: incident-commander-copilot
 
+## 1.3.0
+
+2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
+the text; next steps aren't repeated when the output already ranks them; leaves stakeholder updates
+to stakeholder-comms-drafter, and its handover is between incident commanders, not on-call shifts;
+checks for irreversible migrations before a rollback is suggested.
+
 ## 1.2.1
 
 2026-11-28. Suggests `stakeholder-comms-drafter`, one of the new skills, where it fits.

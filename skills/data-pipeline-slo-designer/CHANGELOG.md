@@ -1,5 +1,14 @@
 # Changelog: data-pipeline-slo-designer
 
+## 1.3.0
+
+2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
+the text; next steps aren't repeated when the output already ranks them; no longer describes Acme's
+SLI/SLO designer beyond what's known; hands a specification to the Acme AI skill or the Backstage
+SLO generator first (whether they support data SLOs is still to be confirmed), with Pulumi only as
+the fallback; alert tiers match the curriculum (page at 14.4× and 6×, ticket on gradual burn).
+
 ## 1.2.0
 
 2026-11-28. After a review: read-only now covers every connected tool, and no secrets are quoted; a
