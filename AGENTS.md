@@ -27,6 +27,15 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 **Read the module's own `AGENTS.md` before changing a module.** This file holds the rules for
 every module; a module's file adds its own (slide numbering, its messages, its gotchas).
 
+## AI skills for SRE practice
+
+`skills/` holds Claude Code skills that help teams practise what the curriculum teaches (a wheel
+of misfortune designer, a postmortem drafter and more), reading data through the Datadog and
+GitHub MCP servers. [`skills/README.md`](skills/README.md) is the index and the guide to writing
+one: each skill has a `SKILL.md`, a `README.md` and a `CHANGELOG.md`, and a semver version that
+must agree across them and the index. `npm run check` validates and lints them;
+`npm run format:skills` fixes formatting; `npm run skills:install` installs them.
+
 ## Maintaining with Claude Code
 
 The project skill **`maintain-sre-education`** (`.claude/skills/maintain-sre-education/`) is the

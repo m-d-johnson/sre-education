@@ -1,0 +1,88 @@
+# AI skills for SRE practice
+
+Skills for [Claude Code](https://docs.claude.com/en/docs/claude-code) that help teams practise
+what the [SRE education](../README.md) curriculum teaches: rehearsing incidents, writing
+postmortems, keeping on-call sustainable, releasing safely and more. Each one reads real data
+through the Datadog and GitHub MCP servers and drafts something a team can use, review and own.
+
+They complement Acme's existing Observability audit and SLI/SLO designer: those design and
+check monitoring; these help teams run, rehearse and learn.
+
+## Install
+
+You need Claude Code, with the **Datadog** and **GitHub** MCP servers connected (each skill's
+README says which it uses). From the repository root:
+
+```bash
+npm run skills:install                    # every skill, for you (~/.claude/skills)
+npm run skills:install -- --list          # what's available, and what's installed
+npm run skills:install -- wheel-of-misfortune postmortem-drafter   # just these
+npm run skills:install -- --project       # for this repository only
+npm run skills:install -- --uninstall     # remove them
+```
+
+The skills are linked, not copied, so `git pull` updates them. Start a new Claude Code session
+after installing.
+
+## Use
+
+Ask in plain words: Claude picks the skill that fits. You can also name it ("use the
+postmortem-drafter skill"). Each skill asks for anything it needs that it can't find, and tells
+you what it read.
+
+| Skill | Version | What it does | Try saying |
+| --- | --- | --- | --- |
+| [wheel-of-misfortune](wheel-of-misfortune/) | 1.0.0 | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
+
+## What every skill promises
+
+- **AI drafts; you decide.** Skills draft. People review, change and own the result.
+- **Read-only.** Skills read data; they don't change production, monitors, code or tickets.
+  Anything that would change something comes as a draft (a pull request, Pulumi, a document)
+  for a person to review and apply.
+- **Advise, never gate.** Findings are suggestions with reasons, not approvals or blocks.
+- **Blameless.** No individual names in what they produce. Findings are about systems.
+- **Show the evidence.** Every claim says where it came from: the monitor, dashboard, commit or
+  query. Where data is missing, the skill says so and marks its assumptions.
+- **Mind the data.** No customer data or personal details in outputs: logs and traces are
+  summarised, and anything sensitive is removed.
+- **Point to the learning.** Outputs link to the curriculum session that explains the practice.
+
+## Versions
+
+Each skill has its own [semantic version](https://semver.org), in its `SKILL.md` front matter
+and its `CHANGELOG.md`:
+
+- **Patch** (1.0.**1**): wording and clarifications. Same behaviour.
+- **Minor** (1.**1**.0): new steps, checks or output sections. Existing use still works.
+- **Major** (**2**.0.0): different inputs, output format or behaviour. Say what changed and why.
+
+Update the version in `SKILL.md`, add a `CHANGELOG.md` entry, and update the table above, in the
+same change. `npm run check` fails if they disagree.
+
+## Write or change a skill
+
+Each skill is a folder, `skills/<name>/`:
+
+| File | For | What's in it |
+| --- | --- | --- |
+| `SKILL.md` | Claude | Front matter (`name`, `description`, `version`), then the sections below, in order |
+| `README.md` | People | What it's for, `## How to use it`, what it needs, what it produces, limits |
+| `CHANGELOG.md` | Everyone | Versions, newest first |
+| `templates/` | Optional | Output templates the skill fills in |
+
+`SKILL.md` sections, in order: **When to use it** (and when not), **What it needs**, **Ground
+rules**, **Steps**, **Output**, **Before you hand it over** (a quality checklist). The
+`description` says what the skill does and "Use when…": it's how Claude decides to use it.
+
+Write the same way as the curriculum: British English, plain words, persuasive not mandating,
+blameless, inclusive (see the root [`AGENTS.md`](../AGENTS.md)). Name MCP *capabilities* ("the
+Datadog MCP's monitor search"), not exact tool names, which vary between installations. Never
+invent Acme facts: where a skill needs one (a channel, a policy), it asks.
+
+Check before committing:
+
+```bash
+npm run check:skills   # structure, versions and the index, then markdown lint
+npm run check          # everything, as CI does
+```

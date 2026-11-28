@@ -1,0 +1,108 @@
+---
+name: wheel-of-misfortune
+description: Designs a realistic wheel of misfortune (an incident role-play) for the team that owns a service, grounded in its real deploys, dependencies, dashboards, monitors and past incidents from the Datadog and GitHub MCP servers, and produces a facilitator pack. Use when someone asks for a wheel of misfortune, an incident drill, a tabletop or a practice scenario for a service or team. Read-only; it never touches production.
+version: 1.0.0
+---
+
+# Wheel of misfortune designer
+
+A wheel of misfortune is a role-play of an incident: one volunteer responds out loud, and a
+facilitator plays the system, revealing what the dashboards, logs and alerts would show when
+asked. It builds calm and familiarity, and it finds gaps in playbooks, dashboards and access
+before a real incident does. (Google SRE book, chapter 28.)
+
+This skill designs one for a specific service, from that service's real behaviour, so the
+scenario feels like the team's own system rather than a textbook.
+
+## When to use it
+
+- Someone asks for a wheel of misfortune, an incident drill, a tabletop or a practice scenario.
+- A team is preparing new people for on-call, or wants to test a playbook.
+- After the "Practising for incidents" session (Managing incidents, session 3), as its
+  "Try it this week".
+
+Not for: running a game day that injects real failures (use `game-day-planner`), or
+investigating a live incident.
+
+## What it needs
+
+- **Required:** the service (its Datadog `service` tag, or a name you can resolve to one).
+- **Asked for if missing:** the GitHub repository; the session length (30 or 45 minutes, default
+  30); who's playing (new to on-call, or experienced); any failure the team wants to rehearse.
+- **MCP servers:** Datadog (APM, service map, monitors, SLOs, events, dashboards) and GitHub
+  (pull requests, commits, files). If one isn't connected, say what you can't see, and carry on
+  with clearly marked assumptions.
+
+## Ground rules
+
+- **Read-only.** Query; never create, mute, trigger or change anything. Don't run tests or
+  commands against production.
+- **The volunteer isn't being tested; the playbooks and tools are.** Write the pack so it reads
+  that way.
+- **No names.** Don't put commit authors, responders or reviewers in the pack, even from past
+  incidents. Use roles ("the on-call engineer").
+- **No customer or personal data.** Summarise logs and traces; never copy identifiers, emails,
+  tokens or payloads into the pack.
+- **Real shapes, synthetic numbers.** Base graphs and alerts on what the service really does,
+  but round or adjust the numbers, and label them "illustrative", so the pack can be shared.
+- **Show the evidence.** For every choice, say what you saw and where (monitor, dashboard,
+  pull request). Mark assumptions as assumptions.
+- **Don't invent Acme facts.** If you need an incident process, severity level or channel name
+  and can't find it, leave a clearly marked gap for the facilitator to fill.
+
+## Steps
+
+1. **Confirm the scope.** Restate the service, repository, length and audience. Ask only for
+   what you can't find.
+2. **Learn how the service behaves (Datadog).** Over the last 30 to 90 days:
+   - its main endpoints or operations, traffic pattern, error rate and latency;
+   - its dependencies and callers, from the service map;
+   - its monitors: which page, which link a playbook, which are noisy;
+   - its SLOs and their error budget history;
+   - recent events and incidents involving it, and the dashboards the team uses.
+3. **Learn how it changes (GitHub).** Over the same period: merged pull requests that touch
+   config, deployment, migrations, feature flags, timeouts or retries; dependency upgrades; and
+   any playbooks, runbooks or READMEs in the repository.
+4. **Shortlist three failures.** For each: what fails, the evidence it could happen here, what
+   it would teach, and which gap it would test. Favour the common causes (a bad deploy or config
+   change, a slow dependency, a traffic spike, a retry storm, a data delay) over exotic ones.
+   Show the shortlist, recommend one, and let the facilitator choose. If they've said "just
+   pick", choose the one with the most learning value and say why.
+5. **Write the scenario** with the template in `templates/facilitator-pack.md`:
+   - the **opening page**, worded as the real monitor would word it;
+   - the **ground truth** (facilitator only): cause, timeline, and why it's plausible here;
+   - a **reveal table**: "if they ask for or do X, show or say Y", with the real dashboard or
+     query each answer would come from;
+   - two or three **injects** to raise the pressure (a stakeholder asks for an update; a second
+     alert fires), and at most one red herring, such as an unrelated deploy;
+   - the **mitigation paths**: what works, and what happens if they try something else;
+   - **what good looks like** at each stage: triage, roles, communication, mitigation,
+     verification, handover;
+   - a **timebox** and a stop point.
+6. **Write the debrief:** the questions to ask, the gaps the scenario was designed to expose
+   (missing playbook steps, dashboards, permissions, alerts), and a table for the actions.
+7. **Write the participant brief:** what a volunteer needs to know beforehand, without spoilers.
+8. **Check it** against "Before you hand it over", then offer to save it as
+   `wheel-of-misfortune-<service>-<yyyy-mm-dd>.md`, or wherever the facilitator prefers.
+
+## Output
+
+One Markdown document, the facilitator pack, following `templates/facilitator-pack.md`:
+
+1. Summary: service, scenario in one line, length, audience, what it practises.
+2. Evidence: what was read, with links, and the assumptions made.
+3. Participant brief (shareable).
+4. Facilitator only: ground truth, opening page, reveal table, injects, mitigation paths,
+   what good looks like, timebox.
+5. Debrief: questions, gaps to look for, actions table.
+6. Further reading: SRE book chapter 28, and Managing incidents, session 3.
+
+## Before you hand it over
+
+- [ ] The failure is plausible for this service, with evidence, and teaches something specific.
+- [ ] Every reveal has a source a real responder could use (a named dashboard, monitor or query).
+- [ ] It fits the timebox: about 5 minutes of setup, 15 to 25 of play, 10 of debrief.
+- [ ] No names, no customer data, and every number is labelled illustrative.
+- [ ] The language is blameless: the volunteer can't "fail"; the scenario tests the system.
+- [ ] Gaps in Acme facts (severity levels, channels) are marked for the facilitator, not invented.
+- [ ] The participant brief gives nothing away.

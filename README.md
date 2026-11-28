@@ -107,6 +107,9 @@ scripts/
   check-contrast.mjs      checks the theme's colours meet WCAG AA contrast (part of npm run check)
   check-sessions.mjs      checks every session's template, 45-minute plan and house style (part of npm run check)
   check-language.mjs      checks for gendered, ableist and non-inclusive language (part of npm run check)
+  check-skills.mjs        validates the AI skills in skills/ (part of npm run check)
+  install-skills.mjs      installs the AI skills for Claude Code (npm run skills:install)
+skills/                   AI skills for SRE practice, with an index: skills/README.md
   export-pdfs.mjs         exports PDFs of the modules whose inputs changed
   check-notes.sh          checks a deck has one heading and speaker notes per slide
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs

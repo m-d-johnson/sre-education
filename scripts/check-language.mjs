@@ -52,7 +52,7 @@ const walk = (dir) => {
       files.push(p)
   }
 }
-for (const d of ['modules', 'packages', '.claude/skills'])
+for (const d of ['modules', 'packages', 'skills', '.claude/skills'])
   existsSync(d) && walk(d)
 for (const f of readdirSync('.'))
   /\.md$/.test(f) && files.push(f)

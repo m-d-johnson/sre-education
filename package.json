@@ -10,15 +10,20 @@
     "modules/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present && npm run build:60 --workspaces --if-present",
-    "check": "node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && npm run check --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "check": "node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && npm run check:skills && npm run check --workspaces --if-present",
     "build:site": "npm run build:site --workspaces --if-present && node scripts/build-site.mjs",
     "serve:site": "python3 -m http.server -d site 8770",
     "pdf": "node scripts/export-pdfs.mjs",
     "check:sessions": "node scripts/check-sessions.mjs",
-    "check:language": "node scripts/check-language.mjs"
+    "check:language": "node scripts/check-language.mjs",
+    "lint:skills": "markdownlint-cli2 \"skills/**/*.md\"",
+    "check:skills": "node scripts/check-skills.mjs && npm run lint:skills",
+    "skills:install": "node scripts/install-skills.mjs",
+    "format:skills": "markdownlint-cli2 --fix \"skills/**/*.md\""
   },
   "devDependencies": {
-    "playwright-chromium": "1.65.1"
+    "playwright-chromium": "1.65.1",
+    "markdownlint-cli2": "0.24.2"
   }
 }
