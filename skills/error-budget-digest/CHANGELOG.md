@@ -1,5 +1,10 @@
 # Changelog: error-budget-digest
 
+## 1.3.3
+
+2026-11-28. After a review of the newest skills: suggests `sre-skills-setup` when a server it needs
+isn't connected.
+
 ## 1.3.2
 
 2026-11-28. Suggests `error-budget-policy-drafter`, new skills, where they fit.

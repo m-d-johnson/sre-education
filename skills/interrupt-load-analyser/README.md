@@ -32,10 +32,10 @@ documentation would each give back.
 Interrupts by type and week, how they're spread (for larger teams, without names), the commonest
 requests and what could replace them, and recommendations with the time each would give back.
 
-Where they help, outputs also have a Mermaid diagram (a bar chart of interrupts per week by type),
-ranked next steps, and the documentation worth creating or updating. It reads the code and
-configuration as well as logs and metrics, because telemetry doesn't show everything, and it never
-writes to any tool: drafts stay in the conversation.
+Where they help, outputs also have a Mermaid diagram (a bar chart of interrupts per week, with the
+types in a table), ranked next steps, and the documentation worth creating or updating. It reads the
+code and configuration as well as logs and metrics, because telemetry doesn't show everything, and
+it never writes to any tool: drafts stay in the conversation.
 
 ## Limits
 

@@ -2,7 +2,7 @@
 name: overload-protection-reviewer
 description: Reviews how a service protects itself when more work arrives than it can handle - rate limits and quotas, load shedding, bounded queues, graceful degradation, deadlines, retry budgets and client-side throttling - from its code and configuration in the GitHub MCP and its behaviour under past peaks in the Datadog MCP, and says what would happen at twice today's peak. Use when a team asks whether its service would cope with a surge, after an overload incident, or before a launch or campaign. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Overload protection reviewer
@@ -73,7 +73,8 @@ never runs one).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the service, the entry points that take traffic (APIs, consumers, scheduled jobs), and
    the period.

@@ -68,6 +68,9 @@ Codex, `~/.codex/config.toml`, then `codex mcp login datadog` for OAuth:
 url = "https://mcp.<site>/v1/mcp"
 ```
 
+Codex with a token instead of OAuth: add `bearer_token_env_var = "DD_ACCESS_TOKEN"` to the same
+table (check your Codex version's documentation for the field names).
+
 ChatGPT: install Datadog's plugin and connect with OAuth (US1 only while it's in preview).
 
 ## GitHub MCP server, read-only
@@ -106,6 +109,14 @@ OAuth):
 }
 ```
 
+Codex, `~/.codex/config.toml` (check your Codex version's documentation for the field names):
+
+```toml
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/readonly"
+bearer_token_env_var = "GITHUB_PAT"
+```
+
 ## Block the write tools (Claude Code)
 
 `.claude/settings.json`, so a write needs a person even if something asks for one:
@@ -129,6 +140,9 @@ OAuth):
       "mcp__github__run_*",
       "mcp__github__rerun_*",
       "mcp__github__cancel_*",
+      "mcp__github__*_write",
+      "mcp__github__star_*",
+      "mcp__github__manage_*",
       "mcp__datadog__create_*",
       "mcp__datadog__upsert_*",
       "mcp__datadog__delete_*",
@@ -140,8 +154,14 @@ OAuth):
 }
 ```
 
-List the servers' tools first (`/mcp` in Claude Code) and add any other write tool by name.
+The names assume the servers are called `github` and `datadog`: use the names you configured.
+List the servers' tools first (`/mcp` in Claude Code), add any other write tool by name, and check
+each rule matches at least one listed tool: a rule that matches nothing protects nothing.
 Servers installed through a plugin are named `mcp__plugin_<plugin>_<server>__<tool>`.
+
+In other tools: VS Code lets each person turn off individual tools in the chat's tool picker;
+Codex can leave tools out per server (`disabled_tools`, in recent versions). Where a tool has no
+such setting, the read-only connections above are the protection.
 
 ## Check each connection
 

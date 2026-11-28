@@ -2,7 +2,7 @@
 name: handover-brief
 description: Writes a one-screen on-call handover brief from the Datadog and GitHub MCPs (and a paging tool if connected) - what's open, what changed during the shift, what's muted, how the error budgets stand, and what to watch next, so the next person starts with context instead of a blank screen. Use when an on-call shift is ending or starting, or when someone asks what happened overnight. Read-only.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Handover brief
@@ -66,7 +66,8 @@ sustainable (use `on-call-health-digest`).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the rotation or services, and the shift's start and end.
 2. **What's open:** incidents still open, alerts still firing, and pages acknowledged but not

@@ -2,7 +2,7 @@
 name: pulumi-drift-finder
 description: Finds Datadog SLOs, monitors and other objects that have drifted from the Pulumi that should define them - prototypes left behind in Datadog with no Pulumi, definitions in Pulumi that aren't live, and live objects changed by hand so they no longer match their code - by comparing the Datadog MCP with the Pulumi in the GitHub MCP. The scope can be narrowed by team, service, Pulumi resource type (included or excluded) and Datadog object type, in plain words or in a saved scope file. Use when a team wants to check its SLOs and alerts are all managed in Pulumi, tidy up after prototyping, or find out why a monitor doesn't behave as its code says. Read-only; it never imports, deletes or changes anything.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Pulumi drift finder
@@ -106,7 +106,8 @@ left out silently.
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Settle the scope:** read `.sre/pulumi-drift.yml` if it exists, apply anything the person said,
    and say the final scope back in a sentence.
@@ -119,17 +120,22 @@ it, then stop or carry on with what you have, marking each assumption.
    - **managed:** in code and live, matching;
    - **drifted:** in code and live, but different in a way that changes behaviour (list each
      field: code value, live value);
-   - **prototype:** live with no code (likely left from prototyping; older than 30 days is worth a
-     line);
+   - **prototype:** live with no code here, and nothing says it's managed elsewhere (likely left
+     from prototyping; older than 30 days is worth a line);
+   - **managed elsewhere or unknown:** live with no code here, but tagged or named as another
+     team's, created by other tooling (Terraform, an operator) or by Datadog itself (recommended
+     monitors); ask before treating it as a prototype;
    - **missing:** in code but not live (not yet deployed, or deleted by hand).
-   Changes made by someone other than Pulumi's deploying account, after the last deploy, are
-   likely hand edits: say so, without the name.
+   Where Datadog's audit trail can be read, a change by anyone other than Pulumi's deploying account
+   after the last deploy is likely a hand edit; where it can't, a modified time after the last deploy
+   is a hint, marked as such. Say so without the name.
 6. **Check the documentation:** whether the repository's README or the team's docs say where
    Datadog objects are defined and how to change them. Note what's missing or out of date, for the
    output.
 7. **Recommend,** ranked by risk: drifted objects whose live value is the fix (bring it into the
    code before the next deploy undoes it) first, then drifted objects to reset, prototypes to bring
-   into Pulumi or delete, and missing ones to deploy or remove from the code.
+   into Pulumi or, once their owner confirms they're unused, delete, and missing ones to deploy or
+   remove from the code.
 
 ## Output
 
@@ -165,6 +171,7 @@ Where they add something, also:
 - [ ] Only behaviour-changing differences are reported as drift.
 - [ ] No names of who changed what.
 - [ ] Nothing was imported, deleted, refreshed or changed; commands are illustrative.
+- [ ] No deletion is suggested before the object's owner is confirmed.
 - [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
 - [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
       described; documentation gaps are named.

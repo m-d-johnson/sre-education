@@ -1,5 +1,10 @@
 # Changelog: dependency-cascade-mapper
 
+## 1.3.2
+
+2026-11-28. After a review of the newest skills: suggests `sre-skills-setup` when a server it needs
+isn't connected.
+
 ## 1.3.1
 
 2026-11-28. Suggests `overload-protection-reviewer`, one of the new skills, where it fits.

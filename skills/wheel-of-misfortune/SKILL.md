@@ -2,7 +2,7 @@
 name: wheel-of-misfortune
 description: Designs a realistic wheel of misfortune (an incident role-play) for the team that owns a service, grounded in its real deploys, dependencies, dashboards, monitors and past incidents from the Datadog and GitHub MCP servers, and produces a facilitator pack. Use when someone asks for a wheel of misfortune, an incident drill, a tabletop or a practice scenario for a service or team. Read-only; it never touches production.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Wheel of misfortune designer
@@ -79,7 +79,8 @@ investigating a live incident.
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Confirm the scope.** Restate the service, repository, length and audience. Ask only for
    what you can't find.

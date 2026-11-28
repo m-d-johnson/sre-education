@@ -2,7 +2,7 @@
 name: stakeholder-comms-drafter
 description: Drafts plain-language incident updates for people outside the response - customers, the business, support and leaders - from the incident's state (from incident-commander-copilot or pasted) and its impact in the Datadog MCP - what's affected, what to do meanwhile, and when the next update comes, without jargon, blame or guesses about the cause. Use when, during an incident, someone needs to tell customers or the business what's happening, or at the end for a closing summary. Read-only; it never publishes.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Stakeholder comms drafter
@@ -76,7 +76,8 @@ Not for: coordinating the response (use `incident-commander-copilot`), or writin
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Read the state:** what's affected, since when, what's being done, and what's confirmed versus
    suspected.

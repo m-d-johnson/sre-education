@@ -2,7 +2,7 @@
 name: production-meeting-prep
 description: Prepares a team's weekly production meeting from the Datadog and GitHub MCPs, following the agenda Google's SRE book describes - upcoming production changes, SLOs and error budgets, incidents and postmortems, paging and non-paging alerts, and last week's actions - as a one-page agenda with timings, the numbers, and the questions worth discussing. Use when a team holds, or wants to start, a weekly operations review or production meeting. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Production meeting prep
@@ -69,7 +69,8 @@ Not for: a quarterly SLO review (use `slo-review-facilitator`), or an incident i
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the team, its services, the period, and the meeting's length.
 2. **Upcoming production changes:** releases, migrations, flag rollouts and maintenance planned for

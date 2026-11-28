@@ -2,7 +2,7 @@
 name: postmortem-drafter
 description: Drafts a blameless postmortem for an incident from what really happened, building the timeline from Datadog monitors, events and metrics and GitHub deploys and changes, then writing the impact, contributing factors, what went well, where we got lucky and action items (prevent, detect, mitigate). Use when someone asks for a postmortem, incident review, incident write-up or retrospective, or to make an existing postmortem blameless. Read-only; the team edits and owns the draft.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Postmortem drafter
@@ -16,6 +16,8 @@ skill builds it from the data, drafts the rest, and leaves the judgement to the 
 - After an incident, to start the postmortem (ideally within a few days, while it's fresh).
 - To turn incident notes or a chat export into a structured postmortem.
 - To review an existing postmortem for blameful language and weak action items.
+
+If the debugging was logged with `troubleshooting-partner`, use its log for the timeline.
 
 Not for: running a live incident (use `incident-commander-copilot`), or analysing many incidents
 at once (use `incident-pattern-analyst`).
@@ -71,7 +73,8 @@ at once (use `incident-pattern-analyst`).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Pin down the incident.** Confirm the service, the start and end times (first symptom to
    full recovery), and the severity if one was declared. Ask only for what you can't find.

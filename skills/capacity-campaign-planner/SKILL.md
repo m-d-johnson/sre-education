@@ -2,7 +2,7 @@
 name: capacity-campaign-planner
 description: Plans capacity for a service ahead of a peak, campaign, launch or new market, using traffic and saturation history from the Datadog MCP and the scaling configuration in GitHub - forecasting organic growth plus the event's extra demand, checking headroom at peak with room for failures (N+2), checking dependencies' capacity, and writing the napkin maths into a short plan with a load-test brief. Use when someone asks whether a service will cope with a peak, campaign or launch, or for capacity numbers for a design. Read-only.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Capacity and campaign planner
@@ -68,7 +68,8 @@ Not for: cascading-failure analysis (use `dependency-cascade-mapper`), or cost o
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Confirm the event and demand.** Restate the date, duration and expected extra demand, and
    which requests it adds (a campaign may add quotes but not claims).

@@ -2,7 +2,7 @@
 name: readiness-review-prep
 description: Prepares a production readiness review for a service by checking the six readiness areas against real data from the Datadog and GitHub MCP servers - architecture, dependencies, capacity, SLOs and alerts, on-call and playbooks, release and rollback - and turning the gaps into "what happens when...?" questions ranked by risk to users. Use when a team is preparing a readiness review, a launch, or a handover, or asks "is this service ready for production?". Read-only; an aid to the conversation, never a sign-off.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Readiness review prep
@@ -16,6 +16,8 @@ real data, and turns what it finds into the questions worth spending the hour on
 - Before a readiness review, a launch, or a service changing hands.
 - When a team asks "is this ready for production?" or "what are we missing?".
 - To score a service against the six areas (Production readiness, session 1).
+
+For whether the tests catch the service's failure modes, suggest `reliability-test-gap-finder`.
 
 Not for: approving or blocking a launch. The review is the team's conversation; this prepares it.
 
@@ -65,7 +67,8 @@ Not for: approving or blocking a launch. The review is the team's conversation; 
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope.** Confirm the service, repository, what's changing, and the failure that worries the
    team most. Start there.

@@ -1,8 +1,9 @@
 # Automation ladder reviewer
 
 Places each of a team's operational tasks on the automation ladder Google's SRE book describes (by
-hand, a script, a shared tool, built into the system, or not needed at all) and suggests the next
-rung for each, with the safety it would need if the automation itself goes wrong.
+hand, a script kept outside the system, a generic tool, automation maintained with the system, or a
+system that handles it itself) and suggests the next rung for each, with the safety it would need if
+the automation itself goes wrong.
 
 ## How to use it
 

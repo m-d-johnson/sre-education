@@ -1,5 +1,10 @@
 # Changelog: try-it-this-week-coach
 
+## 1.3.1
+
+2026-11-28. After a review of the newest skills: suggests `sre-skills-setup` when a server it needs
+isn't connected.
+
 ## 1.3.0
 
 2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as

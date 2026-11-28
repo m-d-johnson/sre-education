@@ -2,7 +2,7 @@
 name: game-day-planner
 description: Plans a safe game day or recovery test for a service - a real, controlled failure such as losing an instance, slowing a dependency, failing over or restoring from backup - with a hypothesis, the smallest useful blast radius, who to tell, a stop button with agreed stop criteria, what to measure in Datadog, and a write-up template, based on the service's real architecture from the Datadog and GitHub MCP servers. Use when a team wants to run a game day, chaos experiment, failover test or restore drill. It plans; it never injects a failure.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Game day planner
@@ -80,7 +80,8 @@ outside a planned exercise.
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **State the hypothesis:** "If {failure} happens, {service} will {expected behaviour}, and
    users will see {impact}, for at most {time}."

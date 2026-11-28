@@ -2,7 +2,7 @@
 name: troubleshooting-partner
 description: Works alongside the person debugging a production problem, the way the SRE book teaches troubleshooting - triage, examine, diagnose, test - by forming hypotheses from what changed and what the telemetry shows, proposing the one query or check that would rule each in or out, running read-only queries through the Datadog and GitHub MCPs, and keeping a log of what's been tried. Use when someone is debugging a live problem or a puzzling failure and wants a methodical partner, during an incident or outside one. Read-only; it suggests fixes, it never applies them.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Troubleshooting partner
@@ -72,7 +72,8 @@ production.
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Triage:** is it real, how big, and is it growing? If users are hurting and a safe mitigation
    exists, suggest it now.

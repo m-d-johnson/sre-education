@@ -1,5 +1,10 @@
 # Changelog: toil-finder
 
+## 1.3.2
+
+2026-11-28. After a review of the newest skills: points to `simplicity-finder` where it fits;
+suggests `sre-skills-setup` when a server it needs isn't connected.
+
 ## 1.3.1
 
 2026-11-28. Suggests `automation-ladder-reviewer` and `interrupt-load-analyser`, new skills, where

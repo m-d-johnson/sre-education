@@ -1,5 +1,10 @@
 # Changelog: slo-review-facilitator
 
+## 1.1.1
+
+2026-11-28. After a review of the newest skills: points to `error-budget-policy-drafter` where it
+fits; suggests `sre-skills-setup` when a server it needs isn't connected.
+
 ## 1.1.0
 
 2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as

@@ -2,7 +2,7 @@
 name: backup-restore-auditor
 description: Audits whether a service's data could really be restored - from infrastructure code in the GitHub MCP (backup configuration, retention, encryption, cross-region copies) and backup-job metrics in the Datadog MCP, it compares each datastore's stated recovery point and recovery time with what the evidence shows, and finds when a restore was last tested. Use when a launch or readiness review is coming, a datastore has changed, or nobody knows when a restore was last tried. Read-only; it never runs a backup or a restore.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Backup and restore auditor
@@ -68,7 +68,8 @@ Not for: running a restore drill (use `game-day-planner` to plan one), or a full
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **List the datastores** the service owns: databases, object stores, queues, caches that hold
    state, and any data in a third-party service.

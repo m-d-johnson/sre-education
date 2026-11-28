@@ -2,7 +2,7 @@
 name: interrupt-load-analyser
 description: Measures the interrupts a team handles - tickets, requests, questions and pages - by type and by week from a ticket tracker (and chat and paging tools, if connected) plus Datadog pages, shows how they're spread across the team without naming anyone, and suggests the changes Google's SRE book recommends - one person on interrupts at a time, self-service for the commonest requests, and better documentation - with the time each would give back. Use when a team feels constantly interrupted, its project work keeps slipping, or it's deciding whether to set up an interrupt rotation. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Interrupt load analyser
@@ -39,9 +39,9 @@ Not for: judging individuals: it reports by type and by team, never who handled 
 
 ## Ground rules
 
-- **Never by person.** Report interrupts by type, by week and by team. Show how they're spread
-  ("three people handled four-fifths of them") only for teams of five or more; for smaller teams,
-  leave the spread out.
+- **Never by person.** Report interrupts by type, by week and by team. For teams of five or more,
+  describe the spread only as a share of the team ("about half the team handled most of them"),
+  never as a count of people; for smaller teams, leave the spread out.
 - **Interrupts aren't bad.** They're often how other teams get help. The aim is to handle them well,
   not to refuse them.
 - **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
@@ -71,15 +71,16 @@ Not for: judging individuals: it reports by type and by team, never who handled 
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the team, where its interrupts arrive, and the period.
 2. **Collect and classify** the interrupts: pages, tickets, requests (access, data, configuration),
    questions, and escalations from other teams; by type and week.
 3. **Measure the cost:** how many a week, how long each took to resolve where recorded, and how many
    arrived outside working hours.
-4. **Look at the spread** (teams of five or more only): how many people handled most of them, as
-   numbers, never names.
+4. **Look at the spread** (teams of five or more only): what share of the team handled most of them,
+   as numbers, never names.
 5. **Find the commonest requests** that could be self-service, a form, or answered by documentation.
 6. **Check the documentation:** whether the team's README or support page says how to ask for help,
    and covers the commonest questions. Note gaps for the output.
@@ -100,8 +101,9 @@ A Markdown report:
 
 Where they add something, also:
 
-- **A Mermaid diagram:** a bar chart (Mermaid `xychart-beta`) of interrupts per week by type over
-  the period.
+- **A Mermaid diagram:** a bar chart (Mermaid `xychart-beta`) of all interrupts per week over the
+  period, with the split by type in a table beside it, since the chart has no legend and colour
+  alone can't tell the types apart.
 - **Next steps,** ranked (what, where, who by role, roughly how big, why), unless the output above
   already ranks them.
 - **Documentation** to create or update, with an offer to draft it here.

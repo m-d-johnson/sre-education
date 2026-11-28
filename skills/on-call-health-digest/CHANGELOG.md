@@ -1,5 +1,10 @@
 # Changelog: on-call-health-digest
 
+## 1.3.2
+
+2026-11-28. After a review of the newest skills: points to `production-meeting-prep` where it fits;
+suggests `sre-skills-setup` when a server it needs isn't connected.
+
 ## 1.3.1
 
 2026-11-28. Suggests `interrupt-load-analyser`, new skills, where they fit.

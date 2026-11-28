@@ -2,7 +2,7 @@
 name: error-budget-policy-drafter
 description: Helps a team and its product manager draft their own error budget policy - what they'll do as the budget is spent, who decides, what counts as an exception, and when they'll review it - from the team's SLOs and budget history in the Datadog MCP, its incidents and postmortems in GitHub, the organisation's SLO policy, and the example policy in Google's SRE workbook. It offers choices with their trade-offs and records the team's decisions; it never imposes a rule. Use when a team has SLOs but no agreed policy, wants to revisit one, or is preparing a conversation with its product manager. Read-only; the draft is the team's to agree.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Error budget policy drafter
@@ -44,10 +44,13 @@ deciding for the team: the policy is the team's and its product manager's agreem
 - **The team's agreement, not a rule.** Offer choices with their trade-offs and the team's own
   evidence; record what the team and its product manager decide. Never write "must" into the policy
   on their behalf.
-- **Google's example is an example.** Google's SRE workbook (appendix B) has an example policy:
-  freeze changes other than urgent fixes when the budget is spent over four weeks, and a postmortem
-  with a high-priority action when one incident uses more than a fifth of it. Quote it as Google's,
-  as one option among others.
+- **Google's example is an example.** Google's SRE workbook (appendix B) has an example policy: if
+  the service has used its whole error budget over the past four weeks, halt changes and releases
+  other than the most urgent fixes and security fixes until it's back within its SLO; if one
+  incident used more than 20% of the budget over four weeks, write a postmortem with at least one
+  top-priority action; if one class of outage used more than 20% over a quarter, put a top-priority
+  item in the next quarter's plan; and escalate disagreements to the CTO. Quote it as Google's, as
+  one option among others.
 - **Fit the organisation's shared guidance.** Where the organisation's SLO policy sets defaults,
   show them, and note anywhere the draft differs, so the team can explain why.
 - **Start small.** One or two thresholds the team will actually act on beat a long policy nobody
@@ -79,7 +82,8 @@ deciding for the team: the policy is the team's and its product manager's agreem
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the team, its SLOs and windows, the organisation's SLO policy, and who will agree the
    policy.

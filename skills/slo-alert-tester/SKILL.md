@@ -2,7 +2,7 @@
 name: slo-alert-tester
 description: Tests a service's SLO burn-rate alerts against its own history from the Datadog MCP - replays the last 90 days of the SLI against the current thresholds, and any proposed ones, to show which incidents the alerts would have caught, how fast, which they'd have missed, and which pages would have needed no action. Use when a team has set up SLO alerts and wants to know they work, is tuning burn-rate thresholds, or an incident wasn't caught by its alerts. Read-only; threshold changes go to the Acme AI skill or the Backstage SLO generator as a specification.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # SLO alert tester
@@ -20,6 +20,8 @@ missed, before the next incident does it for them.
 - Before retiring the cause-based alerts that the burn-rate alerts are meant to replace.
 
 For whether the SLO itself still matches what users feel, suggest `slo-review-facilitator`.
+
+If the alerts in Datadog may differ from their Pulumi, suggest `pulumi-drift-finder`.
 
 Not for: designing SLOs (use Acme's SLI/SLO designer), or reviewing a team's other monitors (use
 `page-hygiene-reviewer`).
@@ -74,7 +76,8 @@ Not for: designing SLOs (use Acme's SLI/SLO designer), or reviewing a team's oth
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the service, its SLOs, the period, and any proposed thresholds to compare.
 2. **Read the alerts as deployed:** each burn-rate monitor's windows and thresholds, from Pulumi and

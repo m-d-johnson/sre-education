@@ -2,7 +2,7 @@
 name: scheduled-job-reviewer
 description: Reviews a team's scheduled and batch jobs - cron jobs, Kubernetes CronJobs, scheduled CI workflows and pipeline schedules - from their definitions in the GitHub MCP and their run history in the Datadog MCP, for the failures Google's SRE book warns about - runs that overlap, jobs that aren't safe to run twice, runs missed without anyone noticing, many jobs starting at the same minute, time zone and daylight-saving surprises, and jobs with no owner or no alert when they don't run. Use when a team owns scheduled jobs, a job ran twice or not at all, or before adding a new one. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Scheduled job reviewer
@@ -67,11 +67,14 @@ Not for: designing a pipeline, or changing a schedule (it suggests; the team cha
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Find the jobs:** every scheduled job in the team's repositories and infrastructure code, with
    its schedule, owner and what it does.
-2. **Read the history:** for each, how often it ran against how often it should have, how long it
+2. **Read the history:** for each, how often it ran against how often it should have (from
+   Datadog, or from GitHub's run history for scheduled workflows; a job that reports nowhere is
+   "unknown", not zero runs), how long it
    took against its interval, failures, and retries.
 3. **Check each job for the known failures:**
    - **overlap:** a run that can still be going when the next starts (duration against interval, and
@@ -94,7 +97,8 @@ it, then stop or carry on with what you have, marking each assumption.
 A Markdown review:
 
 1. Summary: jobs found, the riskiest three, and the one fix to make first.
-2. A table of every job: schedule, owner, runs expected against runs seen, duration against
+2. A table of the riskiest 25 jobs (the rest in an appendix): schedule, owner, runs expected
+   against runs seen, duration against
    interval, and the findings.
 3. Details for the risky jobs, with the code or history behind each finding.
 4. Recommendations, ranked.

@@ -2,7 +2,7 @@
 name: sre-skills-setup
 description: Sets up the SRE practice skills so they work at their best - installs them for the person's tool (Claude Code, GitHub Copilot in VS Code, Codex or ChatGPT), connects the Datadog and GitHub MCP servers with read-only access, suggests other useful connections (paging, tickets, chat, documentation), walks through creating least-privilege tokens without ever seeing them, adds rules that block the servers' write tools, and checks each connection works. Use when someone is starting with the skills, a skill says a server isn't connected, or a team wants a repeatable, safe set-up. It changes only local configuration files, and only after showing the change and getting a yes.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # SRE skills set-up
@@ -77,9 +77,9 @@ whether each responds. Say what's there before changing anything.
 
 1. **Install the skills** for the person's tool (see `templates/setup-reference.md` for the exact
    commands):
-   - **Claude Code:** `/plugin marketplace add m-d-johnson/sre-education`, then
-     `/plugin install sre-practice@sre-education`. For a team, add the marketplace with
-     `--scope project` so teammates are offered it.
+   - **Claude Code:** `/plugin marketplace add m-d-johnson/sre-education`, then `/plugin install
+     sre-practice@sre-education`. For a team, add the marketplace with `--scope project`, which
+     records it in `.claude/settings.json` (`extraKnownMarketplaces`) so teammates are offered it.
    - **Copilot in VS Code:** enable `chat.plugins.enabled` and add the repository to
      `chat.plugins.marketplaces`; or copy the skills into the repository's `.github/skills/`
      (or `~/.copilot/skills/`) with the curriculum's `npm run skills:install -- --tool copilot`.
@@ -103,15 +103,18 @@ whether each responds. Say what's there before changing anything.
 4. **Suggest other connections** the skills use when they're there: a paging tool (on-call and
    incident skills), a ticket tracker (toil, actions, interrupts), chat (incident updates, read
    only) and a documentation wiki (playbooks and policies). Read-only in each case.
-5. **Block the write tools** in the tool's own permissions. In Claude Code,
-   `.claude/settings.json` deny rules for every write tool (the reference lists them, such as
-   `mcp__github__create_*` and `mcp__datadog__execute_code_write`); list the servers' tools first
-   and add any the list misses. In other tools, their equivalent, or a note that it relies on the
-   read-only access above.
+5. **Block the write tools** in the tool's own permissions. In Claude Code, `.claude/settings.json`
+   deny rules for every write tool (the reference lists them, such as `mcp__github__create_*` and
+   `mcp__datadog__execute_code_write`); list the servers' tools first, use the server names the
+   person actually configured, and add any write tool the list misses (GitHub's newer tools end in
+   `_write`). Then check each rule matches at least one listed tool: a rule that matches nothing
+   protects nothing. In other tools, their equivalent, or a note that it relies on the read-only
+   access above.
 6. **Check the documentation:** whether the team's repository already says how its tools are set
    up (a README section, a set-up note). Note what's missing or out of date, for the output.
 7. **Check each connection** with one harmless read (list a monitor, read a repository's README),
-   and say what worked.
+   and check the write tools are really blocked: each deny rule matches a listed tool, and the
+   read-only connections don't offer write tools at all. Say what worked.
 8. **Say what's now possible:** which skills can run fully, which partly, and which connection
    would help each one most.
 

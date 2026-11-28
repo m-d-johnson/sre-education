@@ -2,7 +2,7 @@
 name: incident-pattern-analyst
 description: Finds patterns across many incidents and postmortems - tagging each consistently by trigger, detection, service and contributing factor from Datadog incidents and events and postmortems in GitHub, then showing what repeats, how incidents are found, which kinds of change cause them, where error budget went, and how many postmortem actions are still open (action-item-tracker follows each one up). Use when someone asks for an incident review across a quarter or year, what keeps causing outages, or which reliability work would help most. Blameless; reports on systems, never people.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Incident pattern analyst
@@ -65,7 +65,8 @@ Not for: a single incident (use `postmortem-drafter`).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Collect the incidents** in scope: from Datadog incidents, and postmortems in GitHub. Note
    which have a postmortem.

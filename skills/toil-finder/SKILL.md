@@ -2,7 +2,7 @@
 name: toil-finder
 description: Finds a team's toil - manual, repetitive operational work that grows with the service - in GitHub (repeated manual pull requests, scripts run by hand, issues and requests that recur) and Datadog (alerts that are fixed the same way each time, manual restarts and actions in events), then builds a toil log ranked by hours and growth, and suggests the next step for each item, from "stop doing it" to automation. Use when a team asks where its time goes, wants to measure or reduce toil, or is planning automation work. Read-only.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Toil finder
@@ -21,6 +21,8 @@ automate.
 
 To decide what to automate next, suggest `automation-ladder-reviewer`; for interruptions
 from other teams, `interrupt-load-analyser`.
+
+For flags, endpoints and scripts the service no longer needs, suggest `simplicity-finder`.
 
 Not for: alert noise on its own (use `page-hygiene-reviewer`), or individual productivity.
 
@@ -71,7 +73,8 @@ Not for: alert noise on its own (use `page-hygiene-reviewer`), or individual pro
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the team, repositories, services and period.
 2. **Look for repetition:**

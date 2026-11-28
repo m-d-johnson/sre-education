@@ -1,5 +1,12 @@
 # Changelog: pulumi-drift-finder
 
+## 1.1.0
+
+2026-11-28. After a review of the newest skills: adds a "managed elsewhere or unknown" state,
+suggests deleting a prototype only once its owner confirms, and treats a modified time as a hint
+when the audit trail can't be read; suggests `sre-skills-setup` when a server it needs isn't
+connected.
+
 ## 1.0.0
 
 2026-11-28. First version: compares live Datadog monitors and SLOs with the Pulumi that defines

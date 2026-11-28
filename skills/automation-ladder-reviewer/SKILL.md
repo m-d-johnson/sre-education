@@ -1,14 +1,15 @@
 ---
 name: automation-ladder-reviewer
-description: Places each of a team's operational tasks on the ladder Google's SRE book describes - from no automation, through scripts kept outside the system and generic tools, to automation built into the system, to systems that need no automation at all - from runbooks, scripts and CI workflows in the GitHub MCP and manual actions in Datadog events, then suggests the next rung for each, including what could go wrong if the automation itself fails. Use when a team is planning automation work, wants to know where its operations stand, or after an automation misfired. Read-only.
+description: Places each of a team's operational tasks on the ladder Google's SRE book describes - from no automation, through system-specific scripts and generic tools kept outside the system, to automation maintained with the system, to systems that handle it themselves - from runbooks, scripts and CI workflows in the GitHub MCP and manual actions in Datadog events, then suggests the next rung for each, including what could go wrong if the automation itself fails. Use when a team is planning automation work, wants to know where its operations stand, or after an automation misfired. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Automation ladder reviewer
 
-Automation isn't one step; it's a ladder. A task can be done by hand, by a script someone runs, by a
-shared tool, by the system itself, or not needed at all. Google's SRE book (chapter 7) describes
+Automation isn't one step; it's a ladder. A task can be done by hand, by a script
+kept outside the system, by a generic tool, by automation that ships with the system, or by a
+system that handles it itself. Google's SRE book (chapter 7) describes
 that ladder, and warns that automation can also amplify a mistake across every server at once. This
 skill places each of a team's operational tasks on the ladder, and suggests the next rung, with the
 safety it would need.
@@ -38,9 +39,12 @@ Not for: writing the automation, or measuring toil (use `toil-finder`).
 
 ## Ground rules
 
-- **The book's ladder, in plain words.** Use its levels as rungs: done by hand; a script kept
-  outside the system; a shared, generic tool; automation built into the system; and a system that
-  doesn't need the task at all.
+- **The book's five classes, in plain words** (chapter 7, "A hierarchy of automation classes"): no
+  automation, done by hand; a script for this system, kept outside it; a generic tool, kept outside
+  the system; automation that ships with the system and is maintained with it (a database that comes
+  with its own failover script); and a system that handles it by itself, so no separate automation
+  is needed (a database that notices a problem and fails over on its own). Use these as the rungs,
+  and say which class each task is in.
 - **Automation can fail too.** For each suggestion, say what it would do if it ran at the wrong
   time, on the wrong target, or everywhere at once, and what limits that (rate limits, a dry run, a
   confirmation, a blast-radius cap).
@@ -71,7 +75,8 @@ Not for: writing the automation, or measuring toil (use `toil-finder`).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **List the tasks:** from `toil-finder`, the runbooks, or the team, with how often each happens.
 2. **Place each task on the ladder,** with the evidence: the runbook step, the script, the workflow,

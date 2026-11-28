@@ -8,7 +8,7 @@ version or date}.
 | Connection | Endpoint | Signs in with | Read-only | Checked |
 | --- | --- | --- | --- | --- |
 | Datadog | `https://mcp.{site}/v1/mcp` | {OAuth, or a token in `DD_ACCESS_TOKEN`} | {yes} | {date} |
-| GitHub | `https://api.githubcopilot.com/mcp/readonly` | {OAuth, or a token in `GITHUB_PAT`} | {yes} | {date} |
+| GitHub | `https://api.githubcopilot.com/mcp/` with `X-MCP-Readonly: true`, or `/mcp/readonly` | {OAuth, or a token in `GITHUB_PAT`} | {yes} | {date} |
 
 **Write tools blocked:** {where, and which rules}.
 

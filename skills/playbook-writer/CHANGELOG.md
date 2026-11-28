@@ -1,5 +1,10 @@
 # Changelog: playbook-writer
 
+## 1.3.1
+
+2026-11-28. After a review of the newest skills: points to `on-call-onboarding-planner` where it
+fits; suggests `sre-skills-setup` when a server it needs isn't connected.
+
 ## 1.3.0
 
 2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as

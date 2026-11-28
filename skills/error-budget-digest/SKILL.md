@@ -2,7 +2,7 @@
 name: error-budget-digest
 description: Writes a short, regular summary of a team's or domain's SLOs and error budgets from the Datadog MCP - budget left per service, how fast it's burning, the events that spent it matched to the deploys and incidents in GitHub and Datadog, and what the team's own error budget policy suggests - with an optional version for leaders that gives the questions worth asking rather than a ranking. Use when someone asks how a team's SLOs are doing, for a weekly or monthly error budget review, or how much budget is left before a risky change (release-risk-advisor reviews the change itself). Read-only.
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
 ---
 
 # Error budget digest
@@ -78,7 +78,8 @@ Not for: designing SLOs (use Acme's SLI/SLO designer) or alert noise (use
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **List the SLOs** in scope, with target, window and type.
 2. **For each, find:** budget remaining, burn rate now and over the period, and whether any

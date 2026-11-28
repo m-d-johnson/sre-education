@@ -2,7 +2,7 @@
 name: on-call-onboarding-planner
 description: Plans how someone new joins an on-call rotation, following the ramp-up Google's SRE book describes - learning the services, shadowing, practice incidents, reverse shadowing, then going on call with a secondary - built from the rotation's real data in the Datadog and GitHub MCPs - the alerts that fire most and their playbooks, recent incidents and postmortems, and the services and dashboards they'll need. Use when someone is joining a rotation, or a team wants a repeatable onboarding plan. Read-only; it plans, it never grants access.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # On-call onboarding planner
@@ -40,8 +40,10 @@ call, together.
 
 ## Ground rules
 
-- **About the plan, never the person.** No assessment, no scores, no "ready" verdict. Milestones are
-  things to have done ("led one practice incident"), not judgements.
+- **About the plan, never the person.** The plan is written for the person joining and their team,
+  so it may use their name; nothing else may (no colleague is named, only roles). No assessment, no
+  scores, no "ready" verdict. Milestones are things to have done ("led one practice incident"), not
+  judgements.
 - **Access is a checklist, not an action.** List the access the person will need (paging tool,
   dashboards, repositories, runbooks); never request or grant it.
 - **The team's pace.** Suggest a length; the person and the team set the real one.
@@ -71,7 +73,8 @@ call, together.
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the rotation, its services, the ramp-up length, and any on-call policy to follow.
 2. **Find what pages:** the monitors that paged the rotation most in the last 90 days, and the

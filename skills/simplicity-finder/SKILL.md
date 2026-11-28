@@ -2,7 +2,7 @@
 name: simplicity-finder
 description: Finds what a service carries but no longer needs - feature flags that have been fully on for months, endpoints nobody calls, configuration nothing reads, duplicate code paths, scripts nobody owns, and dependencies that are unused or deprecated - from the code in the GitHub MCP and real traffic in the Datadog MCP, and ranks what to remove by how much simpler and safer it would make the service. Use when a team wants to reduce complexity, before a big change or a handover, or when a service feels harder to run than it should. Read-only; it suggests removals, it doesn't make them.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Simplicity finder
@@ -41,6 +41,10 @@ Not for: refactoring for style, or removing anything itself (the team decides an
   "check first".
 - **Rare isn't unused.** Endpoints and jobs used yearly (renewals, year-end, disaster recovery) can
   look dead. Ask before suggesting a removal that a seasonal or emergency path might need.
+- **Zero traffic only counts where APM can see.** Before calling an endpoint unused, confirm APM
+  sees the service and other routes of the same kind (instrumentation, sampling and how APM names
+  routes can all hide traffic). If it can't be confirmed, mark it "check first". The same goes for
+  flag states read only from the code.
 - **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
   tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
   conversation, or in a local file if the person asks, for people to review and publish.
@@ -68,7 +72,8 @@ Not for: refactoring for style, or removing anything itself (the team decides an
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the service, its repository, and what "unused" means for this team.
 2. **Find the candidates:**

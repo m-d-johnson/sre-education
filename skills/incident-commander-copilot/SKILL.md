@@ -2,7 +2,7 @@
 name: incident-commander-copilot
 description: Supports the incident commander during a live incident - keeping the incident state document and timeline current, drafting regular status updates for responders, answering "what changed?" from deploys, flags, config and traffic (via the Datadog and GitHub MCP servers), and prompting for roles, updates and a handover between incident commanders. Use when an incident is in progress and someone asks for help coordinating, an update, a timeline, a handover note or "what changed?". It coordinates; it never debugs or changes production itself.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Incident commander co-pilot
@@ -79,7 +79,8 @@ Not for: debugging or fixing the problem itself, or the postmortem afterwards (u
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Open the state document** with `templates/incident-state.md`: what's happening, impact,
    severity (if known), roles, current hypothesis, actions in flight, next update time.

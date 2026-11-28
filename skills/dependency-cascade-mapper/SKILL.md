@@ -2,7 +2,7 @@
 name: dependency-cascade-mapper
 description: Maps what a service depends on and how it would behave if each dependency became slow, not just down, by combining the Datadog service map and latency data with the HTTP, database and queue client settings in the GitHub code - flagging missing timeouts, retries at several layers, no backoff, no circuit breaker and shared pools. Use when a team asks how a service could cascade, what happens if a dependency is slow, or wants to harden it against overload. Read-only.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Dependency and cascade mapper
@@ -68,7 +68,8 @@ injection (use `game-day-planner`).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **List the dependencies** from the service map: each downstream service, database, cache,
    queue and third party, with its call volume and its latency at p50 and p99 over 30 days.

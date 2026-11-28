@@ -2,7 +2,7 @@
 name: reliability-test-gap-finder
 description: Finds the gaps between how a service can fail and what its tests check - dependency timeouts and errors, retries, bad configuration, overload, rollback and recovery - by reading the tests and CI configuration in the GitHub MCP, and the failures that really happened in Datadog incidents and postmortems. Use when a team wants to know whether its tests would catch the failures that matter, after an incident its tests should have caught, or before a launch. Read-only; it suggests tests, it doesn't write them into the repository.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Reliability test gap finder
@@ -68,7 +68,8 @@ examples for the team).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **List the failure modes** for this service: from its dependencies (slow, erroring, returning bad
    data), its configuration (missing or invalid values), its data (migrations, schema changes), its

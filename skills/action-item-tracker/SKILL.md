@@ -2,7 +2,7 @@
 name: action-item-tracker
 description: Tracks postmortem action items to the end - reads postmortems and their actions from GitHub (or a ticket tracker if connected), matches each action to the merged changes that did it, and flags the actions that are open, stale, quietly dropped, or done but since undone, with Datadog showing whether the same failure came back. Use when a team or manager asks which postmortem actions are still open, before a postmortem review meeting, or when an incident repeats. Read-only.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Action item tracker
@@ -18,6 +18,8 @@ them before the same failure does.
 - A manager or team asks which postmortem actions are still open.
 - An incident repeats, and the team wants to know whether last time's actions landed.
 - `incident-pattern-analyst` suggests it for the actions it found open.
+
+To review open actions every week, suggest `production-meeting-prep`.
 
 Not for: drafting a postmortem (use `postmortem-drafter`), or finding patterns across incidents (use
 `incident-pattern-analyst`).
@@ -70,7 +72,8 @@ Not for: drafting a postmortem (use `postmortem-drafter`), or finding patterns a
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the team or services, the period, and where postmortems and actions live.
 2. **List the actions** from each postmortem: what, type (prevent, detect or mitigate), priority,

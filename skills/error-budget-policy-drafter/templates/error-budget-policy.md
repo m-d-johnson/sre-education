@@ -12,7 +12,8 @@ agree a choice, it stays a question: "Decide: …". Replace each {placeholder}. 
 - To balance shipping features with keeping users happy, using a number we agreed in advance.
 - To decide calmly, before an incident, what we'll do when reliability slips.
 
-It isn't a punishment, and it doesn't stop urgent fixes or security changes.
+It isn't a punishment. Decide: {what always goes ahead, whatever the budget: for example, urgent
+fixes and security changes}.
 
 ## What we do as the budget is spent
 

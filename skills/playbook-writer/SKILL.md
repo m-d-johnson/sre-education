@@ -2,7 +2,7 @@
 name: playbook-writer
 description: Writes or reviews a playbook (runbook) for a paging alert, from the monitor's definition and history in the Datadog MCP and the service's code, dashboards and past incidents - short action steps for someone tired and new to the service, each with a check, a decision and a time limit, and linked from the alert. Use when someone asks for a playbook or runbook for an alert, wants to improve one, or a monitor pages without one. Read-only; it drafts, and the team reviews and publishes.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Playbook writer
@@ -17,6 +17,8 @@ really do, or reviews an existing one against the same standard.
 - A paging monitor has no playbook (`page-hygiene-reviewer` lists them).
 - A playbook exists but nobody trusts it, or it failed in a recent incident.
 - After a postmortem whose actions include "write or update the playbook".
+
+For someone new learning the rotation's playbooks, suggest `on-call-onboarding-planner`.
 
 Not for: handling a live incident (use `incident-commander-copilot`).
 
@@ -69,7 +71,8 @@ Not for: handling a live incident (use `incident-commander-copilot`).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Understand the alert:** what it measures, its threshold and window, what users experience
    when it fires, and how often it has fired (and recovered by itself) in the last 90 days.

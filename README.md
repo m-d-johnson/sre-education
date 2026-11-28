@@ -84,11 +84,12 @@ scheduled jobs, data pipeline SLOs, a coach for each session's "Try it this week
 they cover every chapter of Google's SRE book that a team can put into practice:
 [`skills/README.md`](skills/README.md#skills-and-the-sre-book) maps them. They read Datadog and
 GitHub through their MCP servers, read the code as well as the telemetry, and never write to any
-tool; they draw Mermaid diagrams and make ranked suggestions where they help, and people review
-and own what they draft. They install in Claude Code and GitHub Copilot in VS Code from this
-repository's plugin marketplace (`/plugin marketplace add m-d-johnson/sre-education`), in Codex
-with `npm run skills:install -- --tool codex`, and in ChatGPT by uploading `sre-skills.zip` from
-a release: see [`skills/README.md`](skills/README.md#install).
+tool (the set-up skill changes only local configuration, with your say-so); they draw Mermaid
+diagrams and make ranked suggestions where they help, and people review and own what they draft.
+They install in Claude Code and GitHub Copilot in VS Code from this repository's plugin
+marketplace (`/plugin marketplace add m-d-johnson/sre-education`), in Codex with `npm run
+skills:install -- --tool codex`, and in ChatGPT by uploading `sre-skills.zip` from a release:
+see [`skills/README.md`](skills/README.md#install).
 
 ## Quick start
 

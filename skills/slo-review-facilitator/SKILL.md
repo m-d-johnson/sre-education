@@ -2,7 +2,7 @@
 name: slo-review-facilitator
 description: Prepares a team's periodic SLO review with its product manager - from 90 days of SLI data and incidents in the Datadog MCP, user reports from a ticket tracker if connected, and the SLO definitions in GitHub, it finds incidents users felt that the SLO missed and budget burned that users didn't notice, and writes an agenda and the questions worth asking. Use when a quarterly SLO review is coming, an SLO feels wrong, or users complain but the SLO looks fine. Read-only; any redesign goes to Acme's SLI/SLO designer.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # SLO review facilitator
@@ -19,6 +19,8 @@ its product manager spend the hour deciding, not digging.
 - The budget never moves, or is always spent.
 
 For whether the alerts would catch an incident, suggest `slo-alert-tester`.
+
+If the team has no agreed error budget policy, suggest `error-budget-policy-drafter`.
 
 Not for: designing an SLO from scratch or changing one (use Acme's SLI/SLO designer), or a weekly
 budget summary (use `error-budget-digest`).
@@ -69,7 +71,8 @@ budget summary (use `error-budget-digest`).
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Scope:** the SLOs, the period, and where user reports live.
 2. **Read each SLO as defined:** SLI, target, window, and when it was last changed.

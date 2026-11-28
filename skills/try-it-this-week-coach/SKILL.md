@@ -2,7 +2,7 @@
 name: try-it-this-week-coach
 description: Turns an SRE education session's "Try it this week" task into a concrete, personal one using the person's own service data from the Datadog and GitHub MCP servers, helps them do it in under an hour, and later asks them the session's "Check yourself" questions again to make the learning stick. Use when someone has attended a session and says "help me with this week's task", asks how a session applies to their service, or wants to revise what a session covered.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # "Try it this week" coach
@@ -74,7 +74,8 @@ Not for: delivering a session, or doing the task for the person. It coaches; the
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Find the session** in the repository, and read its objectives, its "Try it this week" task
    and its "Check yourself" questions.

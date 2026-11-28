@@ -2,7 +2,7 @@
 name: release-risk-advisor
 description: Reviews a pull request or a planned release for reliability risk using the GitHub and Datadog MCP servers - changes that are hard to roll back (schema migrations, data rewrites), configuration and feature flag changes, risky dependency upgrades, missing gradual rollout - and suggests how to make it safer, which metric should trigger a rollback, and what the service's error budget allows right now. Use when someone asks whether a change is risky, how to roll it out safely, or for a release review. Advice only, never an approval.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Release risk advisor
@@ -16,6 +16,8 @@ and how fast could we undo it?", and suggests how to make the release boring.
 - Before merging or releasing a change someone is unsure about.
 - When a change includes a migration, a config change, a feature flag or a big upgrade.
 - To plan the rollout of a launch (Releasing safely, session 2).
+
+For the failures the service's tests don't catch, suggest `reliability-test-gap-finder`.
 
 Not for: approving or blocking a release. Teams decide; this is a second pair of eyes.
 
@@ -65,7 +67,8 @@ Not for: approving or blocking a release. Teams decide; this is a second pair of
 
 **First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
 which other servers are connected. If one this skill needs is missing, say what you can't do without
-it, then stop or carry on with what you have, marking each assumption.
+it, then stop or carry on with what you have, marking each assumption. To connect a missing server
+safely, suggest `sre-skills-setup`.
 
 1. **Read the change:** what it touches, its size, and whether it's covered by tests.
 2. **Look for the risky kinds of change:**

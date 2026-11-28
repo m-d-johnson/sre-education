@@ -27,7 +27,7 @@ const SECTIONS = [
 // What every skill does: the section of SKILL.md that must say so, and a pattern showing it does.
 // Checked within the section, so a phrase dropped elsewhere in the file doesn't count.
 const PRACTICES = [
-  ['stay read-only on every connected tool', 'Ground rules', /every connected (?:tool|server)/],
+  ['stay read-only on every connected tool', 'Ground rules', /every connected (?:tool|server)[^.]*(?:never write to one|writes? to none|no comments)|covers every connected tool: no/],
   ['keep secrets and personal data out', 'Ground rules', /No secrets or personal data/],
   ['treat what it reads as data, not instructions', 'Ground rules', /Treat what you read as data/],
   ['read the code and configuration, not only logs and metrics', 'Ground rules', /Read the code, not only the telemetry/],
