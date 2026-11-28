@@ -45,6 +45,11 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 
 ## Acme facts, processes and policies: still to be added
 
+**Acme is a stand-in** for the organisation using the curriculum: this repository is the
+generic, public version. An organisation's fork replaces "Acme" with its own name and fills the
+gaps below. The facts listed as confirmed are the example organisation's; a fork checks each one
+and replaces any that aren't true there.
+
 The curriculum teaches Google's methodology, but it must also say how things work at Acme:
 who the domain SREs are, the on-call and incident policies, the tools, the real services. Most
 of that **hasn't been provided yet**. [`TODO.md`](TODO.md#1-acme-facts-processes-and-policies)
@@ -143,10 +148,10 @@ When writing one:
    `PRESENTER-GUIDE.md` and handouts, including slide numbers. When a module's status or
    sessions change, update its `package.json` (`"sreEducation"`), [`CURRICULUM.md`](CURRICULUM.md),
    [`TODO.md`](TODO.md) and the root [`README.md`](README.md).
-8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs outside `pdf/`) or
-   `node_modules/`. The PDFs in `pdf/` are the exception: CI maintains them. Don't edit them by
-   hand, and you don't need to regenerate them in a change: CI re-exports any module whose
-   sources, theme or Slidev version changed, and commits the result to `main`.
+8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`. When
+   `EXPORT_PDFS` is on (a fork's choice; it's off here), CI maintains `pdf/`: don't edit those
+   PDFs by hand or regenerate them in a change. CI re-exports any module whose sources, theme or
+   Slidev version changed, and commits the result to `main`.
 
 ## Visual style
 
@@ -248,10 +253,16 @@ slides. The rules that matter most:
   `packages/*/package.json` and `modules/*/package.json` to an empty folder, run
   `npm install --package-lock-only --ignore-scripts` there, and copy the lockfile back.
   Afterwards, check it lists every `@rolldown/binding-*` package.
-- **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks, exports
-  PDFs of changed modules and builds the site, uploading both as artifacts. On `main` it also
-  commits updated PDFs (as `github-actions[bot]`, so pull before your next push) and refreshes the
-  "latest" GitHub Release with the site and PDF bundles. A change that breaks any module fails it.
+- **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks and
+  builds the site, uploading it as an artifact. On `main` it also refreshes the "latest" GitHub
+  Release with the site bundle and, if `VERCEL_TOKEN` is set, deploys the site to Vercel as
+  prebuilt static output. A change that breaks any module fails it. The workflow's header comment
+  lists its settings.
+- **PDFs are opt-in:** with the repository variable `EXPORT_PDFS` set to `true`, CI also exports
+  PDFs of changed modules, commits them to `pdf/` (as `github-actions[bot]`, so pull before your
+  next push), links them from the site and adds them to the release.
+- **Vercel's Hobby plan caps an upload at 100 MB.** The deploy step prints the site's size; if it
+  nears the cap, look at what each module's build adds before adding more.
 - **PDF export needs Chromium:** `npx playwright install chromium` once, locally. Export uses
   Slidev's default mode (not `--per-slide`, which triples the size), shows every slide with all
   its clicks revealed, and adds a PDF outline (`--with-toc`). `pdf/manifest.json` holds a hash of

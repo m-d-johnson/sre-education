@@ -1,19 +1,26 @@
 # CI and CD for the SRE education decks.
 #
-# Every push and pull request: check the decks, export PDFs of any module that changed, build
-# the combined site, and upload both as workflow artifacts (download them from the run's page).
+# Every push and pull request: check the decks, build the combined site, and upload it as a
+# workflow artifact (download it from the run's page).
 #
-# Pushes to main, in addition:
-#   1. commit the updated PDFs back to pdf/ (as github-actions[bot], with [skip ci]);
-#   2. publish the site and all PDFs to the "latest" GitHub Release, a stable private download.
+# Pushes to main, in addition: publish the site to the "latest" GitHub Release, a stable
+# download, and deploy it to Vercel if Vercel is set up (below).
 #
-# Runners: jobs run on the repository variable CI_RUNNER if it's set (the homelab ARC scale
-# set `sre-education-runners`, defined in m-d-johnson/deployable), and on GitHub's
-# ubuntu-latest otherwise. To fall back to GitHub-hosted runners, delete the variable:
-#   gh variable delete CI_RUNNER -R m-d-johnson/sre-education
+# Settings, all optional, under Settings → Secrets and variables → Actions:
 #
-# Hosting: when a host is chosen (see TODO.md, "Delivery"), add a deploy step to the publish job
-# that uploads the downloaded site/ folder. It works at any path.
+#   EXPORT_PDFS (variable)   "true" to export a PDF of every deck that changed, commit them to pdf/
+#                            (as github-actions[bot], with [skip ci]), link them from the site and
+#                            add them to the release. Off by default: the public, generic version
+#                            ships no PDFs. An organisation's own fork turns it on.
+#   CI_RUNNER (variable)     the runner label to use; GitHub's ubuntu-latest if unset. Here it's
+#                            the homelab ARC scale set `sre-education-runners`.
+#   VERCEL_TOKEN (secret),   deploy the built site to Vercel's production URL. VERCEL_ORG_ID and
+#   VERCEL_ORG_ID,           VERCEL_PROJECT_ID come from .vercel/project.json after `vercel link`.
+#   VERCEL_PROJECT_ID        Without the token, the deploy step is skipped.
+#     (variables)
+#
+# Hosting somewhere else: add a deploy step to the publish job that uploads the downloaded site/
+# folder. It works at any path.
 name: Build and publish
 
 on:
@@ -23,7 +30,7 @@ on:
   workflow_dispatch:
     inputs:
       all_pdfs:
-        description: Re-export every PDF, not only the modules that changed
+        description: Re-export every PDF, not only the modules that changed (needs EXPORT_PDFS)
         type: boolean
         default: false
 
@@ -34,9 +41,13 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  EXPORT_PDFS: ${{ vars.EXPORT_PDFS == 'true' }}
+  ON_MAIN: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+
 jobs:
   build:
-    name: Check, export PDFs, build the site
+    name: Check and build the site
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
@@ -61,17 +72,19 @@ jobs:
         run: npm run check
 
       - name: Install Chromium for the PDF export
+        if: env.EXPORT_PDFS == 'true'
         run: npx playwright install --with-deps chromium
 
       # The PDFs committed by earlier runs may be newer than this run's checkout: start from them,
       # so only the modules that really changed are re-exported.
       - name: Start from the latest PDFs on main
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: env.EXPORT_PDFS == 'true' && env.ON_MAIN == 'true'
         run: |
           git fetch --depth=1 origin main
-          git checkout FETCH_HEAD -- pdf
+          git checkout FETCH_HEAD -- pdf 2> /dev/null || echo "No PDFs on main yet."
 
       - name: Export PDFs of the modules that changed
+        if: env.EXPORT_PDFS == 'true'
         run: npm run pdf -- ${{ inputs.all_pdfs && '--all' || '' }}
 
       - name: Build every module and the combined site
@@ -85,6 +98,7 @@ jobs:
           retention-days: 30
 
       - name: Upload the PDFs
+        if: env.EXPORT_PDFS == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: pdf
@@ -92,7 +106,7 @@ jobs:
           retention-days: 30
 
       - name: Commit updated PDFs to main
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: env.EXPORT_PDFS == 'true' && env.ON_MAIN == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -107,7 +121,7 @@ jobs:
           git push origin HEAD:main
 
   publish:
-    name: Publish the latest site and PDFs
+    name: Publish the latest site
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
@@ -116,6 +130,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
     steps:
       - name: Prepare the runner
         run: |
@@ -133,6 +150,7 @@ jobs:
           name: site
           path: site
       - uses: actions/download-artifact@v4
+        if: env.EXPORT_PDFS == 'true'
         with:
           name: pdf
           path: pdf
@@ -140,19 +158,41 @@ jobs:
       - name: Bundle the site and the PDFs
         run: |
           (cd site && zip -qr ../sre-education-site.zip .)
-          (cd pdf && zip -qr ../sre-education-pdfs.zip .)
+          if [ -d pdf ]; then (cd pdf && zip -qr ../sre-education-pdfs.zip .); fi
           ls -lh sre-education-*.zip
 
       - name: Update the "latest" release
         run: |
           notes="The current build of main, from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
 
-          - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`python3 -m http.server\`.
+          - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`python3 -m http.server\`."
+          if [ -f sre-education-pdfs.zip ]; then
+            notes="$notes
           - **sre-education-pdfs.zip**: a PDF of every deck. The same PDFs are in the repository's \`pdf/\` folder."
+          fi
           if gh release view latest > /dev/null 2>&1; then
             gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/latest" -f sha="${GITHUB_SHA}" -F force=true > /dev/null
             gh release edit latest --title "Latest build" --notes "$notes"
           else
             gh release create latest --target "${GITHUB_SHA}" --title "Latest build" --notes "$notes" --latest
           fi
-          gh release upload latest sre-education-site.zip sre-education-pdfs.zip --clobber
+          # Drop a PDF bundle left from when PDFs were on.
+          [ -f sre-education-pdfs.zip ] || gh release delete-asset latest sre-education-pdfs.zip -y 2> /dev/null || true
+          gh release upload latest sre-education-*.zip --clobber
+
+      - uses: actions/setup-node@v4
+        if: env.VERCEL_TOKEN != ''
+        with:
+          node-version: 22
+
+      # Vercel serves the site exactly as built here: it's uploaded as prebuilt static output
+      # (Build Output API v3), so Vercel runs no build of its own.
+      - name: Deploy to Vercel
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          mkdir -p .vercel/output
+          cp -R site .vercel/output/static
+          echo '{ "version": 3 }' > .vercel/output/config.json
+          du -sh .vercel/output/static
+          npx --yes vercel@68 deploy --prebuilt --prod --token "$VERCEL_TOKEN" > vercel-url.txt
+          echo "Deployed: $(cat vercel-url.txt)" | tee -a "$GITHUB_STEP_SUMMARY"

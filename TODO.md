@@ -193,8 +193,8 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 - [ ] **Projectors and accessibility:** check every module in light mode on a real projector,
       and check colour contrast.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated sessions.
-- [x] **PDFs for people who miss a session:** CI exports every deck to `pdf/` and the "latest"
-      release.
+- [x] **PDFs for people who miss a session:** with `EXPORT_PDFS` on, CI exports every deck to
+      `pdf/` and the "latest" release. Off in the public version; a fork turns it on.
 - [ ] **Recordings** of one delivery of each session.
 - [ ] **Feedback:** a feedback form linked from every session's last slide, and a way to collect
       what presenters learn.
@@ -205,9 +205,8 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 
 - [ ] **Move the repository** from the personal GitHub account to Acme's organisation, if it
       should live there.
-- [ ] **Deploy from CI** once hosting is decided: CI already builds `site/` on every push to
-      `main` and publishes it to the "latest" release. Add a deploy step to the `publish` job in
-      `.github/workflows/build.yml` that uploads that folder to the chosen host.
+- [x] **Deploy from CI:** the `publish` job deploys the public version to Vercel when its token is
+      set. A fork hosting internally replaces that step with one for its own host.
 - [ ] **A scaffold for new modules** (optional): a script that creates a module from the
       45-minute template, instead of copying a placeholder module by hand.
 - [ ] **Upgrade Slidev deliberately.** `@slidev/cli` is pinned to 53.1.0 in every module. To

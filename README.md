@@ -10,6 +10,11 @@ notes, a presenter guide, and handouts such as worksheets. All decks share one v
 every module and session, and suggested learning paths. **[`TODO.md`](TODO.md)** lists what's
 left, above all the Acme-specific facts, processes and policies still to be added.
 
+**Acme is a stand-in.** This is the generic, public version of the curriculum: "Acme" stands for
+the organisation that adopts it. To use it at your organisation, fork it, replace Acme with your
+own name, fill in the `TODO (maintainers)` gaps, and set `EXPORT_PDFS` (see below) if you want
+PDF copies.
+
 ## Modules
 
 | Track | Modules |
@@ -62,18 +67,22 @@ presenter mode.
 For a live session, present from your laptop (`npm run serve` in the module's folder), so the
 network can't stop you.
 
-## PDFs and the latest build
+## Hosting, PDFs and the latest build
 
-- **[`pdf/`](pdf/)** has a PDF of every deck, each slide with all its content revealed, for
-  reading and reference. CI keeps them up to date: you never need to commit them yourself.
 - **The ["latest" release](../../releases/tag/latest)** always holds the current build of `main`:
-  `sre-education-site.zip` (the whole site, ready to host or to serve locally) and
-  `sre-education-pdfs.zip`.
-- **Every CI run** uploads the site and PDFs as artifacts, so a pull request's changes can be
-  reviewed as PDFs before merging.
+  `sre-education-site.zip`, the whole site, ready to host or to serve locally.
+- **Vercel:** if the `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
+  variables are set, every push to `main` deploys the site to the Vercel project's production
+  URL. The workflow's header comment says how to set them up.
+- **PDFs are off by default.** Set the repository variable `EXPORT_PDFS` to `true` and CI exports
+  a PDF of every deck that changed into `pdf/` (each slide with all its content revealed),
+  commits them, links them from the site, and adds `sre-education-pdfs.zip` to the release.
+  Useful for an organisation's internal copy; the public version ships none.
+- **Every CI run** uploads the site (and the PDFs, if on) as artifacts, so a pull request's
+  changes can be reviewed before merging.
 
-To regenerate PDFs locally: `npx playwright install chromium` once, then `npm run pdf` (only
-the modules that changed) or `npm run pdf -- --all`.
+To make PDFs locally: `npx playwright install chromium` once, then `npm run pdf` (only the
+modules that changed) or `npm run pdf -- --all`.
 
 ## Repository layout
 
@@ -85,12 +94,12 @@ modules/
   …                       one folder per module
 packages/
   slidev-theme-sre-education/   the shared theme: colours, fonts, layouts, footer, components
-pdf/                      PDF copies of every deck, maintained by CI
+pdf/                      PDF copies of every deck, if EXPORT_PDFS is on (maintained by CI)
 scripts/
   build-site.mjs          assembles every module's site/ into one site with an index page
   export-pdfs.mjs         exports PDFs of the modules whose inputs changed
   check-notes.sh          checks a deck has one heading and speaker notes per slide
-.github/workflows/        CI/CD: checks, PDFs, the site, and the "latest" release
+.github/workflows/        CI/CD: checks, the site, the "latest" release, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module
 AGENTS.md                 instructions for AI coding agents working on this repository
 ```
