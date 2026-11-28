@@ -19,7 +19,8 @@
 #                            is slow and the site is smaller without them. PDFs are never committed:
 #                            pdf/ is in .gitignore. Locally, `npm run pdf` writes them to pdf/.
 #   CI_RUNNER (variable)     the runner label to use; GitHub's ubuntu-latest if unset. Here it's
-#                            the homelab ARC scale set `sre-education-runners`.
+#                            the homelab ARC scale set `sre-education-runners`. Pull requests from
+#                            forks always use ubuntu-latest, so outside code never runs there.
 #   VERCEL_TOKEN (secret),   deploy the built site to Vercel's production URL. VERCEL_ORG_ID and
 #   VERCEL_ORG_ID,           VERCEL_PROJECT_ID come from .vercel/project.json after `vercel link`.
 #   VERCEL_PROJECT_ID        Without the token, the deploy step is skipped.
@@ -49,7 +50,9 @@ env:
 jobs:
   build:
     name: Check and build the site
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    # Pull requests from forks run on GitHub's runners, never on a self-hosted one: their code is
+    # untrusted, and CI_RUNNER may sit on a private network.
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
     outputs:
@@ -162,7 +165,7 @@ jobs:
           fi
           notes="Version $VERSION: the build of main from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
 
-          - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`python3 -m http.server\`."
+          - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`SITE_DIR=<folder> npm run serve:site\` from a checkout (or any static server)."
           if [ -f sre-education-pdfs.zip ]; then
             notes="$notes
           - **sre-education-pdfs.zip**: a PDF of every deck."
