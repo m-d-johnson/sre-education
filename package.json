@@ -17,7 +17,7 @@
     "build": "npm run build --workspaces --if-present",
     "check": "npm run lint && node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && npm run check:skills && npm run check --workspaces --if-present",
     "build:site": "npm run build:site --workspaces --if-present && node scripts/build-site.mjs",
-    "serve:site": "python3 -m http.server -d site 8770",
+    "serve:site": "node scripts/serve-site.mjs",
     "pdf": "node scripts/export-pdfs.mjs",
     "check:sessions": "node scripts/check-sessions.mjs",
     "check:language": "node scripts/check-language.mjs",
@@ -28,7 +28,8 @@
     "skills:install": "node scripts/install-skills.mjs",
     "format:skills": "markdownlint-cli2 --fix \"skills/**/*.md\"",
     "fork:status": "node scripts/fork-status.mjs",
-    "new-module": "node scripts/new-module.mjs"
+    "new-module": "node scripts/new-module.mjs",
+    "preview": "npm run build:site && npm run serve:site"
   },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",

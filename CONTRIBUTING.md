@@ -35,6 +35,9 @@ cd modules/on-call
 npm run dev:1        # session 1, live preview with hot reload
 ```
 
+To see the whole site as it will be published: `npm run preview`, then open
+<http://localhost:8770/>.
+
 ## What kind of change?
 
 | You want to… | Do this |

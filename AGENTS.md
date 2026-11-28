@@ -55,7 +55,7 @@ npm install          # once, at the root; Node.js 22.22 or later. Installs every
 npm run check        # contrast and colour blindness, sessions and 45-minute plans, language, speaker notes
 npm run build        # every module's decks
 npm run build:site   # one combined site in site/, with an index page (about a minute)
-npm run serve:site   # serve site/ at http://localhost:8770
+npm run serve:site   # serve site/ at http://localhost:8770, never cached (npm run preview builds first)
 npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` for every module)
 npm run lint         # ESLint on the scripts, theme and components (part of check); lint:fix fixes
 npm run new-module -- <name> --title "…" [--track "…"] [--sessions n] [--single-role]

@@ -1,0 +1,70 @@
+// Serve the built site locally (npm run serve:site), at http://localhost:8770/.
+//
+//   npm run serve:site                 serve site/ as it is
+//   npm run preview                    rebuild everything, then serve it
+//   PORT=9000 npm run serve:site       another port
+//   SITE_DIR=~/Downloads/site npm run serve:site
+//                                      another folder, such as a release's sre-education-site.zip, unzipped
+//
+// Unlike `python3 -m http.server`, it tells the browser not to cache anything, so a reload
+// after a rebuild always shows the new build rather than a stale copy. It listens on this
+// machine only. For hosting, upload site/ anywhere static (see the README).
+import { createReadStream, existsSync, statSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { extname, join, normalize, resolve, sep } from 'node:path'
+import { ROOT, usage } from './lib.mjs'
+
+const SITE = resolve(ROOT, process.env.SITE_DIR ?? 'site')
+const PORT = Number(process.env.PORT ?? 8770)
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.pdf': 'application/pdf',
+  '.zip': 'application/zip',
+}
+
+if (!existsSync(join(SITE, 'index.html')))
+  usage(`No index.html in ${SITE}: run npm run build:site first (or npm run preview), or set SITE_DIR.`)
+
+const server = createServer((request, response) => {
+  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+  let file = normalize(join(SITE, path))
+  if (file !== SITE && !file.startsWith(SITE + sep)) {
+    response.writeHead(403).end('Forbidden')
+    return
+  }
+  if (existsSync(file) && statSync(file).isDirectory()) {
+    if (!path.endsWith('/')) {
+      response.writeHead(301, { Location: `${path}/` }).end()
+      return
+    }
+    file = join(file, 'index.html')
+  }
+  if (!existsSync(file)) {
+    response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found')
+    return
+  }
+  response.writeHead(200, {
+    'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
+    'Cache-Control': 'no-store',
+  })
+  createReadStream(file).pipe(response)
+})
+
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE')
+    usage(`Port ${PORT} is in use: stop whatever is serving there (lsof -i :${PORT}), or set PORT.`)
+  throw error
+})
+server.listen(PORT, '127.0.0.1', () => console.log(`Serving ${SITE} at http://localhost:${PORT}/ (Ctrl+C to stop)`))

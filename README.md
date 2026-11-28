@@ -93,11 +93,29 @@ Each module's README lists its own commands. From the repository root:
 npm run check              # lint, contrast, sessions and timing, language, skills, speaker notes
 npm run build              # every module's decks
 npm run build:site         # one site with every module and the skills, in site/
-npm run serve:site         # serve site/ at http://localhost:8770
+npm run serve:site         # serve site/ at http://localhost:8770 (npm run preview builds first)
 npm run new-module -- <name> --title "…"   # start a module on the session template
 ```
 
-## Hosting
+## Previewing locally
+
+```bash
+npm run preview            # rebuild every module and the site, then serve it
+npm run serve:site         # serve the last build as it is
+```
+
+Then open **<http://localhost:8770/>**. The local server tells the browser not to cache, so a
+reload after a rebuild always shows the new build. (`python3 -m http.server` lets browsers keep
+stale copies, which is why the project no longer uses it for the site.) It listens on your
+machine only; `PORT=9000` serves on another port.
+
+**To look at a release without building it** (for example while Vercel is unavailable),
+download `sre-education-site.zip` from [the latest release](../../releases/latest), unzip it,
+and serve it: `SITE_DIR=~/Downloads/site npm run serve:site`.
+
+**Port already in use?** Something else is serving there, often an old preview: `lsof -i :8770`
+shows what, and stopping it frees the port.
+
 
 `npm run build:site` writes a single static site to `site/`: an index page that lists every
 module by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so on). All links are
@@ -122,6 +140,11 @@ the module's built `site/` folder), so the network can't stop you.
 - **Vercel:** if the `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
   variables are set, every push to `main` deploys the site to the Vercel project's production
   URL. The workflow's header comment says how to set them up.
+  **Vercel's free (Hobby) plan has daily limits** (on deployments and on files uploaded). When a
+  limit is reached, the deploy step fails but the run doesn't: the checks, the build and the
+  release still happen, and the hosted site stays on the last version that deployed. Until the
+  limit resets, preview locally (above) or serve the release's zip. A paid plan, or another
+  static host, removes the limit.
 - **PDFs are off for now,** to keep CI quick and the hosted site small, and they're never
   committed (`pdf/` is in `.gitignore`). To turn them back on in CI, on this host or another,
   set the repository variable `EXPORT_PDFS` to `true`: CI then exports a PDF of every deck (each
