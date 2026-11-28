@@ -20,7 +20,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
 | [Working with the platform](modules/working-with-platform/) | Foundations | 1 | draft | Acme facts, dry run, review |
-| [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | draft | Acme facts, dry run, review |
+| [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 2 | draft | Acme facts, dry run, review |
 | [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | draft | Acme facts, dry run, review |
 | [Practising SRE](modules/practising-sre/) | For specific roles | 4 | draft | Acme facts, dry run, review |
 
@@ -59,9 +59,10 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 - [ ] The SLO policy on the Acme wiki: its link, and a check that the decks agree with it (error
       budget thresholds, alert thresholds, the 30-day window, monthly review, tags and naming).
       *Used in: SLO module; What SRE is (both further-reading slides).*
-- [ ] On-call policy: response times, compensation and rest. *Used in: Being on-call (S1).*
+- [ ] On-call policy: response times, compensation and rest, and who owns it. *Used in: Being on-call
+      (S1); Reliability for leaders (S2).*
 - [ ] Incident severity levels, and how to declare an incident. *Used in: Managing incidents
-      (S1).*
+      (S1); Reliability for leaders (S2).*
 - [ ] Postmortem triggers and template, where actions are tracked, where postmortems
       are published, and any existing reading or review sessions. *Used in: Postmortems
       (S1, S2).*

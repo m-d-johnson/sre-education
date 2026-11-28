@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Reliability for leaders: Reliability as a business decision"
 module: "Reliability for leaders"
-session: "Session 1 of 1"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -276,6 +276,8 @@ One question, one meeting, this week. The answer tells the leader how ready the 
 
 <!--
 Ask, wait, reveal. Send the questions again a week later.
+
+Then point to session 2, "What we ask of teams, and why": the reasons behind what teams will hear about incidents, postmortems, on-call and releases.
 -->
 
 ---
@@ -300,7 +302,7 @@ layout: end
 
 # Questions?
 
-Session 1 of 1 · Reliability as a business decision
+Session 1 of 2 · Reliability as a business decision
 
 <!--
 Likely questions:

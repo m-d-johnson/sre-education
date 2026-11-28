@@ -121,7 +121,7 @@ Sessions for leaders, data engineers, and the SREs and platform engineers who su
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 |---|---|---|---|---|
-| [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision | 45 min | SRE book 3, SRE book 4, Workbook 21 | draft |
+| [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision<br>2. What we ask of teams, and why | 90 min | SRE book 3, SRE book 4, Workbook 21, SRE book 1, SRE book 14, SRE book 15, SRE book 11, SRE book 8 | draft |
 | [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | draft |
 | [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | draft |
 
@@ -131,11 +131,30 @@ The material serves very different roles. Each role has a path: start at the top
 
 | Role | Path | Sessions |
 |---|---|---|
-| **VPs, directors and senior leaders** | Reliability for leaders · What SRE is (session 2, Embracing risk) · Working with the platform | 3 |
-| **Engineering managers** | What SRE is · Service level objectives · Working with the platform · Reliability for leaders · Toil and automation (session 1) · Postmortems (session 2) · Production readiness (session 1) | 9 |
-| **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) | 9 |
-| **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) | 8 |
-| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 31 |
+| **VPs, directors and senior leaders** | Reliability for leaders (both sessions) · What SRE is (session 2, Embracing risk) · Working with the platform | 4 |
+| **Engineering managers** | What SRE is · Service level objectives · Working with the platform · Reliability for leaders · Being on-call (session 1) · Toil and automation (session 1) · Postmortems (session 2) · Production readiness (session 1) | 11 |
+| **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 10 |
+| **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 9 |
+| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 32 |
+
+### What each path covers
+
+Every role hears why each practice matters, at the depth its job needs. "Overview" means the
+reason and the role's part in it, from Reliability for leaders session 2. "Add-on" means the
+On-call or Service owner add-on below covers it for those who need it.
+
+| Topic | Leaders | Managers | Software engineers | Data engineers | SREs |
+|---|---|---|---|---|---|
+| SLOs and error budgets | Yes | Yes | Yes | Yes, for data | Yes |
+| Monitoring and alerting | Overview | Overview | Yes | Yes, for data | Yes |
+| Managing incidents | Overview | Overview | Yes | Yes | Yes |
+| Postmortems | Overview | Yes | Yes | Yes | Yes |
+| Being on-call | Overview | Yes | Add-on | Add-on | Yes |
+| Releasing safely | Overview | Overview | Yes | Yes | Yes |
+| Toil and automation | Overview | Yes | Add-on | Add-on | Yes |
+| Overload and capacity | Overview | Overview | Add-on | Add-on | Yes |
+| Production readiness | Overview | Yes | Add-on | Add-on | Yes |
+| Data integrity | | | | Yes | Yes |
 
 Two add-ons, for any role:
 

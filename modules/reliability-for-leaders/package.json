@@ -1,18 +1,23 @@
 {
   "name": "reliability-for-leaders",
-  "description": "For VPs, directors and senior managers: reliability as a business decision, and how to sponsor it without mandating it.",
+  "description": "For VPs, directors and senior managers: reliability as a business decision, what the platform and SRE teams ask of teams and why, and how to sponsor it without mandating it.",
   "private": true,
   "sreEducation": {
     "track": "For specific roles",
     "order": 1,
     "title": "Reliability for leaders",
     "status": "draft",
-    "sessions": 1,
+    "sessions": 2,
     "links": [
       {
         "label": "Session 1: Reliability as a business decision",
         "path": "session-1/",
         "deck": "session-1.md"
+      },
+      {
+        "label": "Session 2: What we ask of teams, and why",
+        "path": "session-2/",
+        "deck": "session-2.md"
       }
     ]
   },
@@ -21,9 +26,10 @@
   },
   "scripts": {
     "dev:1": "slidev session-1.md --open",
-    "build": "slidev build session-1.md --out dist/session-1",
-    "build:site": "rm -rf site && slidev build session-1.md --base ./ --out site/session-1",
-    "check": "sh ../../scripts/check-notes.sh session-1.md"
+    "build": "slidev build session-1.md --out dist/session-1 && slidev build session-2.md --out dist/session-2",
+    "build:site": "rm -rf site && slidev build session-1.md --base ./ --out site/session-1 && slidev build session-2.md --base ./ --out site/session-2",
+    "check": "sh ../../scripts/check-notes.sh session-1.md && sh ../../scripts/check-notes.sh session-2.md",
+    "dev:2": "slidev session-2.md --open"
   },
   "dependencies": {
     "@slidev/cli": "^53.1.0",
