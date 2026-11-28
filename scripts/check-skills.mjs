@@ -81,6 +81,7 @@ const SKILL_ENDINGS = new Set([
   'finder',
   'mapper',
   'misfortune',
+  'partner',
   'planner',
   'prep',
   'reviewer',

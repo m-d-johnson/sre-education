@@ -1,7 +1,7 @@
 ---
 name: dependency-cascade-mapper
 description: Maps what a service depends on and how it would behave if each dependency became slow, not just down, by combining the Datadog service map and latency data with the HTTP, database and queue client settings in the GitHub code - flagging missing timeouts, retries at several layers, no backoff, no circuit breaker and shared pools. Use when a team asks how a service could cascade, what happens if a dependency is slow, or wants to harden it against overload. Read-only.
-version: 1.3.0
+version: 1.3.1
 ---
 
 # Dependency and cascade mapper
@@ -16,6 +16,9 @@ slow?"
 - A team asks how its service could cascade, or what a slow dependency would do to it.
 - Before a readiness review, a launch or a traffic peak.
 - After an incident where a dependency's slowness spread.
+
+For the service's own defences against too much incoming work, suggest
+`overload-protection-reviewer`.
 
 Not for: capacity forecasting (use `capacity-campaign-planner`), or planning a real failure
 injection (use `game-day-planner`).

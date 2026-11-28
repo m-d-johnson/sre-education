@@ -1,7 +1,7 @@
 ---
 name: capacity-campaign-planner
 description: Plans capacity for a service ahead of a peak, campaign, launch or new market, using traffic and saturation history from the Datadog MCP and the scaling configuration in GitHub - forecasting organic growth plus the event's extra demand, checking headroom at peak with room for failures (N+2), checking dependencies' capacity, and writing the napkin maths into a short plan with a load-test brief. Use when someone asks whether a service will cope with a peak, campaign or launch, or for capacity numbers for a design. Read-only.
-version: 1.3.0
+version: 1.3.1
 ---
 
 # Capacity and campaign planner
@@ -15,6 +15,8 @@ the sums, with real numbers, and says what to test before the day.
 - A campaign, launch, partner or market is coming, and the team wants to know if it'll cope.
 - Before a known seasonal peak.
 - For a design document that needs capacity numbers (Capacity planning, session 2).
+
+For how the service behaves at its limit, suggest `overload-protection-reviewer`.
 
 Not for: cascading-failure analysis (use `dependency-cascade-mapper`), or cost optimisation.
 

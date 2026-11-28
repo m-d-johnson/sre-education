@@ -43,18 +43,18 @@ you what it read.
 | Skill | Version | Stage | What it does | Try saying |
 | --- | --- | --- | --- | --- |
 | [readiness-review-prep](readiness-review-prep/) | 1.3.0 | Before | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
-| [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.3.0 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
+| [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.3.1 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
 | [release-risk-advisor](release-risk-advisor/) | 1.3.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
-| [capacity-campaign-planner](capacity-campaign-planner/) | 1.3.0 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
+| [capacity-campaign-planner](capacity-campaign-planner/) | 1.3.1 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
 | [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.3.1 | On call | Finds the noise in a team's pages, ranks it by pain, and specifies fixes such as burn-rate alerts for the generators | "Review the quotes team's pages from the last 30 days" |
 | [on-call-health-digest](on-call-health-digest/) | 1.3.0 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
 | [playbook-writer](playbook-writer/) | 1.3.0 | On call | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
-| [incident-commander-copilot](incident-commander-copilot/) | 1.3.0 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
+| [incident-commander-copilot](incident-commander-copilot/) | 1.3.1 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
 | [postmortem-drafter](postmortem-drafter/) | 1.3.0 | After | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
 | [incident-pattern-analyst](incident-pattern-analyst/) | 1.3.0 | After | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
-| [wheel-of-misfortune](wheel-of-misfortune/) | 1.3.0 | Practice | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
+| [wheel-of-misfortune](wheel-of-misfortune/) | 1.3.1 | Practice | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
 | [game-day-planner](game-day-planner/) | 1.3.0 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
-| [error-budget-digest](error-budget-digest/) | 1.3.0 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
+| [error-budget-digest](error-budget-digest/) | 1.3.1 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
 | [toil-finder](toil-finder/) | 1.3.0 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
 | [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.3.0 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, specified for the generators | "Design SLOs for the nightly renewal pricing pipeline" |
 | [try-it-this-week-coach](try-it-this-week-coach/) | 1.3.0 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
@@ -65,14 +65,18 @@ you what it read.
 | [slo-review-facilitator](slo-review-facilitator/) | 1.1.0 | Ongoing | Prepares a quarterly SLO review: user pain the SLO missed, budget burned without pain, and the questions to ask | "Prepare the quotes team's quarterly SLO review" |
 | [backup-restore-auditor](backup-restore-auditor/) | 1.1.0 | Before | Checks each datastore's backups and whether a restore has ever been proven, and briefs the first drill | "Could we restore the policy documents database?" |
 | [pulumi-drift-finder](pulumi-drift-finder/) | 1.0.0 | Ongoing | Finds Datadog SLOs and monitors that have drifted from their Pulumi: prototypes, hand edits, missing; scoped by team, service or type | "Which of the quotes team's monitors and SLOs aren't in Pulumi?" |
+| [overload-protection-reviewer](overload-protection-reviewer/) | 1.0.0 | Before | Reviews a service's own defences against overload: limits, shedding, bounded queues, deadlines, retry budgets, degradation | "Would quote-api cope with twice its usual Monday peak?" |
+| [troubleshooting-partner](troubleshooting-partner/) | 1.0.0 | On call | A methodical partner while debugging: hypotheses, the cheapest check for each, and a log of what was tried | "Quote errors jumped five minutes ago. Help me work out why." |
+| [on-call-onboarding-planner](on-call-onboarding-planner/) | 1.0.0 | Practice | Plans someone's ramp-up onto a rotation: learn, shadow, practise, reverse shadow, from what really pages it | "Sam joins the quotes rotation next month. Plan their onboarding." |
+| [production-meeting-prep](production-meeting-prep/) | 1.0.0 | Ongoing | Prepares the weekly production meeting: changes, SLOs, incidents, pages and actions, with a question for each | "Prepare the quotes team's production meeting for this week." |
 
 ```mermaid
 flowchart LR
-  B["Before<br/>readiness, backups, dependencies,<br/>release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, comms"]
+  B["Before<br/>readiness, backups, dependencies,<br/>overload, release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, debugging, comms"]
   O --> A["After<br/>postmortems, actions,<br/>incident patterns"]
-  A --> P["Practice<br/>wheel of misfortune,<br/>game days"]
+  A --> P["Practice<br/>wheel of misfortune,<br/>game days, onboarding"]
   P --> B
-  G["Ongoing<br/>error budgets, SLO reviews, Pulumi drift,<br/>toil, data pipeline SLOs, coach"] -.-> B
+  G["Ongoing<br/>production meetings, error budgets,<br/>SLO reviews, Pulumi drift, toil,<br/>data pipeline SLOs, coach"] -.-> B
 ```
 
 *The skills follow a service's life: before a change, on call, after an incident, and practice
@@ -85,6 +89,7 @@ in between; the ongoing skills run alongside all four.*
 | Know whether a service is ready to launch or hand over | `readiness-review-prep` |
 | Know whether your data could really be restored | `backup-restore-auditor` |
 | Know what a slow dependency would do to your service | `dependency-cascade-mapper` |
+| Know whether your service would cope with a surge | `overload-protection-reviewer` |
 | Check whether a change is risky, and how to release it safely | `release-risk-advisor` |
 | Know whether you'll cope with a campaign or peak | `capacity-campaign-planner` |
 | Cut noisy pages | `page-hygiene-reviewer` |
@@ -93,13 +98,16 @@ in between; the ongoing skills run alongside all four.*
 | Know whether on-call is sustainable | `on-call-health-digest` |
 | Write or fix a playbook for an alert | `playbook-writer` |
 | Get help coordinating a live incident | `incident-commander-copilot` |
+| Debug a production problem methodically | `troubleshooting-partner` |
 | Tell customers, support or leaders what's happening | `stakeholder-comms-drafter` |
 | Write a postmortem | `postmortem-drafter` |
 | Find what keeps causing incidents | `incident-pattern-analyst` |
 | Check postmortem actions really landed | `action-item-tracker` |
 | Rehearse an incident without breaking anything | `wheel-of-misfortune` |
 | Test a failure or a restore for real, safely | `game-day-planner` |
+| Bring someone new onto an on-call rotation | `on-call-onboarding-planner` |
 | See where error budgets stand | `error-budget-digest` |
+| Prepare the weekly production meeting | `production-meeting-prep` |
 | Check your SLOs still match what users feel | `slo-review-facilitator` |
 | Find SLOs and monitors that aren't in Pulumi, or were changed by hand | `pulumi-drift-finder` |
 | Find repetitive manual work to remove | `toil-finder` |
