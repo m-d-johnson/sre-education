@@ -36,6 +36,7 @@ you what it read.
 | [postmortem-drafter](postmortem-drafter/) | 1.0.0 | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
 | [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.0.0 | Finds the noise in a team's pages, ranks it by pain, and drafts fixes such as burn-rate alerts in Pulumi | "Review the quotes team's pages from the last 30 days" |
 | [readiness-review-prep](readiness-review-prep/) | 1.0.0 | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
+| [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.0.0 | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
 
 ## What every skill promises
 
