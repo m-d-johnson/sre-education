@@ -45,6 +45,7 @@ you what it read.
 | [incident-pattern-analyst](incident-pattern-analyst/) | 1.0.0 | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
 | [error-budget-digest](error-budget-digest/) | 1.0.0 | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
 | [toil-finder](toil-finder/) | 1.0.0 | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
+| [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.0.0 | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, with draft Pulumi | "Design SLOs for the nightly renewal pricing pipeline" |
 
 ## What every skill promises
 
