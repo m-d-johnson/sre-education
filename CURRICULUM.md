@@ -39,6 +39,23 @@ because they're enforced. The material is written to persuade:
 - **The platform goes first.** Platform and SRE teams publish their own SLOs and toil, and hold
   themselves to what they recommend.
 
+## How sessions teach
+
+Each session is built on a few well-evidenced findings from education and cognitive psychology.
+They are why the template looks the way it does, and every written session should use them.
+
+| Principle | The evidence, in short | What it looks like on the slides |
+|---|---|---|
+| **Retrieval practice** | Recalling something strengthens memory far more than re-reading it (the "testing effect": Roediger and Karpicke, 2006). | A **"Check yourself"** slide near the end: three questions, answers revealed on click. Sessions after the first open by asking the room to recall the last one. |
+| **Prediction and generation** | Guessing before you're told, even wrongly, makes the answer stick better (the generation effect; pretesting). | Hooks ask the room to **vote or predict** before anything is explained. `<Activity kind="predict">`. |
+| **Worked examples** | Novices learn faster from studying a worked solution than from solving problems unaided (Sweller's worked-example effect). | Each idea comes with **one concrete, worked example**, then the room applies it to their own service. |
+| **Manage cognitive load** | Working memory is small. Extra detail, split attention and dense slides crowd out learning (cognitive load theory; Mayer's multimedia principles). | **One idea per slide**, revealed a step at a time; words and a simple visual together; nothing decorative. |
+| **Active learning** | Short activities beat lecture for learning and retention (Freeman et al., 2014). | One or two **2–4 minute activities** per session (`<Activity>`): pairs, sorting, spotting the problem. |
+| **Relevance for adult learners** | Adults learn best from problems they recognise and can use straight away (andragogy; problem-centred learning). | Hooks start from **their** pain; examples come from **Acme's** kind of systems; every session ends with a task on their own service. |
+| **Implementation intentions** | Specific "when X, I will Y" plans make people markedly more likely to act than general good intentions (a medium-to-large effect across 94 studies: Gollwitzer and Sheeran, 2006). | **"Try it this week"** is one specific, small task, phrased as when and what. |
+| **Spacing** | Learning spread over time lasts longer than the same learning massed together (the spacing effect). | Modules are several sessions **days apart**, each recapping the last; the follow-up email repeats the "Check yourself" questions a week later. |
+| **Psychological safety** | People only volunteer mistakes and questions when it feels safe (Edmondson, 1999). | Activities ask about **systems and habits, not people**; presenters go first with their own examples. |
+
 ## The 45-minute session
 
 Every session is a standalone Slidev deck built on the same template, so audiences always know
@@ -47,11 +64,11 @@ where they are and presenters can plan to the minute.
 | Segment | Minutes | Slides |
 |---|---|---|
 | Cover, objectives, and the plan with "How we'll work with you" | 1 | 3 |
-| Hook: a question or story that gets the room talking | 4 | 1 |
-| Part 1 | 10 | 3: a section slide and two content slides |
+| Hook: a question, prediction or story that gets the room talking | 4 | 1 |
+| Part 1 | 10 | 3: a section slide and two content slides, one with an activity |
 | Part 2 | 10 | 3 |
 | Part 3 | 10 | 3 |
-| Try it this week, and recap | 3 | 2 |
+| Try it this week, and **Check yourself** | 3 | 2 |
 | Questions | 7 | 1, plus further reading as an appendix |
 | **Total** | **45** | **about 17** |
 
@@ -59,6 +76,8 @@ Rules of thumb:
 
 - **Three or four objectives per session,** each something a person can do afterwards.
 - **One idea per slide.** If a part needs more than about three slides, split the session.
+- **At least one activity per part** of two minutes or more, and a prediction in the hook.
+- **"Check yourself" asks, it doesn't tell:** questions on screen, answers on the next click.
 - **Every session ends with an exercise** small enough to do in under an hour, on the person's
   own service.
 - **Sessions stand alone** but are designed to be delivered in order. A session can recap the
@@ -104,7 +123,7 @@ Sessions for leaders, data engineers, and the SREs and platform engineers who su
 |---|---|---|---|---|
 | [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision | 45 min | SRE book 3, SRE book 4, Workbook 21 | placeholder |
 | [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | placeholder |
-| [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | placeholder |
+| [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | draft |
 
 ## Learning paths
 

@@ -104,6 +104,23 @@ credibility and trust, so it persuades:
 - **Be candid about the SRE practice.** It's being built; the SREs are learning alongside teams.
   Don't promise review capacity or expertise that doesn't exist yet.
 
+## How sessions teach
+
+Sessions follow the evidence-based principles in [`CURRICULUM.md`](CURRICULUM.md#how-sessions-teach).
+When writing one:
+
+- **Open with a prediction or a vote** (`<Activity kind="predict">`), before explaining anything.
+- **One worked example per idea,** concrete and from Acme's kind of systems, then let the room
+  apply it.
+- **An activity in every part** (`<Activity minutes="2" kind="pairs|solo|room">`): sorting,
+  spotting the problem, comparing with their own team. About systems and habits, never people.
+- **Replace "What to remember" with "Check yourself":** three questions on screen, each answer in
+  a `v-click`, so the room recalls before being told.
+- **"Try it this week" is one small, specific task** on their own service, doable in under an
+  hour.
+- **Speaker notes say how to run each activity:** the instruction, the timing, and what to listen
+  for in the answers.
+
 ## Rules for every module
 
 1. **Google's SRE books are the reference.** Cite chapters with `<SreRef>`; the slug is the last
@@ -245,6 +262,7 @@ slides. The rules that matter most:
 - [ ] `npm run check` and the affected builds succeed (`npm run build:site` for theme changes).
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
 - [ ] The visual style followed: theme components, no raw colours, no emoji, icons that render.
+- [ ] Teaching principles applied: a prediction, an activity per part, "Check yourself".
 - [ ] Persuasive, not mandating: reasons given, no mandate words, commitments shown early.
 - [ ] No invented Acme facts. New gaps are marked `TODO (maintainers)` and listed in `TODO.md`.
 - [ ] The module's README, presenter guide and `AGENTS.md` updated, and slide numbers correct.

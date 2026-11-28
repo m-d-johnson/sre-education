@@ -22,7 +22,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Working with the platform](modules/working-with-platform/) | Foundations | 1 | placeholder | Write it; needs platform facts |
 | [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | placeholder | Write it, plus a one-page brief |
 | [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | placeholder | Write it; needs data platform facts |
-| [Practising SRE](modules/practising-sre/) | For specific roles | 4 | placeholder | Write it **first**: the SREs go through it before teams |
+| [Practising SRE](modules/practising-sre/) | For specific roles | 4 | draft | Acme facts, dry run, review |
 
 `draft` means written and checked in a browser, but not dry-run or reviewed. `placeholder`
 means an outline on the 45-minute template. See [`CURRICULUM.md`](CURRICULUM.md#module-status).
@@ -62,7 +62,8 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 - [ ] On-call policy: response times, compensation and rest. *Used in: Being on-call (S1).*
 - [ ] Incident severity levels, and how to declare an incident. *Used in: Managing incidents
       (S1).*
-- [ ] Postmortem triggers and template, and where actions are tracked. *Used in: Postmortems
+- [ ] Postmortem triggers and template, where actions are tracked, where postmortems
+      are published, and any existing reading or review sessions. *Used in: Postmortems
       (S1, S2).*
 - [ ] Rules for testing in production. *Used in: Managing incidents (S3).*
 - [ ] The launch process, if there is one. *Used in: Releasing safely (S2).*
@@ -154,6 +155,10 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
   4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
   5. Releasing safely, Handling overload, Capacity planning and Production readiness, for the
      **Service owner** add-on.
+- [ ] **Retrofit the teaching principles** (`CURRICULUM.md`, "How sessions teach") to the modules
+      written before them: What SRE is, Service level objectives, Toil and automation. Above all,
+      turn "What to remember" into a "Check yourself" retrieval quiz, and add an activity to each
+      part.
 - [ ] **"What this means for you":** add a closing slide to each written module with one line
       per role (leaders, managers, software engineers, data engineers, SREs).
 - [ ] **Data examples in the SLO module:** add a batch or pipeline example to the steps on

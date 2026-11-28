@@ -19,9 +19,9 @@ left, above all the Acme-specific facts, processes and policies still to be adde
 | Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
 | For specific roles | [Reliability for leaders](modules/reliability-for-leaders/) · [Reliability for data pipelines](modules/data-pipelines/) · [Practising SRE](modules/practising-sre/) |
 
-**What SRE is**, **Service level objectives** and **Toil and automation** have content (status:
-draft). The other modules are **placeholders**: outlines built from the session template, with
-dashed boxes where the content goes. Each role has a learning path in
+Each module's status is in [`CURRICULUM.md`](CURRICULUM.md#tracks-and-modules) and on the site's
+index page: **draft** modules have content; **placeholders** are outlines built from the session
+template, with dashed boxes where the content goes. Each role has a learning path in
 [`CURRICULUM.md`](CURRICULUM.md#learning-paths). Start with a module's `README.md`; if you're
 presenting, read its `PRESENTER-GUIDE.md`.
 
