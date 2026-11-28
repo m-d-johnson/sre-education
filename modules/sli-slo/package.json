@@ -51,7 +51,7 @@
     "serve:60": "python3 -m http.server -d dist-60 8768",
     "export": "slidev export slo-intro.md --with-clicks",
     "export:60": "slidev export slo-intro-60.md --with-clicks --output slo-intro-60.pdf",
-    "check": "sh ../../scripts/check-notes.sh slo-intro.md"
+    "check": "sh ../../scripts/check-notes.sh slo-intro.md && sh ../../scripts/check-notes.sh session-1-end.md && sh ../../scripts/check-notes.sh session-2-end.md"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0",

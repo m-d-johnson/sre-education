@@ -232,6 +232,8 @@ About 10 minutes: launching something new, safely.
 
 <Callout kind="note">Google has a team of Launch Coordination Engineers who review launches. At Acme, your domain SRE can review one with you, if you ask.</Callout>
 
+<Activity minutes="2" kind="pairs" class="mt-3">Your next launch: which of the three on the left is least ready?</Activity>
+
 </div>
 </div>
 
@@ -239,6 +241,8 @@ About 10 minutes: launching something new, safely.
 Chapter 27 of the SRE book describes Launch Coordination Engineering at Google: experienced engineers who help teams launch, using a checklist.
 
 At Acme the reviewer is optional and offered: a domain SRE can go through a launch with the team, if they ask. Don't promise more capacity than exists.
+
+Activity (2 minutes, pairs): monitoring and the rollback plan are the usual answers.
 -->
 
 ---

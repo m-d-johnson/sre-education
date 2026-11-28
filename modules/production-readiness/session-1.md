@@ -104,10 +104,14 @@ About 10 minutes: the purpose of a review, and how SREs engage.
 
 <Callout v-click kind="key">A review is a conversation between people who want the service to work, not an exam.</Callout>
 
+<Activity v-click minutes="2" kind="pairs" class="mt-3">Think of a problem your service hit in production. When could someone first have spotted the risk?</Activity>
+
 <!--
 Chapter 32 of the SRE book describes the production readiness review at Google: SREs and the development team go through the service together before SREs take on responsibility for it.
 
 At Acme, teams own their services, so the review is for the team's own benefit. It's offered, not imposed.
+
+Activity (2 minutes, pairs): most answers are "at design time" or "before launch". That's the case for engaging early, on the next slide. Keep it about systems, not people.
 -->
 
 ---

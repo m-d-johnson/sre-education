@@ -35,7 +35,7 @@ This follows "Recognising toil". Ask who brought a toil log: you'll use one in t
 </v-clicks>
 
 <!--
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 -->
 
 ---
@@ -50,7 +50,7 @@ Read the objectives out. Come back to them in the recap.
 | Part 1 · Why automate | 10 |
 | Part 2 · How far to go | 10 |
 | Part 3 · Keeping it simple | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -67,19 +67,21 @@ Then point at "How we'll work with you": we want to keep teams shipping fast and
 
 # The script that ran everything
 
-<div class="grid grid-cols-4 gap-3 mt-6 text-sm">
+<Activity minutes="3" kind="predict" title="Predict">Someone writes a handy script that removes a chore. Four years later, how does the story end?</Activity>
+
+<div class="grid grid-cols-4 gap-3 mt-4 text-sm">
 <Card v-click title="Year 1" icon="i-carbon-sprout" tone="ok">Someone writes a handy script to fix a recurring problem.</Card>
 <Card v-click title="Year 2" icon="i-carbon-tree" tone="primary">Everyone uses it. It grows flags, special cases and a cron job.</Card>
 <Card v-click title="Year 3" icon="i-carbon-logout" tone="warn">Its author leaves. It still runs, every night, as them.</Card>
 <Card v-click title="Year 4" icon="i-carbon-fire" tone="danger">It breaks. Nobody knows what it did, or why.</Card>
 </div>
 
-<div v-click class="mt-8 text-xl text-center">Who has a script like this?</div>
+<div v-click class="mt-5 text-xl text-center">Who has a script like this?</div>
 
 <div v-click class="mt-2 text-center text-muted text-sm">A composite story, not a real incident.</div>
 
 <!--
-Tell the story card by card, then ask the question and wait. Most rooms have at least one.
+Take two or three predictions first. Then tell the story card by card, ask the question and wait. Most rooms have at least one.
 
 The point isn't that the script was bad. It removed toil, which was right. The trouble is that it became critical without anyone treating it as software: no owner, no tests, no review.
 
@@ -147,14 +149,14 @@ At Google, decommissioning automation once wiped the disks of far more machines 
 
 </div>
 
-<Callout v-click kind="tip" title="Before you build it">Estimate the payback: time saved per run × how often it runs, against the time to build and maintain it.</Callout>
+<Activity v-click minutes="2" kind="solo" title="Work it out: payback" class="mt-4">A task takes 10 minutes, 3 times a week. Automating it takes 2 days. How long until it pays back?</Activity>
 
 <!--
 The cost side. Automation is software, with everything that implies.
 
 The second card is the important one. The SRE book ends its automation chapter with a story: a bug in Google's machine-decommissioning automation sent far more machines than intended to have their disks wiped, and it did so quickly. Recovery took days. Use the story to make the point that automation needs safety limits: rate limits, sanity checks on how much it's about to change, and a way to stop it.
 
-The callout is a simple payback check. Don't skip it, but don't overdo it either: consistency and safety have value beyond the time saved.
+Activity (2 minutes, solo): 30 minutes a week saved; 2 days is about 16 hours, so about 32 weeks, ignoring maintenance. Then ask what changes if the task grows with traffic, or if a mistake in it causes an incident: consistency and safety have value beyond the time saved.
 -->
 
 ---
@@ -219,12 +221,16 @@ The Acme AI skill drafts code and queries Datadog for you. **AI drafts; you deci
 
 </Placeholder>
 
+<Activity v-click minutes="2" kind="pairs" class="mt-3">Your biggest toil item: which step of the scale is it on? What's one step up?</Activity>
+
 <!--
 Ground the scale in Acme. Two things are already true: Datadog SLOs and alerts are managed in Pulumi (the Service level objectives module covers this), and the Acme AI skill helps write code and query Datadog, with the team owning the result.
 
 TODO (maintainers): add real Acme examples for each step of the scale, and say which shared automation teams should use rather than writing their own.
 
 Don't claim more than the slide says until the placeholders are filled.
+
+Activity (2 minutes, pairs): most items are on step 1 or 2. One step up is enough: a shared script beats a script on a laptop.
 -->
 
 ---
@@ -294,14 +300,14 @@ The callout links back to session 1's order: stop it, self-serve it, engineer it
 
 </div>
 
-<div v-click="6" class="mt-4 text-center">Track them, and treat <b>simplification as real work</b> that gets planned and funded.</div>
+<Activity v-click="6" minutes="2" kind="room" class="mt-3">Which of these five would your service score worst on?</Activity>
 
 <!--
 From chapter 7 of the workbook. These are rough measures, not precise metrics, but they're enough to spot a system that's drifting.
 
-Ask the room which of the five their own service would score worst on. Training time usually gets a laugh.
+Activity (2 minutes, whole room): training time usually gets a laugh.
 
-The closing line matters for engineering managers: simplification projects need time on the roadmap, like features. The toil log from session 1 is the evidence that justifies them.
+Then say the point for engineering managers: treat simplification as real work. Simplification projects need time on the roadmap, like features. The toil log from session 1 is the evidence that justifies them.
 -->
 
 ---
@@ -324,19 +330,16 @@ If someone didn't do the toil log, they can pick any repetitive task they did la
 
 ---
 
-# What to remember
+# Check yourself
 
-<v-clicks>
-
-- **Automation buys consistency, a platform and faster repairs,** not just time
-- **Move one step at a time,** from manual towards a system that needs no automation
-- **Automation is software:** it needs an owner, tests, and limits on how much it can break
-- **Simplify first.** The best toil is the toil that doesn't need to exist
-
-</v-clicks>
+<div class="grid gap-3 mt-2">
+<Card title="1. Besides saving time, what does automation buy?" icon="i-carbon-help"><div v-click class="text-muted">Consistency, a platform others build on, and faster repairs and action.</div></Card>
+<Card title="2. What's the top step of the automation scale?" icon="i-carbon-help"><div v-click class="text-muted">A system that handles the problem by itself, so no separate automation is needed.</div></Card>
+<Card title="3. What does automation need, because it's software?" icon="i-carbon-help"><div v-click class="text-muted">An owner, tests, review, monitoring, and limits on how much it can change at once.</div></Card>
+</div>
 
 <!--
-One line per objective. Read them slowly.
+Ask each question, wait for answers, then reveal. A week later, send the three questions again.
 
 That's the end of the module. Suggest "Monitoring and alerting" next.
 -->

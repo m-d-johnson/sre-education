@@ -199,19 +199,32 @@ the start of Part 3, ideally a few days apart so teams can think about their ser
 
 | Session | 45-min slides | Full-deck slides | Content | Minutes |
 |---|---|---|---|---|
-| 1: what they are, and why | 1–21 | 1–21 | Hook, Part 1, Part 2 | 35 |
-| | 22 | 43 | Questions | 10 |
-| 2: how to set one up | 1–2 | 1, 4 | Cover, and the one-sentence recap | 1 |
-| | 3–15 | 22–34 | Part 3, up to the burn-rate alerts | 25 |
-| | 16–17 | 36–37 | Policy and monthly review | 4 |
-| | 18–21 | 39–42 | Prompts, one page, four things, the ask | 5 |
-| | 22 | 43 | Questions | 10 |
-| | 23 | 44 | Further reading (appendix) | |
+| 1: what they are, and why | 1–4 | 1–4 | Hook | 6 |
+| | 5–15 | 5–15 | Part 1 · What they are | 18 |
+| | 16–20 | 16–19, 21 | Part 2 · Why it's worth it | 9 |
+| | 21–22 | `session-1-end.md` | Try it this week, Check yourself | 4 |
+| | 23 | 43 | Questions | 7 |
+| | 24 | 44 | Further reading (appendix) | |
+| 2: how to set one up | 1–2 | 1, 4 | Cover, and the one-sentence recap | 2 |
+| | 3–14 | 22–27, 29–34 | Part 3, up to the burn-rate alerts | 23 |
+| | 15–16 | 36–37 | Policy and monthly review | 4 |
+| | 17–18 | 39–40 | Prompts, and your SLO on one page | 3 |
+| | 19 | `session-2-end.md` | Check yourself | 3 |
+| | 20 | 42 | The invitation: this week's task | 2 |
+| | 21 | 43 | Questions | 7 |
+| | 22 | 44 | Further reading (appendix) | |
 
-Session 2 leaves out "All three alerts in Pulumi" (35) and "Common mistakes" (38) to fit.
+Both add up to 44 minutes, leaving a minute spare. To fit 45 minutes with a proper close, the
+sessions leave out "Reliability work gets funded" (20), "Where to measure it" (28), "All three
+alerts in Pulumi" (35), "Common mistakes" (38) and "Four things to remember" (41). Say in one
+line, on the features-versus-reliability slide, that the budget is also the evidence that gets
+reliability work funded; and point people to the worksheet for where to measure.
 
-- **Session 1 ends before the ask.** Tell people at the end that session 2 shows how to set one
-  up, and ask them to think about which service they'd start with.
+- **Each session ends with "Check yourself":** three questions on screen. Ask, wait for answers,
+  then reveal. These slides live in `session-1-end.md` and `session-2-end.md`, because they
+  aren't in the full deck. Session 1 also has its own "Try it this week".
+- **Session 1 ends before the ask.** Tell people that session 2 shows how to set one up, and to
+  bring the service they'd start with.
 - **Session 2 starts with a recap:** slide 2 is the one sentence from session 1. Ask the room to
   explain an error budget in their own words before you move on.
 

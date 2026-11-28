@@ -108,10 +108,14 @@ About 10 minutes: non-abstract design, and the numbers it uses.
 
 <Callout v-click kind="key">Boxes and arrows aren't a design until they have numbers on them.</Callout>
 
+<Activity v-click minutes="2" kind="pairs" class="mt-3">Think of your team's last design discussion. Which number, if anyone had known it, would have settled it faster?</Activity>
+
 <!--
 These questions are from workbook chapter 12, "Introducing Non-Abstract Large System Design". Google uses NALSD to train SREs and in design reviews: every component gets a number, like requests per second, bytes, or machines.
 
 The steps repeat: after each change, ask the questions again.
+
+Activity (2 minutes, pairs): common answers are expected traffic, data size and a dependency's limits. Note them: they're the numbers Part 2 estimates.
 -->
 
 ---

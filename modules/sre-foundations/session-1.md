@@ -37,7 +37,7 @@ Session 2, "Embracing risk", follows on from this one.
 </v-clicks>
 
 <!--
-Read the four objectives out. Come back to them in the recap at the end.
+Read the four objectives out. Come back to them in "Check yourself" at the end.
 
 Say up front: there's a small exercise at the end, to try on your own team's work this week.
 -->
@@ -54,7 +54,7 @@ Say up front: there's a small exercise at the end, to try on your own team's wor
 | Part 1 · Where SRE came from | 10 |
 | Part 2 · The core tenets | 10 |
 | Part 3 · SRE and DevOps, and SRE at Acme | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -71,7 +71,9 @@ Then point at "How we'll work with you": we want to keep teams shipping fast and
 
 # Who keeps production running?
 
-<div class="grid grid-cols-[1fr_auto_1fr] gap-6 mt-8 items-stretch">
+<Activity minutes="3" kind="predict" title="Answer first">In your organisation, who is responsible for keeping production reliable? Shout out an answer.</Activity>
+
+<div class="grid grid-cols-[1fr_auto_1fr] gap-6 mt-4 items-stretch">
 
 <Card v-click title="Developers" icon="i-carbon-flash" tone="accent">
 
@@ -89,12 +91,12 @@ Paid to **keep it stable**. Every change is a risk.
 
 </div>
 
-<div v-click class="mt-8 text-xl text-center">
+<div v-click class="mt-5 text-xl text-center">
 Same service, <b>opposite incentives</b>. Who wins?
 </div>
 
 <!--
-Start by asking the room: who is responsible for production reliability here? Take two or three answers.
+Start with the activity: ask the room who is responsible for production reliability here. Take two or three answers before clicking anything.
 
 Then click through the classic split. Developers are rewarded for change; operations are rewarded for stability. Put a wall between them and each side starts protecting itself: launch reviews, change freezes, "throw it over the wall".
 
@@ -138,11 +140,15 @@ About 10 minutes for this part: how Google started SRE, and the one rule that ma
 
 </div>
 
-<div v-click class="mt-6 text-lg text-center">
+<div v-click class="mt-4 text-lg text-center">
 SRE treats running a service as an <b>engineering problem</b>, not a staffing problem.
 </div>
 
+<Activity v-click minutes="2" kind="pairs" class="mt-4">In your team, does operational work grow as the service grows? Name one example.</Activity>
+
 <!--
+Activity (2 minutes, pairs): listen for examples like "every new partner means a manual setup step" or "more traffic, more pages". Those are exactly the work SRE tries to engineer away. Take one or two answers.
+
 The traditional model is easy to understand and easy to hire for. Its problem is that the cost grows with the service: twice the traffic, twice the manual work, twice the people. And it builds the wall from the opening slide.
 
 Google started SRE in 2003, when Ben Treynor Sloss was asked to run a production team and staffed it with software engineers. Their instinct was to automate anything they had to do twice.
@@ -255,10 +261,12 @@ Don't go deep here: session 2 covers risk and error budgets, and the Service lev
 
 </div>
 
-<div v-click="6" class="mt-4 text-center text-muted">Each of these has its own module later in the curriculum.</div>
+<Activity v-click="6" minutes="2" kind="solo" class="mt-4">Which of these five does your team do least well today? Each has its own module.</Activity>
 
 <!--
 The rest of the tenets, from chapter 1 of the SRE book. Click through one at a time.
+
+Activity (2 minutes, solo): people pick one. Ask for a show of hands per tenet. It tells you which modules the room wants next, and helps people see the curriculum as a menu, not a course to sit through.
 
 Two numbers worth saying out loud, both from Google's experience:
 - Writing down playbooks ahead of time gives roughly a threefold improvement in time to repair.
@@ -298,7 +306,11 @@ About 10 minutes: how SRE relates to the DevOps ideas most people already know, 
 
 <Callout v-click="6" kind="note">DevOps is a set of principles; SRE is one concrete way to practise them. You don't need an "SRE" job title to use SRE practices.</Callout>
 
+<Activity v-click="7" minutes="2" kind="room" class="mt-3">Which row does your team already do? Which is missing?</Activity>
+
 <!--
+Activity (2 minutes, whole room): most teams already do several rows. Point that out: SRE builds on what they do, it isn't a new regime.
+
 People often ask whether SRE and DevOps are competitors. Google's SRE workbook answers with a programmer's joke: SRE is a class that implements the DevOps interface. DevOps describes what good looks like; SRE is a specific, opinionated way to get there.
 
 Click through the five DevOps ideas and SRE's practice for each.
@@ -374,21 +386,18 @@ If someone asks "what counts as operational work?", the answer is anything from 
 
 ---
 
-# What to remember
+# Check yourself
 
-<v-clicks>
-
-- **SRE treats operations as a software problem:** engineer the work away, don't staff up for it
-- **The 50% rule:** at least half the time goes on making the service better
-- **Reliability is a feature with a budget:** SLOs and error budgets end the dev-versus-ops fight
-- **It's a set of practices, not a job title.** At Acme, your team owns its service and your domain SRE helps
-
-</v-clicks>
+<div class="grid gap-3 mt-2">
+<Card title="1. What problem was SRE invented to solve?" icon="i-carbon-help"><div v-click class="text-muted">Operations work that grows with the service, and developers and operations pulling in opposite directions.</div></Card>
+<Card title="2. What does the 50% rule protect?" icon="i-carbon-help"><div v-click class="text-muted">Time for engineering: at least half the time goes on making the service better, not just running it.</div></Card>
+<Card title="3. Do you need an SRE job title to do SRE?" icon="i-carbon-help"><div v-click class="text-muted">No. It's a set of practices. At Acme, your team owns its service and your domain SRE helps.</div></Card>
+</div>
 
 <!--
-One line per objective. Read them slowly, one click each.
+Ask each question, wait for answers from the room, then reveal. Recalling an answer fixes it far better than hearing it again.
 
-Then point at the next session: "Next time: how reliable should a service be? Hint: not 100%."
+Then point at the next session: "Next time: how reliable should a service be? Hint: not 100%." A week later, send the three questions again.
 -->
 
 ---

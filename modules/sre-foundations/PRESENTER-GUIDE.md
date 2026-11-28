@@ -63,7 +63,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 | Part 1: Where SRE came from | 5–7 | 10 |
 | Part 2: The core tenets | 8–10 | 10 |
 | Part 3: SRE and DevOps, and SRE at Acme | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
+| Try it this week, Check yourself | 14–15 | 3 |
 | Questions (slide 16, further reading, is an appendix) | 17 | 7 |
 
 - **Slide 4, the hook:** ask "who is responsible for production reliability here?" before you
@@ -81,6 +81,10 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 - **Slide 13, SRE at Acme:** name the domain SREs. Repeat the two Acme defaults people will hear
   again, with their reasons: your team owns its service, and everything ends up in Pulumi (for
   review and history). They're defaults with reasoning, not rules that will be enforced.
+- **Activities:** pairs on slide 6 (does operational work grow with the service?), solo on
+  slide 10 (the tenet the team does least well; take a show of hands), the whole room on slide
+  12 (which rows the team already does). Two minutes each.
+- **Slide 15, Check yourself:** ask each question and wait for answers before revealing.
 
 ## Session 2: Embracing risk
 
@@ -91,7 +95,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 | Part 1: The cost of reliability | 5–7 | 10 |
 | Part 2: Risk tolerance | 8–10 | 10 |
 | Part 3: Error budgets | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
+| Try it this week, Check yourself | 14–15 | 3 |
 | Questions (slide 16, further reading, is an appendix) | 17 | 7 |
 
 - **Slide 4, the vote:** take a show of hands before explaining anything, and note the result.
@@ -105,6 +109,11 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 - **Slide 13, why it works:** close the loop on session 1's wall. The error budget is the shared
   rule that ends the argument.
 - **Slide 14:** recommend the Service level objectives module next.
+- **Sums:** slide 7 asks how many of 1 million requests may fail at 99.9% (1,000); slide 12
+  asks for the weekly budget at 99.9% and 2 million requests (2,000). Let people work them out.
+- **Slide 9, activity:** which failure would users of their service mind most? Listen for
+  slowness, stale data or wrong data, not only errors.
+- **Slide 15, Check yourself:** ask each question and wait for answers before revealing.
 
 ## Questions you'll get
 

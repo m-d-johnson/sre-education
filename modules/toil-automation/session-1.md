@@ -35,7 +35,7 @@ If the room has done "What SRE is", remind them of the 50% rule: this session is
 </v-clicks>
 
 <!--
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 
 Tell people the exercise at the end is a toil log for their own team: session 2 uses it.
 -->
@@ -52,7 +52,7 @@ Tell people the exercise at the end is a toil log for their own team: session 2 
 | Part 1 · What toil is | 10 |
 | Part 2 · Measuring toil | 10 |
 | Part 3 · Why it matters | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -69,19 +69,19 @@ Then point at "How we'll work with you": we want to keep teams shipping fast and
 
 # Groundhog day
 
-<div class="text-xl mt-4">What did you do last week that you also did the week before?</div>
+<Activity minutes="3" kind="predict" title="Guess first">How much of your last week went on work you also did the week before? Write a percentage, and one example.</Activity>
 
-<div class="grid grid-cols-2 gap-4 mt-8">
+<div class="grid grid-cols-2 gap-4 mt-4">
 <Card v-click title="Restarting the stuck worker" icon="i-carbon-restart" tone="muted">Again. It's in the runbook.</Card>
 <Card v-click title="Granting access on request" icon="i-carbon-password" tone="muted">A ticket, a click, a reply.</Card>
 <Card v-click title="Renewing a certificate by hand" icon="i-carbon-certificate" tone="muted">Every few months, from memory.</Card>
 <Card v-click title="Copying release notes around" icon="i-carbon-copy" tone="muted">Into three different places.</Card>
 </div>
 
-<div v-click class="mt-6 text-center text-muted text-sm">Illustrative examples. Yours will be better.</div>
+<div v-click class="mt-4 text-center text-muted text-sm">Illustrative examples. Yours will be better.</div>
 
 <!--
-Ask the question first and wait. Collect two or three answers from the room, and write them down: you'll come back to them in Part 1 to check them against the definition.
+Run the activity first: people write a percentage and an example. Collect two or three answers from the room, and write them down: you'll come back to them in Part 1 to check them against the definition.
 
 Then click through the illustrative examples if the room is slow to start. Everyone recognises at least one.
 
@@ -148,7 +148,7 @@ Cleaning up alert rules, a painful migration that removes a whole class of probl
 
 <Callout v-click kind="key" title="The test">After you've done it, is the service permanently better? If not, it's probably toil.</Callout>
 
-<div v-click class="mt-4 text-center text-muted">"Work I don't enjoy" isn't the test. And a little toil is fine: some people find it calming.</div>
+<Activity v-click minutes="3" kind="pairs" title="Sort these" class="mt-4">Restarting a stuck worker · a quarterly planning meeting · migrating off a deprecated library. Toil, overhead, or lasting value?</Activity>
 
 <!--
 Two things often get mislabelled as toil.
@@ -157,7 +157,9 @@ Overhead is work that isn't about running a service at all: meetings, planning, 
 
 Some engineering work is tedious but leaves the service better: cleaning up alerts, finishing a migration. That's not toil, because it has lasting value.
 
-The test on the callout is the one to remember.
+The test on the callout is the one to remember. "Work I don't enjoy" isn't the test.
+
+Activity (3 minutes, pairs): the answers are toil, overhead, and lasting value. The migration is the one people argue about: it's tedious, but the service is better afterwards.
 
 The SRE book is clear that a small amount of toil isn't a problem. Some people like predictable, low-stress tasks. The trouble starts when there's a lot of it.
 -->
@@ -237,11 +239,12 @@ TODO (maintainers): point to Acme's ticket and paging data, so teams can measure
 
 <v-clicks at="4">
 
-- Add it up and compare it with the team's time: **how close to 50% are you?**
-- Track it every quarter, like any other metric. Is it growing?
-- The last column matters most: **toil that grows is the toil to fix first**
+- Add it up: **how close to 50% are you?** Track it every quarter
+- **Toil that grows is the toil to fix first**
 
 </v-clicks>
+
+<Activity v-click="6" minutes="2" kind="solo" class="mt-3">Size one toil task of your own: how often, how long, and what makes it grow?</Activity>
 
 <!--
 The numbers are illustrative: a made-up team. What matters is the shape: how often, how long, and what makes it grow.
@@ -249,6 +252,8 @@ The numbers are illustrative: a made-up team. What matters is the shape: how oft
 Three columns are easy to fill in from a week's log. The last one, "grows with…", needs a moment's thought, and it's the one that decides priorities. Toil that grows with traffic will double when traffic does.
 
 Measuring doesn't need to be precise. A rough number, tracked over time, is enough to make the case for fixing it.
+
+Activity (2 minutes, solo): people fill in one row for their own team. Ask one or two to read theirs out. It's a rehearsal for this week's toil log.
 -->
 
 ---
@@ -288,9 +293,11 @@ About 10 minutes: what too much toil does to people and to teams, and how to kee
 
 </div>
 
-<div v-click class="mt-8 text-lg text-center">
+<div v-click class="mt-5 text-lg text-center">
 Toil invites more toil. Left alone, it <b>grows until it fills the team</b>.
 </div>
+
+<Activity v-click minutes="2" kind="pairs" class="mt-3">Which of these costs is your team feeling most? What's causing it?</Activity>
 
 <!--
 From chapter 5 of the SRE book. The costs to individuals are easy to see. The costs to the team are slower but worse.
@@ -298,6 +305,8 @@ From chapter 5 of the SRE book. The costs to individuals are easy to see. The co
 The precedent point lands with engineering managers: if your team quietly absorbs manual work, other teams learn to send it to you. The more you do, the more you get.
 
 The closing line is the reason the 50% cap exists.
+
+Activity (2 minutes, pairs): keep it about systems and habits, not people. "Slower progress" is the usual answer.
 -->
 
 ---
@@ -360,19 +369,16 @@ If anyone did the exercise from "What SRE is" (listing last week's operational w
 
 ---
 
-# What to remember
+# Check yourself
 
-<v-clicks>
-
-- **Toil** is manual, repetitive, automatable, tactical work with no lasting value, that grows with the service
-- **Measure it:** how often, how long, and what makes it grow
-- **Too much toil** stalls careers, slows teams and attracts more toil
-- **Tackle it in order:** stop it, self-serve it, engineer it out, then automate
-
-</v-clicks>
+<div class="grid gap-3 mt-2">
+<Card title="1. What's the quickest test for toil?" icon="i-carbon-help"><div v-click class="text-muted">After you've done it, is the service permanently better? If not, it's probably toil.</div></Card>
+<Card title="2. Which toil should you fix first?" icon="i-carbon-help"><div v-click class="text-muted">The toil that grows with the service, or goes wrong most often.</div></Card>
+<Card title="3. Before automating a task, what should you ask?" icon="i-carbon-help"><div v-click class="text-muted">Can we stop doing it? Can people serve themselves? Can we engineer it out?</div></Card>
+</div>
 
 <!--
-One line per objective. Read them slowly.
+Ask each question, wait for answers, then reveal. A week later, send the three questions again.
 
 Then: "Next time, how to automate the toil that's left, and when not to."
 -->

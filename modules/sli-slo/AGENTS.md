@@ -17,7 +17,8 @@ launch TODO list are written to stay in step with each other.
 | `slo-intro.md` | The full deck (90 minutes): every slide and its speaker notes |
 | `slo-intro-60.md` | The 60-minute version: no content, only `src:` ranges that pick slides from `slo-intro.md` |
 | `components/*.vue` | `BudgetCalculator`, `BurnDown`, `AiTip`; usable on any slide without importing |
-| `session-1.md`, `session-2.md` | The two 45-minute sessions: no content, only `src:` ranges from `slo-intro.md` |
+| `session-1.md`, `session-2.md` | The two 45-minute sessions: no content, only `src:` ranges from `slo-intro.md`, plus their wrap-up files |
+| `session-1-end.md`, `session-2-end.md` | The 45-minute sessions' own closing slides ("Try it this week", "Check yourself"), which aren't in the full deck |
 | `public/slo-worksheet.md` | Worksheet linked from the deck; served next to `index.html` as `slo-worksheet.md` |
 | `PRESENTER-GUIDE.md` | How to deliver the talk; refers to slides **by number** |
 | `LAUNCH-TODO.md` | What's left before launch; refers to slides **by number** |

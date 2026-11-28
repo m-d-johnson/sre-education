@@ -178,8 +178,8 @@ About 10 minutes. Before we ask any team to adopt SLOs, we adopt them ourselves.
 
 <Card title="Deployment pipeline: deploy success" icon="i-carbon-deploy">
 
-- **Good:** deploys that succeed and finish in under 15 minutes
-- **Valid:** all deploys started, minus those the team cancelled
+- **Good:** deploys that succeed in under 15 minutes
+- **Valid:** all deploys, minus cancelled ones
 - **Target:** 99% over 30 days
 
 </Card>
@@ -187,10 +187,14 @@ About 10 minutes. Before we ask any team to adopt SLOs, we adopt them ourselves.
 </div>
 </div>
 
+<Activity v-click minutes="2" kind="pairs" class="mt-3">Pick one platform service you run. What would its users call "good"?</Activity>
+
 <!--
 The same method teams will use: users, what they need, an SLI that measures it. Here the users are other engineers.
 
 The worked example is illustrative: the numbers are placeholders. Walk through it slowly: good events, valid events, target. Ask: would a product team agree that "finished in under 15 minutes" is what they feel? That's the same question they'll ask about their customers.
+
+Activity (2 minutes, pairs): listen for answers phrased as users would put them ("my deploy finished", "my logs showed up"), not as machine metrics.
 -->
 
 ---

@@ -35,7 +35,7 @@ This follows "SRE in a nutshell". If anyone missed it, the one thing they need i
 </v-clicks>
 
 <!--
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 -->
 
 ---
@@ -50,7 +50,7 @@ Read the objectives out. Come back to them in the recap.
 | Part 1 · The cost of reliability | 10 |
 | Part 2 · Risk tolerance | 10 |
 | Part 3 · Error budgets | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -67,14 +67,16 @@ Then point at "How we'll work with you": we want to keep teams shipping fast and
 
 # How reliable should our quote service be?
 
-<div class="grid grid-cols-4 gap-4 mt-10 text-center">
-<Card v-click="1" tone="muted"><div class="text-3xl font-bold">99%</div></Card>
-<Card v-click="1" tone="muted"><div class="text-3xl font-bold">99.9%</div></Card>
-<Card v-click="1" tone="muted"><div class="text-3xl font-bold">99.99%</div></Card>
-<Card v-click="1" tone="accent"><div class="text-3xl font-bold">100%</div></Card>
+<Activity minutes="3" kind="predict" title="Vote">Pick a target before we explain anything. Keep your answer: we'll come back to it.</Activity>
+
+<div class="grid grid-cols-4 gap-4 mt-4 text-center">
+<Card tone="muted"><div class="text-3xl font-bold">99%</div></Card>
+<Card tone="muted"><div class="text-3xl font-bold">99.9%</div></Card>
+<Card tone="muted"><div class="text-3xl font-bold">99.99%</div></Card>
+<Card tone="muted"><div class="text-3xl font-bold">100%</div></Card>
 </div>
 
-<div v-click="2" class="mt-10 text-xl text-center">
+<div v-click class="mt-6 text-xl text-center">
 Last time: developers want <b>change</b>, operations want <b>stability</b>.<br>
 Today: a number that settles the argument.
 </div>
@@ -168,9 +170,13 @@ Works for services spread across many machines.
 
 </div>
 
-<Callout v-click kind="tip">Acme's SLOs use the request-based form: good events ÷ valid events. The Service level objectives module shows how.</Callout>
+<Callout v-click kind="tip">Acme's SLOs use the request-based form: good events ÷ valid events.</Callout>
+
+<Activity v-click minutes="2" kind="solo" title="Work it out" class="mt-3">1 million requests a day, at 99.9%. How many may fail?</Activity>
 
 <!--
+Activity (2 minutes, solo): the answer is 1,000 a day. Ask someone to say how they got it. Doing the sum once makes the request-based form stick.
+
 Time-based availability is the classic way: how long was it up? It works for one machine. For a service spread across many machines and regions, it's almost never fully up or fully down: some requests fail somewhere, all the time.
 
 So Google measures availability by requests instead: what share of requests succeeded? The example is from the SRE book: 2.5 million requests a day at 99.99% means up to 250 failures a day.
@@ -206,7 +212,11 @@ About 10 minutes: how to decide how much risk a service can take. Consumer-facin
 
 </div>
 
+<Activity v-click="5" minutes="2" kind="pairs" class="mt-3">Pick one of your services. Which failure would its users mind most?</Activity>
+
 <!--
+Activity (2 minutes, pairs): take two answers. Listen for answers that aren't "errors": slowness, stale data or wrong data. They show that "reliable" means different things for different services.
+
 For services customers use directly, risk tolerance is a business decision as much as a technical one. Click through the four questions; each has an illustrative Acme example.
 
 The point to draw out: different services, and different failures, deserve different targets. A renewal reminder email and a quote on a comparison site shouldn't have the same SLO.
@@ -277,11 +287,15 @@ About 10 minutes: turning the target into a rule that developers and SREs both a
 <Card v-click title="4 · Spend it" tone="primary">While there's budget left, releases go ahead.</Card>
 </div>
 
-<div v-click class="mt-8 text-lg text-center">
+<div v-click class="mt-5 text-lg text-center">
 When the budget is spent, the focus moves to reliability <b>until it recovers</b>.
 </div>
 
+<Activity v-click minutes="2" kind="solo" title="Work it out" class="mt-4">An SLO of 99.9%, and 2 million requests a week. How big is the weekly error budget?</Activity>
+
 <!--
+Activity (2 minutes, solo): 2,000 failed requests a week. Then ask: "a bad deploy fails 1,500 requests. How much budget is left?" (500.) This makes the budget feel concrete.
+
 Four steps. The target is agreed in advance, on a calm day. The measurement comes from monitoring, so nobody argues about whether the service was "basically fine". The budget is the difference between the target and 100%.
 
 While there's budget left, ship: new features, experiments, risky migrations. When it's gone, the team slows down and works on reliability until the budget recovers.
@@ -347,19 +361,16 @@ If they don't know how to check availability in Datadog, the Acme AI skill can d
 
 ---
 
-# What to remember
+# Check yourself
 
-<v-clicks>
-
-- **100% is the wrong target:** each nine costs more, and users stop noticing
-- **Measure by requests:** successful requests ÷ all requests
-- **Risk tolerance depends on the service** and on who calls it
-- **An error budget is a shared rule:** ship while there's budget, fix reliability when there isn't
-
-</v-clicks>
+<div class="grid gap-3 mt-2">
+<Card title="1. Why is 100% the wrong target?" icon="i-carbon-help"><div v-click class="text-muted">Each nine costs more and slows change, and past a point users can't tell the difference.</div></Card>
+<Card title="2. A 99.9% SLO and 1 million requests: what's the error budget?" icon="i-carbon-help"><div v-click class="text-muted">1,000 failed requests.</div></Card>
+<Card title="3. What happens when the error budget is spent?" icon="i-carbon-help"><div v-click class="text-muted">The team shifts its focus to reliability until the budget recovers, as it agreed in advance.</div></Card>
+</div>
 
 <!--
-One line per objective. Read them slowly.
+Ask each question, wait for answers, then reveal. A week later, send the three questions again.
 
 That's the end of the "What SRE is" module. Suggest the Service level objectives module next.
 -->
