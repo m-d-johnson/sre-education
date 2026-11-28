@@ -13,8 +13,6 @@
 //
 // Releases come from CI only, one run at a time (the workflow's concurrency group), so two runs
 // can't pick the same number.
-import { readFileSync } from 'node:fs'
-
 const args = process.argv.slice(2)
 const dateArg = args.includes('--date') ? args[args.indexOf('--date') + 1] : null
 const now = dateArg ? new Date(`${dateArg}T00:00:00Z`) : new Date()
@@ -24,7 +22,13 @@ if (Number.isNaN(now.getTime())) {
 }
 const day = now.toISOString().slice(0, 10).replaceAll('-', '')
 
-const input = process.stdin.isTTY ? '' : readFileSync(0, 'utf8')
+// Read standard input as a stream: a synchronous read of a pipe can fail with EAGAIN in CI.
+let input = ''
+if (!process.stdin.isTTY) {
+  process.stdin.setEncoding('utf8')
+  for await (const chunk of process.stdin)
+    input += chunk
+}
 const today = input.split('\n')
   .map(line => line.trim().split(/\s+/).pop()?.replace(/^refs\/tags\//, '').replace(/\^\{\}$/, ''))
   .filter(tag => /^\d{10}$/.test(tag ?? '') && tag.startsWith(day))

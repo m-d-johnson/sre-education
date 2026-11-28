@@ -99,7 +99,9 @@ jobs:
         id: version
         if: env.ON_MAIN == 'true'
         run: |
+          set -o pipefail
           version=$(git ls-remote --tags origin | node scripts/next-version.mjs)
+          [ -n "$version" ] || { echo "::error::No version number was worked out."; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "SRE_EDUCATION_VERSION=$version" >> "$GITHUB_ENV"
           echo "Version: $version" | tee -a "$GITHUB_STEP_SUMMARY"
