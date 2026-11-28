@@ -149,10 +149,8 @@ When writing one:
    `PRESENTER-GUIDE.md` and handouts, including slide numbers. When a module's status or
    sessions change, update its `package.json` (`"sreEducation"`), [`CURRICULUM.md`](CURRICULUM.md),
    [`TODO.md`](TODO.md) and the root [`README.md`](README.md).
-8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`. When
-   `EXPORT_PDFS` is on (a fork's choice; it's off here), CI maintains `pdf/`: don't edit those
-   PDFs by hand or regenerate them in a change. CI re-exports any module whose sources, theme or
-   Slidev version changed, and commits the result to `main`.
+8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`. PDFs are
+   never committed: `pdf/` is in `.gitignore`.
 
 ## Visual style
 
@@ -260,9 +258,9 @@ slides. The rules that matter most:
   `scripts/next-version.mjs` works it out) with the site bundle and, if `VERCEL_TOKEN` is set, deploys the site to Vercel as
   prebuilt static output. A change that breaks any module fails it. The workflow's header comment
   lists its settings.
-- **PDFs are opt-in:** with the repository variable `EXPORT_PDFS` set to `true`, CI also exports
-  PDFs of changed modules, commits them to `pdf/` (as `github-actions[bot]`, so pull before your
-  next push), links them from the site and adds them to the release.
+- **PDFs are off for now:** with the repository variable `EXPORT_PDFS` set to `true`, CI exports
+  a PDF of every deck, links them from the site, and adds them to the run's artifacts and the
+  release. Nothing is committed back.
 - **Vercel's Hobby plan caps an upload at 100 MB.** The deploy step prints the site's size; if it
   nears the cap, look at what each module's build adds before adding more.
 - **PDF export needs Chromium:** `npx playwright install chromium` once, locally. Export uses

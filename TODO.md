@@ -193,8 +193,8 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 - [ ] **Projectors and accessibility:** check every module in light mode on a real projector,
       and check colour contrast.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated sessions.
-- [x] **PDFs for people who miss a session:** with `EXPORT_PDFS` on, CI exports every deck to
-      `pdf/` and each release. Off in the public version; a fork turns it on.
+- [x] **PDFs for people who miss a session:** with `EXPORT_PDFS` on, CI exports every deck into
+      the run's artifacts and the release. Off for now; `npm run pdf` makes them locally.
 - [ ] **Recordings** of one delivery of each session.
 - [ ] **Feedback:** a feedback form linked from every session's last slide, and a way to collect
       what presenters learn.

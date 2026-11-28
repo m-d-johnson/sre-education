@@ -78,15 +78,17 @@ network can't stop you.
 - **Vercel:** if the `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
   variables are set, every push to `main` deploys the site to the Vercel project's production
   URL. The workflow's header comment says how to set them up.
-- **PDFs are off by default.** Set the repository variable `EXPORT_PDFS` to `true` and CI exports
-  a PDF of every deck that changed into `pdf/` (each slide with all its content revealed),
-  commits them, links them from the site, and adds `sre-education-pdfs.zip` to the release.
+- **PDFs are off for now,** to keep CI quick and the hosted site small, and they're never
+  committed (`pdf/` is in `.gitignore`). To turn them back on in CI, on this host or another,
+  set the repository variable `EXPORT_PDFS` to `true`: CI then exports a PDF of every deck (each
+  slide with all its content revealed), links them from the site, and adds
+  `sre-education-pdfs.zip` to the run's artifacts and the release.
   Useful for an organisation's internal copy; the public version ships none.
 - **Every CI run** uploads the site (and the PDFs, if on) as artifacts, so a pull request's
   changes can be reviewed before merging.
 
 To make PDFs locally: `npx playwright install chromium` once, then `npm run pdf` (only the
-modules that changed) or `npm run pdf -- --all`.
+modules that changed since your last export) or `npm run pdf -- --all`.
 
 ## Repository layout
 
@@ -98,7 +100,7 @@ modules/
   …                       one folder per module
 packages/
   slidev-theme-sre-education/   the shared theme: colours, fonts, layouts, footer, components
-pdf/                      PDF copies of every deck, if EXPORT_PDFS is on (maintained by CI)
+pdf/                      PDF exports, if you make them (npm run pdf); not committed
 scripts/
   build-site.mjs          assembles every module's site/ into one site with an index page
   next-version.mjs        works out the next release number, yyyymmddnn

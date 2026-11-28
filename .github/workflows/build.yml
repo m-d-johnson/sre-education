@@ -14,10 +14,10 @@
 #
 # Settings, all optional, under Settings → Secrets and variables → Actions:
 #
-#   EXPORT_PDFS (variable)   "true" to export a PDF of every deck that changed, commit them to pdf/
-#                            (as github-actions[bot], with [skip ci]), link them from the site and
-#                            add them to the release. Off by default: the public, generic version
-#                            ships no PDFs. An organisation's own fork turns it on.
+#   EXPORT_PDFS (variable)   "true" to export a PDF of every deck, link them from the site, and add
+#                            them to the run's artifacts and the release. Off by default: exporting
+#                            is slow and the site is smaller without them. PDFs are never committed:
+#                            pdf/ is in .gitignore. Locally, `npm run pdf` writes them to pdf/.
 #   CI_RUNNER (variable)     the runner label to use; GitHub's ubuntu-latest if unset. Here it's
 #                            the homelab ARC scale set `sre-education-runners`.
 #   VERCEL_TOKEN (secret),   deploy the built site to Vercel's production URL. VERCEL_ORG_ID and
@@ -34,11 +34,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      all_pdfs:
-        description: Re-export every PDF, not only the modules that changed (needs EXPORT_PDFS)
-        type: boolean
-        default: false
 
 concurrency:
   group: build-${{ github.ref }}
@@ -56,7 +51,7 @@ jobs:
     name: Check and build the site
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
-      contents: write
+      contents: read
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -83,17 +78,9 @@ jobs:
         if: env.EXPORT_PDFS == 'true'
         run: npx playwright install --with-deps chromium
 
-      # The PDFs committed by earlier runs may be newer than this run's checkout: start from them,
-      # so only the modules that really changed are re-exported.
-      - name: Start from the latest PDFs on main
-        if: env.EXPORT_PDFS == 'true' && env.ON_MAIN == 'true'
-        run: |
-          git fetch --depth=1 origin main
-          git checkout FETCH_HEAD -- pdf 2> /dev/null || echo "No PDFs on main yet."
-
-      - name: Export PDFs of the modules that changed
+      - name: Export a PDF of every deck
         if: env.EXPORT_PDFS == 'true'
-        run: npm run pdf -- ${{ inputs.all_pdfs && '--all' || '' }}
+        run: npm run pdf -- --all
 
       - name: Number this release
         id: version
@@ -123,21 +110,6 @@ jobs:
           name: pdf
           path: pdf
           retention-days: 30
-
-      - name: Commit updated PDFs to main
-        if: env.EXPORT_PDFS == 'true' && env.ON_MAIN == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pdf
-          if git diff --cached --quiet; then
-            echo "The PDFs are up to date."
-            exit 0
-          fi
-          git commit -m "Update PDF copies [skip ci]" -m "Exported from ${GITHUB_SHA::7}."
-          # If another run committed PDFs meanwhile, keep this run's: it exported newer sources.
-          git pull --rebase -X theirs origin main
-          git push origin HEAD:main
 
   publish:
     name: Publish the release
@@ -193,7 +165,7 @@ jobs:
           - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`python3 -m http.server\`."
           if [ -f sre-education-pdfs.zip ]; then
             notes="$notes
-          - **sre-education-pdfs.zip**: a PDF of every deck. The same PDFs are in the repository's \`pdf/\` folder."
+          - **sre-education-pdfs.zip**: a PDF of every deck."
           fi
           gh release create "$VERSION" sre-education-*.zip --target "$GITHUB_SHA" \
             --title "$VERSION" --notes "$notes" --latest
