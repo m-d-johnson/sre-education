@@ -43,6 +43,7 @@ you what it read.
 | [playbook-writer](playbook-writer/) | 1.0.0 | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
 | [incident-commander-copilot](incident-commander-copilot/) | 1.0.0 | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
 | [incident-pattern-analyst](incident-pattern-analyst/) | 1.0.0 | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
+| [error-budget-digest](error-budget-digest/) | 1.0.0 | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
 
 ## What every skill promises
 
