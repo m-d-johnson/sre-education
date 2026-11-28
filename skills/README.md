@@ -47,6 +47,7 @@ you what it read.
 | [toil-finder](toil-finder/) | 1.0.0 | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
 | [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.0.0 | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, with draft Pulumi | "Design SLOs for the nightly renewal pricing pipeline" |
 | [game-day-planner](game-day-planner/) | 1.0.0 | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
+| [try-it-this-week-coach](try-it-this-week-coach/) | 1.0.0 | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
 
 ## What every skill promises
 
