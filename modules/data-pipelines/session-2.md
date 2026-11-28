@@ -13,12 +13,10 @@ layout: cover
 
 # Running pipelines reliably
 
-SLIs, SLOs and operations for data engineers: freshness, completeness and correctness, and keeping data safe.
+Alerting on data, handling bad data and backfills, and protecting data integrity.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Session goal: by the end, people can alert on data SLOs without noise; handle late, missing and bad data; plan backfills and reprocessing safely; protect data integrity with tested restores.
+Session goal: by the end, data engineers can alert on data SLOs without noise, handle late, missing and bad data, plan backfills safely, and protect data integrity with tested restores.
 -->
 
 ---
@@ -35,9 +33,7 @@ Session goal: by the end, people can alert on data SLOs without noise; handle la
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Retrieval warm-up from session 1: "name the four data SLIs." (Freshness, completeness, correctness, coverage.)
 -->
 
 ---
@@ -52,7 +48,7 @@ Read the objectives out. Come back to them in the recap.
 | Part 1 · Alerting on data | 10 |
 | Part 2 · When data goes wrong | 10 |
 | Part 3 · Data integrity | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,28 +56,27 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you" briefly, then move on.
 -->
 
 ---
 
 # The 2 a.m. backfill
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Predict">After a 6-hour outage, the team reruns every missed hour at once. What happens next?</Activity>
 
-- A rerun overloads the warehouse and breaks three other pipelines
-- Ask: who has had a backfill go wrong?
+<div class="grid grid-cols-3 gap-3 mt-4 text-sm">
+<Card title="It catches up quickly" icon="i-carbon-checkmark-outline" tone="muted" />
+<Card title="The warehouse slows for everyone" icon="i-carbon-warning-alt" tone="muted" />
+<Card title="Duplicate rows appear" icon="i-carbon-copy" tone="muted" />
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">Often both of the last two. <b>Recovery can cause the next incident.</b></div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Take a vote, then ask: "who has had a backfill go wrong?" Most data engineers have a story. The scenario is made up.
 
-Five minutes. Get the room talking before teaching anything.
+Six hours of reruns at once compete with normal work, and if the jobs aren't safe to run twice, they duplicate data. Part 2 covers both.
 -->
 
 ---
@@ -94,41 +89,47 @@ part: "Part 1 · Alerting on data"
 ## Alerting on data
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: what to page on, and how to cut the noise.
 -->
 
 ---
 
 # What to page on
 
-<Placeholder>
+<div class="text-sm">
 
-- Freshness or completeness burning fast, not every failed attempt
-- Tickets for slow burns
-- Jobs that retry and succeed don't need a person
+| Situation | Page | Ticket | Nothing |
+|---|---|---|---|
+| <span v-click="1">Freshness SLO burning fast: users will notice today</span> | <span v-click="1">✓</span> | | |
+| <span v-click="2">Completeness slipping slowly over a week</span> | | <span v-click="2">✓</span> | |
+| <span v-click="3">A job failed, retried and succeeded on time</span> | | | <span v-click="3">✓</span> |
 
-</Placeholder>
+</div>
+
+<Callout v-click="4" kind="key">Page when users will notice soon. Everything else can wait for working hours.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The same rule as for services: page on fast burn of the SLO, ticket slow burn, and don't involve a person for things that fixed themselves.
+
+The third row is the most common source of noise in data teams: alerting on every failed attempt, even when the retry worked.
 -->
 
 ---
 
 # Cutting the noise
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Alert once" icon="i-carbon-notification">An upstream failure shows up at every stage. Alert where it starts.</Card>
+<Card v-click title="Group by dataset" icon="i-carbon-data-base">Users see tables, not tasks. Alert on what they see.</Card>
+<Card v-click title="Review regularly" icon="i-carbon-renew">Delete alerts nobody acts on.</Card>
+</div>
 
-- Upstream failures show up at every stage: alert once
-- Group alerts by the dataset users see
-- Review alerts regularly, as for services
-
-</Placeholder>
+<Activity v-click minutes="2" kind="pairs">Your noisiest pipeline alert: page, ticket, or delete?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Pipelines are chains, so one upstream failure can fire an alert at every stage. Alert on the first, and suppress the downstream ones that follow from it.
+
+In the activity, most pairs find at least one alert that should become a ticket or be deleted.
 -->
 
 ---
@@ -141,41 +142,56 @@ part: "Part 2 · When data goes wrong"
 ## When data goes wrong
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: bad data, and reruns that don't make things worse.
 -->
 
 ---
 
 # Late, missing and bad data
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Check on arrival" icon="i-carbon-search">Validate inputs before you process them.</Card>
+<Card v-click title="Quarantine, don't publish" icon="i-carbon-locked">Hold bad data back. Stale is often better than wrong.</Card>
+<Card v-click title="Tell consumers" icon="i-carbon-chat">What's affected, and when it will be fixed.</Card>
+</div>
 
-- Detect problems when data arrives
-- Quarantine bad data instead of publishing it
-- Tell consumers, and when it will be fixed
-
-</Placeholder>
+<Callout v-click kind="tip">Ask consumers in advance: stale or wrong, which is worse for you?</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Checking on arrival catches problems before they spread to every downstream table.
+
+Quarantine is the data version of a rollback: publish yesterday's good data rather than today's bad data. For most consumers, stale is better than wrong, but not all: ask them.
+
+Telling consumers early saves them from building on bad data.
 -->
 
 ---
 
 # Backfills and reprocessing
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Idempotent jobs: safe to run twice
-- Capacity for reruns, and limits on them
-- Avoid storms of retries after an outage
+<v-clicks>
 
-</Placeholder>
+- **Idempotent jobs:** safe to run twice, with the same result
+- **Limit reruns:** a few at a time, not all at once
+- **Back off retries** after an outage, so they don't pile up
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="3" kind="pairs">Is your main pipeline safe to run twice for the same day? How do you know?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Idempotence is the most important property for reliable pipelines: if every job can safely run twice, reruns and retries become boring. Overwriting a partition is idempotent; appending rows usually isn't.
+
+Limiting reruns protects shared systems, like the warehouse, from the backfill in the opening story. Chapter 25 of the SRE book describes how pipelines that all start at once ("thundering herds") overload shared resources.
 -->
 
 ---
@@ -188,41 +204,62 @@ part: "Part 3 · Data integrity"
 ## Data integrity
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: what you read is what you wrote, and practising recovery.
 -->
 
 ---
 
 # What you read is what you wrote
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Soft deletion" icon="i-carbon-trash-can">Undo mistakes within days.</Card>
+<Card v-click title="Backups" icon="i-carbon-data-backup">Recover from bigger losses.</Card>
+<Card v-click title="Replication" icon="i-carbon-copy">Survive losing a copy.</Card>
+</div>
 
-- Backups aren't enough: test restores
-- Defence in depth: soft deletion, backups, replication
-- Know how long a restore takes
-
-</Placeholder>
+<Callout v-click kind="key">Nobody needs backups. <b>Everyone needs restores.</b></Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These three layers are "defence in depth" from chapter 26 of the SRE book: each catches what the others miss. Soft deletion catches the most common loss, people deleting the wrong thing, fastest.
+
+The callout paraphrases the chapter's point: a backup you've never restored is a hope, not a plan.
 -->
 
 ---
 
 # Practising recovery
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Restore drills on a schedule
-- Measure recovery time against what users need
+<v-clicks>
+
+- **Restore drills** on a schedule
+- **Measure the time** a restore takes
+- **Compare it** with how long users can wait
+
+</v-clicks>
+
+<Placeholder v-click label="To add: Acme's backup policy">
+
 - TODO (maintainers): Acme's backup and restore policy for data
 
 </Placeholder>
 
+</div>
+<div v-click>
+
+<Activity minutes="2" kind="solo">If your main dataset vanished now, how long would a restore take? Write your guess.</Activity>
+
+</div>
+</div>
+
 <!--
-PLACEHOLDER: speaker notes to be written.
+A drill tells you whether the restore works and how long it takes. Most teams find out at the worst moment otherwise.
+
+The activity is a guess on purpose: the gap between the guess and the real answer is what this week's task finds.
+
+TODO (maintainers): Acme's backup and restore policy for data.
 -->
 
 ---
@@ -231,31 +268,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">When did you last restore your pipeline's data from a backup? Schedule a restore test.</Callout>
+<Callout kind="key" title="Your turn">Find out when your pipeline's data was last restored from a backup. If never, book a restore test, into a scratch location.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+A restore into a scratch location is safe and teaches a lot. Domain SREs can help plan it, if asked.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Alert on data SLOs without noise
-- Handle late, missing and bad data
-- Plan backfills and reprocessing safely
-- Protect data integrity with tested restores
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. A job failed, retried and finished on time. Page someone?" icon="i-carbon-help"><div v-click class="text-muted">No. Users weren't affected. Page when users will notice soon.</div></Card>
+<Card title="2. What makes a backfill safe?" icon="i-carbon-help"><div v-click class="text-muted">Idempotent jobs, and limits on how many reruns happen at once.</div></Card>
+<Card title="3. Why test restores, not just backups?" icon="i-carbon-help"><div v-click class="text-muted">A backup that won't restore is useless, and you need to know how long a restore takes.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later.
 -->
 
 ---
@@ -268,15 +298,7 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="13" slug="data-processing" title="Data Processing Pipelines" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -289,5 +311,9 @@ layout: end
 Session 2 of 2 · Running pipelines reliably
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "Our jobs append rows. How do we make them idempotent?" Write each run to its own partition and overwrite it, or deduplicate on a key.
+- "Who should be paged for data?" The team that owns the pipeline, for its own SLOs. Upstream teams for their own.
+- "Do restore tests need production data?" Restore a copy into a scratch location: it tests the real thing without risk.
 -->

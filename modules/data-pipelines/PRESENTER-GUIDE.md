@@ -1,36 +1,74 @@
 # Presenter guide: Reliability for data pipelines
 
-> **Placeholder.** Write this guide once the sessions have content. Use
-> [the SLO module's guide](../sli-slo/PRESENTER-GUIDE.md) as the model: preparation, timing,
-> section-by-section notes, likely questions and follow-up.
+For whoever delivers "Reliability for data pipelines". It has two 45-minute sessions, best run a
+week apart:
 
-Each session runs for 45 minutes and stands alone, but they are designed to be delivered in
-order. The timings below are the session template's, not measured.
+1. **SLIs for data:** why request-based SLIs don't fit pipelines; freshness, completeness,
+   correctness and coverage; targets for batch and streaming.
+2. **Running pipelines reliably:** alerting on data, bad data and backfills, and data integrity.
+
+Both are for data engineers, and anyone who runs a pipeline. Every session follows the template
+in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity
+in each part, "Try it this week" (slide 14) and "Check yourself" (slide 15).
+
+## Before the module
+
+- [ ] Fill the placeholders: Acme's main data consumers (session 1, slide 6), Acme's data
+      platform (session 1, slide 13), and the backup and restore policy for data (session 2,
+      slide 13). See the README.
+- [ ] Replace the illustrative SLI examples (session 1, slides 9, 10 and 12) with Acme pipelines.
+- [ ] Find out whether the Acme AI skill and the Backstage SLO generator support data SLOs.
+- [ ] Read SRE book chapters 25 and 26, and workbook chapter 13.
+- [ ] Ideally, co-present with a data engineer who runs a real Acme pipeline.
+
+## Running the decks
+
+Install once at the repository root, then from `modules/data-pipelines`: `npm run dev:1` or
+`npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes and the timer.
+
+## Timing (every session)
+
+| Segment | Slides | Minutes |
+|---|---|---|
+| Cover, objectives, plan and commitments | 1–3 | 1 |
+| Hook: a prediction | 4 | 4 |
+| Part 1 | 5–7 | 10 |
+| Part 2 | 8–10 | 10 |
+| Part 3 | 11–13 | 10 |
+| Try it this week, Check yourself | 14–15 | 3 |
+| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
 
 ## Session 1: SLIs for data
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: The report was wrong for a week | 4 | 4 |
-| Part 1: Who uses your data | 5–7 | 10 |
-| Part 2: Four data SLIs | 8–10 | 10 |
-| Part 3: Targets for pipelines | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
-
-Notes: to be written.
+- **Slide 4:** ask "how would you know your pipeline's output is wrong?" before revealing.
+- **Slide 7:** "measure the output, not the job" is the one idea to leave with.
+- **Slide 10:** the sort's answers are freshness, correctness, coverage.
+- **Slide 12:** stress matching the target to how users read the data.
+- **Slide 13:** start with freshness and completeness: they're cheap to measure.
 
 ## Session 2: Running pipelines reliably
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: The 2 a.m. backfill | 4 | 4 |
-| Part 1: Alerting on data | 5–7 | 10 |
-| Part 2: When data goes wrong | 8–10 | 10 |
-| Part 3: Data integrity | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
+- **Slide 4:** ask who has had a backfill go wrong. Let one person tell the story.
+- **Slide 6:** the third row, alerting on retries that worked, is the commonest noise.
+- **Slide 9:** ask consumers whether stale or wrong is worse for them. Answers vary.
+- **Slide 10:** idempotence is the most important property of a reliable pipeline.
+- **Slide 13:** the restore-time guess sets up "Try it this week".
 
-Notes: to be written.
+## Questions you'll get
+
+| Question | Suggested answer |
+|---|---|
+| "Our data is used by dozens of teams." | Start with the consumer that complains most, or matters most. |
+| "Correctness is too expensive to check fully." | Check what's cheap every run, and sample the rest. |
+| "Our jobs append rows. How do we make them idempotent?" | Write each run to its own partition and overwrite it, or deduplicate on a key. |
+| "Do restore tests need production data?" | Restore a copy into a scratch location. |
+
+## Things not to say
+
+- Don't present the illustrative examples as real Acme pipelines.
+- Don't imply every table needs an SLO. Start with what users read.
+
+## After each session
+
+- [ ] Send the further-reading links and the "Try it this week" task.
+- [ ] A week later, send the three "Check yourself" questions again.

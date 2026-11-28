@@ -21,7 +21,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | placeholder | Write it |
 | [Working with the platform](modules/working-with-platform/) | Foundations | 1 | draft | Acme facts, dry run, review |
 | [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | draft | Acme facts, dry run, review |
-| [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | placeholder | Write it; needs data platform facts |
+| [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | draft | Acme facts, dry run, review |
 | [Practising SRE](modules/practising-sre/) | For specific roles | 4 | draft | Acme facts, dry run, review |
 
 `draft` means written and checked in a browser, but not dry-run or reviewed. `placeholder`
@@ -136,6 +136,10 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 - [ ] Acme's main data consumers, and its data platform: warehouse, orchestrator, and where
       pipeline metrics live. *Used in: Reliability for data pipelines (S1).*
 - [ ] The backup and restore policy for data. *Used in: Reliability for data pipelines (S2).*
+- [ ] Whether the Acme AI skill and the Backstage SLO generator support data SLOs
+      (freshness, completeness). *Used in: Reliability for data pipelines (S1).*
+- [ ] Real Acme pipelines to replace the illustrative data SLI examples. *Used in:
+      Reliability for data pipelines (S1, slides 9, 10 and 12).*
 
 ### Links for "Further reading"
 

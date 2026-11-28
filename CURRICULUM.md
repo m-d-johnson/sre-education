@@ -122,7 +122,7 @@ Sessions for leaders, data engineers, and the SREs and platform engineers who su
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 |---|---|---|---|---|
 | [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision | 45 min | SRE book 3, SRE book 4, Workbook 21 | draft |
-| [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | placeholder |
+| [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | draft |
 | [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | draft |
 
 ## Learning paths

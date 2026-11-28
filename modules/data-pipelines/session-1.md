@@ -13,12 +13,12 @@ layout: cover
 
 # SLIs for data
 
-SLIs, SLOs and operations for data engineers: freshness, completeness and correctness, and keeping data safe.
+What reliability means for a pipeline: freshness, completeness, correctness and coverage.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Session goal: by the end, data engineers can explain why request-based SLIs don't fit pipelines, define the four data SLIs, choose SLIs from what their data's users need, and set targets for batch and streaming pipelines.
 
-Session goal: by the end, people can explain why request-based SLIs don't fit data pipelines; define freshness, completeness, correctness and coverage SLIs; choose SLIs for a pipeline from what its users need; set targets for batch and streaming pipelines.
+This session is for data engineers, and anyone who runs a pipeline. It stands alone: the SLIs and SLOs module helps but isn't needed.
 -->
 
 ---
@@ -35,9 +35,7 @@ Session goal: by the end, people can explain why request-based SLIs don't fit da
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 -->
 
 ---
@@ -48,11 +46,11 @@ Read the objectives out. Come back to them in the recap.
 
 | | Minutes |
 |---|---|
-| The report was wrong for a week | 5 |
+| Every job is green | 5 |
 | Part 1 · Who uses your data | 10 |
 | Part 2 · Four data SLIs | 10 |
 | Part 3 · Targets for pipelines | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,28 +58,28 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you": data teams choose their own SLIs and targets. Domain SREs can review them with you, if you ask.
 -->
 
 ---
 
-# The report was wrong for a week
+# Every job is green
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Guess first">An upstream feed silently stops sending one region's data. Every job still succeeds. How long until someone notices the daily report is wrong?</Activity>
 
-- A dashboard quietly showed stale data, and nobody was paged
-- Ask: how would you know your pipeline's output is wrong?
+<div class="grid grid-cols-4 gap-3 mt-4 text-center">
+<Card tone="muted"><div class="text-xl font-bold">An hour</div></Card>
+<Card tone="muted"><div class="text-xl font-bold">A day</div></Card>
+<Card tone="muted"><div class="text-xl font-bold">A week</div></Card>
+<Card tone="muted"><div class="text-xl font-bold">When finance asks</div></Card>
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">Usually when someone downstream asks. <b>A successful job isn't the same as good data.</b></div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Take a show of hands. The scenario is made up, and most data engineers have lived a version of it. Ask: "how would you know your pipeline's output is wrong?"
 
-Five minutes. Get the room talking before teaching anything.
+The point: the job's status says the code ran. It doesn't say the data is fresh, complete or right. That's what this session measures.
 -->
 
 ---
@@ -94,41 +92,65 @@ part: "Part 1 · Who uses your data"
 ## Who uses your data
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: your users are downstream, and they notice different things from a service's users.
 -->
 
 ---
 
 # Your users are downstream
 
-<Placeholder>
+<div class="grid grid-cols-4 gap-3 mt-2 text-sm">
+<Card v-click title="Analysts" icon="i-carbon-chart-line">Dashboards and reports.</Card>
+<Card v-click title="Models" icon="i-carbon-machine-learning-model">Pricing, fraud, forecasts.</Card>
+<Card v-click title="Products" icon="i-carbon-application">Features built on your data.</Card>
+<Card v-click title="Other pipelines" icon="i-carbon-flow">Your output is their input.</Card>
+</div>
 
-- Analysts, models, reports and other pipelines
-- What they notice: late, missing or wrong data
+<div v-click class="mt-5 text-center">What they notice: data that's <b>late</b>, <b>missing</b> or <b>wrong</b>.</div>
+
+<Placeholder v-click label="To add: Acme's main data consumers">
+
 - TODO (maintainers): Acme's main data consumers
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+A service's users are the people sending requests. A pipeline's users are the people and systems reading its output, often hours later. They don't see your job; they see the table.
+
+Ask the room for one real consumer of their data. If they don't know who reads it, that's the first thing to find out.
+
+TODO (maintainers): Acme's main data consumers.
 -->
 
 ---
 
 # Why errors and latency don't fit
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Pipelines don't answer requests
-- Failures are often silent: the job succeeds, the data is wrong
-- Measure the output, not the job
+<v-clicks>
 
-</Placeholder>
+- **Pipelines don't answer requests:** there's no request to succeed or fail
+- **Failures are often silent:** the job succeeds, the data is wrong
+- **Retries hide problems:** a job that failed twice then worked looks fine
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Callout kind="key">Measure the output, not the job.</Callout>
+
+<Activity minutes="2" kind="pairs" class="mt-4">What does your team monitor today: the jobs, or the data they produce?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Workbook chapter 13 makes this point: pipeline SLOs should describe the data that users receive, not the health of the machinery.
+
+Most teams monitor job status: succeeded, failed, retried. That's useful for debugging, but it's not what users experience. In the activity, most pairs find they monitor jobs, not data.
 -->
 
 ---
@@ -141,41 +163,69 @@ part: "Part 2 · Four data SLIs"
 ## Four data SLIs
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the four SLIs that describe what data users notice.
 -->
 
 ---
 
 # Freshness and completeness
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<Card v-click title="Freshness" icon="i-carbon-time">
 
-- Freshness: share of data updated within an agreed time
-- Completeness: share of expected records or partitions present
-- Illustrative examples, to replace with Acme pipelines
+How recently the data was updated.
 
-</Placeholder>
+<div class="text-sm text-muted mt-2">Share of hours when the table is less than 2 hours old.</div>
+
+</Card>
+<Card v-click title="Completeness" icon="i-carbon-data-base">
+
+Whether everything expected arrived.
+
+<div class="text-sm text-muted mt-2">Share of daily partitions with every expected source present.</div>
+
+</Card>
+</div>
+
+<div v-click class="mt-4 text-center text-sm text-subtle">Examples are illustrative, to replace with Acme pipelines.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Freshness answers "is it late?" and completeness answers "is anything missing?". They're the two users notice most, and the cheapest to measure: a timestamp, and a count against what you expected.
+
+Both examples are illustrative. The opening scenario, a region's data silently missing, is a completeness problem.
+
+TODO (maintainers): replace with examples from Acme's own pipelines.
 -->
 
 ---
 
 # Correctness and coverage
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<Card v-click title="Correctness" icon="i-carbon-checkmark-outline">
 
-- Correctness: share of data passing validation checks
-- Coverage: share of sources processed
-- Sampling and checks: what's cheap enough to run every time
+Whether the data is right.
 
-</Placeholder>
+<div class="text-sm text-muted mt-2">Share of rows passing validation: no nulls in keys, values in range.</div>
+
+</Card>
+<Card v-click title="Coverage" icon="i-carbon-flow">
+
+Whether every source was processed.
+
+<div class="text-sm text-muted mt-2">Share of input files processed, not skipped.</div>
+
+</Card>
+</div>
+
+<Activity v-click minutes="3" kind="pairs">Sort: "the quotes table is 6 hours old", "a third of rows have no postcode", "one partner's file was skipped".</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Correctness is the hardest to measure fully. Check what's cheap enough to run every time (schema, nulls, ranges), and sample the rest.
+
+Coverage and completeness overlap: coverage is about inputs processed, completeness about output present. Use whichever is easier to measure for the pipeline.
+
+Answers to the sort: freshness, correctness, coverage. The examples are illustrative.
 -->
 
 ---
@@ -188,41 +238,73 @@ part: "Part 3 · Targets for pipelines"
 ## Targets for pipelines
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: batch and streaming targets, and how to start small.
 -->
 
 ---
 
 # Batch and streaming
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<Card v-click title="Batch" icon="i-carbon-calendar">
 
-- Batch: a deadline per run
-- Streaming: lag, as a percentile
-- Choosing a window that matches how users consume the data
+A deadline per run.
 
-</Placeholder>
+<div class="text-sm text-muted mt-2">"99% of daily runs land by 07:00."</div>
+
+</Card>
+<Card v-click title="Streaming" icon="i-carbon-data-share">
+
+Lag, as a percentile.
+
+<div class="text-sm text-muted mt-2">"99% of events available within 5 minutes."</div>
+
+</Card>
+</div>
+
+<Callout v-click kind="tip" class="mt-4">Match the target to how users read the data. A report read at 09:00 doesn't need data at 03:00.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Batch pipelines get a deadline: the time users need the data by. Streaming pipelines get a lag target, as a percentile, like latency for a service. Both examples are illustrative.
+
+The tip matters: a target tighter than anyone needs wastes effort, and makes every alert noisier.
 -->
 
 ---
 
 # Starting small
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- One pipeline, one or two SLIs
-- Prototype, then manage it like any other SLO
-- TODO (maintainers): Acme's data platform: warehouse, orchestrator, and where metrics live
+<v-clicks>
+
+- **One pipeline,** the one users complain about
+- **One or two SLIs:** usually freshness and completeness
+- **Prototype, then manage it** like any other SLO
+
+</v-clicks>
+
+<Placeholder v-click label="To add: Acme's data platform">
+
+- TODO (maintainers): warehouse, orchestrator, and where pipeline metrics live
 
 </Placeholder>
 
+</div>
+<div v-click>
+
+<Activity minutes="2" kind="solo">Pick one dataset your team produces. Write its freshness target, as a sentence.</Activity>
+
+</div>
+</div>
+
 <!--
-PLACEHOLDER: speaker notes to be written.
+Start where users already feel pain. Freshness and completeness are cheap to measure; correctness can come later.
+
+"Manage it like any other SLO" means the Acme default: prototype in Datadog if you like, then manage the SLO and its alerts with Pulumi, for review, history and easy recreation. The Acme AI skill or the Backstage SLO generator can draft it; check whether they cover data pipelines.
+
+TODO (maintainers): Acme's data platform (warehouse, orchestrator, where pipeline metrics live), and whether the AI skill and SLO generator support data SLOs.
 -->
 
 ---
@@ -231,31 +313,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Pick one dataset your team produces. Who uses it, and how late can it be before they notice?</Callout>
+<Callout kind="key" title="Your turn">Pick one dataset your team produces. Find out who uses it, and ask them how late it can be before they notice.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+One conversation with one consumer. Their answer is the first SLO target. It's also often the first time the consumer and producer have talked about it.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Explain why request-based SLIs don't fit data pipelines
-- Define freshness, completeness, correctness and coverage SLIs
-- Choose SLIs for a pipeline from what its users need
-- Set targets for batch and streaming pipelines
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. Why isn't job success a good SLI?" icon="i-carbon-help"><div v-click class="text-muted">A job can succeed and still produce late, missing or wrong data. Measure the output.</div></Card>
+<Card title="2. Name the four data SLIs." icon="i-carbon-help"><div v-click class="text-muted">Freshness, completeness, correctness and coverage.</div></Card>
+<Card title="3. How do batch and streaming targets differ?" icon="i-carbon-help"><div v-click class="text-muted">Batch: a deadline per run. Streaming: lag, as a percentile.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later, before session 2.
 -->
 
 ---
@@ -266,16 +341,8 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="13" slug="data-processing" title="Data Processing Pipelines" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-An appendix: share it in the follow-up email.
+An appendix: share it in the follow-up email. Workbook chapter 13 has worked examples of pipeline SLOs.
 -->
 
 ---
@@ -287,5 +354,9 @@ layout: end
 Session 1 of 2 · SLIs for data
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "Our data is used by dozens of teams." Start with the one that complains most, or the one that matters most to the business.
+- "Correctness is too expensive to check fully." Check what's cheap every run, and sample the rest.
+- "Do we need a separate SLO per table?" No. Start with the datasets users actually read.
 -->
