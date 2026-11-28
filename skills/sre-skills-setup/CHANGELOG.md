@@ -1,5 +1,14 @@
 # Changelog: sre-skills-setup
 
+## 1.2.0
+
+2026-11-28. Checked against Datadog's current MCP set-up guide: OAuth is the recommended sign-in,
+with Datadog's own plugin the simplest; a personal or service access token, with only the scopes
+needed and an expiry date, only where OAuth can't be completed; API and application keys are no
+longer recommended, with how to move off them; write tools are left out at the endpoint with
+omit_tools; the site list is Datadog's own (including EU1 and UK1); and the claim that OAuth offers
+a read-only choice is gone, since the guide doesn't say so.
+
 ## 1.1.0
 
 2026-11-28. After a review of the newest skills: checks each deny rule matches a real tool, covers

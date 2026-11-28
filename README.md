@@ -6,7 +6,7 @@ senior leaders, engineering managers, software engineers, data engineers, and SR
 engineers. It has **15 modules** in four **tracks**, made of **32 sessions of 45 minutes**
 (about 24 hours in all). Each session is a [Slidev](https://sli.dev) deck with speaker notes,
 with a presenter guide per module and handouts such as worksheets. Alongside the decks are
-**34 AI skills** that help teams put the practice to work on their own services.
+**35 AI skills** that help teams put the practice to work on their own services.
 
 **Acme isn't Google, and neither is your organisation.** Every session says so: its scale, teams
 and needs differ from Google's, so the numbers and details will too, but the principles are the
@@ -22,7 +22,7 @@ flowchart LR
   C["CURRICULUM.md<br/>tracks, sessions,<br/>learning paths"] --> M["15 modules<br/>32 sessions of 45 minutes"]
   T["Shared theme<br/>and style guide"] --> M
   M --> S["Combined site<br/>index, decks, skills"]
-  K["34 AI skills<br/>for SRE practice"] --> S
+  K["35 AI skills<br/>for SRE practice"] --> S
   M --> P["Presenter guides<br/>and handouts"]
   S --> R["Numbered release<br/>and hosting"]
 ```
@@ -72,24 +72,24 @@ site's index page.
 
 ## AI skills for SRE practice
 
-[`skills/`](skills/) holds 34 Claude Code skills, grouped by when they help: **getting started**
-(setting the skills up with read-only connections), **before** a release (readiness reviews,
-backups and restores, dependency and release risk, overload protection, test gaps, capacity),
-**on call** (page hygiene, alert testing, handovers, on-call health, playbooks, an incident
-commander's co-pilot, a troubleshooting partner, updates for stakeholders), **after** an
-incident (postmortems, action items, incident patterns), for **practice** (wheel of misfortune,
-game days, on-call onboarding) and **ongoing** (production meetings, error budgets and their
-policies, SLO reviews, Pulumi drift, toil, the automation ladder, interrupts, simplicity,
-scheduled jobs, data pipeline SLOs, a coach for each session's "Try it this week"). Between them
-they cover every chapter of Google's SRE book that a team can put into practice:
-[`skills/README.md`](skills/README.md#skills-and-the-sre-book) maps them. They read Datadog and
-GitHub through their MCP servers, read the code as well as the telemetry, and never write to any
-tool (the set-up skill changes only local configuration, with your say-so); they draw Mermaid
-diagrams and make ranked suggestions where they help, and people review and own what they draft.
-They install in Claude Code and GitHub Copilot in VS Code from this repository's plugin
-marketplace (`/plugin marketplace add m-d-johnson/sre-education`), in Codex with `npm run
-skills:install -- --tool codex`, and in ChatGPT by uploading `sre-skills.zip` from a release:
-see [`skills/README.md`](skills/README.md#install).
+[`skills/`](skills/) holds 35 Claude Code skills, grouped by when they help: **getting started**
+(setting the skills up with read-only connections), **before** a release (critical user
+journeys, readiness reviews, backups and restores, dependency and release risk, overload
+protection, test gaps, capacity), **on call** (page hygiene, alert testing, handovers, on-call
+health, playbooks, an incident commander's co-pilot, a troubleshooting partner, updates for
+stakeholders), **after** an incident (postmortems, action items, incident patterns), for
+**practice** (wheel of misfortune, game days, on-call onboarding) and **ongoing** (production
+meetings, error budgets and their policies, SLO reviews, Pulumi drift, toil, the automation
+ladder, interrupts, simplicity, scheduled jobs, data pipeline SLOs, a coach for each session's
+"Try it this week"). Between them they cover every chapter of Google's SRE book that a team can
+put into practice: [`skills/README.md`](skills/README.md#skills-and-the-sre-book) maps them.
+They read Datadog and GitHub through their MCP servers, read the code as well as the telemetry,
+and never write to any tool (the set-up skill changes only local configuration, with your
+say-so); they draw Mermaid diagrams and make ranked suggestions where they help, and people
+review and own what they draft. They install in Claude Code and GitHub Copilot in VS Code from
+this repository's plugin marketplace (`/plugin marketplace add m-d-johnson/sre-education`), in
+Codex with `npm run skills:install -- --tool codex`, and in ChatGPT by uploading
+`sre-skills.zip` from a release: see [`skills/README.md`](skills/README.md#install).
 
 ## Quick start
 

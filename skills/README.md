@@ -63,8 +63,8 @@ you what it read.
 
 | Skill | Version | Stage | What it does | Try saying |
 | --- | --- | --- | --- | --- |
-| [sre-skills-setup](sre-skills-setup/) | 1.1.0 | Get started | Installs the skills for your tool, connects Datadog and GitHub read-only, blocks write tools, and checks it all works | "Set up the SRE skills for me in Claude Code" |
-| [readiness-review-prep](readiness-review-prep/) | 1.3.1 | Before | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
+| [sre-skills-setup](sre-skills-setup/) | 1.2.0 | Get started | Installs the skills for your tool, connects Datadog and GitHub read-only, blocks write tools, and checks it all works | "Set up the SRE skills for me in Claude Code" |
+| [readiness-review-prep](readiness-review-prep/) | 1.4.0 | Before | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
 | [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.3.2 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
 | [release-risk-advisor](release-risk-advisor/) | 1.3.1 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
 | [capacity-campaign-planner](capacity-campaign-planner/) | 1.3.2 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
@@ -78,13 +78,13 @@ you what it read.
 | [game-day-planner](game-day-planner/) | 1.3.2 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
 | [error-budget-digest](error-budget-digest/) | 1.3.3 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
 | [toil-finder](toil-finder/) | 1.3.2 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
-| [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.3.2 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, specified for the generators | "Design SLOs for the nightly renewal pricing pipeline" |
+| [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.3.3 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, specified for the generators | "Design SLOs for the nightly renewal pricing pipeline" |
 | [try-it-this-week-coach](try-it-this-week-coach/) | 1.3.1 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
 | [slo-alert-tester](slo-alert-tester/) | 1.1.1 | On call | Replays 90 days of an SLO's history against its burn-rate alerts: incidents caught, missed and caught late | "Would quote-api's burn-rate alerts have caught last quarter's incidents?" |
 | [handover-brief](handover-brief/) | 1.1.1 | On call | A one-screen on-call handover: what's open, what changed, what's muted and until when, what to watch | "I'm starting on-call for claims. What happened overnight?" |
 | [stakeholder-comms-drafter](stakeholder-comms-drafter/) | 1.1.1 | On call | Plain-language incident updates for customers, support, the business and leaders; never publishes | "Draft a customer update for the quote outage" |
 | [action-item-tracker](action-item-tracker/) | 1.1.1 | After | Follows postmortem actions to the change that did them: open, stale, dropped, or done but undone | "Which of the quotes team's postmortem actions are still open?" |
-| [slo-review-facilitator](slo-review-facilitator/) | 1.1.1 | Ongoing | Prepares a quarterly SLO review: user pain the SLO missed, budget burned without pain, and the questions to ask | "Prepare the quotes team's quarterly SLO review" |
+| [slo-review-facilitator](slo-review-facilitator/) | 1.2.0 | Ongoing | Prepares a quarterly SLO review: user pain the SLO missed, budget burned without pain, and the questions to ask | "Prepare the quotes team's quarterly SLO review" |
 | [backup-restore-auditor](backup-restore-auditor/) | 1.1.1 | Before | Checks each datastore's backups and whether a restore has ever been proven, and briefs the first drill | "Could we restore the policy documents database?" |
 | [pulumi-drift-finder](pulumi-drift-finder/) | 1.1.0 | Ongoing | Finds Datadog SLOs and monitors that have drifted from their Pulumi: prototypes, hand edits, missing; scoped by team, service or type | "Which of the quotes team's monitors and SLOs aren't in Pulumi?" |
 | [overload-protection-reviewer](overload-protection-reviewer/) | 1.0.1 | Before | Reviews a service's own defences against overload: limits, shedding, bounded queues, deadlines, retry budgets, degradation | "Would quote-api cope with twice its usual Monday peak?" |
@@ -97,11 +97,12 @@ you what it read.
 | [simplicity-finder](simplicity-finder/) | 1.1.0 | Ongoing | Finds stale flags, unused endpoints and configuration, duplicate paths and unowned scripts, with evidence | "What could quote-api remove?" |
 | [interrupt-load-analyser](interrupt-load-analyser/) | 1.1.0 | Ongoing | Measures a team's interrupts by type, without names, and what a rotation or self-service would give back | "How interrupted is the platform team, and what would help most?" |
 | [automation-ladder-reviewer](automation-ladder-reviewer/) | 1.1.0 | Ongoing | Places operational tasks on the automation ladder and suggests the next rung, with its safety limits | "Where does the quotes team's operational work sit on the automation ladder?" |
+| [critical-user-journey-mapper](critical-user-journey-mapper/) | 1.0.0 | Before | Finds the critical user journeys from code and behaviour, maps each through its services, and proposes an SLI for each | "What are the critical user journeys in the quotes product, and which have an SLI?" |
 
 ```mermaid
 flowchart LR
   S["Get started<br/>set-up and connections"] --> B
-  B["Before<br/>readiness, backups, dependencies,<br/>overload, tests, release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, debugging, comms"]
+  B["Before<br/>user journeys, readiness, backups, dependencies,<br/>overload, tests, release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, debugging, comms"]
   O --> A["After<br/>postmortems, actions,<br/>incident patterns"]
   A --> P["Practice<br/>wheel of misfortune,<br/>game days, onboarding"]
   P --> B
@@ -116,6 +117,7 @@ in between; the ongoing skills run alongside all four.*
 | If you want to… | Use |
 | --- | --- |
 | Set the skills up, with safe, read-only connections | `sre-skills-setup` |
+| Find your critical user journeys, and an SLI for each | `critical-user-journey-mapper` |
 | Know whether a service is ready to launch or hand over | `readiness-review-prep` |
 | Know whether your data could really be restored | `backup-restore-auditor` |
 | Know what a slow dependency would do to your service | `dependency-cascade-mapper` |
@@ -161,7 +163,7 @@ Google's own production environment.
 | Chapter | Principle | Skills |
 | --- | --- | --- |
 | 3 | [Embracing risk](https://sre.google/sre-book/embracing-risk/) | [`error-budget-digest`](error-budget-digest/), [`error-budget-policy-drafter`](error-budget-policy-drafter/), [`release-risk-advisor`](release-risk-advisor/) |
-| 4 | [Service level objectives](https://sre.google/sre-book/service-level-objectives/) | [`slo-review-facilitator`](slo-review-facilitator/), [`slo-alert-tester`](slo-alert-tester/), [`data-pipeline-slo-designer`](data-pipeline-slo-designer/) (and Acme's SLI/SLO designer) |
+| 4 | [Service level objectives](https://sre.google/sre-book/service-level-objectives/) | [`critical-user-journey-mapper`](critical-user-journey-mapper/), [`slo-review-facilitator`](slo-review-facilitator/), [`slo-alert-tester`](slo-alert-tester/), [`data-pipeline-slo-designer`](data-pipeline-slo-designer/) (and Acme's SLI/SLO designer) |
 | 5 | [Eliminating toil](https://sre.google/sre-book/eliminating-toil/) | [`toil-finder`](toil-finder/), [`interrupt-load-analyser`](interrupt-load-analyser/) |
 | 6 | [Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/) | [`page-hygiene-reviewer`](page-hygiene-reviewer/) (and Acme's Observability audit) |
 | 7 | [The evolution of automation at Google](https://sre.google/sre-book/automation-at-google/) | [`automation-ladder-reviewer`](automation-ladder-reviewer/), [`toil-finder`](toil-finder/) |

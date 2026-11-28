@@ -1,5 +1,10 @@
 # Changelog: readiness-review-prep
 
+## 1.4.0
+
+2026-11-28. Asks whether each critical user journey through the service has an SLI, and suggests
+`critical-user-journey-mapper`.
+
 ## 1.3.1
 
 2026-11-28. After a review of the newest skills: points to `reliability-test-gap-finder` where it

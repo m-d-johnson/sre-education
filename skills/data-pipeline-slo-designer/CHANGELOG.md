@@ -1,5 +1,10 @@
 # Changelog: data-pipeline-slo-designer
 
+## 1.3.3
+
+2026-11-28. Starts from the user journeys that depend on the data, and suggests
+`critical-user-journey-mapper` for user-facing ones.
+
 ## 1.3.2
 
 2026-11-28. After a review of the newest skills: suggests `sre-skills-setup` when a server it needs

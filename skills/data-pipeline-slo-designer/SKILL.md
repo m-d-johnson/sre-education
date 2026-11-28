@@ -2,7 +2,7 @@
 name: data-pipeline-slo-designer
 description: Designs SLIs and SLOs for a data pipeline or dataset - freshness, completeness, correctness and coverage rather than request errors and latency - from what the data's users need and the pipeline's real history in the Datadog MCP and code in the GitHub MCP, then writes them up as a specification for the Acme AI skill or the Backstage SLO generator (or, if neither supports data SLOs yet, as illustrative Pulumi for review), and the metrics to emit if they're missing. Use when a data team asks for SLOs for a pipeline, a batch job or a dataset, or how to know its data is late, missing or wrong. Read-only.
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
 ---
 
 # Data pipeline SLO designer
@@ -83,7 +83,9 @@ which other servers are connected. If one this skill needs is missing, say what 
 it, then stop or carry on with what you have, marking each assumption. To connect a missing server
 safely, suggest `sre-skills-setup`.
 
-1. **Find the users and what they notice:** late, missing or wrong data, and when they read it.
+1. **Find the users and what they notice:** late, missing or wrong data, and when they read it,
+   and the user journeys that depend on the data (for user-facing journeys, suggest
+   `critical-user-journey-mapper`).
 2. **Choose the SLIs** (one or two to start):
    - **Freshness:** share of time (or of runs) the output is newer than the agreed age.
    - **Completeness:** share of expected records, partitions or sources present.

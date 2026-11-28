@@ -3,8 +3,8 @@
 Commands and configuration for each tool, for the `sre-skills-setup` skill. Every token is a
 variable name, never a value: the person creates the token, stores it in their keychain, a
 password manager or their shell profile, and the configuration refers to it. Replace `<site>`
-with the Datadog site (`datadoghq.com` for US1, `datadoghq.eu` for EU1, `us3.datadoghq.com`, and
-so on).
+with your Datadog site (`datadoghq.com` for US1, `datadoghq.eu` for EU1, `us3.datadoghq.com`, and
+so on: the list is below).
 
 Checked against the tools' documentation in November 2026. Tools change: if a command fails,
 check the tool's current documentation.
@@ -23,11 +23,27 @@ The `npm run skills:install` commands run in a checkout of the SRE education rep
 ## Datadog MCP server, read-only
 
 - **Endpoint:** `https://mcp.<site>/v1/mcp`. The old `/api/unstable/mcp-server/mcp` is deprecated.
-- **Best:** OAuth, choosing read-only access when asked.
-- **Otherwise:** a personal or service-account access token with read scopes only, in
-  `DD_ACCESS_TOKEN`.
-- **Administrators can also** give the role `mcp_read` without `mcp_write`, or turn off "MCP Write
-  Access" for the organisation.
+- **Sites:** US1 `datadoghq.com`, US3 `us3.datadoghq.com`, US5 `us5.datadoghq.com`, EU1
+  `datadoghq.eu`, AP1 `ap1.datadoghq.com`, AP2 `ap2.datadoghq.com`, UK1 `uk1.datadoghq.com`. The US
+  government sites (US1-FED, US2-FED) aren't supported. Use the site in your Datadog address.
+- **Simplest:** Datadog's own plugin, which signs in with OAuth: in Claude Code,
+  `/plugin install datadog@claude-plugins-official`; in Copilot, from the awesome-copilot
+  marketplace.
+- **Recommended sign-in:** OAuth. Datadog suggests a token only where OAuth can't be completed (a
+  server, CI): a personal access token (PAT) for one person, or a service access token (SAT) from a
+  service account for shared use. Give it only the scopes the skills need, set an expiry date,
+  enter it into the configuration yourself, and keep it in `DD_ACCESS_TOKEN`.
+- **API and application keys:** no longer recommended (application keys are unscoped and never
+  expire). If a configuration sends `dd-api-key` and `dd-application-key` headers, replace them
+  with a token, then revoke the application key.
+- **Read-only:** leave the write tools out at the endpoint, for example
+  `?omit_tools=create_datadog_notebook,edit_datadog_notebook,delete_datadog_notebook,upsert_datadog_dashboard,execute_code_write,recover_datadog_notebook`
+  (only `core` tools load unless `toolsets=` asks for more). Administrators can also give the role
+  `mcp_read` without `mcp_write`, or turn off "MCP Write Access" for the organisation.
+- **Single sign-on on a custom subdomain:** add `subdomain=<name>` (`&` between parameters).
+
+Checked against [Datadog's MCP server set-up guide](https://docs.datadoghq.com/bits_ai/mcp_server/setup/)
+on 28 November 2026.
 
 Claude Code, `.mcp.json` (a team's shared file; or `claude mcp add --transport http datadog
 https://mcp.<site>/v1/mcp` for OAuth):
@@ -37,7 +53,7 @@ https://mcp.<site>/v1/mcp` for OAuth):
   "mcpServers": {
     "datadog": {
       "type": "http",
-      "url": "https://mcp.<site>/v1/mcp",
+      "url": "https://mcp.<site>/v1/mcp?omit_tools=<the write tools above>",
       "headers": { "Authorization": "Bearer ${DD_ACCESS_TOKEN}" }
     }
   }
@@ -54,7 +70,7 @@ VS Code, `.vscode/mcp.json` (VS Code asks for the token and stores it securely):
   "servers": {
     "datadog": {
       "type": "http",
-      "url": "https://mcp.<site>/v1/mcp",
+      "url": "https://mcp.<site>/v1/mcp?omit_tools=<the write tools above>",
       "headers": { "Authorization": "Bearer ${input:dd-token}" }
     }
   }
@@ -65,7 +81,7 @@ Codex, `~/.codex/config.toml`, then `codex mcp login datadog` for OAuth:
 
 ```toml
 [mcp_servers.datadog]
-url = "https://mcp.<site>/v1/mcp"
+url = "https://mcp.<site>/v1/mcp?omit_tools=<the write tools above>"
 ```
 
 Codex with a token instead of OAuth: add `bearer_token_env_var = "DD_ACCESS_TOKEN"` to the same

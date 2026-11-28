@@ -2,7 +2,7 @@
 name: sre-skills-setup
 description: Sets up the SRE practice skills so they work at their best - installs them for the person's tool (Claude Code, GitHub Copilot in VS Code, Codex or ChatGPT), connects the Datadog and GitHub MCP servers with read-only access, suggests other useful connections (paging, tickets, chat, documentation), walks through creating least-privilege tokens without ever seeing them, adds rules that block the servers' write tools, and checks each connection works. Use when someone is starting with the skills, a skill says a server isn't connected, or a team wants a repeatable, safe set-up. It changes only local configuration files, and only after showing the change and getting a yes.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # SRE skills set-up
@@ -27,8 +27,9 @@ would need to do), or creating accounts.
 
 - **Required:** which tool the person uses (Claude Code, GitHub Copilot in VS Code, Codex or
   ChatGPT), and whether the set-up is for them alone or for a repository the team shares.
-- **Asked for if missing:** their Datadog site (US1, EU1, US3, US5, AP1, AP2 or UK1), and the
-  GitHub organisation and repositories the team owns. Never guess these.
+- **Asked for if missing:** their Datadog site, as their Datadog address shows it (US1
+  `datadoghq.com`, EU1 `datadoghq.eu`, US3, US5, AP1, AP2 or UK1; the US government sites aren't
+  supported), and the GitHub organisation and repositories the team owns. Never guess these.
 - **MCP servers:** none to start with: setting them up is the job. Datadog's remote MCP server
   (`https://mcp.<site>/v1/mcp`) and GitHub's (`https://api.githubcopilot.com/mcp/`, or the
   `ghcr.io/github/github-mcp-server` image).
@@ -89,11 +90,18 @@ whether each responds. Say what's there before changing anything.
 2. **Connect Datadog,** read-only:
    - the endpoint for their site, `https://mcp.<site>/v1/mcp` (replace the deprecated
      `/api/unstable/mcp-server/mcp` if it's configured);
-   - OAuth where the tool supports it, choosing read-only access when asked; otherwise a personal
-     or service-account access token with read scopes only, stored as `DD_ACCESS_TOKEN` and sent
-     as `Authorization: Bearer ${DD_ACCESS_TOKEN}`;
-   - an administrator can also give the role `mcp_read` without `mcp_write`, or turn off "MCP
-     Write Access" for the organisation: suggest it, don't do it.
+   - in Claude Code or Copilot, Datadog's own plugin is the simplest (it signs in with OAuth);
+   - OAuth is what Datadog recommends; a token only where OAuth can't be completed (a server, CI):
+     a personal access token for one person, or a service access token from a service account for
+     shared use, each with only the read scopes the skills need and an expiry date, stored as
+     `DD_ACCESS_TOKEN` and sent as `Authorization: Bearer ${DD_ACCESS_TOKEN}`. Datadog no longer
+     recommends API and application keys: if a configuration still sends `dd-api-key` and
+     `dd-application-key`, suggest replacing them with a token, then revoking the application key;
+   - read-only, three ways: leave the write tools out at the endpoint (`omit_tools=`, listing them;
+     only the `core` tools load unless `toolsets=` asks for more); a role with `mcp_read` but not
+     `mcp_write`; or an administrator turning off "MCP Write Access" for the organisation. Suggest
+     the last two, don't do them;
+   - with single sign-on on a custom subdomain, add `subdomain=<name>` to the endpoint.
 3. **Connect GitHub,** read-only:
    - the remote server with the `X-MCP-Readonly: true` header (or the `/readonly` URL), or the
      local image with `GITHUB_READ_ONLY=1`;

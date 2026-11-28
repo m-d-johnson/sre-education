@@ -1,5 +1,10 @@
 # Changelog: slo-review-facilitator
 
+## 1.2.0
+
+2026-11-28. Checks that every critical user journey has an SLI, the aim being one per journey, and
+suggests `critical-user-journey-mapper`.
+
 ## 1.1.1
 
 2026-11-28. After a review of the newest skills: points to `error-budget-policy-drafter` where it

@@ -11,6 +11,7 @@
         "working-with-platform/session-1"
       ],
       "skills": [
+        "critical-user-journey-mapper",
         "error-budget-digest",
         "incident-pattern-analyst",
         "on-call-health-digest",
@@ -36,6 +37,7 @@
       ],
       "skills": [
         "sre-skills-setup",
+        "critical-user-journey-mapper",
         "error-budget-digest",
         "slo-review-facilitator",
         "production-meeting-prep",
@@ -81,6 +83,7 @@
       ],
       "skills": [
         "sre-skills-setup",
+        "critical-user-journey-mapper",
         "production-meeting-prep",
         "on-call-health-digest",
         "on-call-onboarding-planner",
@@ -120,6 +123,7 @@
       ],
       "skills": [
         "sre-skills-setup",
+        "critical-user-journey-mapper",
         "readiness-review-prep",
         "backup-restore-auditor",
         "dependency-cascade-mapper",
@@ -172,6 +176,7 @@
       ],
       "skills": [
         "sre-skills-setup",
+        "critical-user-journey-mapper",
         "data-pipeline-slo-designer",
         "backup-restore-auditor",
         "release-risk-advisor",
