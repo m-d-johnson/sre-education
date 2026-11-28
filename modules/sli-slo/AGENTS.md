@@ -14,11 +14,10 @@ launch TODO list are written to stay in step with each other.
 
 | File | What it is |
 |---|---|
-| `slo-intro.md` | The full deck (90 minutes): every slide and its speaker notes |
-| `slo-intro-60.md` | The 60-minute version: no content, only `src:` ranges that pick slides from `slo-intro.md` |
+| `slo-intro.md` | The source deck: every slide and its speaker notes. Not presented on its own |
 | `components/*.vue` | `BudgetCalculator`, `BurnDown`, `AiTip`; usable on any slide without importing |
-| `session-1.md`, `session-2.md` | The two 45-minute sessions: no content, only `src:` ranges from `slo-intro.md`, plus their wrap-up files |
-| `session-1-end.md`, `session-2-end.md` | The 45-minute sessions' own closing slides ("Try it this week", "Check yourself"), which aren't in the full deck |
+| `session-1.md`, `session-2.md` | The two 45-minute sessions: no content, only `src:` lists of slides from `slo-intro.md` and the files below |
+| `session-*-start.md`, `session-2-activity.md`, `session-*-end.md` | The sessions' own slides: objectives and plan, session 2's prediction and pair activity, "Try it this week" and "Check yourself". They aren't in the source deck |
 | `public/slo-worksheet.md` | Worksheet linked from the deck; served next to `index.html` as `slo-worksheet.md` |
 | `PRESENTER-GUIDE.md` | How to deliver the talk; refers to slides **by number** |
 | `LAUNCH-TODO.md` | What's left before launch; refers to slides **by number** |
@@ -28,20 +27,18 @@ launch TODO list are written to stay in step with each other.
 Run `npm install` once at the repository root, then these from this folder:
 
 ```bash
-npm run dev          # live preview with hot reload
-npm run build        # static build to dist/
-npm run serve        # serve dist/ at http://localhost:8767
-npm run export       # PDF; needs playwright-chromium installed first
-npm run check        # one heading and one speaker-notes comment per slide
+npm run dev:1        # session 1, live preview with hot reload (dev:2 for session 2)
+npm run dev:source   # the whole source deck, for editing any slide
+npm run build        # both sessions, into dist/session-1 and dist/session-2
+npm run export:1     # session 1 as a PDF (export:2 for session 2); needs Chromium
+npm run check        # one heading and one speaker-notes comment per slide, in every file
 ```
 
-Each of `dev`, `build`, `serve` and `export` has a `:60` twin for the 60-minute version
-(`npm run build:60` writes `dist-60/`, `npm run serve:60` serves it at http://localhost:8768).
-`npm run build:site` builds both into `site/` (60-minute version in `site/60/`) with relative
-paths; the repository's `npm run build:site` copies that into the combined site.
+`npm run build:site` builds both sessions into `site/` with relative paths, plus the worksheet;
+the repository's `npm run build:site` copies that into the combined site.
 
-**A change is done when `npm run build`, `npm run build:60` and `npm run check` succeed and
-you've looked at every slide you changed in a browser, with all its clicks revealed.**
+**A change is done when `npm run build` and `npm run check` succeed and you've looked at every
+slide you changed in a browser, in the sessions that use it, with all its clicks revealed.**
 
 ## Rules for this module
 
@@ -51,12 +48,14 @@ you've looked at every slide you changed in a browser, with all its clicks revea
    ```bash
    awk '/^```/{c=!c} !c && /^# /{n++; print n, substr($0,3)}' slo-intro.md
    ```
-   Slide numbers in the documents are always the full deck's.
-2. **Keep the other versions in sync.** `slo-intro-60.md`, `session-1.md` and `session-2.md`
-   pick slides from `slo-intro.md` by number. If you add, remove or reorder slides, update their
-   `src:` ranges, and the tables in `PRESENTER-GUIDE.md` that map them. Never put slide content
-   in those files. Speaker notes are shared by both versions, so don't write slide numbers or
-   "the next slide" in them: refer to slides by name.
+   Slide numbers in the documents are always the source deck's.
+2. **Keep the sessions in sync, and within 45 minutes.** `session-1.md` and `session-2.md` pick
+   slides from `slo-intro.md` by number. If you add, remove or reorder slides, update their
+   `src:` lists, and the timing tables in `PRESENTER-GUIDE.md`. Never put slide content in those
+   two files: session-only slides go in the `session-*-start.md`, `-activity.md` and `-end.md`
+   files. Speaker notes may be seen in either session, so don't write slide numbers or "the next
+   slide" in them: refer to slides by name. Adding a slide to a session means cutting another:
+   the timing tables must still add up to 45 minutes or less.
 3. **Keep the documents consistent.** A change to what the deck says (a tool, a rule, a target,
    an example) usually needs the same change in the presenter guide, the worksheet and possibly
    the TODO list. Anything illustrative gets a TODO entry to replace it.
@@ -95,9 +94,10 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 
 ## Before you finish a change
 
-- [ ] `npm run build`, `npm run build:60`, `npm run build:sessions` and `npm run check` succeed.
+- [ ] `npm run build` and `npm run check` succeed.
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
 - [ ] Slide numbers in `PRESENTER-GUIDE.md` and `LAUNCH-TODO.md` still correct, and the
-      `src:` ranges in `slo-intro-60.md`, `session-1.md` and `session-2.md`.
+      `src:` lists in `session-1.md` and `session-2.md`, and both sessions still add up to 45
+      minutes or less.
 - [ ] Speaker notes, presenter guide and worksheet updated if the message changed.
 - [ ] Anything illustrative is labelled, with a TODO entry to replace it.

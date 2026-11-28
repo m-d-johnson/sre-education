@@ -41,7 +41,7 @@ You need [Node.js](https://nodejs.org) 22.22 or later, and Python 3 to serve a b
 ```bash
 npm install                # once, at the repository root: installs every module
 cd modules/sli-slo
-npm run dev:s1             # session 1, live preview with hot reload
+npm run dev:1              # session 1, live preview with hot reload
 ```
 
 Each module's README lists its own commands. From the repository root:

@@ -1,9 +1,12 @@
 # Presenter guide: "Reliability you can measure"
 
-For anyone delivering the SLI/SLO session to an Acme team. There are three forms: two
-**45-minute sessions** (`session-1.md` and `session-2.md`, the curriculum's standard), the full
-deck for a **90-minute** slot (`slo-intro.md`) and a shorter one for a **60-minute** slot
-(`slo-intro-60.md`). Slide numbers in this guide are the full deck's, unless it says otherwise.
+For anyone delivering the SLI/SLO material to an Acme team. It's delivered as **two 45-minute
+sessions**, like every module in the curriculum: `session-1.md` (what SLOs are, and why) and
+`session-2.md` (how to set one up), ideally a few days apart.
+
+Most of their slides come from `slo-intro.md`, the **source deck**: every slide and its speaker
+notes, in one place. It isn't presented on its own. **Slide numbers in this guide are the source
+deck's,** unless it says "session slide"; [the session tables](#timing) map them.
 Before your first delivery, read this end to end and do one dry run. Check
 [`LAUNCH-TODO.md`](LAUNCH-TODO.md): until it's done, some slides still carry placeholder examples.
 
@@ -51,7 +54,7 @@ number we agreed on before anything broke.
 - [ ] Build and serve the deck (see "Running the deck"). Open presenter mode on your screen.
 - [ ] Click through slide 13 (the burn-down), slide 14 (the calculator) and slide 25 (the AI
       conversation) once.
-- [ ] Have the worksheet link ready to paste into the meeting chat (slide 40).
+- [ ] Have the worksheet link ready to paste into the meeting chat for session 2's activity.
 - [ ] Have your AI tools signed in and the Datadog MCP connected, if you're doing the live demo.
 
 ## Running the deck
@@ -60,12 +63,13 @@ Install once at the repository root, then run the rest from `modules/sli-slo`:
 
 ```bash
 npm install        # at the repository root, first time only
-npm run build      # the 90-minute deck, builds dist/
-npm run serve      # http://localhost:8767
+npm run dev:1      # session 1, live preview
+npm run dev:2      # session 2, live preview
+npm run build      # both sessions, into dist/session-1 and dist/session-2
 ```
 
-For the 60-minute version, use `npm run build:60` and `npm run serve:60`
-(http://localhost:8768).
+To serve a built session, run `python3 -m http.server -d dist/session-1 8767` and open
+http://localhost:8767.
 
 | Key | What it does |
 |---|---|
@@ -82,7 +86,7 @@ appeared before you talk about it.
 presenter button on the toolbar (or open `/#/presenter`). Put that window on your laptop and the
 plain deck on the shared screen: they stay in step. Presenter mode gives you:
 
-- **A countdown timer** set to your slot: 90 or 60 minutes. Start it when you start talking. It
+- **A countdown timer** set to 45 minutes. Start it when you start talking. It
   turns red when you're over.
 - **Notes that follow your clicks.** On the busiest slides (10, 13, 33 and 35) the notes are
   split by click, and the part for the click you're on is highlighted.
@@ -94,139 +98,71 @@ sketch on the burn-down chart. The audience sees what you draw.
 **The footer** on every slide shows the part of the talk, the slide number and a progress bar.
 When someone asks a question later, they can say "slide 19".
 
-For a dev server with live editing: `npm run dev` (or `npm run dev:60`).
+To edit any slide with live reload, `npm run dev:source` opens the whole source deck.
 
 ## Timing
 
-Pick the version that fits your slot. Every version includes Q&A time. The minutes are
-estimates from the amount of material, not from a rehearsal: time your dry run and adjust.
+The minutes are estimates from the amount of material, not from a rehearsal: time your dry run
+and adjust. Both sessions leave a minute or two spare.
+
+### Session 1: what they are, and why (25 slides)
+
+| Session slides | Source slides | Content | Minutes |
+|---|---|---|---|
+| 1–3 | 1, `session-1-start.md` | Cover, objectives, plan | 2 |
+| 4–6 | 2–4 | A quick question, pain points, the one sentence, "How we'll work with you" | 5 |
+| 7–16 | 5–14 | Part 1 · What they are: terms, Netflix, 100%, the budget, burn-down, calculator | 16 |
+| 17–21 | 16–19, 21 | Part 2 · Why it's worth it, and objections | 9 |
+| 22–23 | `session-1-end.md` | Try it this week, Check yourself | 4 |
+| 24 | 43 | Questions | 7 |
+| 25 | 44 | Further reading (appendix) | |
+
+That's 43 minutes. Left out to fit: "Not everything needs the same target" (15) and "Reliability
+work gets funded" (20). Say in one line, on the features-versus-reliability slide (19), that the
+budget is also the evidence that gets reliability work funded.
+
+### Session 2: how to set one up (20 slides)
+
+| Session slides | Source slides | Content | Minutes |
+|---|---|---|---|
+| 1–3 | 1, `session-2-start.md` | Cover, objectives, plan and "How we'll work with you" | 2 |
+| 4 | `session-2-start.md` | Recall, then predict: explain an error budget; which SLI first? | 3 |
+| 5–10 | 22–25, 27, 29 | Steps 1–2: the process and scope, the toolkit, AI drafts, choosing and defining the SLI | 12 |
+| 11 | `session-2-activity.md` | Your turn: draft an SLI for your own service, in pairs | 5 |
+| 12–16 | 30–32, 34, 36 | Steps 3–7: measure, target, prototype then Pulumi, burn-rate alerts, policy | 11 |
+| 17–18 | `session-2-end.md`, 42 | Check yourself, then the invitation: this week's task | 4 |
+| 19 | 43 | Questions | 7 |
+| 20 | 44 | Further reading (appendix) | |
+
+That's 44 minutes. Left out to fit: step 1's own slide (26: its questions open the activity),
+"Where to measure it" (28), the Pulumi code (33 and 35), the monthly review (37), common mistakes
+(38), the prompts (39), the one-page summary (40) and "Four things to remember" (41). The
+worksheet covers all of them: point people to it during the activity and in the follow-up email.
+
+### Running both
+
+- **Each session opens with objectives and a plan, and ends with "Check yourself":** three
+  questions on screen. Ask, wait for answers, then reveal. These slides live in the
+  `session-*-start.md`, `session-*-end.md` and `session-2-activity.md` files, because they
+  aren't in the source deck.
+- **Session 1 ends before the ask.** Its "Try it this week" asks people to pick the service
+  they'd start with, and check its success rate: they bring it to session 2.
+- **Session 2's activity is the heart of it.** Protect its five minutes: if you're running late,
+  shorten the toolkit (24) or the AI conversation (25), not the activity.
+- **If you're running late in either session,** skip the calculator (14) or the monthly-review
+  mention, never the activity, "Check yourself" or questions.
 
 ### If the audience has done "What SRE is"
 
-This talk stands alone, so it re-teaches a few ideas from the "What SRE is" module's session 2,
-Embracing risk. If the audience has already been through that, don't teach them twice. Use the
-time saved (about five minutes) on the burn-down (13), the calculator (14), or Part 3.
+This material stands alone, so session 1 re-teaches a few ideas from the "What SRE is" module's
+session 2, Embracing risk. If the audience has already been through that, don't teach them
+twice. Use the time saved (about five minutes) on the burn-down (13) and the calculator (14).
 
 | Slide | Already covered in "What SRE is" | What to do |
 |---|---|---|
 | 8, an SLI is a ratio | Measuring availability by requests (its slide 7) | Say "you've seen this as availability by requests", then focus on what counts as **valid** |
 | 11, why not aim for 100%? | The same argument and the same downtime table (its slide 6) | Don't re-argue it. Ask the room for the reason, confirm it, and move on in under a minute |
 | 12, the error budget | What an error budget is (its slides 12–13) | Recap in one sentence, then spend the time on the three cards: requests, time and refills |
-
-Keep everything from slide 13 on as it is: the burn-down, the calculator and Part 3 go well
-beyond what "What SRE is" covers. Don't hide or delete slides for this: the deck has to work for
-audiences who haven't done the other module.
-
-### The 90-minute version (`slo-intro.md`, 44 slides)
-
-| Section | Slides | Minutes | Key message |
-|---|---|---|---|
-| Hook | 1–4 | 6 | We have no shared answer to "is it reliable?" |
-| Part 1 · What they are | 5–15 | 18 | SLI = good ÷ valid; 100% is the wrong target; the budget is there to spend |
-| Part 2 · Why it's worth it | 16–21 | 11 | Fewer pages, faster shipping, funded reliability work; objections answered |
-| Part 3 · How to do it | 22–40 | 36 | **The tools do the heavy lifting**; 8 steps; AI drafts, you decide |
-| Close | 41–42 | 3 | Four things to remember, then the ask |
-| Q&A | 43 | 10 | |
-
-That's 84 minutes, leaving about 6 spare: room for the live demo or a good discussion. Slide 44
-(further reading) is an appendix after the questions: don't present it.
-
-Check the clock at the start of each part: you should reach Part 2 at about 0:24, Part 3 at
-0:35 and the close at 1:11.
-
-- Part 3 is 19 slides in 36 minutes: under 2 minutes each. Don't read the tables or the code
-  aloud.
-- **If you do the live AI demo** (below), keep it to 5 minutes and skip slides 25, 33 and 35:
-  the demo shows the same conversation and code.
-- **If you're running late,** skip slides 14, 20 and 38 as you go (press `o` and jump).
-  Never cut the ask (42) or Q&A.
-
-### The 60-minute version (`slo-intro-60.md`, 30 slides)
-
-| Section | 60-min slides | Full-deck slides | Minutes |
-|---|---|---|---|
-| Hook | 1–4 | 1–4 | 5 |
-| Part 1 · What they are | 5–12 | 5–12 | 14 |
-| Part 2 · Why it's worth it | 13–17 | 16–19, 21 | 8 |
-| Part 3 · How to do it | 18–26 | 22–25, 32, 34, 36, 39, 40 | 18 |
-| Close | 27–28 | 41–42 | 3 |
-| Q&A | 29 | 43 | 10 |
-
-That leaves 2 minutes spare. Slide 30 (further reading) is an appendix after the questions. You
-should reach Part 2 at about 0:19, Part 3 at 0:27 and the close at 0:45.
-
-What it leaves out, and what to say instead:
-
-- **The burn-down, the calculator and "different targets" (13–15).** Slide 12 already gives
-  the budget in requests and minutes. Say once that less critical services get looser targets.
-- **One of the "why" slides: reliability work gets funded (20).** Mention on the
-  features-versus-reliability slide that the budget is also the evidence that gets reliability
-  work prioritised.
-- **The detail of steps 1–4, 6 and 8 (26–31, 33, 35, 37) and common mistakes (38).** The process
-  slide (23), the prompts (39) and the worksheet cover them. Tell people the full deck and the
-  worksheet have the detail.
-
-To keep to time in this version:
-
-- **No live demo.** Use the AI conversation slide, and offer the demo as a follow-up.
-- **Slide 3:** one show of hands for the whole list, not one per line.
-- **Slide 10, Netflix:** have the room guess one or two rows, not all six.
-- **Objections:** click through them; don't ask the room for more until Q&A.
-- **The process slide:** read its scope line out. Step 1's slide isn't in this version, so this
-  is where people hear it.
-- **Burn-rate alerts:** explain the table, skip the query. "Burn rate" isn't introduced earlier
-  in this version: say it's how fast the budget is being spent, where 1× uses it up exactly at
-  the end of the 30 days.
-
-Slide by slide, the 60-minute version is:
-
-| 60-min | Full deck | Slide |
-|---|---|---|
-| 1–12 | 1–12 | Title to "The gap below 100% is your error budget" |
-| 13–16 | 16–19 | Part 2, why Acme, fewer pages, the features-versus-reliability argument |
-| 17 | 21 | "But…" |
-| 18–21 | 22–25 | Part 3, the whole process, the toolkit, the AI conversation |
-| 22 | 32 | Step 5 · Prototype, then put it in Pulumi |
-| 23 | 34 | Step 6 · Alert on burn rate |
-| 24 | 36 | Step 7 · Write the error budget policy |
-| 25–26 | 39–40 | Prompts to get you started; your SLO on one page |
-| 27–30 | 41–44 | Four things to remember, the ask, questions, further reading |
-
-### The two 45-minute sessions (`session-1.md`, `session-2.md`)
-
-The curriculum delivers every module in 45-minute sessions. These two split the full deck at
-the start of Part 3, ideally a few days apart so teams can think about their service in between.
-
-| Session | 45-min slides | Full-deck slides | Content | Minutes |
-|---|---|---|---|---|
-| 1: what they are, and why | 1–4 | 1–4 | Hook | 6 |
-| | 5–15 | 5–15 | Part 1 · What they are | 18 |
-| | 16–20 | 16–19, 21 | Part 2 · Why it's worth it | 9 |
-| | 21–22 | `session-1-end.md` | Try it this week, Check yourself | 4 |
-| | 23 | 43 | Questions | 7 |
-| | 24 | 44 | Further reading (appendix) | |
-| 2: how to set one up | 1–2 | 1, 4 | Cover, and the one-sentence recap | 2 |
-| | 3–14 | 22–27, 29–34 | Part 3, up to the burn-rate alerts | 23 |
-| | 15–16 | 36–37 | Policy and monthly review | 4 |
-| | 17–18 | 39–40 | Prompts, and your SLO on one page | 3 |
-| | 19 | `session-2-end.md` | Check yourself | 3 |
-| | 20 | 42 | The invitation: this week's task | 2 |
-| | 21 | 43 | Questions | 7 |
-| | 22 | 44 | Further reading (appendix) | |
-
-Both add up to 44 minutes, leaving a minute spare. To fit 45 minutes with a proper close, the
-sessions leave out "Reliability work gets funded" (20), "Where to measure it" (28), "All three
-alerts in Pulumi" (35), "Common mistakes" (38) and "Four things to remember" (41). Say in one
-line, on the features-versus-reliability slide, that the budget is also the evidence that gets
-reliability work funded; and point people to the worksheet for where to measure.
-
-- **Each session ends with "Check yourself":** three questions on screen. Ask, wait for answers,
-  then reveal. These slides live in `session-1-end.md` and `session-2-end.md`, because they
-  aren't in the full deck. Session 1 also has its own "Try it this week".
-- **Session 1 ends before the ask.** Tell people that session 2 shows how to set one up, and to
-  bring the service they'd start with.
-- **Session 2 starts with a recap:** slide 2 is the one sentence from session 1. Ask the room to
-  explain an error budget in their own words before you move on.
 
 ## Section by section
 
@@ -289,9 +225,10 @@ this out alone.**
   you only remember one slide in Part 3, make it this one.
 - **Slide 25, the AI conversation:** better still, **replace it with a live demo** (below).
   Stress the closing line: **AI drafts; you decide.** The team owns the SLO.
-- **Slide 26, step 1:** say the scope again: one service, and what its users (customers or
-  other services) need from it.
-- **Slides 26–37, the steps:** each step has a 🤖 callout with an example prompt. Read
+- **Session 2's activity (in place of slide 26, step 1):** say the scope again: one service, and
+  what its users (customers or other services) need from it. See the session's notes for what to
+  listen for.
+- **Slides 27–36, the steps:** each step has a 🤖 callout with an example prompt. Read
   the prompt out. It shows people how little effort the first draft takes.
 - **Slide 31, the target:** the dependency maths works both ways: your SLO is also what the
   teams that depend on you can plan around.
@@ -299,23 +236,25 @@ this out alone.**
   Datadog through the AI skill is encouraged; the finished SLO and alerts go into Pulumi for
   review, history and easy recreation, and the
   prototype is deleted afterwards.
-- **Slides 33 and 35, Pulumi code:** say it's **illustrative**: nobody copies code from a slide.
+- **Slides 33 and 35, Pulumi code** (not in the sessions; for questions): it's **illustrative**: nobody copies code from a slide.
   Teams always use the code the AI skill or the Backstage SLO generator writes, in Acme's
   format, and it's reviewed like any other change. Don't read the code line by line.
-- **Slide 39, prompts cheat sheet:** go back to it for Q&A, and paste it into the chat.
+- **Slide 39, prompts cheat sheet** (not in the sessions): paste it into the chat, and send it in
+  the follow-up email.
 
-### Close (41–44)
+### Close (42–44)
 
-- **Slide 41:** read the four lines slowly. The fourth is the AI message.
-- **Slide 42, the ask:** the last slide before questions, so the ask is what people leave with.
+- **Slide 42, the ask** (session 2 only): the last slide before questions, so the ask is what people leave with.
   It's an invitation, not a mandate: ask for volunteer teams to go first, and say who to go to for
   help (domain SRE). If there's a date for the pilots, say it, but not as a deadline for everyone.
-- **Slide 43, questions:** go back to the prompts slide (39) and leave it up.
+- **Slide 43, questions:** if the prompts come up, paste the cheat sheet (39) into the chat.
 - **Slide 44, further reading:** an appendix. Don't present it; it goes in the follow-up email.
 
-## The live AI demo (90-minute version only, 5 minutes)
+## The live AI demo (optional, in session 2)
 
-Do it in place of slide 25, and skip the code slides (33 and 35) afterwards. Use a real service
+Only if you can keep it to 3 minutes: do it in place of the AI conversation slide (25), and take
+the time from the toolkit (24), never from the activity. Otherwise use the slide, and offer the
+demo afterwards to anyone who wants it. Use a real service
 owned by someone in the room, and ask that person first.
 
 1. **Acme AI skill:** "I own `<service>`. Help me choose SLIs and an SLO for it." Let the room
@@ -327,7 +266,7 @@ owned by someone in the room, and ask that person first.
 4. **Acme AI skill:** "Write the Pulumi for this SLO and its burn-rate alerts." Show the code,
    and point out that this, not a hand-made SLO, is what gets merged. Don't open the PR in the
    session.
-5. Close with: "That's a first draft in five minutes. Now it goes to your domain SRE."
+5. Close with: "That's a first draft in a few minutes. Now it goes to your domain SRE."
 
 **If it goes wrong** (auth, the MCP isn't connected, slow answers): switch to your saved
 screenshots or transcript, and say it's a recording. Don't debug live.

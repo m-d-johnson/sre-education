@@ -20,16 +20,6 @@
         "deck": "session-2.md"
       },
       {
-        "label": "Full deck (90 minutes)",
-        "path": "",
-        "deck": "slo-intro.md"
-      },
-      {
-        "label": "Short deck (60 minutes)",
-        "path": "60/",
-        "deck": "slo-intro-60.md"
-      },
-      {
         "label": "Worksheet",
         "path": "slo-worksheet.md"
       }
@@ -39,19 +29,14 @@
     "node": ">=22.22"
   },
   "scripts": {
-    "dev": "slidev slo-intro.md --open",
-    "dev:60": "slidev slo-intro-60.md --open",
-    "dev:s1": "slidev session-1.md --open",
-    "dev:s2": "slidev session-2.md --open",
-    "build": "slidev build slo-intro.md --out dist",
-    "build:60": "slidev build slo-intro-60.md --out dist-60",
-    "build:sessions": "slidev build session-1.md --out dist-s1 && slidev build session-2.md --out dist-s2",
-    "build:site": "rm -rf site && slidev build slo-intro.md --base ./ --out site && slidev build slo-intro-60.md --base ./ --out site/60 && slidev build session-1.md --base ./ --out site/session-1 && slidev build session-2.md --base ./ --out site/session-2",
-    "serve": "python3 -m http.server -d dist 8767",
-    "serve:60": "python3 -m http.server -d dist-60 8768",
-    "export": "slidev export slo-intro.md --with-clicks",
-    "export:60": "slidev export slo-intro-60.md --with-clicks --output slo-intro-60.pdf",
-    "check": "sh ../../scripts/check-notes.sh slo-intro.md && sh ../../scripts/check-notes.sh session-1-end.md && sh ../../scripts/check-notes.sh session-2-end.md"
+    "dev:1": "slidev session-1.md --open",
+    "dev:2": "slidev session-2.md --open",
+    "dev:source": "slidev slo-intro.md --open",
+    "build": "slidev build session-1.md --out dist/session-1 && slidev build session-2.md --out dist/session-2",
+    "build:site": "rm -rf site && slidev build session-1.md --base ./ --out site/session-1 && slidev build session-2.md --base ./ --out site/session-2 && cp public/slo-worksheet.md site/",
+    "export:1": "slidev export session-1.md --with-clicks --output session-1.pdf",
+    "export:2": "slidev export session-2.md --with-clicks --output session-2.pdf",
+    "check": "sh ../../scripts/check-notes.sh slo-intro.md && sh ../../scripts/check-notes.sh session-1-start.md && sh ../../scripts/check-notes.sh session-1-end.md && sh ../../scripts/check-notes.sh session-2-start.md && sh ../../scripts/check-notes.sh session-2-activity.md && sh ../../scripts/check-notes.sh session-2-end.md"
   },
   "dependencies": {
     "@slidev/cli": "53.1.0",

@@ -3,9 +3,9 @@
 The `sli-slo` module of [SRE education](../../README.md).
 
 A talk that introduces SLIs, SLOs and error budgets to Acme software engineers and engineering
-managers who don't know SRE. It comes in three forms, all taken from one 44-slide deck: two
-**45-minute sessions** (the curriculum's standard), the full deck for a 90-minute slot, and a
-30-slide selection for a 60-minute one. It does three things:
+managers who don't know SRE, in **two 45-minute sessions**, like every module in the curriculum:
+what SLOs are and why they're worth it, then how to set one up. Most of their slides come from
+one 44-slide source deck, `slo-intro.md`. The talk does three things:
 
 1. **Explains** the ideas in plain language, with Netflix as a familiar example.
 2. **Sells** them: why they matter to Acme's customers, and what each role gets out of them.
@@ -22,7 +22,7 @@ notes on every slide.
 ## Presenting it?
 
 Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md) first. It covers preparation, timing for
-the 90-minute and 60-minute versions, section-by-section notes, a live AI demo with a fallback,
+both sessions, section-by-section notes, a live AI demo with a fallback,
 answers to likely questions, and follow-up after the session.
 
 ## Quick start
@@ -32,39 +32,36 @@ then run everything else from this folder (`modules/sli-slo`):
 
 ```bash
 npm install        # at the repository root
-npm run dev        # the full 90-minute deck: live preview with hot reload
-npm run dev:60     # the 60-minute version
+npm run dev:1      # session 1: live preview with hot reload
+npm run dev:2      # session 2
+npm run dev:source # the whole source deck, for editing any slide
 ```
 
 To build a static copy and serve it:
 
 ```bash
-npm run build      # 90-minute deck, writes dist/
-npm run serve      # http://localhost:8767 (needs Python 3)
-
-npm run build:60   # 60-minute version, writes dist-60/
-npm run serve:60   # http://localhost:8768
+npm run build                                   # writes dist/session-1 and dist/session-2
+python3 -m http.server -d dist/session-1 8767   # http://localhost:8767
 ```
 
-The build is a web app: serve `dist/` over HTTP rather than opening `index.html` from disk.
+The build is a web app: serve it over HTTP rather than opening `index.html` from disk.
 
 ### Hosting
 
 ```bash
-npm run build:site   # writes site/: the 90-minute deck at the top, the 60-minute one in site/60/
+npm run build:site   # writes site/: site/session-1/, site/session-2/ and the worksheet
 ```
 
 `site/` works at any path on any static host. Usually you'll host every module together: see
-[Hosting](../../README.md#hosting) in the repository README, and host it **internally, behind
-Acme sign-in**. For the talk itself, present from your laptop with `npm run serve`, so the
-network can't stop you.
+the repository README. For the talk itself, present from your laptop, so the network can't stop
+you.
 
 To export a PDF (with every click step as its own page):
 
 ```bash
-npm i -D playwright-chromium   # once
-npm run export      # 90-minute deck
-npm run export:60   # 60-minute version
+npx playwright install chromium   # once
+npm run export:1   # session 1
+npm run export:2   # session 2
 ```
 
 ### Presenting keys
@@ -83,6 +80,11 @@ is also at `/#/presenter`.
 
 ## What's in the talk
 
+Session 1 covers the hook, Part 1 and Part 2, and ends with "Try it this week" and "Check
+yourself". Session 2 covers Part 3, with a hands-on activity (drafting an SLI for your own
+service), "Check yourself" and the invitation. The presenter guide maps every session slide to
+the source deck. The source deck's parts:
+
 | Part | Slides | What it covers |
 |---|---|---|
 | Hook | 1–4 | "Is your service reliable?" and the pain everyone recognises |
@@ -91,8 +93,9 @@ is also at `/#/presenter`.
 | 3 · How to do it | 22–40 | The 8 steps at a glance; the Acme toolkit; an AI walkthrough; each step from choosing a service to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
 | Close | 41–44 | Four things to remember, the ask of each team, Q&A, then further reading as an appendix |
 
-Slide numbers here and in the other documents are the full deck's. The 60-minute version keeps
-30 of these slides; the presenter guide lists which, with their numbers in that version.
+Slide numbers here and in the other documents are the source deck's. A few source slides (the
+Pulumi code, common mistakes, the prompts, the one-page summary) aren't in either session: they're
+there for questions, the follow-up email and the worksheet.
 
 Four messages the talk makes a point of:
 
@@ -113,16 +116,20 @@ Four messages the talk makes a point of:
 ## Module layout
 
 ```
-slo-intro.md            the full deck (90 minutes): all slides and speaker notes
-slo-intro-60.md         the 60-minute version: a list of slides taken from slo-intro.md
-session-1.md            45-minute session 1 (what SLOs are, and why): slides taken from slo-intro.md
-session-2.md            45-minute session 2 (how to set one up): slides taken from slo-intro.md
+slo-intro.md            the source deck: every slide and its speaker notes (not presented on its own)
+session-1.md            session 1 (what SLOs are, and why): a list of slides to take
+session-2.md            session 2 (how to set one up): a list of slides to take
+session-1-start.md      session 1's own slides: objectives and plan
+session-1-end.md        session 1's own slides: Try it this week, Check yourself
+session-2-start.md      session 2's own slides: objectives, plan, recall and predict
+session-2-activity.md   session 2's own slide: draft an SLI, in pairs
+session-2-end.md        session 2's own slide: Check yourself
 components/
   BudgetCalculator.vue  live error-budget calculator (slide 14)
   BurnDown.vue          error-budget burn-down chart that builds over three clicks (slide 13)
   AiTip.vue             the 🤖 example-prompt callouts on the how-to steps
 public/
-  slo-worksheet.md      worksheet teams fill in for each SLO; linked from slide 40
+  slo-worksheet.md      worksheet teams fill in for each SLO; linked from session 2's activity
 PRESENTER-GUIDE.md      how to deliver the talk
 LAUNCH-TODO.md          what's left before the first real delivery
 AGENTS.md               instructions for AI coding agents working on this module
@@ -142,9 +149,10 @@ package.json            npm scripts, and the module's entry on the site's index 
   steps use the `{1-4|8|…}` syntax after the language name.
 - Components in `components/` are available on every slide without importing:
   `<BudgetCalculator />`, `<BurnDown />`, `<AiTip tool="Acme AI skill" prompt="…" />`.
-- The 60-minute version has no slides of its own. `slo-intro-60.md` lists which slides to take
-  from `slo-intro.md` (`src: ./slo-intro.md#1-12`). **If you add, remove or reorder slides, update
-  that list** and the table in the presenter guide.
+- The sessions take their slides from `slo-intro.md` by number (`src: ./slo-intro.md#22-25,27`),
+  plus their own start, activity and end files. **If you add, remove or reorder slides in
+  `slo-intro.md`, update the `src:` lists in `session-1.md` and `session-2.md`** and the tables in
+  the presenter guide.
 - **After changing slides, update the slide numbers** in `PRESENTER-GUIDE.md` and
   `LAUNCH-TODO.md`. Both refer to slides by number.
 - Check every changed slide in the browser with all its clicks revealed: Slidev doesn't warn when

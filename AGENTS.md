@@ -39,7 +39,7 @@ npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` f
 ```
 
 In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
-`npm run build:site`, `npm run check`. The SLO module has extra scripts: see its `AGENTS.md`.
+`npm run build:site`, `npm run check`. The SLO module also has `npm run dev:source`, for editing its source deck: see its `AGENTS.md`.
 
 There are no tests. **A change is done when `npm run check` and the affected builds succeed, and
 you've looked at every slide you changed in a browser, with all its clicks revealed.**

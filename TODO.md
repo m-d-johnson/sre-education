@@ -9,7 +9,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | Module | Track | Sessions | Status | Next |
 |---|---|---|---|---|
 | [What SRE is](modules/sre-foundations/) | Foundations | 2 | draft | Acme facts, dry run, review |
-| [Service level objectives](modules/sli-slo/) | Foundations | 2 (+ 60- and 90-minute decks) | draft | Acme facts ([launch TODO](modules/sli-slo/LAUNCH-TODO.md)), dry run, review |
+| [Service level objectives](modules/sli-slo/) | Foundations | 2 | draft | Acme facts ([launch TODO](modules/sli-slo/LAUNCH-TODO.md)), dry run, review |
 | [Toil and automation](modules/toil-automation/) | Foundations | 2 | draft | Acme facts, dry run, review |
 | [Monitoring and alerting](modules/monitoring-alerting/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Being on-call](modules/on-call/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
@@ -42,7 +42,7 @@ grep -rn "TODO (maintainers)" modules/*/*.md
 
 When a fact arrives, add it everywhere it's needed ("Used in"), tick it off here, and remove
 the matching `TODO (maintainers)` notes and `<Placeholder>` boxes. "S1" means session 1, and
-slide numbers are the session deck's (the SLO module's are its full deck's).
+slide numbers are the session deck's (the SLO module's are its source deck's).
 
 ### People and how SREs work with teams
 

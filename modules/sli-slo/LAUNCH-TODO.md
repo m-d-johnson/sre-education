@@ -2,8 +2,7 @@
 
 What the deck (`slo-intro.md`), worksheet (`public/slo-worksheet.md`) and presenter guide
 (`PRESENTER-GUIDE.md`) still need before the first real delivery. Slide numbers refer to the
-current 44-slide full deck; the 60-minute version and the two 45-minute sessions take their
-slides from it.
+44-slide source deck; the two 45-minute sessions take their slides from it.
 
 ## Must do before launch
 
@@ -102,13 +101,13 @@ generator. These checks only keep the illustration from being misleading.
       coloured cards (slides 7, 19, 24) and the purple 🤖 callouts.
 - [ ] **Accessibility:** check colour contrast, and that nothing relies on colour alone.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated versions.
-- [ ] **PDF export** for people who missed the session: `npm i -D playwright-chromium`, then
-      `npx slidev export slo-intro.md`. Export with clicks expanded.
+- [ ] **PDF export** for people who missed a session: `npx playwright install chromium`, then
+      `npm run export:1` and `npm run export:2`. Off in CI for now (see the repository README).
 - [ ] **Hosting:** tracked for the whole curriculum in the repository's
       [`TODO.md`](../../TODO.md#3-delivery).
-- [ ] **Dry run** of both versions with at least one domain SRE and one engineering manager.
-      Time each section: the 90-minute and 60-minute timings in the presenter guide are
-      estimates, not measured. Correct them afterwards.
+- [ ] **Dry run** of both sessions with at least one domain SRE and one engineering manager.
+      Time each section: the timings in the presenter guide are estimates, not measured. Correct
+      them afterwards, and cut rather than overrun 45 minutes.
 - [ ] **A worked Acme example:** one real service taken through all 8 steps with the tools,
       as a backup slide or an appendix. It's the most convincing thing you can show.
 - [ ] **Feedback form** linked from the last slide.
