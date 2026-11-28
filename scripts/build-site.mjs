@@ -73,7 +73,7 @@ writeFileSync(join(out, 'index.html'), `<!doctype html>
      Keep the colours in step with its tokens.css: they meet WCAG AA contrast. */
   :root { --ink: #0f1b2d; --text: #243042; --muted: #5a6578; --paper: #fff; --surface: #f5f7fa; --line: #e2e6ec;
           --primary: #0d7776; --primary-strong: #0a5e5d; --primary-soft: #e5f2f1; --accent: #cd7925;
-          --ok: #27784c; --ok-soft: #e6f4ec; --warn: #926019; --warn-soft: #fbf3e0;
+          --ok: #1a5c2e; --ok-soft: #e6f4ec; --warn: #8a5a00; --warn-soft: #fbf3e0;
           --radius: 10px; --shadow: 0 1px 2px rgb(15 27 45 / 6%), 0 4px 14px rgb(15 27 45 / 5%); }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.55 "Inter Variable", Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); }
