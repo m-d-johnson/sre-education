@@ -1,7 +1,8 @@
 ---
 name: production-meeting-prep
 description: Prepares a team's weekly production meeting from the Datadog and GitHub MCPs, following the agenda Google's SRE book describes - upcoming production changes, SLOs and error budgets, incidents and postmortems, paging and non-paging alerts, and last week's actions - as a one-page agenda with timings, the numbers, and the questions worth discussing. Use when a team holds, or wants to start, a weekly operations review or production meeting. Read-only.
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # Production meeting prep

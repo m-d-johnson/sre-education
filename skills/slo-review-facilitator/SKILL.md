@@ -1,7 +1,8 @@
 ---
 name: slo-review-facilitator
 description: Prepares a team's periodic SLO review with its product manager - from 90 days of SLI data and incidents in the Datadog MCP, user reports from a ticket tracker if connected, and the SLO definitions in GitHub, it finds incidents users felt that the SLO missed and budget burned that users didn't notice, and writes an agenda and the questions worth asking. Use when a quarterly SLO review is coming, an SLO feels wrong, or users complain but the SLO looks fine. Read-only; any redesign goes to Acme's SLI/SLO designer.
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # SLO review facilitator

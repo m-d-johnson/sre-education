@@ -4,7 +4,7 @@
 // it. Add the skill to the index's "Which skill do I need?" table by hand.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { frontmatterOf, ROOT, SKILL_STAGES, usage } from './lib.mjs'
+import { frontmatterOf, ROOT, SKILL_STAGES, skillVersion, usage } from './lib.mjs'
 
 process.chdir(ROOT)
 
@@ -17,9 +17,9 @@ if (!name || !STAGES.includes(stage) || !what || !trySaying)
 const skill = join('skills', name, 'SKILL.md')
 if (!existsSync(skill))
   usage(`No ${skill}: write the skill first.`)
-const version = frontmatterOf(readFileSync(skill, 'utf8')).version
+const version = skillVersion(frontmatterOf(readFileSync(skill, 'utf8')))
 if (!version)
-  usage(`${skill} has no version in its front matter.`)
+  usage(`${skill} has no metadata.version in its front matter.`)
 
 const cell = text => String(text).replaceAll('|', '\\|')
 const row = `| [${name}](${name}/) | ${version} | ${stage} | ${cell(what)} | "${cell(trySaying)}" |`

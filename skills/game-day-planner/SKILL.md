@@ -1,7 +1,8 @@
 ---
 name: game-day-planner
 description: Plans a safe game day or recovery test for a service - a real, controlled failure such as losing an instance, slowing a dependency, failing over or restoring from backup - with a hypothesis, the smallest useful blast radius, who to tell, a stop button with agreed stop criteria, what to measure in Datadog, and a write-up template, based on the service's real architecture from the Datadog and GitHub MCP servers. Use when a team wants to run a game day, chaos experiment, failover test or restore drill. It plans; it never injects a failure.
-version: 1.3.0
+metadata:
+  version: "1.3.0"
 ---
 
 # Game day planner

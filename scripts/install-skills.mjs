@@ -1,39 +1,85 @@
-// Install the AI skills in skills/ for Claude Code, by linking them (so `git pull` updates them).
+// Install the AI skills in skills/ for Claude Code, GitHub Copilot or Codex. For you, it links them
+// (so `git pull` updates them); into another repository, it copies them, so they can be committed.
 //
-//   npm run skills:install                         every skill, for you (~/.claude/skills)
-//   npm run skills:install -- --project            for this repository only (.claude/skills)
-//   npm run skills:install -- wheel-of-misfortune  one skill (or several, by name)
-//   npm run skills:install -- --list               list the skills and whether they're installed
-//   npm run skills:install -- --uninstall          remove what this script installed
+//   npm run skills:install                              every skill, for you, for Claude Code
+//   npm run skills:install -- --tool copilot            for you, for Copilot (~/.copilot/skills)
+//   npm run skills:install -- --tool codex              for you, for Codex (~/.agents/skills)
+//   npm run skills:install -- --project                 for this repository only
+//   npm run skills:install -- --project --dir ../quote-api --tool copilot
+//                                                       into another repository (.github/skills)
+//   npm run skills:install -- wheel-of-misfortune       one skill (or several, by name)
+//   npm run skills:install -- --list                    the skills, and whether they're installed
+//   npm run skills:install -- --uninstall               remove what this script installed
+//
+// Where each tool looks:   for you              in a repository
+//   claude (the default)   ~/.claude/skills     .claude/skills
+//   copilot                ~/.copilot/skills    .github/skills
+//   codex                  ~/.agents/skills     .agents/skills
 //
 // It never touches a skill folder it didn't install. Where links aren't possible (some Windows
-// set-ups), it copies, and marks each copy so it can update or remove it later.
+// set-ups), it copies, and marks each copy so it can update or remove it later. Claude Code and
+// Copilot in VS Code can also install the skills as a plugin: see skills/README.md.
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { isAbsolute, join, relative, resolve } from 'node:path'
-import { ROOT, usage } from './lib.mjs'
+import { frontmatterOf, ROOT, skillVersion, usage } from './lib.mjs'
 
 const FLAGS = ['--project', '--list', '--uninstall']
+const OPTIONS = ['--tool', '--dir']
 const MARKER = '.installed-by-sre-education'
+// Where each tool reads skills: for the user, and inside a repository.
+const TOOLS = {
+  claude: { user: '.claude/skills', project: '.claude/skills', name: 'Claude Code' },
+  copilot: { user: '.copilot/skills', project: '.github/skills', name: 'GitHub Copilot' },
+  codex: { user: '.agents/skills', project: '.agents/skills', name: 'Codex' },
+}
 
 const args = process.argv.slice(2)
-const flags = new Set(args.filter(arg => arg.startsWith('--')))
-const unknownFlags = [...flags].filter(flag => !FLAGS.includes(flag))
-if (unknownFlags.length)
-  usage(`Unknown option ${unknownFlags.join(', ')}. Options: ${FLAGS.join(', ')}`)
+const flags = new Set()
+const options = {}
+const names = []
+for (let i = 0; i < args.length; i++) {
+  const arg = args[i]
+  if (OPTIONS.includes(arg)) {
+    if (!args[i + 1] || args[i + 1].startsWith('--'))
+      usage(`${arg} needs a value.`)
+    options[arg.slice(2)] = args[++i]
+  }
+  else if (FLAGS.includes(arg)) {
+    flags.add(arg)
+  }
+  else if (arg.startsWith('--')) {
+    usage(`Unknown option ${arg}. Options: ${[
+      ...FLAGS,
+      ...OPTIONS,
+    ].join(', ')}`)
+  }
+  else {
+    names.push(arg)
+  }
+}
+const tool = TOOLS[options.tool ?? 'claude']
+if (!tool)
+  usage(`--tool takes one of ${Object.keys(TOOLS).join(', ')}.`)
+if (options.dir && !flags.has('--project'))
+  usage('--dir goes with --project: it names the repository to install into.')
+const projectRoot = resolve(options.dir ?? ROOT)
+if (options.dir && !existsSync(projectRoot))
+  usage(`${projectRoot} doesn't exist.`)
+// Into another repository, copy rather than link, so the skills can be committed there.
+const copyOnly = flags.has('--project') && projectRoot !== ROOT
 
 const source = join(ROOT, 'skills')
 const target = flags.has('--project')
-  ? join(ROOT, '.claude/skills')
-  : join(homedir(), '.claude/skills')
+  ? join(projectRoot, tool.project)
+  : join(homedir(), tool.user)
 const all = readdirSync(source, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
-const names = args.filter(arg => !arg.startsWith('--'))
 const unknownNames = names.filter(name => !all.includes(name))
 if (unknownNames.length)
   usage(`No skill called ${unknownNames.join(', ')}. Available: ${all.join(', ')}`)
 
-const versionOf = name => readFileSync(join(source, name, 'SKILL.md'), 'utf8').match(/^version:\s*"?([^"\s]+)/m)?.[1] ?? '?'
+const versionOf = name => skillVersion(frontmatterOf(readFileSync(join(source, name, 'SKILL.md'), 'utf8'))) || '?'
 function isInside(path, folder) {
   const rel = relative(folder, path)
   return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel)
@@ -91,15 +137,17 @@ function install(name) {
   if (ours)
     rmSync(dest, { recursive: true, force: true })
   try {
+    if (copyOnly)
+      throw new Error('copy into another repository')
     symlinkSync(join(source, name), dest, 'dir')
     console.log(`linked   ${name} ${versionOf(name)}`)
   }
   catch {
     cpSync(join(source, name), dest, { recursive: true })
     writeFileSync(join(dest, MARKER), 'Installed by npm run skills:install. Re-run it after updating.\n')
-    console.log(`copied   ${name} ${versionOf(name)} (links aren't available here: re-run after updating)`)
+    console.log(`copied   ${name} ${versionOf(name)}${copyOnly ? '' : ' (links aren\'t available here: re-run after updating)'}`)
   }
-  if (flags.has('--project'))
+  if (flags.has('--project') && !copyOnly)
     excludeFromGit(name)
 }
 
@@ -130,5 +178,5 @@ else if (flags.has('--uninstall')) {
 else {
   mkdirSync(target, { recursive: true })
   chosen.forEach(install)
-  console.log(`\nDone. Start a new Claude Code session to pick them up. Skills are in ${target}.`)
+  console.log(`\nDone. Start a new ${tool.name} session to pick them up. Skills are in ${target}.${copyOnly ? ' They\'re copies: commit them in that repository, and re-run this to update them.' : ''}`)
 }

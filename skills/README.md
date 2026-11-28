@@ -10,29 +10,48 @@ check monitoring; these help teams run, rehearse and learn.
 
 ## Install
 
-You need Claude Code, with the **Datadog** and **GitHub** MCP servers connected (each skill's
-README says which it uses). From the repository root:
+The easiest way: install the skills, then ask for the `sre-skills-setup` skill ("set up the SRE
+skills for me"). It connects Datadog and GitHub read-only, blocks write tools and checks it all
+works, without ever seeing a token.
+
+| Tool | How |
+| --- | --- |
+| **Claude Code** | `/plugin marketplace add m-d-johnson/sre-education`, then `/plugin install sre-practice@sre-education`. For a team, add the marketplace with `--scope project` so teammates are offered it |
+| **GitHub Copilot in VS Code** | In settings, `"chat.plugins.enabled": true` and `"chat.plugins.marketplaces": ["m-d-johnson/sre-education"]`, then install `sre-practice`. Or copy the skills into a repository's `.github/skills/` (below) |
+| **Codex** | `npm run skills:install -- --tool codex` (into `~/.agents/skills/`) |
+| **ChatGPT** (Business, Enterprise or Edu) | Upload `sre-skills.zip` from the [latest release](https://github.com/m-d-johnson/sre-education/releases/latest) under Plugins > Skills, once an administrator has enabled skills |
+
+The repository is both a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`) and
+the plugin itself; Copilot in VS Code reads the same format. The repository is private, so
+installing needs your own GitHub access to it.
+
+From a checkout of this repository, the install script works for every tool:
 
 ```bash
-npm run skills:install                    # every skill, for you (~/.claude/skills)
-npm run skills:install -- --list          # what's available, and what's installed
-npm run skills:install -- wheel-of-misfortune postmortem-drafter   # just these
-npm run skills:install -- --project       # for this repository only
-npm run skills:install -- --uninstall     # remove them
+npm run skills:install                                  # every skill, for you, for Claude Code
+npm run skills:install -- --tool copilot                # for you, for Copilot (~/.copilot/skills)
+npm run skills:install -- --tool codex                  # for you, for Codex (~/.agents/skills)
+npm run skills:install -- --project --dir ../quote-api --tool copilot   # into a team's repository
+npm run skills:install -- wheel-of-misfortune postmortem-drafter        # just these
+npm run skills:install -- --list                        # what's installed
+npm run skills:install -- --uninstall                   # remove them
+npm run skills:package                                  # zips for upload, into dist-skills/
 ```
 
-The skills are linked, not copied, so `git pull` updates them. Start a new Claude Code session
-after installing.
+For you, the skills are linked, so `git pull` updates them. Into another repository they're
+copied, so the team can commit them. Start a new session after installing.
 
 **Give the MCP servers read-only access.** The skills never write, but the servers can, and text
-they read (a pull request, a log line) could try to tell Claude to. So the safe set-up doesn't
-rely on the skills alone:
+they read (a pull request, a log line) could try to tell the AI to. So the safe set-up doesn't
+rely on the skills alone. `sre-skills-setup` does all of this, and its
+[reference](sre-skills-setup/templates/setup-reference.md) has the details:
 
-- **Datadog:** an application key with read scopes only.
-- **GitHub:** a fine-grained token with read-only permissions, for the repositories the team
-  owns.
-- **Claude Code:** permission rules that deny the servers' write tools (see Claude Code's
-  permissions settings), so a write needs a person's say-so even if something asks for it.
+- **Datadog:** the `/v1/mcp` endpoint, with OAuth's read-only access or a token with read scopes
+  only.
+- **GitHub:** read-only mode, with OAuth or a fine-grained token with read permissions on the
+  team's repositories.
+- **In the tool:** permission rules that deny the servers' write tools, so a write needs a person
+  even if something asks for one.
 
 ## Use
 
@@ -42,6 +61,7 @@ you what it read.
 
 | Skill | Version | Stage | What it does | Try saying |
 | --- | --- | --- | --- | --- |
+| [sre-skills-setup](sre-skills-setup/) | 1.0.0 | Get started | Installs the skills for your tool, connects Datadog and GitHub read-only, blocks write tools, and checks it all works | "Set up the SRE skills for me in Claude Code" |
 | [readiness-review-prep](readiness-review-prep/) | 1.3.0 | Before | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
 | [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.3.1 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
 | [release-risk-advisor](release-risk-advisor/) | 1.3.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
@@ -72,6 +92,7 @@ you what it read.
 
 ```mermaid
 flowchart LR
+  S["Get started<br/>set-up and connections"] --> B
   B["Before<br/>readiness, backups, dependencies,<br/>overload, release risk, capacity"] --> O["On call<br/>pages, alert tests, handovers,<br/>playbooks, incidents, debugging, comms"]
   O --> A["After<br/>postmortems, actions,<br/>incident patterns"]
   A --> P["Practice<br/>wheel of misfortune,<br/>game days, onboarding"]
@@ -86,6 +107,7 @@ in between; the ongoing skills run alongside all four.*
 
 | If you want to… | Use |
 | --- | --- |
+| Set the skills up, with safe, read-only connections | `sre-skills-setup` |
 | Know whether a service is ready to launch or hand over | `readiness-review-prep` |
 | Know whether your data could really be restored | `backup-restore-auditor` |
 | Know what a slow dependency would do to your service | `dependency-cascade-mapper` |
@@ -163,7 +185,7 @@ Each skill is a folder, `skills/<name>/`:
 
 | File | For | What's in it |
 | --- | --- | --- |
-| `SKILL.md` | Claude | Front matter (`name`, `description`, `version`), then the sections below, in order |
+| `SKILL.md` | Claude | Front matter (`name`, `description`, and `metadata.version`), then the sections below, in order |
 | `README.md` | People | What it's for, `## How to use it`, what it needs, what it produces, limits |
 | `CHANGELOG.md` | Everyone | Versions, newest first |
 | `templates/` | Optional | Output templates the skill fills in |

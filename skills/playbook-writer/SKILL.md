@@ -1,7 +1,8 @@
 ---
 name: playbook-writer
 description: Writes or reviews a playbook (runbook) for a paging alert, from the monitor's definition and history in the Datadog MCP and the service's code, dashboards and past incidents - short action steps for someone tired and new to the service, each with a check, a decision and a time limit, and linked from the alert. Use when someone asks for a playbook or runbook for an alert, wants to improve one, or a monitor pages without one. Read-only; it drafts, and the team reviews and publishes.
-version: 1.3.0
+metadata:
+  version: "1.3.0"
 ---
 
 # Playbook writer

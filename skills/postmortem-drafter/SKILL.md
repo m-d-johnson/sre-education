@@ -1,7 +1,8 @@
 ---
 name: postmortem-drafter
 description: Drafts a blameless postmortem for an incident from what really happened, building the timeline from Datadog monitors, events and metrics and GitHub deploys and changes, then writing the impact, contributing factors, what went well, where we got lucky and action items (prevent, detect, mitigate). Use when someone asks for a postmortem, incident review, incident write-up or retrospective, or to make an existing postmortem blameless. Read-only; the team edits and owns the draft.
-version: 1.3.0
+metadata:
+  version: "1.3.0"
 ---
 
 # Postmortem drafter

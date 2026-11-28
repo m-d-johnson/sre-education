@@ -1,7 +1,8 @@
 ---
 name: overload-protection-reviewer
 description: Reviews how a service protects itself when more work arrives than it can handle - rate limits and quotas, load shedding, bounded queues, graceful degradation, deadlines, retry budgets and client-side throttling - from its code and configuration in the GitHub MCP and its behaviour under past peaks in the Datadog MCP, and says what would happen at twice today's peak. Use when a team asks whether its service would cope with a surge, after an overload incident, or before a launch or campaign. Read-only.
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # Overload protection reviewer

@@ -29,6 +29,8 @@ it. Work top to bottom: the early items affect everything after them.
 
 - [ ] **"The Acme wiki"** stands for the place your SLO policy lives. Replace it with the real
       name (about 14 files).
+- [ ] **The organisation's name on the slides' "isn't Google" line:** `organisation` in the theme's
+      `package.json` under `slidev.defaults`.
 - [ ] **The course name and tagline** ("SRE education", "A course in site reliability
       engineering"): set `course` and `courseTagline` once, in
       `packages/slidev-theme-sre-education/package.json` under `slidev.defaults`. The cover, the
@@ -128,6 +130,12 @@ The slides say how things work at Acme. Every one of these must come from your o
       the site under "Beyond the SRE core". See "Adding a module" in the README.
 
 ## 8. AI skills
+
+- [ ] **The plugin marketplace:** `.claude-plugin/marketplace.json` and `plugin.json` name the
+      marketplace, the plugin and its owner, and the skills' docs give
+      `m-d-johnson/sre-education` as the repository to add. Change them to your repository.
+- [ ] **Who sees what:** `audiences.json` lists each role's sessions and skills for the site's
+      filter. Adjust it with your learning paths.
 
 - [ ] **Decide which skills in [`skills/`](skills/) you want.** They assume the **Datadog** and
       **GitHub** MCP servers. If you use other tools, adapt each skill's "What it needs" and

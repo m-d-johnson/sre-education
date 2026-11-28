@@ -1,7 +1,8 @@
 ---
 name: pulumi-drift-finder
 description: Finds Datadog SLOs, monitors and other objects that have drifted from the Pulumi that should define them - prototypes left behind in Datadog with no Pulumi, definitions in Pulumi that aren't live, and live objects changed by hand so they no longer match their code - by comparing the Datadog MCP with the Pulumi in the GitHub MCP. The scope can be narrowed by team, service, Pulumi resource type (included or excluded) and Datadog object type, in plain words or in a saved scope file. Use when a team wants to check its SLOs and alerts are all managed in Pulumi, tidy up after prototyping, or find out why a monitor doesn't behave as its code says. Read-only; it never imports, deletes or changes anything.
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # Pulumi drift finder

@@ -1,7 +1,8 @@
 ---
 name: on-call-onboarding-planner
 description: Plans how someone new joins an on-call rotation, following the ramp-up Google's SRE book describes - learning the services, shadowing, practice incidents, reverse shadowing, then going on call with a secondary - built from the rotation's real data in the Datadog and GitHub MCPs - the alerts that fire most and their playbooks, recent incidents and postmortems, and the services and dashboards they'll need. Use when someone is joining a rotation, or a team wants a repeatable onboarding plan. Read-only; it plans, it never grants access.
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # On-call onboarding planner

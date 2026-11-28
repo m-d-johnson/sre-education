@@ -1,7 +1,8 @@
 ---
 name: page-hygiene-reviewer
 description: Reviews the monitors that page a team and the pages they actually sent, using the Datadog MCP, and finds the noise - pages that needed no action, alerts on causes such as CPU rather than symptoms users feel, duplicates, flapping, and pages with no playbook - then specifies burn-rate replacements for the Acme AI skill or the Backstage SLO generator to write. Use when a team asks why on-call is noisy, wants to cut pages, or is reviewing its alerting. Read-only; it never mutes, deletes or changes a monitor.
-version: 1.3.1
+metadata:
+  version: "1.3.1"
 ---
 
 # Page hygiene reviewer

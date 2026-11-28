@@ -1,7 +1,8 @@
 ---
 name: action-item-tracker
 description: Tracks postmortem action items to the end - reads postmortems and their actions from GitHub (or a ticket tracker if connected), matches each action to the merged changes that did it, and flags the actions that are open, stale, quietly dropped, or done but since undone, with Datadog showing whether the same failure came back. Use when a team or manager asks which postmortem actions are still open, before a postmortem review meeting, or when an incident repeats. Read-only.
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # Action item tracker

@@ -1,0 +1,10 @@
+{
+  "name": "sre-practice",
+  "description": "AI skills for site reliability engineering practice: rehearsing incidents, writing postmortems, keeping on-call sustainable, testing SLO alerts, releasing safely and more. Each reads your Datadog and GitHub data through their MCP servers and drafts something your team reviews and owns. Read-only.",
+  "author": {
+    "name": "SRE education maintainers"
+  },
+  "homepage": "https://github.com/m-d-johnson/sre-education/tree/main/skills",
+  "repository": "https://github.com/m-d-johnson/sre-education",
+  "keywords": ["sre", "reliability", "incidents", "postmortems", "slo", "on-call", "datadog", "github"]
+}

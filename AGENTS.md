@@ -19,12 +19,14 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
 | [`FORKING.md`](FORKING.md) | What another organisation customises when it forks this; `npm run fork:status` counts what's left |
 | `modules/<name>/` | One module: `session-N.md` decks, `README.md`, `PRESENTER-GUIDE.md`, its own `AGENTS.md`, `package.json` |
-| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments`, `QrCode`, `NameWheel` and `SreLogo` components |
+| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments`, `NotGoogle`, `QrCode`, `NameWheel` and `SreLogo` components |
 | `scripts/lib.mjs` | Shared helpers every script uses: modules, decks, slides, tokens, reporting. Read it before writing a script |
 | `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
 | `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
 | `scripts/check-notes.mjs` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
-| `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page |
+| `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role |
+| `audiences.json` | Who each session and skill is for (the site's role filter); keep it in step with `CURRICULUM.md`'s learning paths. `npm run check` checks it |
+| `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
 
@@ -119,6 +121,9 @@ Teams at Acme are unusually autonomous. Nobody will be punished for not followin
 and the material must never imply they will. Its job is to help the platform and SRE teams earn
 credibility and trust, so it persuades:
 
+- **Acme isn't Google.** Every plan slide says so (`<NotGoogle compact />`): the scale, teams and
+  needs differ, so the numbers and details will too, but the principles are the same. Keep that
+  framing when you cite Google: "Google's SREs report…", then what it means here.
 - **Lead with velocity.** The aim is to keep teams shipping fast and remove friction. Every
   session shows "How we'll work with you" early (`<OurCommitments>` from the theme; compact on the
   plan slide). Don't reword the commitments in a deck: they live in the component.

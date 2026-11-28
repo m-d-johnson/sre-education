@@ -2,7 +2,7 @@
 //
 // Every skill is a folder, skills/<name>/, with:
 //   SKILL.md      what Claude loads. Front matter: name (the folder's name), description (what it
-//                 does, and "Use when…"), version (semver). Body: the sections in SECTIONS, in order.
+//                 does, and "Use when…"), metadata.version (semver). Body: the sections in SECTIONS, in order.
 //   README.md     for people, with a "## How to use it" section.
 //   CHANGELOG.md  newest first; its first "## x.y.z" entry matches the version.
 // Every SKILL.md also covers the practices every skill shares (PRACTICES): read-only on every
@@ -12,7 +12,7 @@
 // need?". Markdown formatting is checked separately (npm run lint:skills).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { frontmatterOf, readSkillsIndex, reporter, ROOT, SKILL_STAGES, toLf, walk } from './lib.mjs'
+import { frontmatterOf, readSkillsIndex, reporter, ROOT, SKILL_STAGES, skillVersion, toLf, walk } from './lib.mjs'
 
 process.chdir(ROOT)
 
@@ -38,7 +38,16 @@ const PRACTICES = [
   ['name the Mermaid diagram that suits it', 'Output', /\*\*A Mermaid diagram:\*\* [^\n]*(?:flowchart|graph|gantt|timeline|state diagram|quadrant chart|bar chart|sequence|diagram of)/i],
   ['point to further reading in the curriculum', 'Output', /Further reading/],
 ]
-const KEYS = ['name', 'description', 'version']
+// The Agent Skills format's fields, so the skills load in every tool that reads it (Claude Code,
+// Copilot in VS Code, Codex, ChatGPT). The version goes under metadata.
+const KEYS = [
+  'name',
+  'description',
+  'license',
+  'compatibility',
+  'metadata',
+  'allowed-tools',
+]
 const SEMVER = /^\d+\.\d+\.\d+$/
 const INDEX = 'skills/README.md'
 
@@ -85,6 +94,7 @@ const SKILL_ENDINGS = new Set([
   'planner',
   'prep',
   'reviewer',
+  'setup',
   'tester',
   'tracker',
   'writer',
@@ -131,9 +141,9 @@ function checkSkill(name) {
     report.error(where, `description is ${description.length} characters: say what it does and when to use it, in 80 to 1024`)
   if (!/\buse (?:it )?(?:when|for)\b/i.test(description))
     report.error(where, 'description should say when to use it ("Use when…")')
-  const version = String(meta.version ?? '')
+  const version = skillVersion(meta)
   if (!SEMVER.test(version))
-    report.error(where, `version "${version}" isn't semver (x.y.z)`)
+    report.error(where, `metadata.version "${version}" isn't semver (x.y.z), quoted`)
 
   const body = text.replace(/^---\n[\s\S]*?\n---\n/, '')
   if ((body.match(/^# /gm) ?? []).length !== 1)

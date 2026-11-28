@@ -1,7 +1,8 @@
 ---
 name: try-it-this-week-coach
 description: Turns an SRE education session's "Try it this week" task into a concrete, personal one using the person's own service data from the Datadog and GitHub MCP servers, helps them do it in under an hour, and later asks them the session's "Check yourself" questions again to make the learning stick. Use when someone has attended a session and says "help me with this week's task", asks how a session applies to their service, or wants to revise what a session covered.
-version: 1.3.0
+metadata:
+  version: "1.3.0"
 ---
 
 # "Try it this week" coach

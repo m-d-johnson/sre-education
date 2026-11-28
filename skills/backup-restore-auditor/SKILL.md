@@ -1,7 +1,8 @@
 ---
 name: backup-restore-auditor
 description: Audits whether a service's data could really be restored - from infrastructure code in the GitHub MCP (backup configuration, retention, encryption, cross-region copies) and backup-job metrics in the Datadog MCP, it compares each datastore's stated recovery point and recovery time with what the evidence shows, and finds when a restore was last tested. Use when a launch or readiness review is coming, a datastore has changed, or nobody knows when a restore was last tried. Read-only; it never runs a backup or a restore.
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # Backup and restore auditor

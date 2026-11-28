@@ -1,7 +1,8 @@
 ---
 name: readiness-review-prep
 description: Prepares a production readiness review for a service by checking the six readiness areas against real data from the Datadog and GitHub MCP servers - architecture, dependencies, capacity, SLOs and alerts, on-call and playbooks, release and rollback - and turning the gaps into "what happens when...?" questions ranked by risk to users. Use when a team is preparing a readiness review, a launch, or a handover, or asks "is this service ready for production?". Read-only; an aid to the conversation, never a sign-off.
-version: 1.3.0
+metadata:
+  version: "1.3.0"
 ---
 
 # Readiness review prep

@@ -40,6 +40,11 @@ const checks = [
   ['2', 'Course name still "SRE education"', COURSE === 'SRE education'],
   ['2', 'Site address (siteUrl) still the example\'s', themeDefaults.siteUrl === 'https://sre-education.vercel.app'],
   [
+    '8',
+    'Skills still installed from m-d-johnson/sre-education',
+    count(/m-d-johnson\/sre-education/g),
+  ],
+  [
     '4',
     'TODO (maintainers) gaps in the decks',
     count(/TODO \(maintainers\)/g, inDecks),

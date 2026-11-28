@@ -1,7 +1,8 @@
 ---
 name: release-risk-advisor
 description: Reviews a pull request or a planned release for reliability risk using the GitHub and Datadog MCP servers - changes that are hard to roll back (schema migrations, data rewrites), configuration and feature flag changes, risky dependency upgrades, missing gradual rollout - and suggests how to make it safer, which metric should trigger a rollback, and what the service's error budget allows right now. Use when someone asks whether a change is risky, how to roll it out safely, or for a release review. Advice only, never an approval.
-version: 1.3.0
+metadata:
+  version: "1.3.0"
 ---
 
 # Release risk advisor

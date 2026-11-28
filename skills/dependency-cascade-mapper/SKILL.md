@@ -1,7 +1,8 @@
 ---
 name: dependency-cascade-mapper
 description: Maps what a service depends on and how it would behave if each dependency became slow, not just down, by combining the Datadog service map and latency data with the HTTP, database and queue client settings in the GitHub code - flagging missing timeouts, retries at several layers, no backoff, no circuit breaker and shared pools. Use when a team asks how a service could cascade, what happens if a dependency is slow, or wants to harden it against overload. Read-only.
-version: 1.3.1
+metadata:
+  version: "1.3.1"
 ---
 
 # Dependency and cascade mapper

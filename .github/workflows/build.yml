@@ -106,6 +106,16 @@ jobs:
           path: site
           retention-days: 30
 
+      # The skills as zips, for tools that take uploads (ChatGPT, Claude.ai).
+      - name: Package the skills
+        run: npm run skills:package
+      - name: Upload the skills
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: skills
+          path: dist-skills/sre-skills.zip
+          retention-days: 30
+
       - name: Upload the PDFs
         if: env.EXPORT_PDFS == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -142,6 +152,10 @@ jobs:
           name: site
           path: site
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: skills
+          path: .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         if: env.EXPORT_PDFS == 'true'
         with:
           name: pdf
@@ -165,7 +179,7 @@ jobs:
       - name: Bundle the site and the PDFs
         if: steps.newest.outputs.current == 'true'
         run: |
-          rm -f sre-education-*.zip
+          rm -f sre-education-site.zip sre-education-pdfs.zip
           (cd site && zip -qr ../sre-education-site.zip .)
           if [ -d pdf ]; then (cd pdf && zip -qr ../sre-education-pdfs.zip .); fi
           ls -lh sre-education-*.zip
@@ -182,12 +196,13 @@ jobs:
           fi
           notes="Version $VERSION: the build of main from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
 
+          - **sre-skills.zip**: every AI skill, one folder each, to upload to ChatGPT or Claude.ai (Claude Code and Copilot install them from the repository's plugin marketplace).
           - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`SITE_DIR=<folder> npm run serve:site\` from a checkout (or any static server)."
           if [ -f sre-education-pdfs.zip ]; then
             notes="$notes
           - **sre-education-pdfs.zip**: a PDF of every deck."
           fi
-          gh release create "$VERSION" sre-education-*.zip --target "$GITHUB_SHA" \
+          gh release create "$VERSION" sre-education-*.zip sre-skills.zip --target "$GITHUB_SHA" \
             --title "$VERSION" --notes "$notes" --latest
           echo "Released: $VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
 

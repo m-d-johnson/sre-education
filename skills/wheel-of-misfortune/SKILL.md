@@ -1,7 +1,8 @@
 ---
 name: wheel-of-misfortune
 description: Designs a realistic wheel of misfortune (an incident role-play) for the team that owns a service, grounded in its real deploys, dependencies, dashboards, monitors and past incidents from the Datadog and GitHub MCP servers, and produces a facilitator pack. Use when someone asks for a wheel of misfortune, an incident drill, a tabletop or a practice scenario for a service or team. Read-only; it never touches production.
-version: 1.3.1
+metadata:
+  version: "1.3.1"
 ---
 
 # Wheel of misfortune designer

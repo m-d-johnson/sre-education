@@ -6,7 +6,11 @@ senior leaders, engineering managers, software engineers, data engineers, and SR
 engineers. It has **15 modules** in four **tracks**, made of **32 sessions of 45 minutes**
 (about 24 hours in all). Each session is a [Slidev](https://sli.dev) deck with speaker notes,
 with a presenter guide per module and handouts such as worksheets. Alongside the decks are
-**27 AI skills** that help teams put the practice to work on their own services.
+**28 AI skills** that help teams put the practice to work on their own services.
+
+**Acme isn't Google, and neither is your organisation.** Every session says so: its scale, teams
+and needs differ from Google's, so the numbers and details will too, but the principles are the
+same.
 
 **Acme is a stand-in.** This is the generic version of the curriculum: "Acme" stands for the
 organisation that adopts it. Using it at your organisation? Start with
@@ -18,7 +22,7 @@ flowchart LR
   C["CURRICULUM.md<br/>tracks, sessions,<br/>learning paths"] --> M["15 modules<br/>32 sessions of 45 minutes"]
   T["Shared theme<br/>and style guide"] --> M
   M --> S["Combined site<br/>index, decks, skills"]
-  K["27 AI skills<br/>for SRE practice"] --> S
+  K["28 AI skills<br/>for SRE practice"] --> S
   M --> P["Presenter guides<br/>and handouts"]
   S --> R["Numbered release<br/>and hosting"]
 ```
@@ -30,7 +34,7 @@ and the decks and AI skills are published together as one site with each release
 
 | You want to… | Read |
 | --- | --- |
-| See what's taught, to whom, and in what order | [`CURRICULUM.md`](CURRICULUM.md): tracks, the session template and a learning path for each role |
+| See what's taught, to whom, and in what order | [`CURRICULUM.md`](CURRICULUM.md): tracks, the session template and a learning path for each role. On the site, "Show what's for" filters to your role |
 | Present a session | The module's `README.md` and `PRESENTER-GUIDE.md` |
 | Use the AI skills | [`skills/README.md`](skills/README.md) |
 | Change or add material | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
@@ -68,17 +72,21 @@ site's index page.
 
 ## AI skills for SRE practice
 
-[`skills/`](skills/) holds 27 Claude Code skills, grouped by when they help: **before** a
-release (readiness reviews, backups and restores, dependency and release risk, overload
-protection, capacity), **on call** (page hygiene, alert testing, handovers, on-call health,
-playbooks, an incident commander's co-pilot, a troubleshooting partner, updates for
-stakeholders), **after** an incident (postmortems, action items, incident patterns), for
-**practice** (wheel of misfortune, game days, on-call onboarding) and **ongoing** (production
-meetings, error budgets, SLO reviews, Pulumi drift, toil, data pipeline SLOs, a coach for each
-session's "Try it this week"). They read Datadog and GitHub through their MCP servers, read the
-code as well as the telemetry, and never write to any tool; they draw Mermaid diagrams and make
-ranked suggestions where they help, and people review and own what they draft. Install them with
-`npm run skills:install`.
+[`skills/`](skills/) holds 28 Claude Code skills, grouped by when they help: **getting started**
+(setting the skills up with read-only connections), **before** a release (readiness reviews,
+backups and restores, dependency and release risk, overload protection, capacity), **on call**
+(page hygiene, alert testing, handovers, on-call health, playbooks, an incident commander's
+co-pilot, a troubleshooting partner, updates for stakeholders), **after** an incident
+(postmortems, action items, incident patterns), for **practice** (wheel of misfortune, game
+days, on-call onboarding) and **ongoing** (production meetings, error budgets, SLO reviews,
+Pulumi drift, toil, data pipeline SLOs, a coach for each session's "Try it this week"). They
+read Datadog and GitHub through their MCP servers, read the code as well as the telemetry, and
+never write to any tool; they draw Mermaid diagrams and make ranked suggestions where they help,
+and people review and own what they draft. They install in Claude Code and GitHub Copilot in VS
+Code from this repository's plugin marketplace (`/plugin marketplace add
+m-d-johnson/sre-education`), in Codex with `npm run skills:install -- --tool codex`, and in
+ChatGPT by uploading `sre-skills.zip` from a release: see
+[`skills/README.md`](skills/README.md#install).
 
 ## Quick start
 
@@ -196,9 +204,13 @@ scripts/
   update-lockfile.mjs     regenerates package-lock.json safely, for every platform (npm run lockfile)
   export-pdfs.mjs         exports PDFs of the modules whose inputs changed (npm run pdf)
   fork-status.mjs         counts what a fork still has to customise (npm run fork:status)
+  check-audiences.mjs     checks audiences.json against the sessions and skills (part of npm run check)
+  package-skills.mjs      zips the skills for upload to ChatGPT or Claude.ai (npm run skills:package)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
 templates/module/         the starting point for a new module
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
+audiences.json            who each session and skill is for: the site's role filter reads it
+.claude-plugin/           the Claude Code plugin marketplace, for installing the skills (Copilot reads it too)
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module
 CONTRIBUTING.md           how to change or add material, and what a change needs

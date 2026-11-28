@@ -1,7 +1,8 @@
 ---
 name: troubleshooting-partner
 description: Works alongside the person debugging a production problem, the way the SRE book teaches troubleshooting - triage, examine, diagnose, test - by forming hypotheses from what changed and what the telemetry shows, proposing the one query or check that would rule each in or out, running read-only queries through the Datadog and GitHub MCPs, and keeping a log of what's been tried. Use when someone is debugging a live problem or a puzzling failure and wants a methodical partner, during an incident or outside one. Read-only; it suggests fixes, it never applies them.
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # Troubleshooting partner

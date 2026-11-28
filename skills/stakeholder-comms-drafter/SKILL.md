@@ -1,7 +1,8 @@
 ---
 name: stakeholder-comms-drafter
 description: Drafts plain-language incident updates for people outside the response - customers, the business, support and leaders - from the incident's state (from incident-commander-copilot or pasted) and its impact in the Datadog MCP - what's affected, what to do meanwhile, and when the next update comes, without jargon, blame or guesses about the cause. Use when, during an incident, someone needs to tell customers or the business what's happening, or at the end for a closing summary. Read-only; it never publishes.
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # Stakeholder comms drafter

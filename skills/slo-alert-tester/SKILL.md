@@ -1,7 +1,8 @@
 ---
 name: slo-alert-tester
 description: Tests a service's SLO burn-rate alerts against its own history from the Datadog MCP - replays the last 90 days of the SLI against the current thresholds, and any proposed ones, to show which incidents the alerts would have caught, how fast, which they'd have missed, and which pages would have needed no action. Use when a team has set up SLO alerts and wants to know they work, is tuning burn-rate thresholds, or an incident wasn't caught by its alerts. Read-only; threshold changes go to the Acme AI skill or the Backstage SLO generator as a specification.
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # SLO alert tester

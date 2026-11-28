@@ -1,7 +1,8 @@
 ---
 name: handover-brief
 description: Writes a one-screen on-call handover brief from the Datadog and GitHub MCPs (and a paging tool if connected) - what's open, what changed during the shift, what's muted, how the error budgets stand, and what to watch next, so the next person starts with context instead of a blank screen. Use when an on-call shift is ending or starting, or when someone asks what happened overnight. Read-only.
-version: 1.1.0
+metadata:
+  version: "1.1.0"
 ---
 
 # Handover brief

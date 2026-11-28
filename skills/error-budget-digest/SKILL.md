@@ -1,7 +1,8 @@
 ---
 name: error-budget-digest
 description: Writes a short, regular summary of a team's or domain's SLOs and error budgets from the Datadog MCP - budget left per service, how fast it's burning, the events that spent it matched to the deploys and incidents in GitHub and Datadog, and what the team's own error budget policy suggests - with an optional version for leaders that gives the questions worth asking rather than a ranking. Use when someone asks how a team's SLOs are doing, for a weekly or monthly error budget review, or how much budget is left before a risky change (release-risk-advisor reviews the change itself). Read-only.
-version: 1.3.1
+metadata:
+  version: "1.3.1"
 ---
 
 # Error budget digest
