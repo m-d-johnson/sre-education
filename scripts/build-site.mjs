@@ -69,10 +69,11 @@ writeFileSync(join(out, 'index.html'), `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SRE education</title>
 <style>
-  /* The same tokens and card style as the Slidev theme (packages/slidev-theme-sre-education). */
+  /* The same tokens and card style as the Slidev theme (packages/slidev-theme-sre-education).
+     Keep the colours in step with its tokens.css: they meet WCAG AA contrast. */
   :root { --ink: #0f1b2d; --text: #243042; --muted: #5a6578; --paper: #fff; --surface: #f5f7fa; --line: #e2e6ec;
-          --primary: #0e7c7b; --primary-strong: #0a5e5d; --primary-soft: #e5f2f1; --accent: #d9822b;
-          --ok: #2f8f5b; --ok-soft: #e6f4ec; --warn: #b7791f; --warn-soft: #fbf3e0;
+          --primary: #0d7776; --primary-strong: #0a5e5d; --primary-soft: #e5f2f1; --accent: #cd7925;
+          --ok: #27784c; --ok-soft: #e6f4ec; --warn: #926019; --warn-soft: #fbf3e0;
           --radius: 10px; --shadow: 0 1px 2px rgb(15 27 45 / 6%), 0 4px 14px rgb(15 27 45 / 5%); }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.55 "Inter Variable", Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); }
@@ -99,6 +100,8 @@ writeFileSync(join(out, 'index.html'), `<!doctype html>
   nav { display: flex; flex-direction: column; gap: .25rem; margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--line); }
   a { color: var(--primary); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  footer a, p a { text-decoration: underline; text-underline-offset: 3px; }
   .link { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
   a.pdf { font-size: .7rem; font-weight: 700; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 .35rem; }
   a.pdf:hover { color: var(--primary); border-color: var(--primary); text-decoration: none; }

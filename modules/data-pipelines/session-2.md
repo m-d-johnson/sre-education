@@ -42,7 +42,7 @@ Retrieval warm-up from session 1: "name the four data SLIs." (Freshness, complet
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | The 2 a.m. backfill | 5 |
 | Part 1 · Alerting on data | 10 |

@@ -48,7 +48,7 @@ Read the objectives out. Come back to them in "Check yourself" near the end.
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | DevOps, SRE, or habit? | 5 |
 | Part 1 · What SRE adds | 10 |

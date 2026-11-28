@@ -44,7 +44,7 @@ Retrieval warm-up from session 2: "in an SLO review, what's the first question y
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | The first minute of a postmortem | 5 |
 | Part 1 · Facilitating postmortems | 10 |

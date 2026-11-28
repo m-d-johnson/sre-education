@@ -44,7 +44,7 @@ Retrieval warm-up from session 1: "CPU is at 95%, errors and latency are normal.
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | The 3 a.m. test | 5 |
 | Part 1 · Every page must matter | 10 |

@@ -31,38 +31,40 @@ function duration(min: number) {
 <template>
   <div class="grid grid-cols-2 gap-8 text-left">
     <div class="flex flex-col gap-4">
-      <label class="flex flex-col gap-1">
-        <span class="text-sm text-muted">SLO target</span>
+      <div class="flex flex-col gap-1" role="group" aria-labelledby="calc-slo">
+        <span id="calc-slo" class="text-sm text-muted">SLO target</span>
         <div class="flex gap-2">
           <button
-            v-for="o in sloOptions" :key="o"
+            v-for="o in sloOptions" :key="o" type="button"
             class="px-3 py-1 rounded border"
-            :class="o === slo ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-line)]'"
+            :aria-pressed="o === slo"
+            :class="o === slo ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-muted)]'"
             @click="slo = o"
           >{{ o }}%</button>
         </div>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="text-sm text-muted">Window (Datadog offers 7, 30 or 90 days)</span>
+      </div>
+      <div class="flex flex-col gap-1" role="group" aria-labelledby="calc-window">
+        <span id="calc-window" class="text-sm text-muted">Window (Datadog offers 7, 30 or 90 days)</span>
         <div class="flex gap-2">
           <button
-            v-for="o in windowOptions" :key="o"
+            v-for="o in windowOptions" :key="o" type="button"
             class="px-3 py-1 rounded border"
-            :class="o === windowDays ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-line)]'"
+            :aria-pressed="o === windowDays"
+            :class="o === windowDays ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-muted)]'"
             @click="windowDays = o"
           >{{ o }} days</button>
         </div>
-      </label>
+      </div>
       <label class="flex flex-col gap-1">
         <span class="text-sm text-muted">Requests in that window</span>
         <input
           v-model.number="requests" type="number" min="0" step="100000"
-          class="px-3 py-1 rounded border border-[var(--sre-line)] bg-transparent w-60"
+          class="px-3 py-1 rounded border border-[var(--sre-muted)] bg-transparent w-60"
         >
       </label>
     </div>
 
-    <div class="flex flex-col gap-3">
+    <div class="flex flex-col gap-3" aria-live="polite">
       <div>
         <div class="text-sm text-muted">Error budget</div>
         <div class="text-4xl font-bold text-[var(--sre-primary)]">{{ duration(budgetMin) }}</div>

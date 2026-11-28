@@ -46,7 +46,7 @@ Tell people the exercise at the end is a toil log for their own team: session 2 
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Groundhog day | 5 |
 | Part 1 · What toil is | 10 |

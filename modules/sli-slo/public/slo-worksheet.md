@@ -42,9 +42,13 @@ domain SRE.
 
 ## 2. The SLI
 
-- **Type:** availability / latency / freshness / correctness / completion / durability
+- **Type:** availability / latency / quality (services); freshness / correctness / coverage (data and pipelines); completion (scheduled jobs); durability (storage)
 - **Good events, in plain English:** (e.g. availability: "quote requests answered without an error, 2xx or 3xx"; latency: "answered in under 2 s")
 - **Valid events, in plain English:** (e.g. "requests to the quote endpoint, minus load tests and 4xx other than 429")
+- **For a pipeline or a scheduled job,** count items, not requests. For example (freshness):
+  good: "renewals priced by 06:00 with today's tariffs"; valid: "every renewal due that night,
+  minus cancelled policies". Count what you *expected* to process, so missing input shows up as
+  bad.
 - **Measured from:** APM / load balancer / logs (synthetic tests can't run from inside our Kubernetes clusters yet)
 - **Metric missing?** What the AI skill says the service needs to emit:
 - **Datadog query, good:**

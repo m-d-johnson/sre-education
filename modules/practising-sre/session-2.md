@@ -48,7 +48,7 @@ Retrieval warm-up from session 1: ask "what's the most credible first step for a
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Reviewer or gatekeeper? | 5 |
 | Part 1 · Reviewing an SLO | 10 |

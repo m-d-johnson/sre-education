@@ -25,7 +25,6 @@ html.dark .slidev-layout.section {
   @apply text-sm uppercase font-700 mb-3;
   letter-spacing: 0.16em;
   color: inherit;
-  opacity: 0.8;
 }
 .slidev-layout.section :deep(h1)::after {
   content: '';
@@ -43,7 +42,7 @@ html.dark .slidev-layout.section {
   letter-spacing: -0.03em;
   max-width: 44rem;
 }
-.slidev-layout.section :deep(p) { @apply text-xl mt-4; color: inherit; opacity: 0.85; }
+.slidev-layout.section :deep(p) { @apply text-xl mt-4; color: inherit; }
 .mark {
   position: absolute;
   right: -36px;

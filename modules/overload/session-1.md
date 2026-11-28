@@ -44,7 +44,7 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Traffic triples | 5 |
 | Part 1 · What overload looks like | 10 |

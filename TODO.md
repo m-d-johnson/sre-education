@@ -113,6 +113,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] Incidents that can be shared: a misleading cause, a cascade. *Used in: Managing incidents
       (S2); Handling overload (S2).*
 - [ ] A real transcript of the AI skill on a real service. *Used in: SLO module (slide 25).*
+- [ ] Real Acme examples for each kind of SLI, and a real pipeline for the good-and-valid example
+      (now nightly renewal pricing, illustrative). *Used in: SLO module (slides 29 and 45).*
 - [ ] An Acme-like system, with real numbers if they can be shared, for the design examples.
       *Used in: Capacity planning (S2, slides 9 and 12).*
 
@@ -168,7 +170,7 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       part.
 - [x] **"What this means for you":** a slide before "Try it this week" in every session of every
       module more than one role takes, with one line per role.
-- [ ] **Data examples in the SLO module:** add a batch or pipeline example to the steps on
+- [x] **Data examples in the SLO module:** add a batch or pipeline example to the steps on
       choosing the SLI and defining good and valid events, so data engineers see themselves.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have a domain SRE review it, then set its status to `ready`.

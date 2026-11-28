@@ -44,7 +44,7 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Every job is green | 5 |
 | Part 1 · Who uses your data | 10 |

@@ -44,10 +44,10 @@ const module = computed(() => pick('module'))
   border-radius: 2px;
   background: var(--sre-accent);
 }
-.slidev-layout.end :deep(p) { @apply text-lg mt-4; color: inherit; opacity: 0.7; }
+.slidev-layout.end :deep(p) { @apply text-lg mt-4; color: var(--sre-on-cover-muted); }
 .brand {
   @apply flex items-center justify-center gap-2 text-sm font-600;
-  opacity: 0.75;
+  color: var(--sre-on-cover-muted);
 }
 .course-name {
   @apply uppercase font-700;

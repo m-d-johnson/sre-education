@@ -42,7 +42,7 @@ Retrieval warm-up from session 1: "what does the incident commander not do?" (De
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | The deploy that didn't do it | 5 |
 | Part 1 · A method | 10 |

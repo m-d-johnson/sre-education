@@ -44,7 +44,7 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Everyone's debugging, nobody's in charge | 5 |
 | Part 1 · Declaring an incident | 10 |

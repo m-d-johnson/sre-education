@@ -44,7 +44,7 @@ Retrieval warm-up from session 1: "what does N+2 mean?" (Enough capacity for the
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Napkin maths | 5 |
 | Part 1 · The method | 10 |

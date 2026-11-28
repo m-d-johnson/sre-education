@@ -42,7 +42,7 @@ Retrieval warm-up from session 1: "why retry at only one layer?" (Retries multip
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Dominoes | 5 |
 | Part 1 · How cascades start | 10 |

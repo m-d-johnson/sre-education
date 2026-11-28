@@ -187,6 +187,11 @@ slides. The rules that matter most:
   headings; bold for the phrase to remember, not whole sentences.
 - **Space:** stop well above the footer. Cut words before shrinking text; split the slide
   before going below `text-sm`.
+- **Accessible by default (WCAG 2.2 AA).** Never use colour alone to carry meaning; keep text at
+  `text-sm` or larger except labels; give every table column a header; describe charts and
+  diagrams (`role="img"` and an `aria-label`); write link text that makes sense on its own.
+  Colour tokens must pass `scripts/check-contrast.mjs` (part of `npm run check`). The theme
+  README's "Accessibility" section has the full list.
 - **Change the theme, not the deck,** when something is missing, and check light and dark mode
   in every module afterwards.
 
@@ -280,6 +285,8 @@ slides. The rules that matter most:
 - [ ] `npm run check` and the affected builds succeed (`npm run build:site` for theme changes).
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
 - [ ] The visual style followed: theme components, no raw colours, no emoji, icons that render.
+- [ ] Accessible: meaning never by colour alone, readable text sizes, table headers, charts
+      described, and `npm run check` (which includes the contrast check) passes.
 - [ ] Teaching principles applied: a prediction, an activity per part, "Check yourself".
 - [ ] Persuasive, not mandating: reasons given, no mandate words, commitments shown early.
 - [ ] No invented Acme facts. New gaps are marked `TODO (maintainers)` and listed in `TODO.md`.

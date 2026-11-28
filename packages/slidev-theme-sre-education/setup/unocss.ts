@@ -5,7 +5,7 @@ export default () => ({
     'text-muted': 'text-[var(--sre-muted)]',
     'text-subtle': 'text-[var(--sre-subtle)]',
     'text-primary-strong': 'text-[var(--sre-primary-strong)]',
-    'text-accent': 'text-[var(--sre-accent)]',
+    'text-accent': 'text-[var(--sre-accent-ink)]',
     'text-ok': 'text-[var(--sre-ok)]',
     'text-warn': 'text-[var(--sre-warn)]',
     'text-danger': 'text-[var(--sre-danger)]',

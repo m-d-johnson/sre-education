@@ -9,28 +9,34 @@
  *   accent                     the one thing to notice on a slide; the progress bar ("error budget")
  *   ok, warn, danger           meaning only: good, caution, bad. Never decoration
  * Each colour has a "-soft" tint for backgrounds.
+ *
+ * Accessibility (WCAG 2.2 AA): every colour used for text reaches 4.5:1 against paper, surface and
+ * every "-soft" tint, in both modes; accent (fills only) reaches 3:1. Check any change with
+ * `node scripts/check-contrast.mjs` from the repository root. accent-ink is the accent colour for
+ * text: plain accent is too light for text on a light background.
  */
 :root {
   --sre-ink: #0f1b2d;
   --sre-text: #243042;
   --sre-muted: #5a6578;
-  --sre-subtle: #8a93a3;
+  --sre-subtle: #626b7c;
 
   --sre-paper: #ffffff;
   --sre-surface: #f5f7fa;
   --sre-line: #e2e6ec;
 
-  --sre-primary: #0e7c7b;
+  --sre-primary: #0d7776;
   --sre-primary-strong: #0a5e5d;
   --sre-primary-soft: #e5f2f1;
   --sre-on-primary: #ffffff;
 
-  --sre-accent: #d9822b;
+  --sre-accent: #cd7925;
+  --sre-accent-ink: #9f580d;
   --sre-accent-soft: #fbf0e3;
 
-  --sre-ok: #2f8f5b;
+  --sre-ok: #27784c;
   --sre-ok-soft: #e6f4ec;
-  --sre-warn: #b7791f;
+  --sre-warn: #926019;
   --sre-warn-soft: #fbf3e0;
   --sre-danger: #c53030;
   --sre-danger-soft: #fbeaea;
@@ -40,6 +46,8 @@
 
   --sre-cover: #0f1b2d;
   --sre-on-cover: #ffffff;
+  --sre-on-cover-muted: #c9d1dc;
+  --sre-accent-on-cover: #f0a043;
 
   --slidev-theme-primary: var(--sre-primary);
   --slidev-code-background: var(--sre-surface);
@@ -49,7 +57,7 @@ html.dark {
   --sre-ink: #eef1f6;
   --sre-text: #d5dbe5;
   --sre-muted: #9aa4b5;
-  --sre-subtle: #6f7a8c;
+  --sre-subtle: #969fac;
 
   --sre-paper: #0f1726;
   --sre-surface: #172235;
@@ -61,13 +69,14 @@ html.dark {
   --sre-on-primary: #06211f;
 
   --sre-accent: #f0a043;
+  --sre-accent-ink: #f0a043;
   --sre-accent-soft: #3a2a14;
 
   --sre-ok: #4cc38a;
   --sre-ok-soft: #12321f;
   --sre-warn: #e0b44a;
   --sre-warn-soft: #352a10;
-  --sre-danger: #f06a63;
+  --sre-danger: #f27a73;
   --sre-danger-soft: #3a1716;
 
   --sre-shadow: none;

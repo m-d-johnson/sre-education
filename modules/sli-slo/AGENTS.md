@@ -48,7 +48,10 @@ slide you changed in a browser, in the sessions that use it, with all its clicks
    ```bash
    awk '/^```/{c=!c} !c && /^# /{n++; print n, substr($0,3)}' slo-intro.md
    ```
-   Slide numbers in the documents are always the source deck's.
+   Slide numbers in the documents are always the source deck's. **Add new slides at the end of
+   `slo-intro.md`** (like "Kinds of SLI", slide 45) so existing numbers don't change, and place
+   them in a session with their own `src:` block: Slidev sorts the numbers inside one `src:`
+   list, so `#2-9,45,10-13` would not keep 45 where you put it.
 2. **Keep the sessions in sync, and within 45 minutes.** `session-1.md` and `session-2.md` pick
    slides from `slo-intro.md` by number. If you add, remove or reorder slides, update their
    `src:` lists, and the timing tables in `PRESENTER-GUIDE.md`. Never put slide content in those

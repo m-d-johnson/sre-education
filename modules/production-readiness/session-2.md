@@ -44,7 +44,7 @@ Retrieval warm-up from session 1: "name four areas a review covers." (Architectu
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Your weakest area | 5 |
 | Part 1 · Before the review | 8 |

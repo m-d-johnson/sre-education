@@ -111,14 +111,15 @@ and adjust. Both sessions leave a minute or two spare.
 |---|---|---|---|
 | 1–3 | 1, `session-1-start.md` | Cover, objectives, plan | 2 |
 | 4–6 | 2–4 | A quick question, pain points, the one sentence, "How we'll work with you" | 5 |
-| 7–16 | 5–14 | Part 1 · What they are: terms, Netflix, 100%, the budget, burn-down, calculator | 16 |
+| 7–16 | 5–9, 45, 10–13 | Part 1 · What they are: terms, kinds of SLI, Netflix, 100%, the budget, burn-down | 16 |
 | 17–21 | 16–19, 21 | Part 2 · Why it's worth it, and objections | 9 |
 | 22–24 | `session-1-end.md` | What this means for you, Try it this week, Check yourself | 5 |
 | 25 | 43 | Questions | 6 |
 | 26 | 44 | Further reading (appendix) | |
 
-That's 43 minutes. Left out to fit: "Not everything needs the same target" (15) and "Reliability
-work gets funded" (20). Say in one line, on the features-versus-reliability slide (19), that the
+That's 43 minutes. Left out to fit: the budget calculator (14), "Not everything needs the same
+target" (15) and "Reliability work gets funded" (20). If you have time to spare, show the
+calculator after the burn-down. Say in one line, on the features-versus-reliability slide (19), that the
 budget is also the evidence that gets reliability work funded.
 
 ### Session 2: how to set one up (21 slides)
@@ -150,14 +151,15 @@ worksheet covers all of them: point people to it during the activity and in the 
   they'd start with, and check its success rate: they bring it to session 2.
 - **Session 2's activity is the heart of it.** Protect its five minutes: if you're running late,
   shorten the toolkit (24) or the AI conversation (25), not the activity.
-- **If you're running late in either session,** skip the calculator (14) or the monthly-review
-  mention, never the activity, "Check yourself" or questions.
+- **If you're running late in either session,** shorten the burn-down (13) or the toolkit (24),
+  never the activities, "Check yourself" or questions.
 
 ### If the audience has done "What SRE is"
 
 This material stands alone, so session 1 re-teaches a few ideas from the "What SRE is" module's
 session 2, Embracing risk. If the audience has already been through that, don't teach them
-twice. Use the time saved (about five minutes) on the burn-down (13) and the calculator (14).
+twice. Use the time saved (about five minutes) on the kinds of SLI (45), the burn-down (13), and
+the calculator (14) if you want to add it back.
 
 | Slide | Already covered in "What SRE is" | What to do |
 |---|---|---|
@@ -180,7 +182,12 @@ twice. Use the time saved (about five minutes) on the burn-down (13) and the cal
 ### Part 1 · What they are (5–15)
 
 - **Slide 6, trains:** nobody expects 100% punctuality. Use this analogy throughout.
-- **Slide 10, Netflix:** have the room guess the "good" event before you reveal each row.
+- **Slide 45, kinds of SLI** (in session 1, just before Netflix; it's numbered 45 because it was
+  added after the rest of the deck): requests (availability, latency, quality), data (freshness,
+  correctness, coverage), scheduled jobs (completion) and storage (durability). Each is still
+  good ÷ valid. Make sure the data engineers in the room see their row.
+- **Slide 10, Netflix:** have the room guess the "good" event before you reveal each row, and
+  call out the kind of SLI from the slide before.
   Buffering is the crowd-pleaser. Draw out the recommendations fallback (degraded, not down)
   and payments (a card the bank declines isn't a valid event).
 - If the audience has done "What SRE is", recap slides 8, 11 and 12 quickly: see
@@ -231,6 +238,9 @@ this out alone.**
   listen for.
 - **Slides 27–36, the steps:** each step has a 🤖 callout with an example prompt. Read
   the prompt out. It shows people how little effort the first draft takes.
+- **Slide 29, good and valid:** two worked examples side by side: a service (quote availability
+  and latency) and a pipeline (nightly renewal pricing, freshness; illustrative). For pipelines,
+  valid events are what you *expected* to process, so missing input counts as bad.
 - **Slide 31, the target:** the dependency maths works both ways: your SLO is also what the
   teams that depend on you can plan around.
 - **Slide 32, prototype then Pulumi:** give the reasons, not just the default. Prototyping in

@@ -42,7 +42,7 @@ Retrieval warm-up from session 1: "what are the four parts of the on-call job?" 
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Death by a thousand pings | 5 |
 | Part 1 · Kinds of interrupt | 10 |

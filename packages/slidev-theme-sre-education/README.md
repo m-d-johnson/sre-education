@@ -42,11 +42,11 @@ rebrand (for example to Acme's brand colours), change that file only.
 | Ink | `--sre-ink` | `#0f1b2d` | Titles; cover and end backgrounds | |
 | Text | `--sre-text` | `#243042` | Body text | |
 | Muted | `--sre-muted` | `#5a6578` | Secondary text, captions, labels | Anything people must read to follow |
-| Subtle | `--sre-subtle` | `#8a93a3` | Fine print: "illustrative", axis labels | |
+| Subtle | `--sre-subtle` | `#626b7c` | Fine print: "illustrative", axis labels | |
 | Surface, line | `--sre-surface`, `--sre-line` | `#f5f7fa`, `#e2e6ec` | Quiet backgrounds, hairlines | |
-| Primary | `--sre-primary` | `#0e7c7b` | Structure: section slides, links, bullets, card stripes, the top band | Emphasis |
-| Accent | `--sre-accent` | `#d9822b` | The **one** thing to notice on a slide; the error budget; the progress bar | More than one element per slide |
-| OK, warn, danger | `--sre-ok`, `--sre-warn`, `--sre-danger` | `#2f8f5b`, `#b7791f`, `#c53030` | Meaning: good, caution, bad | Decoration, or telling items apart |
+| Primary | `--sre-primary` | `#0d7776` | Structure: section slides, links, bullets, card stripes, the top band | Emphasis |
+| Accent | `--sre-accent` | `#cd7925` | Fills, stripes and bars: the **one** thing to notice on a slide; the error budget; the progress bar | Text: use `--sre-accent-ink` (`#9f580d`), which `text-accent` already does |
+| OK, warn, danger | `--sre-ok`, `--sre-warn`, `--sre-danger` | `#27784c`, `#926019`, `#c53030` | Meaning: good, caution, bad | Decoration, or telling items apart |
 
 Each colour has a `-soft` tint for backgrounds (`--sre-primary-soft` and so on).
 
@@ -153,6 +153,44 @@ works offline.
 - **Tables** for comparisons of three or more rows; cards for two to six parallel ideas; a list
   for anything else.
 - **Diagrams** use cards or SVG drawn with the tokens. No screenshots of other decks' styles.
+
+## Accessibility
+
+The theme follows the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. Most of it is
+built in; the rest depends on how decks use it.
+
+**Built into the theme:**
+
+- **Contrast.** Every colour used for text reaches 4.5:1 against every background it's used on,
+  in light and dark mode; fills and bars reach 3:1. `npm run check` runs
+  `scripts/check-contrast.mjs`, which fails if a token change breaks this. Text on the dark cover,
+  section and end slides uses solid colours, not `opacity`, so its contrast is known.
+- **Language.** Every deck's page is marked `lang="en-GB"`, so screen readers pronounce it
+  correctly (set in this theme's `package.json`).
+- **Motion.** People whose system asks for reduced motion get no slide transitions or animated
+  reveals.
+- **Focus.** Links and controls show a clear focus ring for keyboard users.
+- **Links** are underlined, not told apart by colour alone. Icons are decorative and hidden from
+  screen readers; the text beside them carries the meaning.
+
+**Up to each deck:**
+
+- **Never use colour alone to carry meaning.** A green or red card also says "good" or "bad" in
+  words, or with an icon and a title that do. Charts label their lines and points.
+- **Keep text readable from the back of the room:** body text at the default size, `text-sm` at
+  the smallest for dense tables, and `text-xs` only for labels.
+- **One `#` title per slide, in order,** so the slide structure makes sense read aloud. Tables
+  have a header row with a name in every column.
+- **Write link text that makes sense on its own** ("the SLO policy"), never "click here".
+- **Describe anything visual.** A chart or diagram drawn in SVG gets `role="img"` and an
+  `aria-label` that says what it shows (see the SLO module's `BurnDown`). Images need `alt`
+  text.
+- **Interactive components** use real buttons and inputs with visible labels, say which option
+  is selected (`aria-pressed`), and announce results that change (`aria-live`).
+- **Don't rely on animation or clicks to convey something essential.** Everything a click
+  reveals is also in the speaker notes, and the PDF export shows every slide fully revealed.
+- **Speaker notes are a transcript.** Presenters should say what's on the slide, not just point
+  at it, so people who can't see the screen can follow.
 
 ## Dark mode
 

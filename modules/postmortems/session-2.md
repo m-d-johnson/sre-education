@@ -44,7 +44,7 @@ Retrieval warm-up from session 1: "what's wrong with 'root cause: human error'?"
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | The action item graveyard | 5 |
 | Part 1 · Action items that get done | 10 |

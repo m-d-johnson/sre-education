@@ -44,7 +44,7 @@ Retrieval warm-up from session 3: "what's being tested in a wheel of misfortune?
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Nobody has to listen to us | 5 |
 | Part 1 · Influence without authority | 10 |

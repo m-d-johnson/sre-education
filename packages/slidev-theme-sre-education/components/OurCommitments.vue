@@ -39,7 +39,7 @@ const items = [
 .label {
   @apply flex items-center text-xs uppercase font-700 mb-3;
   letter-spacing: 0.1em;
-  color: var(--sre-accent);
+  color: var(--sre-accent-ink);
 }
 .items {
   @apply grid grid-cols-2 gap-x-6 gap-y-2 text-base leading-snug;

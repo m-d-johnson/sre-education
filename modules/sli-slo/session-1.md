@@ -20,7 +20,16 @@ src: ./session-1-start.md
 ---
 
 ---
-src: ./slo-intro.md#2-14,16-19,21
+src: ./slo-intro.md#2-9
+---
+
+---
+# "Kinds of SLI" was added after the rest of the deck, so it's slide 45.
+src: ./slo-intro.md#45
+---
+
+---
+src: ./slo-intro.md#10-13,16-19,21
 ---
 
 ---

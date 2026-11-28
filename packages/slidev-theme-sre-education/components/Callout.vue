@@ -16,7 +16,7 @@ const s = computed(() => styles[props.kind ?? 'note'])
 </script>
 
 <template>
-  <div class="callout" :style="{ '--c': `var(--sre-${s.tone})`, '--soft': `var(--sre-${s.tone}-soft)` }">
+  <div class="callout" :style="{ '--c': `var(--sre-${s.tone})`, '--ink': s.tone === 'accent' ? 'var(--sre-accent-ink)' : `var(--sre-${s.tone})`, '--soft': `var(--sre-${s.tone}-soft)` }">
     <span class="label"><span :class="s.icon" class="mr-1" />{{ title ?? s.title }}</span>
     <span class="body"><slot /></span>
   </div>
@@ -33,7 +33,7 @@ const s = computed(() => styles[props.kind ?? 'note'])
 .label {
   @apply inline-flex items-center text-xs uppercase font-700 mr-2;
   letter-spacing: 0.08em;
-  color: var(--c);
+  color: var(--ink);
   vertical-align: 0.1em;
 }
 .body :deep(p) { @apply inline; }

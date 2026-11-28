@@ -43,15 +43,25 @@ const day = computed(() => STAGE_DAYS[stage.value])
 const offset = computed(() => total - lengthTo[day.value])
 const pct = (d: number) => Math.round(remaining[d])
 
+// What a screen reader announces: the chart's story so far, in words.
+const description = computed(() => {
+  const parts = [`Error budget burn-down for a 30-day window at a 99.9% SLO. Day ${day.value}: ${pct(day.value)}% of the budget left.`]
+  if (stage.value >= 1) parts.push('A bad deploy on day 12 used 18 minutes, 42% of the budget.')
+  if (stage.value >= 2) parts.push('A vehicle-data provider outage on day 22 used 9 minutes.')
+  parts.push('The dashed line shows an even spend, a burn rate of 1×.')
+  return parts.join(' ')
+})
+
 const ticksY = [0, 25, 50, 75, 100]
 const ticksX = [0, 5, 10, 15, 20, 25, 30]
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${W} ${H}`" class="w-full" style="max-height: 340px">
-    <g class="text-xs" fill="currentColor" opacity="0.7">
+  <svg :viewBox="`0 0 ${W} ${H}`" class="w-full" style="max-height: 340px" role="img" :aria-label="description">
+    <title>{{ description }}</title>
+    <g class="text-xs" :style="{ fill: 'var(--sre-muted)' }">
       <g v-for="t in ticksY" :key="`y${t}`">
-        <line :x1="L" :x2="W - R" :y1="y(t)" :y2="y(t)" stroke="currentColor" stroke-opacity="0.15" />
+        <line :x1="L" :x2="W - R" :y1="y(t)" :y2="y(t)" :style="{ stroke: 'var(--sre-line)' }" />
         <text :x="L - 8" :y="y(t) + 4" text-anchor="end">{{ t }}%</text>
       </g>
       <text v-for="t in ticksX" :key="`x${t}`" :x="x(t)" :y="H - B + 20" text-anchor="middle">{{ t }}</text>
@@ -59,7 +69,7 @@ const ticksX = [0, 5, 10, 15, 20, 25, 30]
     </g>
     <line :x1="L" :x2="W - R" :y1="y(0)" :y2="y(0)" :style="{ stroke: 'var(--sre-danger)' }" stroke-width="1.5" />
     <line :x1="x(0)" :y1="y(100)" :x2="x(30)" :y2="y(0)" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="6 6" stroke-width="2" />
-    <text :x="x(1.5)" :y="y(68)" class="text-sm" fill="currentColor" opacity="0.6">even spend (burn rate 1×)</text>
+    <text :x="x(1.5)" :y="y(68)" class="text-sm" :style="{ fill: 'var(--sre-muted)' }">even spend (burn rate 1×)</text>
     <polyline
       :points="actual" fill="none" :style="{ stroke: 'var(--sre-primary)' }" stroke-width="4" class="line"
       :stroke-dasharray="total" :stroke-dashoffset="offset"

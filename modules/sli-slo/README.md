@@ -88,12 +88,13 @@ the source deck. The source deck's parts:
 | Part | Slides | What it covers |
 |---|---|---|
 | Hook | 1–4 | "Is your service reliable?" and the pain everyone recognises |
-| 1 · What they are | 5–15 | SLI = good ÷ valid events; Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; why different services need different targets |
+| 1 · What they are | 5–15, 45 | SLI = good ÷ valid events; the kinds of SLI, for services, data, jobs and storage (45); Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; why different services need different targets |
 | 2 · Why it's worth it | 16–21 | Why it matters at Acme; fewer and better pages; ending the features-versus-reliability argument; getting reliability work funded; objections answered |
 | 3 · How to do it | 22–40 | The 8 steps at a glance; the Acme toolkit; an AI walkthrough; each step from choosing a service to monthly review; prototype, then Pulumi; common mistakes; a prompts cheat sheet; the one-page summary |
 | Close | 41–44 | Four things to remember, the ask of each team, Q&A, then further reading as an appendix |
 
-Slide numbers here and in the other documents are the source deck's. A few source slides (the
+Slide numbers here and in the other documents are the source deck's. "Kinds of SLI" is slide 45
+because it was added after the rest: session 1 shows it just before the Netflix example. A few source slides (the
 Pulumi code, common mistakes, the prompts, the one-page summary) aren't in either session: they're
 there for questions, the follow-up email and the worksheet.
 

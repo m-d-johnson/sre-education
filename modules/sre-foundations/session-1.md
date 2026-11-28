@@ -48,7 +48,7 @@ Say up front: there's a small exercise at the end, to try on your own team's wor
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Who keeps production running? | 5 |
 | Part 1 · Where SRE came from | 10 |

@@ -77,7 +77,7 @@ const duration = computed(() => {
 }
 .tagline {
   @apply ml-auto text-sm;
-  opacity: 0.6;
+  color: var(--sre-on-cover-muted);
 }
 
 /* The module, then the session title. */
@@ -88,7 +88,7 @@ const duration = computed(() => {
 .module-label {
   @apply text-xs uppercase font-700;
   letter-spacing: 0.16em;
-  color: var(--sre-accent);
+  color: var(--sre-accent-on-cover);
 }
 .module-name {
   @apply text-2xl font-650;
@@ -103,8 +103,7 @@ const duration = computed(() => {
 }
 .body :deep(p) {
   @apply text-xl;
-  color: inherit;
-  opacity: 0.78;
+  color: var(--sre-on-cover-muted);
   line-height: 1.5;
 }
 
@@ -113,7 +112,7 @@ const duration = computed(() => {
   @apply flex justify-between items-center text-sm font-600;
   padding-top: 0.9rem;
   border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-  opacity: 0.8;
+  color: var(--sre-on-cover-muted);
 }
 .item { @apply inline-flex items-center gap-2; }
 </style>

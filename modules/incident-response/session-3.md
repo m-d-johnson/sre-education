@@ -44,7 +44,7 @@ Retrieval warm-up from session 2: "what comes before finding the root cause?" (M
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Fire drills | 5 |
 | Part 1 · Why practise | 10 |

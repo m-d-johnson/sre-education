@@ -818,9 +818,9 @@ Pick by **what kind of thing your service is**:
 | If your service… | Measure | Example SLI |
 |---|---|---|
 | Answers requests | **Availability** | % of quote requests without a 5xx |
-| | **Latency** | % of comparison-site quotes answered within their timeout |
+| Answers requests | **Latency** | % of comparison-site quotes answered within their timeout |
 | Moves or processes data | **Freshness** | % of prices calculated with current tariffs |
-| | **Correctness** | % of new policies accepted by the national insurance database |
+| Moves or processes data | **Correctness** | % of new policies accepted by the national insurance database |
 | Runs scheduled jobs | **Completion** | % of renewal notices sent before their deadline |
 | Stores things | **Durability** | % of policy documents readable when requested |
 
@@ -856,38 +856,37 @@ The closer to the user, the more honest the SLI. If the load balancer returns 50
 
 # Step 2 · Define "good" and "valid" precisely
 
-Worked example: **quote availability and latency**
-
 <div class="grid grid-cols-2 gap-8 mt-2 text-base">
 <div>
 
-### <span class="i-carbon-checkmark-outline text-ok mr-1" />Good
-- **Availability:** the response isn't an error (2xx or 3xx)
-- **Latency:** the price came back in under **2 seconds**
+### A service: quote availability and latency
 
-### <span class="i-carbon-filter text-muted mr-1" />Valid, for both
-- Requests to the **quote endpoint** (no health checks)
-- **minus** load tests
-- **minus** 4xx: the caller sent a bad request
+- **Good:** the response isn't an error (2xx or 3xx); for latency, it came back in **under 2 seconds**
+- **Valid:** requests to the **quote endpoint**, minus health checks, load tests and 4xx (the caller sent a bad request)
 
 </div>
 <div v-click>
 
-### <span class="i-carbon-warning-alt text-danger mr-1" />Watch out for
+### A pipeline: nightly renewal pricing <span class="text-sm text-subtle">(illustrative)</span>
 
-- **429 Too Many Requests** is a 4xx, but *we* refused the user: count it as **bad**
-- A **fast error** isn't good: errors must count even when quick
-- **Timeouts** may never reach your app logs: measure at the edge
+- **Good:** a renewal priced **by 06:00**, using **today's** tariffs (freshness)
+- **Valid:** every renewal due to be priced that night, minus policies already cancelled
 
 </div>
 </div>
+
+<Callout v-click kind="warn" title="Watch out" class="mt-4">429 Too Many Requests means <i>we</i> refused the user: count it as bad. A fast error isn't good. Timeouts and files that never arrive don't reach your logs: measure at the edge, or against what you expected.</Callout>
 
 <AiTip v-click tool="Acme AI skill" prompt="Draft good and valid event definitions for quote-api's availability SLI. Which edge cases should I exclude?" />
 
 <!--
-This is where SLIs quietly go wrong. Write the definitions down in plain English first, then translate to a Datadog query.
+This is where SLIs quietly go wrong. Write the definitions down in plain English first, then translate them into a Datadog query.
 
-Two SLIs, two SLOs: availability and latency share the same valid events but have different good events. The Pulumi slide shows the availability one.
+The service example: two SLIs, two SLOs. Availability and latency share the same valid events but have different good events. The Pulumi slide shows the availability one.
+
+The pipeline example is for the data engineers in the room, and it's illustrative. The same method works: what does the user of the data need (prices ready by the morning, from current tariffs), and which items should count (renewals due, not cancelled policies)? The valid events are what you expected to process, so missing input shows up as bad, not as nothing.
+
+The warning: 429s, fast errors and missing input are the three most common ways an SLI looks healthier than users feel.
 -->
 
 ---
@@ -1368,4 +1367,35 @@ If you don't know an answer, say so and follow up afterwards. Send SLO-design qu
 An appendix after the questions: don't present it. Share it in the follow-up email, or show it if someone asks where to read more. Point at the first one: the SLO policy on the Acme wiki is the place to start, and it's the source of truth for Acme's rules.
 
 If someone asks where 14.4× and 6× come from, it's the SRE Workbook chapter on alerting.
+-->
+
+---
+
+# Kinds of SLI
+
+<div class="grid grid-cols-4 gap-3 mt-1 text-sm">
+<Card v-click="1" eyebrow="Requests" title="Availability" icon="i-carbon-checkmark-outline">Requests that succeed<div class="text-muted">Quotes returned without error</div></Card>
+<Card v-click="1" eyebrow="Requests" title="Latency" icon="i-carbon-time">Answered fast enough<div class="text-muted">Quotes priced within 2 s</div></Card>
+<Card v-click="1" eyebrow="Requests" title="Quality" icon="i-carbon-star">Served in full, not degraded<div class="text-muted">Every insurer, not a fallback</div></Card>
+<Card v-click="2" eyebrow="Data" title="Freshness" icon="i-carbon-renew">Data recent enough<div class="text-muted">Prices use today's tariffs</div></Card>
+<Card v-click="2" eyebrow="Data" title="Correctness" icon="i-carbon-task">Output that's right<div class="text-muted">Accepted by the national database</div></Card>
+<Card v-click="2" eyebrow="Data" title="Coverage" icon="i-carbon-data-base">Expected input processed<div class="text-muted">Every partner's file, every night</div></Card>
+<Card v-click="3" eyebrow="Scheduled jobs" title="Completion" icon="i-carbon-calendar">Runs finished on time<div class="text-muted">Renewal notices sent by the deadline</div></Card>
+<Card v-click="3" eyebrow="Storage" title="Durability" icon="i-carbon-data-backup">Data readable when needed<div class="text-muted">Policy documents open on request</div></Card>
+</div>
+
+<div v-click="4" class="mt-3 text-center">Each is still <b>good ÷ valid</b>. Pick by <b>the kind of system</b>. <span class="text-subtle text-sm">(Examples illustrative.)</span></div>
+
+<!--
+This slide is in session 1, just before the Netflix example. It sorts the kinds of SLI by the kind of system, following the SRE workbook's "Implementing SLOs" chapter: services that answer requests, data pipelines, scheduled jobs and storage.
+
+[click] Requests: availability (did it work?), latency (was it fast enough?) and quality (was it complete, or a degraded fallback?). Most request-driven services want availability and latency.
+
+[click] Data: freshness (is it recent enough?), correctness (is it right?) and coverage (did we process everything we expected?). These are the data engineers' SLIs: a pipeline can succeed and still be stale, wrong or incomplete.
+
+[click] Scheduled jobs: completion on time. Storage: durability, whether data can be read back when needed.
+
+[click] The thread through all of them: each is still good events divided by valid events. The kind of system tells you which to start with. The Netflix example that follows uses these same names, so ask the room to call out the kind for each row.
+
+All the Acme examples are illustrative.
 -->

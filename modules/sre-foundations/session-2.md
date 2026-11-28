@@ -44,7 +44,7 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | How reliable should a service be? | 5 |
 | Part 1 · The cost of reliability | 10 |

@@ -46,7 +46,7 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Is reliability getting better or worse? | 5 |
 | Part 1 · Reliability as a number | 10 |

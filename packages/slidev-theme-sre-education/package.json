@@ -19,7 +19,10 @@
       },
       "transition": "slide-left",
       "routerMode": "hash",
-      "mdc": true
+      "mdc": true,
+      "htmlAttrs": {
+        "lang": "en-GB"
+      }
     }
   },
   "dependencies": {

@@ -24,7 +24,7 @@ Session 2, "How to set one up", follows: ideally a few days later, so people can
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | A quick question, and the one sentence to remember | 5 |
 | Part 1 · What they are | 16 |

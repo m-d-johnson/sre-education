@@ -22,7 +22,7 @@ This slide is only in session 2 of the 45-minute version. Read the objectives ou
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Recall, then predict | 3 |
 | Steps 1–2 · From service to SLI | 12 |

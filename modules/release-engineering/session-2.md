@@ -42,7 +42,7 @@ Retrieval warm-up from session 1: "why are small, frequent releases safer?" (Eas
 
 <div class="text-sm">
 
-| | Minutes |
+| Segment | Minutes |
 |---|---|
 | Who finds out first? | 5 |
 | Part 1 · Canarying | 10 |

@@ -16,7 +16,8 @@ const props = defineProps<{
 const tone = computed(() => props.tone ?? 'primary')
 const stripe = computed(() => tone.value === 'muted' ? 'var(--sre-line)' : `var(--sre-${tone.value})`)
 const soft = computed(() => tone.value === 'muted' ? 'var(--sre-surface)' : `var(--sre-${tone.value}-soft)`)
-const ink = computed(() => tone.value === 'muted' ? 'var(--sre-muted)' : `var(--sre-${tone.value})`)
+// Text in the tone's colour: accent has a darker "-ink" shade for text (see tokens.css).
+const ink = computed(() => tone.value === 'muted' ? 'var(--sre-muted)' : tone.value === 'accent' ? 'var(--sre-accent-ink)' : `var(--sre-${tone.value})`)
 </script>
 
 <template>
