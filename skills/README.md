@@ -42,6 +42,7 @@ you what it read.
 | [on-call-health-digest](on-call-health-digest/) | 1.0.0 | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
 | [playbook-writer](playbook-writer/) | 1.0.0 | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
 | [incident-commander-copilot](incident-commander-copilot/) | 1.0.0 | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
+| [incident-pattern-analyst](incident-pattern-analyst/) | 1.0.0 | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
 
 ## What every skill promises
 
