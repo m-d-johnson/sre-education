@@ -57,6 +57,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you" briefly: the monitoring defaults in this session come with their reasons, and if one doesn't fit your service, say so.
 -->

@@ -57,6 +57,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": postmortems are owned by the team that had the incident. Domain SREs can facilitate if asked.
 -->

@@ -14,6 +14,7 @@
     "defaults": {
       "course": "SRE education",
       "courseTagline": "A course in site reliability engineering",
+      "organisation": "Acme",
       "fonts": {
         "sans": "Inter Variable",
         "mono": "JetBrains Mono Variable",

@@ -57,6 +57,8 @@ Retrieval warm-up from session 2: "in an SLO review, what's the first question y
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": in postmortems, "you own your service" means the team owns its findings and actions. We facilitate; we don't judge.
 -->

@@ -61,7 +61,11 @@ Say up front: there's a small exercise at the end, to try on your own team's wor
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
+Say the last line out loud: Acme isn't Google, so its numbers and details will differ, but the principles are the same. It answers "that's fine for Google, but we're not Google" before anyone has to ask it.
+
 Don't read the table. Say: three parts, ten minutes each, and plenty of time for questions.
 
 Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.

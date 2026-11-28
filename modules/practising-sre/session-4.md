@@ -57,6 +57,8 @@ Retrieval warm-up from session 3: "what's being tested in a wheel of misfortune?
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you" once more: when this room presents the course, these are the promises it makes in every session. Part 2 is about keeping the second and third.
 -->

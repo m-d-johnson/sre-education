@@ -57,6 +57,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Don't read the table. Three parts, ten minutes each, then questions.
 

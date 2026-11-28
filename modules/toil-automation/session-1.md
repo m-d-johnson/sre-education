@@ -59,6 +59,8 @@ Tell people the exercise at the end is a toil log for their own team: session 2 
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Don't read the table. Three parts, ten minutes each, then questions.
 

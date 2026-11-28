@@ -57,6 +57,8 @@ Retrieval warm-up from session 1: "CPU is at 95%, errors and latency are normal.
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": fewer, better pages is one of the most direct ways to remove friction from a team's week.
 -->

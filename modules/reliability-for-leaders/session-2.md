@@ -61,6 +61,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": every ask in this session comes with its reason. Teams decide how they work; if an ask doesn't fit a team, we want to hear it, and leaders are often the first to hear.
 -->

@@ -55,6 +55,8 @@ Retrieval warm-up from session 1: "why retry at only one layer?" (Retries multip
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you" briefly, then move on.
 -->

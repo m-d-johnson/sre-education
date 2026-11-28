@@ -59,6 +59,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": this whole session is about those four lines. Say you'll come back to them at the end, and that the room should hold the platform team to them.
 -->

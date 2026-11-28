@@ -57,6 +57,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": domain SREs can help with a forecast or a load test plan, if asked.
 -->

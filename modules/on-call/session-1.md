@@ -57,6 +57,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": each team runs its own on-call. Domain SREs can help review alert load and rotations, if asked.
 -->

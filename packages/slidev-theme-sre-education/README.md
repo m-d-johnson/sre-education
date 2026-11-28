@@ -124,6 +124,7 @@ Rules:
 | `<Activity minutes="2" kind="pairs\|solo\|room\|predict">` | A short in-session activity: what the room does, and for how long. At least one per part |
 | `<OurCommitments />`, `<OurCommitments compact />` | "How we'll work with you": the platform and SRE teams' commitments to teams. Early in every session: compact on the plan slide. The wording lives in the component only |
 | `<SreLogo :size="40" />` | The mark: a reliability gauge whose last segment is the error budget |
+| `<NotGoogle compact />` | On every plan slide: one line saying the organisation isn't Google, so the details differ but the principles are the same. `<NotGoogle />` is a callout. The name comes from the `organisation` default |
 | `<QrCode deck="on-call/session-1" />` | On every "Try it this week" slide: a QR code (bottom right) that opens that slide on a phone, from the published site. See "QR codes" below |
 | `<NameWheel entries="A\|B\|C" />` | A spinning wheel that picks one entry: who goes first among volunteers, an order, or a scenario. See "Name wheel" below |
 

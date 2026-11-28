@@ -34,6 +34,8 @@ Session 2, "How to set one up", follows: ideally a few days later, so people can
 
 </div>
 
+<NotGoogle compact />
+
 <!--
 This slide is only in session 1 of the 45-minute version. Don't read the table: say there are two parts, with activities in both, and time for questions.
 

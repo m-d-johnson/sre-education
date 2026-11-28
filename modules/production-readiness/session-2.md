@@ -57,6 +57,8 @@ Retrieval warm-up from session 1: "name four areas a review covers." (Architectu
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": the review is the team's, and a domain SRE can join if asked. Part 2 is longer than usual: it holds the workshop.
 -->

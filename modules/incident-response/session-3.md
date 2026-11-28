@@ -57,6 +57,8 @@ Retrieval warm-up from session 2: "what comes before finding the root cause?" (M
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you" briefly. Practice sessions are offered, not imposed: domain SREs can help run the first one.
 -->

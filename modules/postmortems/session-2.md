@@ -57,6 +57,8 @@ Retrieval warm-up from session 1: "what's wrong with 'root cause: human error'?"
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you" briefly, then move on.
 -->

@@ -57,6 +57,8 @@ Retrieval warm-up from session 1: "what does N+2 mean?" (Enough capacity for the
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you" briefly, then move on.
 -->

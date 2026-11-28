@@ -61,7 +61,11 @@ Read the objectives out. Come back to them in "Check yourself" near the end.
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
+Say the last line out loud: Acme isn't Google, so its numbers and details will differ, but the principles are the same. It answers "that's fine for Google, but we're not Google" before anyone has to ask it.
+
 Don't read the table: three parts, ten minutes each, then questions.
 
 Point at "How we'll work with you". For this audience it's different from every other session: these are the commitments this room has to keep. Say so now, and come back to it in Part 3.

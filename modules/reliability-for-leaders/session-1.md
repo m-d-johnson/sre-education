@@ -59,7 +59,11 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
+Say the last line out loud: Acme isn't Google, so its numbers and details will differ, but the principles are the same. It answers "that's fine for Google, but we're not Google" before anyone has to ask it.
+
 Point at "How we'll work with you": these are the commitments the platform and SRE teams make to every team. Leaders can help most by holding us to them.
 -->
 

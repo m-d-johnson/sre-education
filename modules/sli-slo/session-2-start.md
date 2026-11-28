@@ -35,6 +35,8 @@ This slide is only in session 2 of the 45-minute version. Read the objectives ou
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 This slide is only in session 2 of the 45-minute version. Point at "How we'll work with you": every default in this session comes with its reason, and the tools do most of the work.
 -->

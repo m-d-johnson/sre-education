@@ -61,6 +61,8 @@ Retrieval warm-up from session 1: ask "what's the most credible first step for a
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": a review is where those commitments are tested most directly. A review that slows a team down without good reason breaks the first one.
 -->

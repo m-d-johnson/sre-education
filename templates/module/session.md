@@ -56,6 +56,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Don't read the table. Point at "How we'll work with you" briefly.
 -->

@@ -55,6 +55,8 @@ Retrieval warm-up from session 1: "why are small, frequent releases safer?" (Eas
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you" briefly, then move on.
 -->

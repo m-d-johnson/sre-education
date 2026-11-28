@@ -57,6 +57,8 @@ Read the objectives out. Come back to them in "Check yourself".
 
 <OurCommitments compact />
 
+<NotGoogle compact />
+
 <!--
 Point at "How we'll work with you": readiness reviews are something teams ask for, not a gate. Domain SREs can review a service with you, if you ask.
 -->
