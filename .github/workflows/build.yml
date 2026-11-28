@@ -67,8 +67,8 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq $missing
           fi
 
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
@@ -100,7 +100,7 @@ jobs:
         run: npm run build:site
 
       - name: Upload the site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: site
           path: site
@@ -108,7 +108,7 @@ jobs:
 
       - name: Upload the PDFs
         if: env.EXPORT_PDFS == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: pdf
           path: pdf
@@ -121,12 +121,10 @@ jobs:
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write
+    # Tokens are given only to the steps that use them, not to the whole job.
     env:
-      GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      HAS_VERCEL: ${{ secrets.VERCEL_TOKEN != '' }}
     steps:
       - name: Prepare the runner
         run: |
@@ -139,28 +137,47 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq gh
           fi
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: site
           path: site
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         if: env.EXPORT_PDFS == 'true'
         with:
           name: pdf
           path: pdf
 
-      - name: Bundle the site and the PDFs
+      # A re-run of an older run must never publish older code as the latest release, or deploy
+      # it over a newer site: only the commit that is main's head now is released.
+      - name: Check this is still the newest commit on main
+        id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::main has moved on to ${head::7}; not releasing or deploying ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Bundle the site and the PDFs
+        if: steps.newest.outputs.current == 'true'
+        run: |
+          rm -f sre-education-*.zip
           (cd site && zip -qr ../sre-education-site.zip .)
           if [ -d pdf ]; then (cd pdf && zip -qr ../sre-education-pdfs.zip .); fi
           ls -lh sre-education-*.zip
 
       - name: Publish the release
+        if: steps.newest.outputs.current == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           if gh release view "$VERSION" > /dev/null 2>&1; then
-            echo "::error::Release $VERSION already exists. Re-run the workflow to number a new one."
+            echo "::error::Release $VERSION already exists (another run took the number). Push again, or run the workflow on main, to number a new one."
             exit 1
           fi
           notes="Version $VERSION: the build of main from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
@@ -174,8 +191,8 @@ jobs:
             --title "$VERSION" --notes "$notes" --latest
           echo "Released: $VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/setup-node@v4
-        if: env.VERCEL_TOKEN != ''
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: env.HAS_VERCEL == 'true' && steps.newest.outputs.current == 'true'
         with:
           node-version: 22
 
@@ -184,12 +201,18 @@ jobs:
       # Non-fatal: Vercel's free plan allows 5,000 new file uploads a day, and a day of many pushes
       # can reach it. The release above is already published; the next deploy catches up.
       - name: Deploy to Vercel
-        if: env.VERCEL_TOKEN != ''
+        if: env.HAS_VERCEL == 'true' && steps.newest.outputs.current == 'true'
         continue-on-error: true
+        # The CLI reads the token from the environment, so it never appears on a command line.
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
         run: |
+          rm -rf .vercel/output
           mkdir -p .vercel/output
           cp -R site .vercel/output/static
           echo '{ "version": 3 }' > .vercel/output/config.json
           du -sh .vercel/output/static
-          npx --yes vercel@68 deploy --prebuilt --prod --token "$VERCEL_TOKEN" > vercel-url.txt
+          npx --yes vercel@68.0.0 deploy --prebuilt --prod > vercel-url.txt
           echo "Deployed: $(cat vercel-url.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
