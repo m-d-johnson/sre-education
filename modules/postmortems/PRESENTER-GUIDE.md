@@ -1,36 +1,79 @@
 # Presenter guide: Postmortems
 
-> **Placeholder.** Write this guide once the sessions have content. Use
-> [the SLO module's guide](../sli-slo/PRESENTER-GUIDE.md) as the model: preparation, timing,
-> section-by-section notes, likely questions and follow-up.
+For whoever delivers "Postmortems". It has two 45-minute sessions, best run a week apart:
 
-Each session runs for 45 minutes and stands alone, but they are designed to be delivered in
-order. The timings below are the session template's, not measured.
+1. **Blameless postmortems:** when to write one, what "blameless" means, and the sections of a
+   good postmortem. On every engineer's path.
+2. **From postmortem to change:** action items that get done, sharing the learning, and patterns
+   across incidents. On the engineering managers' path.
+
+Every session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach):
+a prediction to open, an activity in each part, "Try it this week" (slide 14) and "Check
+yourself" (slide 15).
+
+The Practising SRE module (session 3) covers *facilitating* a postmortem meeting, for SREs. This
+module is about writing and using postmortems, for everyone.
+
+## Before the module
+
+- [ ] Fill the placeholders: Acme's postmortem triggers and template (session 1, slide 6), and
+      where teams track action items (session 2, slide 7). See the README.
+- [ ] Read SRE book chapter 15 and appendix D, and workbook chapter 10 (session 1); workbook
+      chapter 10, SRE book chapter 16 and workbook appendix C (session 2).
+- [ ] If a real Acme postmortem can be shared, with the team's permission, bring it for the
+      activities on session 1 slides 10 and 13.
+
+## Running the decks
+
+Install once at the repository root, then from `modules/postmortems`: `npm run dev:1` or
+`npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes and the timer.
+
+## Timing (every session)
+
+| Segment | Slides | Minutes |
+|---|---|---|
+| Cover, objectives, plan and commitments | 1–3 | 1 |
+| Hook: a prediction | 4 | 4 |
+| Part 1 | 5–7 | 10 |
+| Part 2 | 8–10 | 10 |
+| Part 3 | 11–13 | 10 |
+| Try it this week, Check yourself | 14–15 | 3 |
+| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
 
 ## Session 1: Blameless postmortems
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: Who broke production? | 4 | 4 |
-| Part 1: When and why | 5–7 | 10 |
-| Part 2: Blameless culture | 8–10 | 10 |
-| Part 3: Anatomy of a postmortem | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
-
-Notes: to be written.
+- **Slide 4:** take the vote before revealing. If people pick "the engineer", ask what would
+  stop the next person making the same mistake.
+- **Slide 6:** "monitoring missed it" is the trigger people forget.
+- **Slide 9:** blameless isn't unaccountable: the team still owns the actions.
+- **Slide 10:** the rewrite activity is the heart of the session. Take two or three rewrites
+  and praise the ones that lead to a system fix.
+- **Slide 12:** point out "what went well" and "where we got lucky": the sections people skip.
 
 ## Session 2: From postmortem to change
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: The action item graveyard | 4 | 4 |
-| Part 1: Action items that get done | 5–7 | 10 |
-| Part 2: Sharing the learning | 8–10 | 10 |
-| Part 3: Learning across incidents | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
+- **Slide 4:** "I don't know" is the most common honest answer, and the first finding.
+- **Slide 6:** the worked example is illustrative. Stress the mix: prevent, detect, mitigate.
+- **Slide 7:** "consciously dropped" is legitimate. The point is to decide, not to forget.
+- **Slide 10:** note the room's answers for whoever runs postmortem sharing.
+- **Slide 13:** the two-thirds figure is Google's data, not Acme's. Link it to Releasing safely.
 
-Notes: to be written.
+## Questions you'll get
+
+| Question | Suggested answer |
+|---|---|
+| "What if someone really was careless?" | Ask what made carelessness easy and costly. If the same mistake is possible tomorrow, the system hasn't been fixed. |
+| "Isn't this a lot of writing?" | A small incident's postmortem is a page. The template helps. |
+| "We have too many actions to do them all." | Rank them, do the top ones, and consciously drop the rest. |
+| "Who checks that actions get done?" | The team, in its normal backlog reviews. Leaders help by asking. |
+
+## Things not to say
+
+- Don't present the made-up scenarios as real Acme incidents.
+- Don't talk about any real incident in a way that blames people, even as a joke.
+- Don't present Google's figures as Acme's.
+
+## After each session
+
+- [ ] Send the further-reading links and the "Try it this week" task.
+- [ ] A week later, send the three "Check yourself" questions again.

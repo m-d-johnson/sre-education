@@ -3,8 +3,9 @@
 The `postmortems` module of [SRE education](../../README.md), in the **Observe and respond** track.
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
-> **Status: placeholder.** The sessions below are outlines. Each deck follows the 45-minute
-> session template, with dashed "Placeholder" boxes where the content is still to be written.
+> **Status: draft.** Every session is written and checked in a browser. It hasn't been
+> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> [Before it's ready](#before-its-ready).
 
 Learning from failure without blame, and turning what you learn into change.
 
@@ -26,73 +27,24 @@ npm run build       # every session, into dist/
 npm run check       # one heading and speaker notes per slide
 ```
 
-## Outline
+Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
-### Session 1: Blameless postmortems
+## What's in each session
 
-**By the end, people can:**
+**Session 1** (17 slides): 1. Blameless postmortems · 2. What you'll be able to do · 3. The next 45 minutes · 4. What caused it? · 5. Part 1 · 6. When to write one · 7. What they're for · 8. Part 2 · 9. Blameless, not careless · 10. Language matters · 11. Part 3 · 12. The sections · 13. What makes one useful · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-- Decide when a postmortem is needed
-- Explain what "blameless" means, and why it matters
-- Write the sections of a good postmortem
-- Review a postmortem constructively
+**Session 2** (17 slides): 1. From postmortem to change · 2. What you'll be able to do · 3. The next 45 minutes · 4. The action item graveyard · 5. Part 1 · 6. Good action items · 7. Tracking them · 8. Part 2 · 9. Spreading the word · 10. Recognising good postmortems · 11. Part 3 · 12. Tracking outages · 13. What patterns show · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-**Hook (5 minutes):** Who broke production?
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
 
-**Part 1 (10 minutes): When and why**
+## Before it's ready
 
-- Triggers: User-visible impact over a threshold, data loss, manual intervention; Anyone can ask for one; TODO (maintainers): Acme's postmortem triggers and template
-- Why write them: Learn so it doesn't happen again; Share knowledge across teams; A record for trends
+- [ ] **Triggers and template:** session 1, slide 6: Acme's postmortem triggers (any
+      thresholds) and template.
+- [ ] **Action tracking:** session 2, slide 7: where Acme teams track postmortem action items.
+- [ ] **Publishing and sharing:** session 2, slide 9: where postmortems are published, and any
+      existing reading or review sessions (in the speaker notes).
+- [ ] Dry-run each session with a small audience and time it.
+- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
 
-**Part 2 (10 minutes): Blameless culture**
-
-- Blameless, not careless: Assume people acted reasonably with what they knew; Fix systems and processes, not people; Blame makes people hide problems
-- Language matters: "The deploy tool allowed…" rather than "Sam deployed…"; Focus on contributing factors, not a single root cause; Leaders model the behaviour
-
-**Part 3 (10 minutes): Anatomy of a postmortem**
-
-- The sections: Summary and impact; Timeline; Contributing factors, what went well, where we got lucky; Action items
-- An example: Walk through the example postmortem in the SRE book's appendix; What makes it useful to someone who wasn't there; Review it with peers before publishing
-
-**Try it this week:** Read your team's last postmortem. Is any sentence about a person rather than a system?
-
-**Reference:** [SRE book, ch. 15: Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/); [SRE book, ch. D: Example Postmortem](https://sre.google/sre-book/example-postmortem/); [SRE workbook, ch. 10: Postmortem Culture: Learning from Failure](https://sre.google/workbook/postmortem-culture/)
-
-### Session 2: From postmortem to change
-
-**By the end, people can:**
-
-- Write action items that get done
-- Track action items to completion
-- Share what was learned beyond the team
-- Spot patterns across many incidents
-
-**Hook (5 minutes):** The action item graveyard
-
-**Part 1 (10 minutes): Action items that get done**
-
-- Good action items: Specific, owned and dated; Prevent, detect or mitigate: a mix of all three; Prioritised against other work
-- Tracking them: In the team's normal backlog, not a separate document; Reviewed until done; TODO (maintainers): where Acme tracks postmortem actions
-
-**Part 2 (10 minutes): Sharing the learning**
-
-- Spreading the word: Postmortem reading clubs; A newsletter or a regular review; Make postmortems easy to find
-- Recognising good postmortems: Celebrate learning, not only fixing; Thank people who write them; Leadership attention signals value
-
-**Part 3 (10 minutes): Learning across incidents**
-
-- Tracking outages: Tag incidents consistently: cause, service, detection; Look for repeated contributing factors; Feed trends into planning
-- What analysis shows: Common triggers: changes and configuration; Use the trends to choose reliability work; Link to error budgets: what spent the budget?
-
-**Try it this week:** List your team's open postmortem actions. Close, re-prioritise or delete each one.
-
-**Reference:** [SRE workbook, ch. 10: Postmortem Culture: Learning from Failure](https://sre.google/workbook/postmortem-culture/); [SRE book, ch. 16: Tracking Outages](https://sre.google/sre-book/tracking-outages/); [SRE workbook, ch. C: Results of Postmortem Analysis](https://sre.google/workbook/postmortem-analysis/)
-
-## Writing it
-
-1. Replace each `<Placeholder>` with real slides. Keep to the 45-minute template: about 15 to
-   18 slides, and no more than 10 minutes per part.
-2. Fill every `TODO (maintainers)` with Acme facts from the maintainers. Don't invent them.
-3. Write speaker notes for every slide, and a presenter guide.
-4. Dry-run each session, time it, and ask a domain SRE to review it.
-5. Change the module's `"status"` in `package.json` to `"draft"`, then `"ready"`.
+Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/postmortems/*.md`.

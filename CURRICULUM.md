@@ -104,7 +104,7 @@ Knowing when users are hurting, and what to do about it: monitoring, on-call, in
 | [Monitoring and alerting](modules/monitoring-alerting/) | 1. What to monitor<br>2. Alerts that matter | 90 min | SRE book 6, Workbook 4, SRE book 10, Workbook 5 | draft |
 | [Being on-call](modules/on-call/) | 1. Sustainable on-call<br>2. Interrupts, playbooks and handovers | 90 min | SRE book 11, Workbook 8, SRE book 29, SRE book 28 | placeholder |
 | [Managing incidents](modules/incident-response/) | 1. Running an incident<br>2. Troubleshooting under pressure<br>3. Practising for incidents | 135 min | SRE book 14, SRE book C, Workbook 9, SRE book 12, SRE book 13, SRE book 28, SRE book 17 | draft |
-| [Postmortems](modules/postmortems/) | 1. Blameless postmortems<br>2. From postmortem to change | 90 min | SRE book 15, SRE book D, Workbook 10, SRE book 16, Workbook C | placeholder |
+| [Postmortems](modules/postmortems/) | 1. Blameless postmortems<br>2. From postmortem to change | 90 min | SRE book 15, SRE book D, Workbook 10, SRE book 16, Workbook C | draft |
 ### Build and run reliably
 
 Changing and growing services without hurting users: releases, overload, capacity and production readiness.

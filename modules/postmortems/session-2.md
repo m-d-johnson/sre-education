@@ -13,12 +13,12 @@ layout: cover
 
 # From postmortem to change
 
-Learning from failure without blame, and turning what you learn into change.
+Action items that get done, sharing what you learn, and spotting patterns across incidents.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Session goal: by the end, people can write action items that get done, track them to completion, share what was learned beyond the team, and spot patterns across many incidents.
 
-Session goal: by the end, people can write action items that get done; track action items to completion; share what was learned beyond the team; spot patterns across many incidents.
+This session is on the engineering managers' path.
 -->
 
 ---
@@ -35,9 +35,7 @@ Session goal: by the end, people can write action items that get done; track act
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Retrieval warm-up from session 1: "what's wrong with 'root cause: human error'?" (It stops the investigation.)
 -->
 
 ---
@@ -52,7 +50,7 @@ Read the objectives out. Come back to them in the recap.
 | Part 1 · Action items that get done | 10 |
 | Part 2 · Sharing the learning | 10 |
 | Part 3 · Learning across incidents | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,27 +58,26 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you" briefly, then move on.
 -->
 
 ---
 
 # The action item graveyard
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Guess first">What share of your team's postmortem action items from last year actually got done?</Activity>
 
-- Ask: how many open postmortem action items does your team have? How old is the oldest?
+<div class="grid grid-cols-4 gap-3 mt-4 text-center">
+<Card tone="muted"><div class="text-2xl font-bold">25%</div></Card>
+<Card tone="muted"><div class="text-2xl font-bold">50%</div></Card>
+<Card tone="muted"><div class="text-2xl font-bold">75%</div></Card>
+<Card tone="muted"><div class="text-2xl font-bold">I don't know</div></Card>
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">If "I don't know" is the honest answer, <b>that's the first finding.</b></div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Five minutes. Get the room talking before teaching anything.
+Take a show of hands. In most rooms, the honest answer is "I don't know". That's the point: actions that nobody tracks are actions that mostly don't happen, and the incident repeats.
 -->
 
 ---
@@ -93,41 +90,78 @@ part: "Part 1 · Action items that get done"
 ## Action items that get done
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: writing action items, and tracking them.
 -->
 
 ---
 
 # Good action items
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Specific, owned and dated
-- Prevent, detect or mitigate: a mix of all three
-- Prioritised against other work
+<v-clicks>
 
-</Placeholder>
+- **Specific:** someone could start it tomorrow
+- **Owned and dated:** a name and a date, not "the team"
+- **A mix:** prevent it, detect it sooner, and limit the damage
+- **Ranked** against the team's other work
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+### Worked example <span class="text-sm text-subtle">(illustrative)</span>
+
+<blockquote class="text-base quote-muted">"Improve monitoring."</blockquote>
+
+<blockquote class="text-base mt-3">"Add a burn-rate alert on checkout availability. Owner: Priya. By 15 March."</blockquote>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The mix matters: "prevent" stops this cause, "detect" finds the next cause sooner, "mitigate" limits the damage when something new goes wrong. Most postmortems only have "prevent".
+
+The example is illustrative. The vague version could mean anything; the specific one can be started tomorrow and checked next month.
 -->
 
 ---
 
 # Tracking them
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- In the team's normal backlog, not a separate document
-- Reviewed until done
-- TODO (maintainers): where Acme tracks postmortem actions
+<v-clicks>
+
+- **In the team's normal backlog,** not a separate document
+- **Reviewed regularly** until done
+- **Closed or consciously dropped,** never quietly forgotten
+
+</v-clicks>
+
+<Placeholder v-click label="To add: where Acme tracks actions">
+
+- TODO (maintainers): where Acme teams track postmortem action items
 
 </Placeholder>
 
+</div>
+<div v-click>
+
+<Activity minutes="3" kind="pairs">Rewrite: <i>"Look into the database issues."</i> Make it specific, owned and dated.</Activity>
+
+</div>
+</div>
+
 <!--
-PLACEHOLDER: speaker notes to be written.
+Actions in a separate document are out of sight. Putting them in the normal backlog makes them compete fairly with other work, which is where they belong.
+
+"Consciously dropped" is legitimate: sometimes an action isn't worth it any more. The point is to decide, not to forget.
+
+TODO (maintainers): where Acme teams track postmortem actions.
 -->
 
 ---
@@ -140,41 +174,44 @@ part: "Part 2 · Sharing the learning"
 ## Sharing the learning
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: making one team's lesson everyone's.
 -->
 
 ---
 
 # Spreading the word
 
-<Placeholder>
-
-- Postmortem reading clubs
-- A newsletter or a regular review
-- Make postmortems easy to find
-
-</Placeholder>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<Card v-click title="Reading clubs" icon="i-carbon-education">One postmortem, 30 minutes, any team welcome.</Card>
+<Card v-click title="Postmortem of the month" icon="i-carbon-star">Google shares a notable one widely each month.</Card>
+<Card v-click title="Easy to find" icon="i-carbon-search">In one place, searchable, with consistent titles.</Card>
+<Card v-click title="Short summaries" icon="i-carbon-document">A paragraph each, in a regular round-up.</Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+A lesson that stays in one team is half-learned. These four ideas come from chapter 15 of the SRE book and workbook chapter 10, and they're cheap to run.
+
+Ask the room which already happens at Acme, and which they'd try first.
+
+TODO (maintainers): where Acme publishes postmortems, and any existing reading or review sessions.
 -->
 
 ---
 
 # Recognising good postmortems
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Celebrate learning" icon="i-carbon-idea">Not just fixing. A good write-up is a gift to everyone.</Card>
+<Card v-click title="Thank the authors" icon="i-carbon-partnership">Publicly, especially after a bad incident.</Card>
+<Card v-click title="Leaders show up" icon="i-carbon-user-favorite">Their attention says postmortems matter.</Card>
+</div>
 
-- Celebrate learning, not only fixing
-- Thank people who write them
-- Leadership attention signals value
-
-</Placeholder>
+<Activity v-click minutes="2" kind="room">What would make you read another team's postmortem?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+People repeat what gets recognised. If good postmortems get thanked and read, more good postmortems get written.
+
+The room's answers to the activity are useful: usually "if it's short", "if it's about a system I use", "if it's a good story". Note them for whoever runs the sharing.
 -->
 
 ---
@@ -187,41 +224,65 @@ part: "Part 3 · Learning across incidents"
 ## Learning across incidents
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: spotting patterns across many incidents.
 -->
 
 ---
 
 # Tracking outages
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Tag incidents consistently: cause, service, detection
-- Look for repeated contributing factors
-- Feed trends into planning
+<v-clicks>
 
-</Placeholder>
+- **Tag every incident** the same way: service, trigger, how it was detected
+- **Look across them:** what repeats?
+- **Feed patterns into planning,** like any other evidence
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="2" kind="solo">Which three tags would you want on every incident your team has?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Chapter 16 of the SRE book describes a tool Google built for exactly this: every alert and incident tagged consistently, so patterns show up.
+
+Consistent tags are the whole trick. Free-text descriptions can't be counted; "trigger: config change" can.
 -->
 
 ---
 
-# What analysis shows
+# What patterns show
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Common triggers: changes and configuration
-- Use the trends to choose reliability work
-- Link to error budgets: what spent the budget?
+<v-clicks>
 
-</Placeholder>
+- In Google's analysis, **binary and configuration pushes** triggered roughly **two-thirds** of outages
+- So **safer changes** often beat more fixes: canaries, rollbacks, validation
+- Patterns show **where the error budget goes**, and what to fix first
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Callout kind="key">One postmortem fixes one incident. A pattern across twenty fixes the next fifty.</Callout>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The figure is from appendix C of the SRE workbook, which analysed thousands of Google postmortems: binary pushes and configuration pushes together were the top triggers, at roughly two-thirds. It's Google's data, not Acme's, but most organisations find something similar.
+
+This links to the Releasing safely module: if changes cause most outages, making changes safer is the highest-leverage reliability work.
 -->
 
 ---
@@ -230,31 +291,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">List your team's open postmortem actions. Close, re-prioritise or delete each one.</Callout>
+<Callout kind="key" title="Your turn">List your team's open postmortem action items. For each, decide: do it, re-rank it, or consciously drop it.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+One list, one decision per item. It usually takes 20 minutes, and clears a lot of guilt.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Write action items that get done
-- Track action items to completion
-- Share what was learned beyond the team
-- Spot patterns across many incidents
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. What makes an action item likely to get done?" icon="i-carbon-help"><div v-click class="text-muted">It's specific, owned by a named person, dated, and in the team's normal backlog.</div></Card>
+<Card title="2. Besides preventing a repeat, what else should actions do?" icon="i-carbon-help"><div v-click class="text-muted">Detect problems sooner, and limit the damage when something new goes wrong.</div></Card>
+<Card title="3. In Google's analysis, what triggered most outages?" icon="i-carbon-help"><div v-click class="text-muted">Changes: binary and configuration pushes, roughly two-thirds.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later.
 -->
 
 ---
@@ -267,15 +321,7 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="C" slug="postmortem-analysis" title="Results of Postmortem Analysis" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -288,5 +334,9 @@ layout: end
 Session 2 of 2 · From postmortem to change
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "We have too many actions to do them all." Then rank them, do the top ones, and consciously drop the rest. That's fine.
+- "Who checks that actions get done?" The team, in its normal backlog reviews. Leaders can help by asking.
+- "Should we track incidents across all of Acme?" Consistent tags make that possible later. Start with your team.
 -->
