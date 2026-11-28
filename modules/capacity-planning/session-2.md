@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Capacity planning: Designing for scale"
 module: "Capacity planning"
-session: "Session 2 of 2 \u00b7 Designing for scale"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 The method"
+part: "Part 1 · The method"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 A worked example"
+part: "Part 2 · A worked example"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Exercise"
+part: "Part 3 · Exercise"
 ---
 
 # Part 3

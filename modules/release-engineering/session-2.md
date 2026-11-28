@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Releasing safely: Canaries and progressive rollouts"
 module: "Releasing safely"
-session: "Session 2 of 2 \u00b7 Canaries and progressive rollouts"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Canarying"
+part: "Part 1 · Canarying"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Rolling back"
+part: "Part 2 · Rolling back"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Launches"
+part: "Part 3 · Launches"
 ---
 
 # Part 3

@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Managing incidents: Running an incident"
 module: "Managing incidents"
-session: "Session 1 of 3 \u00b7 Running an incident"
+session: "Session 1 of 3"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Declaring an incident"
+part: "Part 1 · Declaring an incident"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Incident roles"
+part: "Part 2 · Incident roles"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Communicating"
+part: "Part 3 · Communicating"
 ---
 
 # Part 3

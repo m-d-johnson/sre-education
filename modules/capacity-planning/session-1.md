@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Capacity planning: Planning for demand"
 module: "Capacity planning"
-session: "Session 1 of 2 \u00b7 Planning for demand"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Forecasting"
+part: "Part 1 · Forecasting"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Provisioning"
+part: "Part 2 · Provisioning"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Testing capacity"
+part: "Part 3 · Testing capacity"
 ---
 
 # Part 3

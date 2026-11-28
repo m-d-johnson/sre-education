@@ -2,7 +2,7 @@
 theme: sre-education
 title: "What SRE is: Embracing risk"
 module: "What SRE is"
-session: "Session 2 of 2 · Embracing risk"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true

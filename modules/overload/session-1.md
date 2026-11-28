@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Handling overload: Graceful degradation"
 module: "Handling overload"
-session: "Session 1 of 2 \u00b7 Graceful degradation"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 What overload looks like"
+part: "Part 1 · What overload looks like"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Shedding and degrading"
+part: "Part 2 · Shedding and degrading"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Retries done right"
+part: "Part 3 · Retries done right"
 ---
 
 # Part 3

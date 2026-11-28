@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Being on-call: Interrupts, playbooks and handovers"
 module: "Being on-call"
-session: "Session 2 of 2 \u00b7 Interrupts, playbooks and handovers"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Kinds of interrupt"
+part: "Part 1 · Kinds of interrupt"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Managing them"
+part: "Part 2 · Managing them"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Playbooks and handovers"
+part: "Part 3 · Playbooks and handovers"
 ---
 
 # Part 3

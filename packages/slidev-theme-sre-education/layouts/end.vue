@@ -1,10 +1,24 @@
+<script setup lang="ts">
+import { useSlideContext } from '@slidev/client'
+import { computed } from 'vue'
+
+// Closing slide, usually "# Questions?". Matches the cover: the course and the module at the foot.
+const { $frontmatter, $slidev } = useSlideContext()
+const pick = (key: string) => ($frontmatter as any)?.[key] ?? ($slidev.configs as any)?.[key]
+const course = computed(() => pick('course') ?? 'SRE education')
+const module = computed(() => pick('module'))
+</script>
+
 <template>
-  <!-- Closing slide, usually "# Questions?". Matches the cover. -->
   <div class="slidev-layout end">
     <div class="my-auto text-center">
       <slot />
     </div>
-    <div class="brand"><SreLogo :size="28" /> SRE education</div>
+    <div class="brand">
+      <SreLogo :size="28" />
+      <span class="course-name">{{ course }}</span>
+      <template v-if="module"><span class="sep">·</span><span>{{ module }}</span></template>
+    </div>
   </div>
 </template>
 
@@ -32,7 +46,12 @@
 }
 .slidev-layout.end :deep(p) { @apply text-lg mt-4; color: inherit; opacity: 0.7; }
 .brand {
-  @apply flex items-center justify-center gap-2 text-sm font-650;
+  @apply flex items-center justify-center gap-2 text-sm font-600;
   opacity: 0.75;
 }
+.course-name {
+  @apply uppercase font-700;
+  letter-spacing: 0.18em;
+}
+.sep { opacity: 0.5; }
 </style>

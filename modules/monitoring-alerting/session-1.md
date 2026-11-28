@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Monitoring and alerting: What to monitor"
 module: "Monitoring and alerting"
-session: "Session 1 of 2 \u00b7 What to monitor"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -82,7 +82,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Why we monitor"
+part: "Part 1 · Why we monitor"
 ---
 
 # Part 1
@@ -130,7 +130,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 The four golden signals"
+part: "Part 2 · The four golden signals"
 ---
 
 # Part 2
@@ -177,7 +177,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Symptoms and causes"
+part: "Part 3 · Symptoms and causes"
 ---
 
 # Part 3

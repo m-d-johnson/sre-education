@@ -119,6 +119,10 @@ slides. The rules that matter most:
   `<Card icon="i-carbon-time">`), in cards, callouts and group headings only. Use the same icon
   for the same idea across modules (the theme README lists them), and check the name exists in
   `node_modules/@iconify-json/carbon/icons.json`: a wrong name renders nothing.
+- **Title pages** show the course, the module and the session, top to bottom. Every deck's
+  headmatter sets `module` (matching the module's title in `package.json` and `CURRICULUM.md`),
+  `session` ("Session 1 of 2") and `duration` ("45min"). Don't repeat the course or module in the
+  `#` title. See the theme README's "Title pages".
 - **Type:** one `#` title per slide, sentence case, on one line; `###` for column and group
   headings; bold for the phrase to remember, not whole sentences.
 - **Space:** stop well above the footer. Cut words before shrinking text; split the slide

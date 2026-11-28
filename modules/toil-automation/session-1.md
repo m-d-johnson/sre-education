@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Toil and automation: Recognising toil"
 module: "Toil and automation"
-session: "Session 1 of 2 · Recognising toil"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true

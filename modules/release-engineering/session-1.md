@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Releasing safely: Release engineering"
 module: "Releasing safely"
-session: "Session 1 of 2 \u00b7 Release engineering"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Principles"
+part: "Part 1 · Principles"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 The pipeline"
+part: "Part 2 · The pipeline"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Configuration"
+part: "Part 3 · Configuration"
 ---
 
 # Part 3

@@ -2,7 +2,7 @@
 theme: sre-education
 title: "What SRE is: SRE in a nutshell"
 module: "What SRE is"
-session: "Session 1 of 2 · SRE in a nutshell"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true

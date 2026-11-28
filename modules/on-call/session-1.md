@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Being on-call: Sustainable on-call"
 module: "Being on-call"
-session: "Session 1 of 2 \u00b7 Sustainable on-call"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 What on-call involves"
+part: "Part 1 · What on-call involves"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Balanced on-call"
+part: "Part 2 · Balanced on-call"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Feeling safe"
+part: "Part 3 · Feeling safe"
 ---
 
 # Part 3

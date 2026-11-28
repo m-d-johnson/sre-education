@@ -10,8 +10,8 @@ Use it in a deck's headmatter:
 ---
 theme: sre-education
 title: "Module: Session title"
-module: Module name          # shown above the title on the cover
-session: Session 1 of 2 · …  # optional
+module: Module name          # the module, shown above the title on the cover and on the end slide
+session: Session 1 of 2      # shown at the foot of the cover
 duration: 45min              # sets the presenter-mode timer, and shows "45 minutes" on the cover
 timer: countdown
 layout: cover
@@ -79,15 +79,38 @@ sentences.
 
 | Layout | Use it for |
 |---|---|
-| `cover` | The title slide: ink background, `module` and `session` above the title, duration below |
+| `cover` | The title slide. See [Title pages](#title-pages) |
 | `section` | Part dividers: teal gradient, `# Part 1` (small label) and `## Title` (large) |
 | `statement` | One sentence, large, with an amber rule under it |
 | `fact` | One number, very large, in teal, with a caption |
-| `end` | The closing slide, usually `# Questions?`. Matches the cover |
+| `end` | The closing slide, usually `# Questions?`. Matches the cover, with the course and module at the foot |
 | everything else | Slidev's built-in layouts, with the theme's top band and typography |
 
 Every slide except the cover and end gets a **footer**: the current part, the slide number, and
 a progress bar in amber. A slide with `part: Name` in its front matter starts a new part.
+
+## Title pages
+
+Every session opens with a `cover` slide that places it in the course, from the top down:
+
+| Level | Where it comes from | Example |
+|---|---|---|
+| **Course** | Fixed in the theme (`course` and `courseTagline` in headmatter override it) | SRE EDUCATION · A course in site reliability engineering |
+| **Module** | `module` in the headmatter, after a small amber "Module" label | Service level objectives |
+| **Session title** | The slide's `#` heading | Reliability you can measure |
+| Summary | The paragraph under the heading: one sentence | SLIs, SLOs and error budgets… |
+| **Session** and length | `session` and `duration` in the headmatter, at the foot | Session 1 of 2 · 45 minutes |
+
+Rules:
+
+- **Every deck sets `module`, `session` and `duration`.** `module` matches the module's title in
+  its `package.json` (`"sreEducation": { "title" }`) and in `CURRICULUM.md`.
+- **`session` is "Session k of n"** when the `#` title already names the session. Add
+  " · name" only when it doesn't, as in the SLO module's session decks, whose shared title slide
+  says "Reliability you can measure".
+- **Don't repeat the course or module in the `#` title.** The cover shows them.
+- The `end` slide repeats the course and module at its foot, so a session opens and closes the
+  same way.
 
 ## Components
 

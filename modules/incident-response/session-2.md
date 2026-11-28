@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Managing incidents: Troubleshooting under pressure"
 module: "Managing incidents"
-session: "Session 2 of 3 \u00b7 Troubleshooting under pressure"
+session: "Session 2 of 3"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 A method"
+part: "Part 1 · A method"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Stop the bleeding first"
+part: "Part 2 · Stop the bleeding first"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Traps"
+part: "Part 3 · Traps"
 ---
 
 # Part 3

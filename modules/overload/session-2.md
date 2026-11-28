@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Handling overload: Cascading failures"
 module: "Handling overload"
-session: "Session 2 of 2 \u00b7 Cascading failures"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 How cascades start"
+part: "Part 1 · How cascades start"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Preventing cascades"
+part: "Part 2 · Preventing cascades"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Responding"
+part: "Part 3 · Responding"
 ---
 
 # Part 3

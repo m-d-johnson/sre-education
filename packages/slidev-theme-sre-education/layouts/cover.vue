@@ -2,12 +2,22 @@
 import { useSlideContext } from '@slidev/client'
 import { computed } from 'vue'
 
-// Title slide. Front matter (or the deck's headmatter) can set:
-//   module:   the module's name, shown above the title
-//   session:  e.g. "Session 1 of 2 · What they are"
-//   duration: Slidev's own presenter-timer setting, e.g. "45min": shown as "45 minutes"
+// Title slide. It shows three levels, from the course down to this session:
+//
+//   SRE EDUCATION      A course in site reliab…    ← the course (`course`, `courseTagline`; defaults below)
+//   MODULE · Service level objectives              ← the module (headmatter `module`)
+//   <the slide's # title>                          ← the session or presentation
+//   <the paragraph under it>                       ← one-line summary
+//   Session 1 of 2                    45 minutes   ← headmatter `session`, and Slidev's `duration`
+//
+// Values come from the slide's front matter, or the deck's headmatter.
+const COURSE = 'SRE education'
+const TAGLINE = 'A course in site reliability engineering'
+
 const { $frontmatter, $slidev } = useSlideContext()
 const pick = (key: string) => computed(() => ($frontmatter as any)?.[key] ?? ($slidev.configs as any)?.[key])
+const course = computed(() => pick('course').value ?? COURSE)
+const tagline = computed(() => pick('courseTagline').value ?? TAGLINE)
 const module = pick('module')
 const session = pick('session')
 const rawDuration = pick('duration')
@@ -22,18 +32,25 @@ const duration = computed(() => {
 
 <template>
   <div class="slidev-layout cover">
-    <div class="kicker">
-      <span v-if="module">{{ module }}</span>
-      <span v-if="module && session" class="sep">·</span>
-      <span v-if="session">{{ session }}</span>
-    </div>
+    <header class="course">
+      <SreLogo :size="30" />
+      <span class="course-name">{{ course }}</span>
+      <span class="tagline">{{ tagline }}</span>
+    </header>
+
     <div class="body">
+      <div v-if="module" class="module">
+        <span class="module-label">Module</span>
+        <span class="module-name">{{ module }}</span>
+      </div>
       <slot />
     </div>
-    <div class="foot">
-      <span class="brand"><SreLogo :size="28" /> SRE education</span>
-      <span v-if="duration">{{ duration }}</span>
-    </div>
+
+    <footer class="meta">
+      <span v-if="session" class="item"><span class="i-carbon-presentation-file" />{{ session }}</span>
+      <span v-else />
+      <span v-if="duration" class="item"><span class="i-carbon-time" />{{ duration }}</span>
+    </footer>
   </div>
 </template>
 
@@ -47,13 +64,37 @@ const duration = computed(() => {
     radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--sre-primary) 42%, transparent) 0, transparent 36%),
     radial-gradient(circle at 8% 110%, color-mix(in srgb, var(--sre-accent) 18%, transparent) 0, transparent 30%);
 }
-.kicker {
-  @apply text-xs uppercase font-650;
-  letter-spacing: 0.14em;
+
+/* The course: the brand, top left. */
+.course {
+  @apply flex items-center gap-3;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.course-name {
+  @apply text-sm uppercase font-700;
+  letter-spacing: 0.18em;
+}
+.tagline {
+  @apply ml-auto text-sm;
+  opacity: 0.6;
+}
+
+/* The module, then the session title. */
+.body { @apply my-auto; max-width: 48rem; }
+.module {
+  @apply flex items-baseline gap-3 mb-4;
+}
+.module-label {
+  @apply text-xs uppercase font-700;
+  letter-spacing: 0.16em;
   color: var(--sre-accent);
 }
-.sep { @apply mx-2 opacity-60; }
-.body { @apply my-auto; max-width: 46rem; }
+.module-name {
+  @apply text-2xl font-650;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--sre-primary) 45%, var(--sre-on-cover));
+}
 .body :deep(h1) {
   @apply text-6xl font-750 mb-5;
   color: inherit;
@@ -66,11 +107,13 @@ const duration = computed(() => {
   opacity: 0.78;
   line-height: 1.5;
 }
-.foot {
-  @apply flex justify-between items-center text-sm;
-  opacity: 0.75;
-  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+
+/* The session and its length. */
+.meta {
+  @apply flex justify-between items-center text-sm font-600;
   padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  opacity: 0.8;
 }
-.brand { @apply flex items-center gap-2 font-650; }
+.item { @apply inline-flex items-center gap-2; }
 </style>

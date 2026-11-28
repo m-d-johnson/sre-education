@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Monitoring and alerting: Alerts that matter"
 module: "Monitoring and alerting"
-session: "Session 2 of 2 \u00b7 Alerts that matter"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -82,7 +82,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Every page must matter"
+part: "Part 1 · Every page must matter"
 ---
 
 # Part 1
@@ -129,7 +129,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Alerting on SLOs"
+part: "Part 2 · Alerting on SLOs"
 ---
 
 # Part 2
@@ -176,7 +176,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Cutting the noise"
+part: "Part 3 · Cutting the noise"
 ---
 
 # Part 3

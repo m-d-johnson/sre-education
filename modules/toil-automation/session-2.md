@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Toil and automation: Automating it away"
 module: "Toil and automation"
-session: "Session 2 of 2 · Automating it away"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true

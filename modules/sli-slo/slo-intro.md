@@ -2,6 +2,7 @@
 theme: sre-education
 title: "Reliability You Can Measure: SLOs at Acme"
 module: Service level objectives
+session: The 90-minute version
 routerMode: hash
 transition: slide-left
 mdc: true

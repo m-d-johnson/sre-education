@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Production readiness: Running a readiness review"
 module: "Production readiness"
-session: "Session 2 of 2 \u00b7 Running a readiness review"
+session: "Session 2 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Before the review"
+part: "Part 1 · Before the review"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 The review"
+part: "Part 2 · The review"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 After the review"
+part: "Part 3 · After the review"
 ---
 
 # Part 3

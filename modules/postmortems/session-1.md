@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Postmortems: Blameless postmortems"
 module: "Postmortems"
-session: "Session 1 of 2 \u00b7 Blameless postmortems"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 When and why"
+part: "Part 1 · When and why"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 Blameless culture"
+part: "Part 2 · Blameless culture"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Anatomy of a postmortem"
+part: "Part 3 · Anatomy of a postmortem"
 ---
 
 # Part 3

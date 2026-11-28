@@ -2,7 +2,7 @@
 theme: sre-education
 title: "Production readiness: What production-ready means"
 module: "Production readiness"
-session: "Session 1 of 2 \u00b7 What production-ready means"
+session: "Session 1 of 2"
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -81,7 +81,7 @@ Five minutes. Get the room talking before teaching anything.
 
 ---
 layout: section
-part: "Part 1 \u00b7 Why review readiness"
+part: "Part 1 · Why review readiness"
 ---
 
 # Part 1
@@ -128,7 +128,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 2 \u00b7 What a review covers"
+part: "Part 2 · What a review covers"
 ---
 
 # Part 2
@@ -175,7 +175,7 @@ PLACEHOLDER: speaker notes to be written.
 
 ---
 layout: section
-part: "Part 3 \u00b7 Best practices"
+part: "Part 3 · Best practices"
 ---
 
 # Part 3
