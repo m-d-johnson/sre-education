@@ -59,7 +59,8 @@ const server = createServer((request, response) => {
   }
   if (existsSync(file) && statSync(file).isDirectory()) {
     if (!path.endsWith('/')) {
-      response.writeHead(301, { Location: `${path}/` }).end()
+      // One leading slash, so a path like //example.com can't redirect off this server.
+      response.writeHead(301, { Location: `/${path.replace(/^\/+/, '')}/` }).end()
       return
     }
     file = join(file, 'index.html')

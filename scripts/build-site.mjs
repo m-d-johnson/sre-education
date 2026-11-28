@@ -8,19 +8,12 @@
 // SRE_EDUCATION_VERSION (set by CI on main) is shown on the index and written to version.txt.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
-import { byTrackAndOrder, CORE_TRACKS, COURSE_TAGLINE, readJson, readModules, ROOT, THEME_DIR, usage } from './lib.mjs'
+import { byTrackAndOrder, CORE_TRACKS, COURSE_TAGLINE, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage } from './lib.mjs'
 import { escape, page, renderedPath, renderMarkdown } from './site-html.mjs'
 
 process.chdir(ROOT)
 
 const OUT = 'site'
-const STAGES = {
-  'Before': 'Before things go wrong',
-  'On call': 'On call and during incidents',
-  'After': 'After incidents',
-  'Practice': 'Practising for incidents',
-  'Ongoing': 'Ongoing practice',
-}
 const version = process.env.SRE_EDUCATION_VERSION?.trim() ?? ''
 if (version && !/^\d{10}$/.test(version))
   usage(`SRE_EDUCATION_VERSION should be yyyymmddnn, not "${version}"`)
@@ -73,7 +66,7 @@ function moduleCard({ dir, pkg, meta }) {
   <p class="meta">${meta.sessions
     ? `${meta.sessions} × 45 minutes`
     : ''}</p>
-  <nav>${links}</nav>
+  <nav aria-label="${escape(meta.title ?? dir)}: sessions">${links}</nav>
 </article>`
 }
 
@@ -104,26 +97,14 @@ ${trackSections(ownTracks)}
 
 // --- AI skills ---------------------------------------------------------------------------------
 
-// The skills index's table: | [name](name/) | version | stage | what it does | "try saying" |
-const skillsIndex = readFileSync('skills/README.md', 'utf8')
-const cellText = cell => cell.trim().replaceAll('\\|', '|')
-const skills = [
-  ...skillsIndex.matchAll(/^\| \[([a-z0-9-]+)\]\(\1\/\) \| ([^|]+) \| ([^|]+) \| ((?:[^|\\]|\\.)+) \| ((?:[^|\\]|\\.)+) \|$/gm),
-]
-  .map(([, name, ver, stage, what, trySaying]) => ({
-    name,
-    version: cellText(ver),
-    stage: cellText(stage),
-    what: cellText(what),
-    trySaying: cellText(trySaying),
-  }))
+const skills = readSkillsIndex(readFileSync('skills/README.md', 'utf8')).rows
 
 function skillCard(skill) {
   return `<article>
   <header><h4>${escape(skill.name)}</h4><span class="tag">${escape(skill.version)}</span></header>
   <p>${escape(skill.what)}</p>
   <p class="meta">Try: ${escape(skill.trySaying)}</p>
-  <nav><div class="link"><a href="skills/${escape(skill.name)}/">How to use it</a></div></nav>
+  <nav aria-label="${escape(skill.name)}"><div class="link"><a href="skills/${escape(skill.name)}/">How to use it</a></div></nav>
 </article>`
 }
 
@@ -131,7 +112,7 @@ const skillsSection = `<section class="group" id="ai-skills">
 <h2>AI skills for SRE practice</h2>
 <p>Claude Code skills that put the practices into action, with your own data from Datadog and GitHub.
 <a href="skills/">How to install and use them</a>.</p>
-${Object.entries(STAGES).map(([stage, heading]) => {
+${Object.entries(SKILL_STAGES).map(([stage, heading]) => {
   const cards = skills.filter(skill => skill.stage === stage).map(skillCard)
   return cards.length
     ? `<div class="cards"><h3>${escape(heading)}</h3>\n${cards.join('\n')}\n</div>`
@@ -206,11 +187,11 @@ writeFileSync(join(OUT, 'tools', 'name-wheel.html'), page({
 
 const toolsSection = `<section class="group" id="tools">
 <h2>For facilitators</h2>
-<div class="cards">
+<div class="cards"><h3>Tools</h3>
 <article>
   <header><h4>Name wheel</h4></header>
   <p>Spin to choose who goes first among volunteers, the order of a round, or a scenario for a wheel of misfortune.</p>
-  <nav><div class="link"><a href="tools/name-wheel.html">Open the name wheel</a></div></nav>
+  <nav aria-label="Name wheel"><div class="link"><a href="tools/name-wheel.html">Open the name wheel</a></div></nav>
 </article>
 </div>
 </section>`

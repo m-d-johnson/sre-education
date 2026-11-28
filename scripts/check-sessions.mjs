@@ -105,10 +105,10 @@ function checkSession(module, file, icons) {
     report.error(where, `the plan adds up to ${total} minutes: the cap is ${MAX_MINUTES}`)
 
   // The plan table is written by hand, so check the deck's length against it too: the template
-  // has about 18 slides, and every slide beyond that takes minutes the plan may not show.
+  // has 18 slides, 16 before the appendix, and every slide beyond that takes minutes the plan may not show.
   const presented = titles.filter(title => !['Further reading', 'Questions?'].includes(title)).length
   if (presented > MAX_PRESENTED_SLIDES)
-    report.warn(where, `${presented} slides before the appendix (the template has about 16): check it really fits ${MAX_MINUTES} minutes`)
+    report.warn(where, `${presented} slides before the appendix (the template has 16, 18 in all): check it really fits ${MAX_MINUTES} minutes`)
 
   if (!slides.slice(0, 5).some(slide => /<Activity\s[^>]*\bkind="(?:predict|room)"/.test(slide.body)))
     report.warn(where, 'no prediction or vote (`<Activity kind="predict">`) in the hook')

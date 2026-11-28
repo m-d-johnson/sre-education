@@ -200,8 +200,9 @@ built in; the rest depends on how decks use it.
   reveals.
 - **Focus.** Links and controls show a clear focus ring for keyboard users.
 - **Colour blindness.** The status colours (ok, warn, danger) are chosen to stay distinguishable
-  with protanopia, deuteranopia and tritanopia, which together affect about 1 in 12 men and
-  1 in 200 women. The same check simulates them: a token change that makes two status colours too
+  with protanopia, deuteranopia and tritanopia: the strongest forms of colour vision deficiency,
+  which in all its forms affects about 1 in 12 men and 1 in 200 women. The same check simulates
+  them: a token change that makes two status colours too
   alike fails `npm run check`. Danger is a raspberry red, not a pure red, for this reason.
 - **Links** are underlined, not told apart by colour alone. Icons are decorative and hidden from
   screen readers; the text beside them carries the meaning.

@@ -70,6 +70,7 @@ const caption = computed(() => props.label ?? 'Open this slide on your phone')
   line-height: 1.2;
   text-align: center;
   color: var(--sre-muted);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 </style>

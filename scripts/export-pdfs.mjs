@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { byTrackAndOrder, frontmatterOf, gitFiles, readJson, readModules, ROOT, sessionsOf, THEME_DIR, usage } from './lib.mjs'
+import { byTrackAndOrder, frontmatterOf, gitFiles, NPM_OPTIONS, readJson, readModules, ROOT, sessionsOf, THEME_DIR, usage } from './lib.mjs'
 
 process.chdir(ROOT)
 
@@ -75,6 +75,7 @@ for (const { dir, path } of modules) {
       join(ROOT, pdf),
       ...EXPORT_ARGS,
     ], {
+      ...NPM_OPTIONS,
       cwd: path,
       stdio: ['ignore', 'ignore', 'inherit'],
     })

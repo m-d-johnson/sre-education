@@ -21,9 +21,9 @@ const MIN_TURNS = 5
 const MAX_LABEL = 18
 
 const STYLE = `
-.nw { display: flex; gap: 1.5rem; align-items: flex-start; font: inherit; color: var(--sre-text); }
-.nw-wheel { position: relative; flex: none; }
-.nw-wheel svg { display: block; }
+.nw { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; font: inherit; color: var(--sre-text); }
+.nw-wheel { position: relative; flex: none; max-width: 100%; }
+.nw-wheel svg { display: block; max-width: 100%; height: auto; }
 .nw-pointer { position: absolute; top: 50%; right: -6px; transform: translateY(-50%); width: 0; height: 0;
   border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-right: 22px solid var(--sre-ink); }
 .nw-spin { position: absolute; inset: 0; margin: auto; width: 25%; height: 25%; border-radius: 50%;
@@ -108,7 +108,10 @@ class NameWheel extends HTMLElement {
     // Keep typing out of Slidev's keyboard shortcuts (space and the arrow keys change slide).
     for (const type of ['keydown', 'keyup', 'keypress'])
       this.textarea.addEventListener(type, event => event.stopPropagation())
-    this.textarea.addEventListener('input', () => this.setEntries(parseEntries(this.textarea.value), false))
+    this.textarea.addEventListener('input', () => {
+      this.pendingRemoval = null
+      this.setEntries(parseEntries(this.textarea.value), false)
+    })
 
     const shuffle = el('button', { type: 'button' }, 'Shuffle')
     const sort = el('button', { type: 'button' }, 'Sort')
@@ -131,6 +134,22 @@ class NameWheel extends HTMLElement {
     root.append(wheel, side)
     this.append(root)
     this.spinButton.addEventListener('click', () => this.spin())
+    // Space and Enter on the wheel's own buttons and checkbox mustn't also change slide.
+    for (const type of ['keydown', 'keyup']) {
+      root.addEventListener(type, (event) => {
+        if (event.target.closest('button, input') && [' ', 'Enter'].includes(event.key))
+          event.stopPropagation()
+      })
+    }
+  }
+
+  applyPendingRemoval() {
+    if (!this.pendingRemoval)
+      return
+    const index = this.entries.indexOf(this.pendingRemoval)
+    this.pendingRemoval = null
+    if (index >= 0)
+      this.setEntries(this.entries.filter((_, i) => i !== index))
   }
 
   setEntries(entries, updateText = true) {
@@ -189,8 +208,10 @@ class NameWheel extends HTMLElement {
   }
 
   spin() {
-    const n = this.entries.length
-    if (this.spinning || n < 2)
+    if (this.spinning)
+      return
+    this.applyPendingRemoval()
+    if (this.entries.length < 2)
       return
     this.spinning = true
     this.spinButton.disabled = true
@@ -198,6 +219,7 @@ class NameWheel extends HTMLElement {
     this.textarea.readOnly = true
     this.result.textContent = 'Spinning…'
 
+    const n = this.entries.length
     const chosen = randomIndex(n)
     const step = 360 / n
     // The pointer is at 0 degrees (the right-hand side). Land somewhere inside the chosen
@@ -237,10 +259,11 @@ class NameWheel extends HTMLElement {
     this.result.replaceChildren(el('small', {}, 'Chosen'), name)
     this.spinning = false
     this.textarea.readOnly = false
+    // With "remove once chosen", the wheel keeps showing the chosen name under the pointer until
+    // the next spin, so what people see matches what was announced.
     if (this.removeChosen.checked)
-      this.setEntries(this.entries.filter((_, i) => i !== chosen))
-    else
-      this.spinButton.disabled = false
+      this.pendingRemoval = name
+    this.spinButton.disabled = this.entries.length - (this.pendingRemoval ? 1 : 0) < 2
     this.dispatchEvent(new CustomEvent('chosen', {
       detail: { name },
     }))

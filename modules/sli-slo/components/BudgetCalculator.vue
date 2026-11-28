@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 
 // Live error-budget calculator: pick an SLO, a Datadog window and traffic,
 // and see what the budget means in time, requests and burn-rate terms.
@@ -41,13 +41,22 @@ function duration(min: number) {
     return `${m}m ${s}s`
   return `${s}s`
 }
+
+// Unique ids, so two calculators on one page don't share labels.
+const id = useId()
+
+// Space and Enter on the option buttons choose an option; they mustn't also change slide.
+function keepKeys(event: KeyboardEvent) {
+  if ([' ', 'Enter'].includes(event.key))
+    event.stopPropagation()
+}
 </script>
 
 <template>
-  <div class="grid grid-cols-2 gap-8 text-left">
+  <div class="grid grid-cols-2 gap-8 text-left" @keydown="keepKeys" @keyup="keepKeys">
     <div class="flex flex-col gap-4">
-      <div class="flex flex-col gap-1" role="group" aria-labelledby="calc-slo">
-        <span id="calc-slo" class="text-sm text-muted">SLO target</span>
+      <div class="flex flex-col gap-1" role="group" :aria-labelledby="`${id}-slo`">
+        <span :id="`${id}-slo`" class="text-sm text-muted">SLO target</span>
         <div class="flex gap-2">
           <button
             v-for="o in sloOptions" :key="o" type="button"
@@ -60,8 +69,8 @@ function duration(min: number) {
           </button>
         </div>
       </div>
-      <div class="flex flex-col gap-1" role="group" aria-labelledby="calc-window">
-        <span id="calc-window" class="text-sm text-muted">Window (Datadog offers 7, 30 or 90 days)</span>
+      <div class="flex flex-col gap-1" role="group" :aria-labelledby="`${id}-window`">
+        <span :id="`${id}-window`" class="text-sm text-muted">Window (Datadog offers 7, 30 or 90 days)</span>
         <div class="flex gap-2">
           <button
             v-for="o in windowOptions" :key="o" type="button"

@@ -58,6 +58,10 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(options.name))
   usage(`"${options.name}" isn't a valid name: use lower-case words joined by hyphens.`)
 if (!Number.isInteger(sessions) || sessions < 1 || sessions > 8)
   usage('--sessions takes a whole number from 1 to 8.')
+// Folders the site build creates next to the modules: a module can't share a name with one.
+const RESERVED = ['skills', 'tools', 'pdf']
+if (RESERVED.includes(options.name))
+  usage(`"${options.name}" is reserved for the site's own pages: choose another name.`)
 const dir = join('modules', options.name)
 if (existsSync(dir))
   usage(`${dir} already exists.`)
@@ -67,9 +71,11 @@ const sameTrack = readModules().filter(module => module.meta.track === options.t
 const order = Math.max(0, ...sameTrack.map(module => module.meta.order ?? 0)) + 1
 const template = file => readFileSync(join(TEMPLATE, file), 'utf8')
 const fill = (text, values) => text.replace(/\{\{([A-Z_]+)\}\}/g, (match, key) => values[key] ?? match)
+const yamlString = text => text.replaceAll('\\', '\\\\').replaceAll('"', '\\"')
 const values = {
   SLUG: options.name,
   TITLE: options.title,
+  TITLE_YAML: yamlString(options.title),
   TRACK: options.track,
   SESSIONS: String(sessions),
   DESCRIPTION: options.description || 'One paragraph: what this module is for, and who it\'s for.',
@@ -92,7 +98,9 @@ for (const file of ['README.md', 'PRESENTER-GUIDE.md', 'AGENTS.md'])
   writeFileSync(join(dir, file), fill(template(file), values))
 
 // Engines and dependencies, copied from an existing module so every module pins the same versions.
-const reference = JSON.parse(readFileSync('modules/sre-foundations/package.json', 'utf8'))
+const reference = readModules().find(module => module.pkg.dependencies?.['@slidev/cli'])?.pkg
+if (!reference)
+  usage('No existing module to copy dependency versions from: modules/ needs at least one.')
 const scripts = Object.fromEntries(Array.from({ length: sessions }, (_, i) => [`dev:${i + 1}`, `node ../../scripts/module.mjs dev ${i + 1}`]))
 const pkg = {
   name: options.name,

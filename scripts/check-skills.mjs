@@ -12,7 +12,7 @@
 // need?". Markdown formatting is checked separately (npm run lint:skills).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { frontmatterOf, reporter, ROOT, walk } from './lib.mjs'
+import { frontmatterOf, readSkillsIndex, reporter, ROOT, SKILL_STAGES, toLf, walk } from './lib.mjs'
 
 process.chdir(ROOT)
 
@@ -51,10 +51,15 @@ if (!existsSync(INDEX)) {
   process.exit()
 }
 // The index's main table: { name: version }, and the names in "Which skill do I need?".
-const index = readFileSync(INDEX, 'utf8')
-const listed = Object.fromEntries([
-  ...index.matchAll(/^\| \[([a-z0-9-]+)\]\(\1\/\) \| ([^|]+?) \|/gm),
-].map(([, name, version]) => [name, version]))
+const index = toLf(readFileSync(INDEX, 'utf8'))
+const { rows: indexRows, broken: brokenRows } = readSkillsIndex(index)
+const listed = Object.fromEntries(indexRows.map(row => [row.name, row.version]))
+for (const line of brokenRows)
+  report.error(INDEX, `a skill row the site can't read (five cells, | escaped as \\|): ${line.slice(0, 60)}…`)
+for (const row of indexRows) {
+  if (!(row.stage in SKILL_STAGES))
+    report.error(INDEX, `${row.name} has stage "${row.stage}": use one of ${Object.keys(SKILL_STAGES).join(', ')}`)
+}
 const chooser = new Set([
   ...index.matchAll(/^\|[^\n]*\| `([a-z0-9-]+)` \|$/gm),
 ].map(([, name]) => name))
@@ -110,7 +115,7 @@ function checkSkill(name) {
     return
 
   const where = join(dir, 'SKILL.md')
-  const text = readFileSync(where, 'utf8')
+  const text = toLf(readFileSync(where, 'utf8'))
   const meta = frontmatterOf(text)
   for (const key of Object.keys(meta)) {
     if (!KEYS.includes(key))

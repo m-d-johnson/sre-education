@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { reporter, ROOT } from './lib.mjs'
+import { NPM_OPTIONS, reporter, ROOT } from './lib.mjs'
 
 process.chdir(ROOT)
 
@@ -28,8 +28,10 @@ try {
     cpSync(file, join(scratch, file))
   }
   cpSync('package-lock.json', join(scratch, 'package-lock.json'))
+  if (existsSync('.npmrc'))
+    cpSync('.npmrc', join(scratch, '.npmrc'))
   console.log(`Resolving the lockfile for ${manifests.length} package.json files, without node_modules…`)
-  execFileSync('npm', ['install', '--package-lock-only', '--ignore-scripts'], { cwd: scratch, stdio: 'inherit' })
+  execFileSync('npm', ['install', '--package-lock-only', '--ignore-scripts'], { ...NPM_OPTIONS, cwd: scratch, stdio: 'inherit' })
 
   const lock = readFileSync(join(scratch, 'package-lock.json'), 'utf8')
   const missing = PLATFORMS.filter(platform => !lock.includes(`"node_modules/@rolldown/binding-${platform}"`))
@@ -39,7 +41,7 @@ try {
   else {
     cpSync(join(scratch, 'package-lock.json'), 'package-lock.json')
     console.log('package-lock.json updated. Installing from it (npm ci)…')
-    execFileSync('npm', ['ci'], { stdio: 'inherit' })
+    execFileSync('npm', ['ci'], { ...NPM_OPTIONS, stdio: 'inherit' })
   }
 }
 finally {

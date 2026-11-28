@@ -4,17 +4,11 @@
 // it. Add the skill to the index's "Which skill do I need?" table by hand.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { frontmatterOf, ROOT, usage } from './lib.mjs'
+import { frontmatterOf, ROOT, SKILL_STAGES, usage } from './lib.mjs'
 
 process.chdir(ROOT)
 
-const STAGES = [
-  'Before',
-  'On call',
-  'After',
-  'Practice',
-  'Ongoing',
-]
+const STAGES = Object.keys(SKILL_STAGES)
 const INDEX = 'skills/README.md'
 
 const [name, stage, what, trySaying] = process.argv.slice(2)

@@ -54,5 +54,5 @@ const items = [
 
 .compact { @apply mt-4 px-4 py-2.5; }
 .compact .label { @apply mb-1.5; }
-.compact .items { @apply grid-cols-4 gap-x-4 text-xs; }
+.compact .items { @apply grid-cols-4 gap-x-4 text-sm; }
 </style>

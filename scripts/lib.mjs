@@ -173,9 +173,58 @@ export function readTokens() {
   return { light, dark, problems }
 }
 
+/** Text with Windows line endings (CRLF) turned into LF, which every parser here expects. */
+export const toLf = text => text.replace(/\r\n/g, '\n')
+
+/** The stages the skills index groups skills by, with the heading each gets on the site. */
+export const SKILL_STAGES = {
+  'Before': 'Before things go wrong',
+  'On call': 'On call and during incidents',
+  'After': 'After incidents',
+  'Practice': 'Practising for incidents',
+  'Ongoing': 'Ongoing practice',
+}
+
+/**
+ * The skills index's main table, | [name](name/) | version | stage | what it does | "try saying" |,
+ * parsed the one way the site and the checks both use. Rows that start like a skill row but don't
+ * parse come back in `broken`, so a malformed row fails the check instead of vanishing.
+ */
+export function readSkillsIndex(text) {
+  const cell = value => value.trim().replaceAll('\\|', '|')
+  const rows = []
+  const broken = []
+  for (const line of toLf(text).split('\n')) {
+    if (!/^\| \[[a-z0-9-]+\]\(/.test(line))
+      continue
+    const match = line.match(/^\| \[([a-z0-9-]+)\]\(\1\/\) \| ([^|]+) \| ([^|]+) \| ((?:[^|\\]|\\.)+) \| ((?:[^|\\]|\\.)+) \|$/)
+    if (!match) {
+      broken.push(line)
+      continue
+    }
+    const [, name, version, stage, what, trySaying] = match
+    rows.push({
+      name,
+      version: cell(version),
+      stage: cell(stage),
+      what: cell(what),
+      trySaying: cell(trySaying),
+    })
+  }
+  return { rows, broken }
+}
+
+/**
+ * Options for running npm or npx: on Windows they're .cmd files, which only start through a shell.
+ * The arguments passed with them are fixed by the scripts, never taken from user input.
+ */
+export const NPM_OPTIONS = process.platform === 'win32'
+  ? { shell: true }
+  : {}
+
 /** A Markdown file's front matter (the YAML between the first two `---` lines), or {}. */
 export function frontmatterOf(text) {
-  const match = text.match(/^---\n([\s\S]*?)\n---\n/)
+  const match = toLf(text).match(/^---\n([\s\S]*?)\n---\n/)
   return match
     ? (parseYaml(match[1]) ?? {})
     : {}
@@ -245,7 +294,7 @@ export function deckSlides(file, seen = new Set()) {
       slides.push(...importedSlides(file, src, seen))
     frontmatter = null
   }
-  for (const piece of splitPieces(readFileSync(file, 'utf8'))) {
+  for (const piece of splitPieces(toLf(readFileSync(file, 'utf8')))) {
     const body = piece.lines.join('\n')
     if (!body.trim())
       continue

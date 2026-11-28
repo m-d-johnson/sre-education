@@ -1,7 +1,7 @@
 ---
 theme: sre-education
-title: "{{TITLE}}: Session {{N}}"
-module: "{{TITLE}}"
+title: "{{TITLE_YAML}}: Session {{N}}"
+module: "{{TITLE_YAML}}"
 session: "Session {{N}} of {{SESSIONS}}"
 routerMode: hash
 transition: slide-left

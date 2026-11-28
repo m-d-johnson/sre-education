@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import { sessionsOf, usage } from './lib.mjs'
+import { NPM_OPTIONS, sessionsOf, usage } from './lib.mjs'
 
 const moduleDir = process.cwd()
 const [command, arg] = process.argv.slice(2)
@@ -20,7 +20,7 @@ const decks = readdirSync(moduleDir).filter(file => /^[a-z0-9-]+\.md$/.test(file
 // Run a command; if it fails, exit with its exit code (its own output already says why).
 function run(command, args) {
   try {
-    execFileSync(command, args, { cwd: moduleDir, stdio: 'inherit' })
+    execFileSync(command, args, { ...NPM_OPTIONS, cwd: moduleDir, stdio: 'inherit' })
   }
   catch (error) {
     process.exit(error.status ?? 1)
