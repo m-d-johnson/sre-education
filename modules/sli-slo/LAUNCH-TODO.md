@@ -2,7 +2,8 @@
 
 What the deck (`slo-intro.md`), worksheet (`public/slo-worksheet.md`) and presenter guide
 (`PRESENTER-GUIDE.md`) still need before the first real delivery. Slide numbers refer to the
-current 44-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its slides from it.
+current 44-slide full deck; the 60-minute version and the two 45-minute sessions take their
+slides from it.
 
 ## Must do before launch
 
@@ -88,13 +89,14 @@ generator. These checks only keep the illustration from being misleading.
 - [x] Remove the "Rendered with Slidev" footer.
 - [x] Rename the page title: drop "(Slidev)".
 - [x] Drop the Marp, Quarto and Typst versions and the comparison decks; this repo is just this deck.
-- [x] Add a footer (`global-bottom.vue`): the current part, slide number and progress bar.
+- [x] Add a footer: the current part, slide number and progress bar (now in the shared theme).
 - [ ] Optional: add the support channel to the footer once it has a name.
 
 ## Should do
 
-- [ ] **Branding:** apply Acme's colours, fonts and logo through a Slidev theme or
-      `style.css`. Check brand guidelines first.
+- [ ] **Branding:** the decks use the shared `sre-education` theme. If Acme's brand should
+      apply, change the theme's `styles/tokens.css` (it affects every module). Check brand
+      guidelines first.
 - [ ] **Light mode and projectors:** check every slide in light mode (`d`), especially the
       coloured cards (slides 7, 19, 24) and the purple 🤖 callouts.
 - [ ] **Accessibility:** check colour contrast, and that nothing relies on colour alone.

@@ -37,7 +37,7 @@ function duration(min: number) {
           <button
             v-for="o in sloOptions" :key="o"
             class="px-3 py-1 rounded border"
-            :class="o === slo ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-400'"
+            :class="o === slo ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-gray-400'"
             @click="slo = o"
           >{{ o }}%</button>
         </div>
@@ -48,7 +48,7 @@ function duration(min: number) {
           <button
             v-for="o in windowOptions" :key="o"
             class="px-3 py-1 rounded border"
-            :class="o === windowDays ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-400'"
+            :class="o === windowDays ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-gray-400'"
             @click="windowDays = o"
           >{{ o }} days</button>
         </div>
@@ -65,7 +65,7 @@ function duration(min: number) {
     <div class="flex flex-col gap-3">
       <div>
         <div class="text-sm opacity-70">Error budget</div>
-        <div class="text-4xl font-bold text-blue-500">{{ duration(budgetMin) }}</div>
+        <div class="text-4xl font-bold text-[var(--sre-primary)]">{{ duration(budgetMin) }}</div>
         <div class="text-sm opacity-70">of full outage, or about {{ duration(perDayMin) }} a day</div>
       </div>
       <div>

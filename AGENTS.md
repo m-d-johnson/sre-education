@@ -5,8 +5,10 @@ Instructions for AI coding agents working on this repository. Humans: start with
 
 ## What this is
 
-A collection of SRE training modules for Acme engineers and engineering managers. Each module
-lives in `modules/<name>/` and is self-contained: [Slidev](https://sli.dev) decks with speaker
+A curriculum of SRE training modules for Acme engineers and engineering managers, following
+Google's SRE methodology. [`CURRICULUM.md`](CURRICULUM.md) is the framework: tracks, modules,
+45-minute sessions and learning paths. Each module lives in `modules/<name>/` and is
+self-contained: [Slidev](https://sli.dev) decks with speaker
 notes, a presenter guide, handouts, and its own `AGENTS.md` with rules for that module.
 **Read the module's `AGENTS.md` before changing it.** This file holds the rules that apply to
 every module.
@@ -37,12 +39,22 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 4. **Keep a module's documents consistent.** A change to what a deck says usually needs the same
    change in the module's presenter guide and handouts, and slide numbers in its documents
    updated.
-5. **Modules stand alone.** Don't make one module depend on another's files. If something is
-   worth sharing, move it to the root and say so in this file.
+5. **Modules stand alone.** Don't make one module depend on another's files. Things every deck
+   shares (layouts, footer, colours, fonts, generic components) belong in the theme,
+   `packages/slidev-theme-sre-education`. Module-specific components stay in the module.
 6. **New modules follow the conventions** in [`README.md`](README.md#adding-a-module): their own
    `package.json` with `check`, `build` and `build:site` scripts, `"sreEducation"` metadata for
    the index page, and a row in the README's module table.
 7. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`.
+8. **One visual identity.** Every deck uses `theme: sre-education`. Don't set colours or fonts in
+   a deck or module: use the theme's tokens (`var(--sre-primary)` and so on) and change the
+   theme if something is missing. Check both light and dark mode after a theme change, and
+   rebuild every module: a theme change affects them all.
+9. **Sessions are 45 minutes,** built on the session template in `CURRICULUM.md`. Keep
+   `CURRICULUM.md`, the module's README and its `package.json` (`"sreEducation"`) in step.
+10. **Google's SRE books are the reference.** Cite chapters with `<SreRef>` (chapter slugs are
+    the last part of the URL on sre.google). Where Acme differs, say so. Mark missing Acme
+    facts `TODO (maintainers)`; placeholders use `<Placeholder>`.
 
 ## Writing style
 
@@ -85,3 +97,4 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 - [ ] `npm run check` and the module's builds succeed.
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
 - [ ] The module's `AGENTS.md` checklist done too.
+- [ ] `CURRICULUM.md`, the module README and `"sreEducation"` agree on sessions and status.

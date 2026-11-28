@@ -1,0 +1,88 @@
+/* Typography and layout styles shared by every SRE education deck. */
+
+.slidev-layout {
+  color: var(--sre-ink);
+  background: var(--sre-paper);
+  font-feature-settings: 'cv11', 'ss01';
+
+  h1 {
+    @apply text-4xl mb-4 font-700 -ml-[0.03em];
+    letter-spacing: -0.015em;
+  }
+
+  h1 + p {
+    @apply -mt-2 mb-4;
+    color: var(--sre-muted);
+  }
+
+  h2 { @apply text-3xl font-650; }
+  h3 { @apply text-2xl font-650; }
+  h4 { @apply text-xl font-600; }
+
+  p + h2, ul + h2, table + h2 { @apply mt-10; }
+
+  a {
+    color: var(--sre-primary);
+    border-bottom: 1px solid currentColor;
+  }
+
+  b, strong { @apply font-650; }
+
+  table { @apply w-full; }
+  th {
+    @apply text-left font-650;
+    border-bottom: 2px solid var(--sre-primary);
+  }
+  td { border-bottom: 1px solid var(--sre-line); }
+
+  blockquote {
+    border-left: 4px solid var(--sre-accent);
+    background: var(--sre-surface);
+    @apply px-4 py-2 rounded-r;
+  }
+
+  :not(pre) > code {
+    @apply px-1 rounded text-[0.9em];
+    background: var(--sre-surface);
+  }
+}
+
+/* A thin band across the top of every content slide: the theme's signature. */
+.slidev-layout.default,
+.slidev-layout.two-cols,
+.slidev-layout.two-cols-header,
+.slidev-layout.center {
+  position: relative;
+}
+.slidev-layout.default::before,
+.slidev-layout.two-cols::before,
+.slidev-layout.two-cols-header::before,
+.slidev-layout.center::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--sre-primary) 0 78%, var(--sre-accent) 78% 100%);
+}
+
+.slidev-layout.statement {
+  @apply text-center grid h-full;
+  h1 {
+    @apply text-5xl font-700 leading-tight;
+    color: var(--sre-primary);
+  }
+}
+
+.slidev-layout.fact {
+  @apply text-center grid h-full;
+  h1 {
+    @apply text-8xl font-750;
+    color: var(--sre-primary);
+  }
+  h1 + p { @apply font-600 text-2xl; color: var(--sre-ink); }
+}
+
+.slidev-layout.quote {
+  @apply grid h-full;
+  h1 + p { @apply mt-2; }
+}

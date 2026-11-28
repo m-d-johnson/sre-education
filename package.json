@@ -6,6 +6,7 @@
     "node": ">=22.22"
   },
   "workspaces": [
+    "packages/*",
     "modules/*"
   ],
   "scripts": {

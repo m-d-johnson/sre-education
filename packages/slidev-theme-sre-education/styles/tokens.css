@@ -1,0 +1,41 @@
+/*
+ * SRE education design tokens. Every colour in the theme comes from here, so a rebrand
+ * (for example to Acme's brand colours) is a change to this file only.
+ *
+ * ink      text and the dark cover and end slides
+ * primary  links, accents, section slides
+ * accent   the progress bar and highlights; think "error budget"
+ * ok, warn, danger  status colours for callouts and charts
+ */
+:root {
+  --sre-ink: #13203a;
+  --sre-muted: #5b6577;
+  --sre-paper: #ffffff;
+  --sre-surface: #f3f5f9;
+  --sre-line: #d9dee7;
+  --sre-primary: #0b6e6e;
+  --sre-primary-soft: #e2f1f0;
+  --sre-on-primary: #ffffff;
+  --sre-accent: #e8890c;
+  --sre-ok: #2e8b57;
+  --sre-warn: #c77700;
+  --sre-danger: #c8362b;
+
+  --slidev-theme-primary: var(--sre-primary);
+  --slidev-code-background: var(--sre-surface);
+}
+
+html.dark {
+  --sre-ink: #e6e9ef;
+  --sre-muted: #9aa3b2;
+  --sre-paper: #0e1726;
+  --sre-surface: #17233a;
+  --sre-line: #2a3852;
+  --sre-primary: #3cc6bd;
+  --sre-primary-soft: #12363a;
+  --sre-on-primary: #06211f;
+  --sre-accent: #f5a524;
+  --sre-ok: #4cc38a;
+  --sre-warn: #f0b429;
+  --sre-danger: #f2645a;
+}

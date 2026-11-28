@@ -1,16 +1,24 @@
 # SRE education
 
 Training material on site reliability engineering (SRE) for Acme engineers and engineering
-managers. Each **module** is a self-contained talk: slides with speaker notes, a presenter
-guide, and handouts such as worksheets.
+managers, following Google's SRE methodology. It's organised into three **tracks** of
+**modules**, and every module is made of **45-minute sessions**: Slidev decks with speaker
+notes, a presenter guide, and handouts such as worksheets. All decks share one visual identity.
+
+**Start with [`CURRICULUM.md`](CURRICULUM.md):** the framework, the 45-minute session template,
+every module and session, and suggested learning paths.
 
 ## Modules
 
-| Module | What it covers | Formats |
-|---|---|---|
-| [`sli-slo`](modules/sli-slo/) | SLIs, SLOs and error budgets: what they are, why they're worth it, and how to set one up for a microservice | 90-minute and 60-minute decks, presenter guide, worksheet |
+| Track | Modules |
+|---|---|
+| Foundations | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Toil and automation](modules/toil-automation/) |
+| Observe and respond | [Monitoring and alerting](modules/monitoring-alerting/) · [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Postmortems](modules/postmortems/) |
+| Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
 
-Start with a module's `README.md`. If you're presenting, read its `PRESENTER-GUIDE.md`.
+**Service level objectives** has content (status: draft). The others are **placeholders**:
+outlines built from the session template, with dashed boxes where the content goes. Start with a
+module's `README.md`; if you're presenting, read its `PRESENTER-GUIDE.md`.
 
 ## Quick start
 
@@ -19,7 +27,7 @@ You need [Node.js](https://nodejs.org) 22.22 or later, and Python 3 to serve a b
 ```bash
 npm install                # once, at the repository root: installs every module
 cd modules/sli-slo
-npm run dev                # live preview with hot reload
+npm run dev:s1             # session 1, live preview with hot reload
 ```
 
 Each module's README lists its own commands. From the repository root:
@@ -33,8 +41,8 @@ npm run serve:site         # serve site/ at http://localhost:8770
 
 ## Hosting
 
-`npm run build:site` writes a single static site to `site/`: an index page that links every
-module, with each module in its own folder (`site/sli-slo/`, and so on). All links are
+`npm run build:site` writes a single static site to `site/`: an index page that lists every
+module by track, with each module in its own folder (`site/sli-slo/`, and so on). All links are
 relative, so you can upload `site/` to any static host, at any path, without rebuilding. No
 server configuration is needed.
 
@@ -48,8 +56,12 @@ network can't stop you.
 ## Repository layout
 
 ```
+CURRICULUM.md             the framework: tracks, modules, sessions, learning paths
 modules/
   sli-slo/                one module: its decks, components, handouts and documents
+  …                       one folder per module
+packages/
+  slidev-theme-sre-education/   the shared theme: colours, fonts, layouts, footer, components
 scripts/
   build-site.mjs          assembles every module's site/ into one site with an index page
   check-notes.sh          checks a deck has one heading and speaker notes per slide
@@ -60,8 +72,10 @@ AGENTS.md                 instructions for AI coding agents working on this repo
 
 ## Adding a module
 
-1. Create `modules/<name>/` with its own `package.json`. The `name` must be unique; the module
-   gets Slidev from the workspace.
+1. Add it to [`CURRICULUM.md`](CURRICULUM.md) first: track, sessions and objectives.
+   Create `modules/<name>/` with its own `package.json`. The `name` must be unique. Depend on
+   `@slidev/cli` and `"slidev-theme-sre-education": "*"`, and set `theme: sre-education` in
+   every deck.
 2. Give it these npm scripts, so the repository's scripts and CI pick it up:
    - `check`: run `../../scripts/check-notes.sh` on each deck;
    - `build` (and any variants), writing to `dist/`;
@@ -69,9 +83,20 @@ AGENTS.md                 instructions for AI coding agents working on this repo
 3. Describe it for the index page under `"sreEducation"` in its `package.json`:
    ```json
    "sreEducation": {
-     "title": "Module title",
-     "links": [{ "label": "Deck", "path": "" }, { "label": "Worksheet", "path": "worksheet.md" }]
+     "track": "Foundations", "order": 12, "title": "Module title", "status": "placeholder",
+     "sessions": 2,
+     "links": [{ "label": "Session 1: …", "path": "session-1/" }]
    }
    ```
-4. Write a `README.md`, a `PRESENTER-GUIDE.md` and an `AGENTS.md` for the module, and add it to
-   the table above. [`modules/sli-slo`](modules/sli-slo/) is a worked example to copy.
+4. Write one deck per 45-minute session (`session-1.md`, …) following the session template in
+   the curriculum, and a `README.md`, a `PRESENTER-GUIDE.md` and an `AGENTS.md`. Any placeholder
+   module, such as [`modules/on-call`](modules/on-call/), is a starting point to copy;
+   [`modules/sli-slo`](modules/sli-slo/) shows a finished one. Add it to the table above.
+
+## Visual identity
+
+Every deck uses the shared theme, [`slidev-theme-sre-education`](packages/slidev-theme-sre-education/):
+one palette, Inter and JetBrains Mono (bundled, so decks work offline), a dark cover and end
+slide, colour section dividers, a footer with progress, and components such as `<SreRef>` for
+citing the Google SRE books and `<Placeholder>` for unwritten content. Its README explains the
+tokens and layouts. Don't restyle colours or fonts in a deck: change the theme.

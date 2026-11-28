@@ -1,6 +1,7 @@
 # Presenter guide: "Reliability you can measure"
 
-For anyone delivering the SLI/SLO session to an Acme team. There are two versions: the full
+For anyone delivering the SLI/SLO session to an Acme team. There are three forms: two
+**45-minute sessions** (`session-1.md` and `session-2.md`, the curriculum's standard), the full
 deck for a **90-minute** slot (`slo-intro.md`) and a shorter one for a **60-minute** slot
 (`slo-intro-60.md`). Slide numbers in this guide are the full deck's, unless it says otherwise.
 Before your first delivery, read this end to end and do one dry run. Check
@@ -173,6 +174,29 @@ Slide by slide, the 60-minute version is:
 | 24 | 36 | Step 7 · Write the error budget policy |
 | 25–26 | 39–40 | Prompts to get you started; your SLO on one page |
 | 27–30 | 41–44 | Four things to remember, the ask, questions, further reading |
+
+### The two 45-minute sessions (`session-1.md`, `session-2.md`)
+
+The curriculum delivers every module in 45-minute sessions. These two split the full deck at
+the start of Part 3, ideally a few days apart so teams can think about their service in between.
+
+| Session | 45-min slides | Full-deck slides | Content | Minutes |
+|---|---|---|---|---|
+| 1: what they are, and why | 1–21 | 1–21 | Hook, Part 1, Part 2 | 35 |
+| | 22 | 43 | Questions | 10 |
+| 2: how to set one up | 1–2 | 1, 4 | Cover, and the one-sentence recap | 1 |
+| | 3–15 | 22–34 | Part 3, up to the burn-rate alerts | 25 |
+| | 16–17 | 36–37 | Policy and monthly review | 4 |
+| | 18–21 | 39–42 | Prompts, one page, four things, the ask | 5 |
+| | 22 | 43 | Questions | 10 |
+| | 23 | 44 | Further reading (appendix) | |
+
+Session 2 leaves out "All three alerts in Pulumi" (35) and "Common mistakes" (38) to fit.
+
+- **Session 1 ends before the ask.** Tell people at the end that session 2 shows how to set one
+  up, and ask them to think about which service they'd start with.
+- **Session 2 starts with a recap:** slide 2 is the one sentence from session 1. Ask the room to
+  explain an error budget in their own words before you move on.
 
 ## Section by section
 

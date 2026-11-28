@@ -57,11 +57,11 @@ const ticksX = [0, 5, 10, 15, 20, 25, 30]
       <text v-for="t in ticksX" :key="`x${t}`" :x="x(t)" :y="H - B + 20" text-anchor="middle">{{ t }}</text>
       <text :x="(L + W - R) / 2" :y="H - 8" text-anchor="middle">Day of the 30-day window</text>
     </g>
-    <line :x1="L" :x2="W - R" :y1="y(0)" :y2="y(0)" stroke="#d1242f" stroke-width="1.5" />
+    <line :x1="L" :x2="W - R" :y1="y(0)" :y2="y(0)" :style="{ stroke: 'var(--sre-danger)' }" stroke-width="1.5" />
     <line :x1="x(0)" :y1="y(100)" :x2="x(30)" :y2="y(0)" stroke="currentColor" stroke-opacity="0.5" stroke-dasharray="6 6" stroke-width="2" />
     <text :x="x(1.5)" :y="y(68)" class="text-sm" fill="currentColor" opacity="0.6">even spend (burn rate 1×)</text>
     <polyline
-      :points="actual" fill="none" stroke="#1f6feb" stroke-width="4" class="line"
+      :points="actual" fill="none" :style="{ stroke: 'var(--sre-primary)' }" stroke-width="4" class="line"
       :stroke-dasharray="total" :stroke-dashoffset="offset"
     />
     <g class="text-sm" fill="currentColor">
@@ -69,11 +69,11 @@ const ticksX = [0, 5, 10, 15, 20, 25, 30]
         Day {{ day }}: {{ pct(day) }}% of the budget left
       </text>
       <g class="fade" :class="{ shown: stage >= 1 }">
-        <circle :cx="x(12)" :cy="y(remaining[12])" r="6" fill="#d1242f" />
+        <circle :cx="x(12)" :cy="y(remaining[12])" :style="{ fill: 'var(--sre-danger)' }" r="6" />
         <text :x="x(12) + 12" :y="y(remaining[12]) - 10">Bad deploy: 18 min, 42% of the budget</text>
       </g>
       <g class="fade" :class="{ shown: stage >= 2 }">
-        <circle :cx="x(22)" :cy="y(remaining[22])" r="6" fill="#d1242f" />
+        <circle :cx="x(22)" :cy="y(remaining[22])" :style="{ fill: 'var(--sre-danger)' }" r="6" />
         <text :x="x(22) - 12" :y="y(remaining[22]) - 14" text-anchor="end">Vehicle-data provider outage: 9 min</text>
       </g>
     </g>

@@ -3,8 +3,9 @@
 The `sli-slo` module of [SRE education](../../README.md).
 
 A talk that introduces SLIs, SLOs and error budgets to Acme software engineers and engineering
-managers who don't know SRE. It comes in two versions: the full 44-slide deck for a 90-minute
-session, and a 30-slide selection for a 60-minute one. It does three things:
+managers who don't know SRE. It comes in three forms, all taken from one 44-slide deck: two
+**45-minute sessions** (the curriculum's standard), the full deck for a 90-minute slot, and a
+30-slide selection for a 60-minute one. It does three things:
 
 1. **Explains** the ideas in plain language, with Netflix as a familiar example.
 2. **Sells** them: why they matter to Acme's customers, and what each role gets out of them.
@@ -110,11 +111,12 @@ Three rules the talk makes a point of:
 ```
 slo-intro.md            the full deck (90 minutes): all slides and speaker notes
 slo-intro-60.md         the 60-minute version: a list of slides taken from slo-intro.md
+session-1.md            45-minute session 1 (what SLOs are, and why): slides taken from slo-intro.md
+session-2.md            45-minute session 2 (how to set one up): slides taken from slo-intro.md
 components/
   BudgetCalculator.vue  live error-budget calculator (slide 14)
   BurnDown.vue          error-budget burn-down chart that builds over three clicks (slide 13)
   AiTip.vue             the 🤖 example-prompt callouts on the how-to steps
-global-bottom.vue       footer on every slide: the current part, slide number and progress bar
 public/
   slo-worksheet.md      worksheet teams fill in for each SLO; linked from slide 40
 PRESENTER-GUIDE.md      how to deliver the talk

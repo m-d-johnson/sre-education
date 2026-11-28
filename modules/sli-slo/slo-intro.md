@@ -1,6 +1,7 @@
 ---
-theme: default
+theme: sre-education
 title: "Reliability You Can Measure: SLOs at Acme"
+module: Service level objectives
 routerMode: hash
 transition: slide-left
 mdc: true
@@ -1358,7 +1359,7 @@ layout: end
 # Questions?
 
 <!--
-Go back to the prompts slide and leave it up while you take questions.
+If this version of the deck has the prompts slide, go back to it and leave it up while you take questions.
 
 If you don't know an answer, say so and follow up afterwards. Send SLO-design questions to the domain SRE.
 -->

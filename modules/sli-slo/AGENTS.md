@@ -17,7 +17,7 @@ launch TODO list are written to stay in step with each other.
 | `slo-intro.md` | The full deck (90 minutes): every slide and its speaker notes |
 | `slo-intro-60.md` | The 60-minute version: no content, only `src:` ranges that pick slides from `slo-intro.md` |
 | `components/*.vue` | `BudgetCalculator`, `BurnDown`, `AiTip`; usable on any slide without importing |
-| `global-bottom.vue` | Footer on every slide except the cover and end: part, slide number, progress bar |
+| `session-1.md`, `session-2.md` | The two 45-minute sessions: no content, only `src:` ranges from `slo-intro.md` |
 | `public/slo-worksheet.md` | Worksheet linked from the deck; served next to `index.html` as `slo-worksheet.md` |
 | `PRESENTER-GUIDE.md` | How to deliver the talk; refers to slides **by number** |
 | `LAUNCH-TODO.md` | What's left before launch; refers to slides **by number** |
@@ -51,10 +51,10 @@ you've looked at every slide you changed in a browser, with all its clicks revea
    awk '/^```/{c=!c} !c && /^# /{n++; print n, substr($0,3)}' slo-intro.md
    ```
    Slide numbers in the documents are always the full deck's.
-2. **Keep the 60-minute version in sync.** `slo-intro-60.md` picks slides from `slo-intro.md` by
-   number. If you add, remove or reorder slides, update its `src:` ranges, and the table in
-   `PRESENTER-GUIDE.md` that maps them to the 60-minute numbers. Never put slide content in
-   `slo-intro-60.md`. Speaker notes are shared by both versions, so don't write slide numbers or
+2. **Keep the other versions in sync.** `slo-intro-60.md`, `session-1.md` and `session-2.md`
+   pick slides from `slo-intro.md` by number. If you add, remove or reorder slides, update their
+   `src:` ranges, and the tables in `PRESENTER-GUIDE.md` that map them. Never put slide content
+   in those files. Speaker notes are shared by both versions, so don't write slide numbers or
    "the next slide" in them: refer to slides by name.
 3. **Keep the documents consistent.** A change to what the deck says (a tool, a rule, a target,
    an example) usually needs the same change in the presenter guide, the worksheet and possibly
@@ -89,9 +89,9 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 
 ## Before you finish a change
 
-- [ ] `npm run build`, `npm run build:60` and `npm run check` succeed.
+- [ ] `npm run build`, `npm run build:60`, `npm run build:sessions` and `npm run check` succeed.
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
 - [ ] Slide numbers in `PRESENTER-GUIDE.md` and `LAUNCH-TODO.md` still correct, and the
-      `src:` ranges in `slo-intro-60.md`.
+      `src:` ranges in `slo-intro-60.md`, `session-1.md` and `session-2.md`.
 - [ ] Speaker notes, presenter guide and worksheet updated if the message changed.
 - [ ] Anything illustrative is labelled, with a TODO entry to replace it.
