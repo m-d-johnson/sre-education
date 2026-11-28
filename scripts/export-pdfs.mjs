@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { byTrackAndOrder, frontmatterOf, readJson, readModules, ROOT, sessionsOf, THEME_DIR } from './lib.mjs'
+import { byTrackAndOrder, frontmatterOf, gitFiles, readJson, readModules, ROOT, sessionsOf, THEME_DIR, usage } from './lib.mjs'
 
 process.chdir(ROOT)
 
@@ -25,9 +25,12 @@ const EXPORT_ARGS = ['--with-toc', '--timeout', '120000']
 const args = process.argv.slice(2)
 const all = args.includes('--all')
 const only = args.filter(arg => !arg.startsWith('--'))
+const unknown = only.filter(name => !existsSync(join('modules', name, 'package.json')))
+if (unknown.length)
+  usage(`No module named ${unknown.join(', ')}. Module names are the folders in modules/.`)
 
 /** Files git tracks under a folder, so local exports and untracked files don't change the hash. */
-const trackedFiles = dir => execFileSync('git', ['ls-files', '-z', dir], { encoding: 'utf8' }).split('\0').filter(Boolean).sort()
+const trackedFiles = dir => gitFiles(dir)
 
 function hashOf(files, extra) {
   const hash = createHash('sha256')

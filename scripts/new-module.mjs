@@ -11,7 +11,8 @@
 //   --single-role   for a module only one role takes: no "What this means for you" slide
 //
 // The new module has status "placeholder": outlines on the session template that pass every
-// check, for you to write. Then add it to CURRICULUM.md, and run npm install to link it.
+// check, for you to write. Then add it to CURRICULUM.md, and run npm run lockfile to link it
+// (it regenerates package-lock.json safely, then installs).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CORE_TRACKS, readModules, ROOT, usage } from './lib.mjs'
@@ -122,7 +123,7 @@ writeFileSync(join(dir, 'package.json'), `${JSON.stringify(pkg, null, 2)}\n`)
 console.log(`Created ${dir}/ with ${sessions} session(s) in the "${options.track}" track${ownTrack ? ' (an organisation track)' : ''}.
 
 Next:
-  1. npm install                          link the new module into the workspace
+  1. npm run lockfile                     link the new module (updates package-lock.json safely)
   2. Write the sessions, replacing every <Placeholder> box and template line
   3. Add it to CURRICULUM.md (its track's table, and the learning paths it belongs in)
   4. npm run check, then cd ${dir} && npm run dev:1 to preview`)

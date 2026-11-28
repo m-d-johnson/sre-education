@@ -24,7 +24,9 @@ const REQUIRED = [
   'Check yourself',
   'Questions?',
 ]
-const MANDATE = /\b(?:must|required|the rule|enforced?|enforcement|not allowed|mandatory)\b/gi
+// Slides shown before "Further reading" and "Questions?" that a 45-minute session can hold.
+const MAX_PRESENTED_SLIDES = 20
+const MANDATE = /\b(?:must|required|the rule|rules say|enforced?|enforcement|not allowed|mandatory|deadlines? for teams)\b/gi
 const RAW_COLOUR = /\b(?:text|bg|border)-(?:red|blue|green|yellow|orange|gray|slate|zinc|neutral|stone|amber|lime|emerald|teal|cyan|sky|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/
 const ICONS = 'node_modules/@iconify-json/carbon/icons.json'
 
@@ -101,6 +103,12 @@ function checkSession(module, file, icons) {
   const total = (minutes ?? []).reduce((sum, m) => sum + m, 0)
   if (total > MAX_MINUTES)
     report.error(where, `the plan adds up to ${total} minutes: the cap is ${MAX_MINUTES}`)
+
+  // The plan table is written by hand, so check the deck's length against it too: the template
+  // has about 18 slides, and every slide beyond that takes minutes the plan may not show.
+  const presented = titles.filter(title => !['Further reading', 'Questions?'].includes(title)).length
+  if (presented > MAX_PRESENTED_SLIDES)
+    report.warn(where, `${presented} slides before the appendix (the template has about 16): check it really fits ${MAX_MINUTES} minutes`)
 
   if (!slides.slice(0, 5).some(slide => /<Activity\s[^>]*\bkind="(?:predict|room)"/.test(slide.body)))
     report.warn(where, 'no prediction or vote (`<Activity kind="predict">`) in the hook')

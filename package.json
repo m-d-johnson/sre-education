@@ -29,7 +29,8 @@
     "format:skills": "markdownlint-cli2 --fix \"skills/**/*.md\"",
     "fork:status": "node scripts/fork-status.mjs",
     "new-module": "node scripts/new-module.mjs",
-    "preview": "npm run build:site && npm run serve:site"
+    "preview": "npm run build:site && npm run serve:site",
+    "lockfile": "node scripts/update-lockfile.mjs"
   },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",

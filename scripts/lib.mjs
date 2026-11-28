@@ -5,6 +5,7 @@
 //     any folder and use paths relative to the root. Helpers here use absolute paths internally.
 //   - Findings go to stderr through reporter(); summaries go to stdout.
 //   - Exit codes: 0 all good, 1 findings (a check failed), 2 usage error.
+import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parse as parseYaml } from 'yaml'
@@ -24,6 +25,22 @@ export const CORE_TRACKS = [
   'Build and run reliably',
   'For specific roles',
 ]
+
+/** Files git tracks (under `dir`, if given) that still exist. Exits with a usage error outside a git checkout. */
+export function gitFiles(dir = '.') {
+  let out
+  try {
+    out = execFileSync('git', ['ls-files', '-z', dir], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+  }
+  catch {
+    usage('This needs a git checkout of the repository (it reads the files git tracks).')
+  }
+  return out.split('\0').filter(file => file && existsSync(join(ROOT, file))).sort()
+}
 
 export function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'))

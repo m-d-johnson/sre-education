@@ -17,7 +17,6 @@ const FILLS = [
   '--sre-paper',
 ]
 const SPIN_MS = 5000
-const REDUCED_SPIN_MS = 300
 const MIN_TURNS = 5
 const MAX_LABEL = 18
 
@@ -62,7 +61,7 @@ function shorten(text) {
 }
 const easeOut = t => 1 - (1 - t) ** 3
 
-/** A fair random whole number from 0 to n - 1. */
+/** A random whole number from 0 to n - 1 (any bias is far too small to matter here). */
 function randomIndex(n) {
   const [value] = crypto.getRandomValues(new Uint32Array(1))
   return value % n
@@ -195,6 +194,8 @@ class NameWheel extends HTMLElement {
       return
     this.spinning = true
     this.spinButton.disabled = true
+    // The list can't change mid-spin, or the announced name wouldn't match the wheel.
+    this.textarea.readOnly = true
     this.result.textContent = 'Spinning…'
 
     const chosen = randomIndex(n)
@@ -209,8 +210,14 @@ class NameWheel extends HTMLElement {
     const from = this.rotation
     const turns = MIN_TURNS + randomIndex(3)
     const to = from + 360 * turns + mod(target - mod(from))
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const duration = reduced ? REDUCED_SPIN_MS : SPIN_MS
+    // With reduced motion, no spin at all: the wheel moves straight to the result.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.rotation = target
+      this.segments.setAttribute('transform', `rotate(${this.rotation})`)
+      this.finish(chosen)
+      return
+    }
+    const duration = SPIN_MS
     const started = performance.now()
 
     const frame = (now) => {
@@ -229,6 +236,7 @@ class NameWheel extends HTMLElement {
     const name = this.entries[chosen]
     this.result.replaceChildren(el('small', {}, 'Chosen'), name)
     this.spinning = false
+    this.textarea.readOnly = false
     if (this.removeChosen.checked)
       this.setEntries(this.entries.filter((_, i) => i !== chosen))
     else

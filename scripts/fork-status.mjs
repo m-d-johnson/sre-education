@@ -1,9 +1,8 @@
 // Show what's left to customise in a fork of this curriculum (npm run fork:status).
 // Each line matches a part of FORKING.md. It only counts and reports: it never fails or changes
 // anything, because some of what it counts (Datadog, Pulumi) may be right for your organisation.
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { COURSE, readJson, ROOT, THEME_DIR } from './lib.mjs'
+import { COURSE, gitFiles, readJson, ROOT, THEME_DIR } from './lib.mjs'
 
 process.chdir(ROOT)
 
@@ -11,8 +10,7 @@ const themeDefaults = readJson(`${THEME_DIR}/package.json`).slidev.defaults
 
 const SEARCHED = /\.(?:md|vue|mjs|ts|json|jsonc|yml|css)$/
 const NOT_SEARCHED = ['FORKING.md', 'scripts/fork-status.mjs', 'package-lock.json']
-const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
-  .split('\n')
+const tracked = gitFiles()
   .filter(file => SEARCHED.test(file) && !NOT_SEARCHED.includes(file))
 const text = new Map(tracked.map(file => [
   file,

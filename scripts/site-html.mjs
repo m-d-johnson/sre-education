@@ -23,7 +23,7 @@ export const LOGO = `<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden
 const TOKENS = Object.entries(readTokens().light).map(([name, value]) => `--sre-${name}: ${value};`).join(' ')
 
 const CSS = `
-  :root { ${TOKENS} --radius: 10px; --shadow: 0 1px 2px rgb(15 27 45 / 6%), 0 4px 14px rgb(15 27 45 / 5%); }
+  :root { ${TOKENS} --radius: 10px; --sre-shadow: 0 1px 2px rgb(15 27 45 / 8%), 0 4px 14px rgb(15 27 45 / 8%); --shadow: 0 1px 2px rgb(15 27 45 / 6%), 0 4px 14px rgb(15 27 45 / 5%); }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.55 "Inter Variable", Inter, system-ui, sans-serif; color: var(--sre-text); background: var(--sre-surface); }
   .top { background-color: var(--sre-cover); color: var(--sre-on-cover); padding: 2.6rem 1.5rem 2.2rem;
@@ -76,7 +76,7 @@ const CSS = `
 // Mermaid diagrams in Markdown are drawn in the browser. Without the script (offline), the
 // diagram's source shows instead, which still reads as a list of steps.
 const MERMAID = `<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs'
 mermaid.initialize({ startOnLoad: true, theme: 'neutral' })
 </script>`
 

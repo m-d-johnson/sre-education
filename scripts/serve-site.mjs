@@ -5,6 +5,8 @@
 //   PORT=9000 npm run serve:site       another port
 //   SITE_DIR=~/Downloads/site npm run serve:site
 //                                      another folder, such as a release's sre-education-site.zip, unzipped
+//   SITE_DIR=modules PORT=8774 npm run serve:site
+//                                      every module's own build, for checking slides (see AGENTS.md)
 //
 // Unlike `python3 -m http.server`, it tells the browser not to cache anything, so a reload
 // after a rebuild always shows the new build rather than a stale copy. It listens on this
@@ -34,11 +36,22 @@ const TYPES = {
   '.zip': 'application/zip',
 }
 
-if (!existsSync(join(SITE, 'index.html')))
-  usage(`No index.html in ${SITE}: run npm run build:site first (or npm run preview), or set SITE_DIR.`)
+// The site needs building first; another folder (SITE_DIR) only needs to exist.
+if (process.env.SITE_DIR
+  ? !existsSync(SITE)
+  : !existsSync(join(SITE, 'index.html'))) {
+  usage(`Nothing to serve in ${SITE}: run npm run build:site first (or npm run preview), or set SITE_DIR.`)
+}
 
 const server = createServer((request, response) => {
-  const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+  let path
+  try {
+    path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+  }
+  catch {
+    response.writeHead(400).end('Bad request')
+    return
+  }
   let file = normalize(join(SITE, path))
   if (file !== SITE && !file.startsWith(SITE + sep)) {
     response.writeHead(403).end('Forbidden')
@@ -59,7 +72,7 @@ const server = createServer((request, response) => {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': 'no-store',
   })
-  createReadStream(file).pipe(response)
+  createReadStream(file).on('error', () => response.destroy()).pipe(response)
 })
 
 server.on('error', (error) => {

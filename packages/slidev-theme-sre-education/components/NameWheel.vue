@@ -9,7 +9,7 @@ const props = withDefaults(defineProps<{
   entries?: string
   /** The wheel's diameter in pixels. */
   size?: number
-}>(), { entries: '', size: 320 })
+}>(), { entries: '', size: 340 })
 
 const host = ref<HTMLElement>()
 onMounted(() => {
