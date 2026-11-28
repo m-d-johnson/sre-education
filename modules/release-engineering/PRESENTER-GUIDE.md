@@ -1,36 +1,76 @@
 # Presenter guide: Releasing safely
 
-> **Placeholder.** Write this guide once the sessions have content. Use
-> [the SLO module's guide](../sli-slo/PRESENTER-GUIDE.md) as the model: preparation, timing,
-> section-by-section notes, likely questions and follow-up.
+For whoever delivers "Releasing safely". It has two 45-minute sessions, best run a week apart:
 
-Each session runs for 45 minutes and stands alone, but they are designed to be delivered in
-order. The timings below are the session template's, not measured.
+1. **Release engineering:** principles, the path from commit to production, and configuration
+   as code.
+2. **Canaries and progressive rollouts:** canaries, rolling back, feature flags, and launches.
+
+Both are for software engineers and anyone who ships changes. Every session follows the
+template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an
+activity in each part, "Try it this week" (slide 14) and "Check yourself" (slide 15).
+
+## Before the module
+
+- [ ] Fill the placeholders: CI/CD and deployment tooling (session 1, slide 9), Pulumi and
+      configuration conventions (session 1, slide 12), and the launch process (session 2,
+      slide 13). See the README.
+- [ ] Read SRE book chapter 8 and workbook chapter 14 (session 1); workbook chapter 16, SRE
+      book chapter 27 and appendix E (session 2).
+- [ ] If you can, bring a real deploy pipeline to show, and its rollback time.
+
+## Running the decks
+
+Install once at the repository root, then from `modules/release-engineering`: `npm run dev:1`
+or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes and the timer.
+
+## Timing (every session)
+
+| Segment | Slides | Minutes |
+|---|---|---|
+| Cover, objectives, plan and commitments | 1–3 | 1 |
+| Hook: a prediction | 4 | 4 |
+| Part 1 | 5–7 | 10 |
+| Part 2 | 8–10 | 10 |
+| Part 3 | 11–13 | 10 |
+| Try it this week, Check yourself | 14–15 | 3 |
+| Questions (slide 16, further reading, is an appendix) | 17 | 7 |
 
 ## Session 1: Release engineering
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: Friday deploys | 4 | 4 |
-| Part 1: Principles | 5–7 | 10 |
-| Part 2: The pipeline | 8–10 | 10 |
-| Part 3: Configuration | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
-
-Notes: to be written.
+- **Slide 4:** after the vote, ask who avoids Friday deploys. The answer is to make every deploy
+  boring. The DORA research backs this: speed and stability go together.
+- **Slide 6:** the callout is the message for autonomous teams: a paved road that's faster, not
+  more gates.
+- **Slide 10:** "we've never tried" a rollback is a common, honest answer.
+- **Slide 12:** keep the Pulumi claim narrow: SLOs and alerts, by default.
+- **Slide 13:** "validate early" is the usual answer to the activity.
 
 ## Session 2: Canaries and progressive rollouts
 
-| Segment | Slides | Minutes |
-|---|---|---|
-| Cover, objectives, plan | 1–3 | 1 |
-| Hook: The canary in the coal mine | 4 | 4 |
-| Part 1: Canarying | 5–7 | 10 |
-| Part 2: Rolling back | 8–10 | 10 |
-| Part 3: Launches | 11–13 | 10 |
-| Try it this week, recap | 14–15 | 3 |
-| Questions (further reading is an appendix) | 17 | 7 |
+- **Slide 4:** a narrow failure may not move the overall error rate. That's why canaries compare.
+- **Slide 7:** the 10 to 30 minutes in the notes is a suggestion, not a Google figure.
+- **Slide 9:** "expand, then contract" answers most migration worries.
+- **Slide 10:** the show of hands on old flags usually gets a laugh.
+- **Slide 12:** domain SREs can review a launch if asked. Don't promise capacity that doesn't
+  exist.
 
-Notes: to be written.
+## Questions you'll get
+
+| Question | Suggested answer |
+|---|---|
+| "Should we stop deploying on Fridays?" | Make every deploy boring instead. Ask what would make Friday safe. |
+| "Our traffic is too low for a canary." | Canary by time: one instance, watched longer. |
+| "Do we need a canary for every change?" | For risky ones. Small, well-tested changes can move faster. |
+| "Who approves releases?" | The team, with the checks automation runs. |
+
+## Things not to say
+
+- Don't suggest new approval gates. The aim is faster, safer releases.
+- Don't claim all infrastructure is managed with Pulumi.
+- Don't present illustrative examples as real Acme incidents.
+
+## After each session
+
+- [ ] Send the further-reading links and the "Try it this week" task.
+- [ ] A week later, send the three "Check yourself" questions again.

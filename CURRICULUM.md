@@ -111,7 +111,7 @@ Changing and growing services without hurting users: releases, overload, capacit
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 |---|---|---|---|---|
-| [Releasing safely](modules/release-engineering/) | 1. Release engineering<br>2. Canaries and progressive rollouts | 90 min | SRE book 8, Workbook 14, Workbook 16, SRE book 27, SRE book E | placeholder |
+| [Releasing safely](modules/release-engineering/) | 1. Release engineering<br>2. Canaries and progressive rollouts | 90 min | SRE book 8, Workbook 14, Workbook 16, SRE book 27, SRE book E | draft |
 | [Handling overload](modules/overload/) | 1. Graceful degradation<br>2. Cascading failures | 90 min | SRE book 21, Workbook 11, SRE book 22, Workbook 17 | placeholder |
 | [Capacity planning](modules/capacity-planning/) | 1. Planning for demand<br>2. Designing for scale | 90 min | SRE book 1, Workbook 11, Workbook 12 | placeholder |
 | [Production readiness](modules/production-readiness/) | 1. What production-ready means<br>2. Running a readiness review | 90 min | SRE book 32, SRE book B, Workbook 18, SRE book 27 | placeholder |

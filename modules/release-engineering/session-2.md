@@ -13,12 +13,10 @@ layout: cover
 
 # Canaries and progressive rollouts
 
-Building, configuring and rolling out changes so that releases are routine, not risky.
+Finding a bad release before every user does, rolling back fast, and launching safely.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Session goal: by the end, people can explain what a canary release is and why it works; choose what to compare, and for how long; roll back quickly and safely; prepare a launch with a checklist.
+Session goal: by the end, people can explain what a canary release is and why it works, choose what to compare and for how long, roll back quickly and safely, and prepare a launch with a checklist.
 -->
 
 ---
@@ -27,7 +25,7 @@ Session goal: by the end, people can explain what a canary release is and why it
 
 <v-clicks>
 
-- Explain what a canary release is and why it works
+- Explain what a canary release is, and why it works
 - Choose what to compare, and for how long
 - Roll back quickly and safely
 - Prepare a launch with a checklist
@@ -35,9 +33,7 @@ Session goal: by the end, people can explain what a canary release is and why it
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Retrieval warm-up from session 1: "why are small, frequent releases safer?" (Easier to test, understand and roll back.)
 -->
 
 ---
@@ -48,11 +44,11 @@ Read the objectives out. Come back to them in the recap.
 
 | | Minutes |
 |---|---|
-| The canary in the coal mine | 5 |
+| Who finds out first? | 5 |
 | Part 1 · Canarying | 10 |
 | Part 2 · Rolling back | 10 |
 | Part 3 · Launches | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,27 +56,27 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you" briefly, then move on.
 -->
 
 ---
 
-# The canary in the coal mine
+# Who finds out first?
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Predict">A release breaks quotes for one partner. With an all-at-once deploy, who notices first?</Activity>
 
-- Ask: how would you know a release was bad before every user did?
+<div class="grid grid-cols-3 gap-3 mt-4 text-sm">
+<Card title="An alert" icon="i-carbon-notification" tone="muted" />
+<Card title="The team watching the deploy" icon="i-carbon-view" tone="muted" />
+<Card title="The partner's customers" icon="i-carbon-user-multiple" tone="muted" />
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">Often the customers. <b>A canary lets a few users, or a few machines, find out first.</b></div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Take a vote. The scenario is made up. A narrow failure, one partner, may not move the overall error rate enough to alert. With an all-at-once deploy, every user is exposed before anyone notices.
 
-Five minutes. Get the room talking before teaching anything.
+Ask: "how would you know a release was bad before every user did?" That's what a canary is for.
 -->
 
 ---
@@ -93,41 +89,54 @@ part: "Part 1 · Canarying"
 ## Canarying
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: what a canary is, and how to design one.
 -->
 
 ---
 
 # What a canary is
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click eyebrow="1" title="Send a little traffic" icon="i-carbon-data-share">A small share of requests goes to the new version.</Card>
+<Card v-click eyebrow="2" title="Compare" icon="i-carbon-compare">New version against old, at the same time.</Card>
+<Card v-click eyebrow="3" title="Decide" icon="i-carbon-decision-tree">Proceed, pause, or roll back.</Card>
+</div>
 
-- Send a small part of the traffic to the new version
-- Compare it with the old version
-- Proceed, pause or roll back
-
-</Placeholder>
+<Callout v-click kind="key">A canary turns "everyone is affected" into "a few were, briefly".</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The name comes from canaries in coal mines: an early warning. Workbook chapter 16 covers it in depth.
+
+The comparison is the key: compare the canary with the old version running at the same time, not with yesterday. Traffic changes during the day; a fair comparison removes that.
 -->
 
 ---
 
 # Designing a canary
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Pick metrics users feel: the SLIs
-- Long enough to see problems, short enough to keep moving
-- Avoid comparing against the wrong baseline
+<v-clicks>
 
-</Placeholder>
+- **Compare what users feel:** the SLIs, like error rate and latency
+- **Long enough** to see problems, **short enough** to keep moving
+- **The right baseline:** the old version, at the same time
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="3" kind="pairs">For your service: which two metrics would you compare in a canary, and for how long?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The service's SLIs are the natural metrics: they're what users feel. Add anything specific to the change, like a new endpoint's error rate.
+
+Duration is a trade-off: long enough to cover a few minutes of real traffic and any slow-building problem, like a memory leak; short enough that releases stay fast. Many teams start with 10 to 30 minutes. That range is a suggestion, not a Google figure.
 -->
 
 ---
@@ -140,41 +149,54 @@ part: "Part 2 · Rolling back"
 ## Rolling back
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: rollback as a habit, and feature flags.
 -->
 
 ---
 
 # Rollback as a habit
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Roll back first, debug later
-- Make rollback fast and tested
-- Watch for changes that can't be rolled back: data migrations
+<v-clicks>
 
-</Placeholder>
+- **Roll back first,** debug later
+- **Make rollback fast** and test it regularly
+- **Plan for changes that can't be rolled back,** like data migrations
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Callout kind="tip" title="Expand, then contract">Add the new column, move to it, then remove the old one later. Each step can be undone.</Callout>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Rolling back should be routine, not an admission of failure. If it's quick and safe, people do it without hesitating.
+
+The callout is the usual answer to migrations that can't be undone: split them into steps that can. Add before you remove; never do both in one release.
 -->
 
 ---
 
 # Feature flags
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Deploy is not release" icon="i-carbon-deploy">Ship the code turned off. Turn it on when ready.</Card>
+<Card v-click title="Off switch" icon="i-carbon-power">Turn a feature off in seconds, without a deploy.</Card>
+<Card v-click title="Clean up" icon="i-carbon-trash-can">Old flags are hidden complexity. Remove them.</Card>
+</div>
 
-- Separate deploying code from releasing features
-- Turn a feature off instead of redeploying
-- Clean up old flags
-
-</Placeholder>
+<Activity v-click minutes="2" kind="room">Show of hands: who has a feature flag older than six months?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Flags separate deploying code from releasing a feature. The feature can go to 1% of users, then 10%, then everyone: a canary for features.
+
+The show of hands usually gets a laugh. Old flags are hidden branches nobody tests.
 -->
 
 ---
@@ -187,41 +209,63 @@ part: "Part 3 · Launches"
 ## Launches
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: launching something new, safely.
 -->
 
 ---
 
 # Reliable launches
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- Launch coordination: a checklist and a reviewer
-- Capacity, monitoring and rollback ready before launch
-- Gradual and staged rollouts
+<v-clicks>
 
-</Placeholder>
+- **Ready before launch:** capacity, monitoring, a rollback plan
+- **Gradual:** a few users, then more
+- **A second pair of eyes:** someone who has launched before
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Callout kind="note">Google has a team of Launch Coordination Engineers who review launches. At Acme, your domain SRE can review one with you, if you ask.</Callout>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Chapter 27 of the SRE book describes Launch Coordination Engineering at Google: experienced engineers who help teams launch, using a checklist.
+
+At Acme the reviewer is optional and offered: a domain SRE can go through a launch with the team, if they ask. Don't promise more capacity than exists.
 -->
 
 ---
 
 # The launch checklist
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-3 mt-2 text-sm">
+<Card v-click title="Architecture" icon="i-carbon-flow">Dependencies, single points of failure.</Card>
+<Card v-click title="Capacity" icon="i-carbon-growth">Expected load, and room for a spike.</Card>
+<Card v-click title="Monitoring" icon="i-carbon-chart-line">SLIs, alerts, dashboards.</Card>
+<Card v-click title="Failure modes" icon="i-carbon-warning-alt">What breaks, and what users see then.</Card>
+<Card v-click title="Rollout plan" icon="i-carbon-deploy">Stages, flags, and when to stop.</Card>
+<Card v-click title="Rollback" icon="i-carbon-undo">Tested, and fast.</Card>
+</div>
 
-- Walk through the SRE book's launch coordination checklist
+<Placeholder v-click label="To add: Acme's launch process">
+
 - TODO (maintainers): Acme's launch process, if there is one
-- Link to production readiness reviews
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+These headings are condensed from appendix E of the SRE book, the Launch Coordination Checklist. It's long; most launches need only a few items from each section.
+
+The Production readiness module goes deeper on the same questions, for services already running.
+
+TODO (maintainers): Acme's launch process, if there is one.
 -->
 
 ---
@@ -233,28 +277,21 @@ part: Wrap-up
 <Callout kind="key" title="Your turn">For your next release, write down which metric would tell you to roll back, and how quickly you could.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+Two lines, before the release. Deciding in advance makes the decision easy under pressure.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Explain what a canary release is and why it works
-- Choose what to compare, and for how long
-- Roll back quickly and safely
-- Prepare a launch with a checklist
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. What does a canary compare?" icon="i-carbon-help"><div v-click class="text-muted">The new version against the old one, at the same time, on the SLIs users feel.</div></Card>
+<Card title="2. How do you make a migration safe to roll back?" icon="i-carbon-help"><div v-click class="text-muted">Expand, then contract: add the new, move to it, remove the old later.</div></Card>
+<Card title="3. Why separate deploying from releasing?" icon="i-carbon-help"><div v-click class="text-muted">A feature flag turns a feature off in seconds, without a deploy.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later.
 -->
 
 ---
@@ -267,15 +304,7 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="sre-book" ch="E" slug="launch-checklist" title="Launch Coordination Checklist" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -288,5 +317,9 @@ layout: end
 Session 2 of 2 · Canaries and progressive rollouts
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "Our traffic is too low for a canary." Canary by time instead: deploy to one instance and watch it longer, or use synthetic checks where they can run.
+- "Do we need a canary for every change?" For risky ones, yes. Small, well-tested changes can move faster.
+- "Who reviews launches?" The team owns it. A domain SRE can review it with you, if you ask.
 -->
