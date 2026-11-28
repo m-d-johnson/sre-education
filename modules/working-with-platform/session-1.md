@@ -177,7 +177,7 @@ About 10 minutes: every default should come with its reasons. If it can't, it pr
 | Default | The problem it solves | What it costs you | If you leave it |
 |---|---|---|---|
 | <span v-click="1">**SLOs and alerts in Pulumi**</span> | <span v-click="1">Hand-made SLOs drift, can't be reviewed, and vanish</span> | <span v-click="1">Minutes: the generator writes it</span> | <span v-click="1">You own review, history and recreation</span> |
-| <span v-click="2">**First SLOs per microservice**</span> | <span v-click="2">Journey SLOs need many teams before anyone starts</span> | <span v-click="2">Journeys wait until later</span> | <span v-click="2">You coordinate several teams' data</span> |
+| <span v-click="2">**First SLOs per microservice**</span> | <span v-click="2">Journey SLOs need many teams before anyone starts</span> | <span v-click="2">Journey SLIs come next, built on these</span> | <span v-click="2">You coordinate several teams' data</span> |
 | <span v-click="3">**Alert on burn rate, not CPU**</span> | <span v-click="3">Cause-based pages wake people when users are fine</span> | <span v-click="3">Setting up an SLO first</span> | <span v-click="3">You own the noise, and the missed outages</span> |
 
 </div>

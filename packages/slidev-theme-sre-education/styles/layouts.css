@@ -109,7 +109,9 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
-  background: linear-gradient(90deg, var(--sre-primary) 0 82%, var(--sre-accent) 82% 100%);
+  /* Plain teal, structure only: amber is kept for the one thing to notice on a slide, and the
+     footer's progress bar, so the band can't be mistaken for progress. */
+  background: var(--sre-primary);
 }
 
 /* One sentence, said with weight. */

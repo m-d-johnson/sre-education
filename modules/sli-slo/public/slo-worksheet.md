@@ -9,8 +9,8 @@ what metrics to add if your service doesn't emit them. The Backstage SLO generat
 alternative for the code. The SLO policy on the Acme wiki sets Acme's shared guidance, and your domain SRE can
 help you formulate your SLIs and SLOs.
 
-**The scope:** one microservice, measured on its own requests. SLOs for customer journeys that
-cross several services come later.
+**The scope:** one microservice, measured on its own requests. The aim is an SLI for each
+critical user journey; SLOs for journeys that cross several services come next, built on this one.
 
 **The default:** prototype in Datadog as much as you like, then manage the SLO and its alerts
 with Pulumi, so they get review and history. Delete the prototype once the Pulumi version is merged. Get the code from the

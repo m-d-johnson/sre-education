@@ -108,8 +108,8 @@ Four messages the talk makes a point of:
   delete the prototype. The Pulumi comes from the
   AI skill or the Backstage SLO generator: code on the slides is illustrative.
 - **Start with one microservice.** A team's first SLIs and SLOs cover a single microservice,
-  scoped to its own requests. Customer journeys that cross several services matter, but they
-  come later, built on the services' own SLOs.
+  scoped to its own requests. The aim is an SLI for each critical user
+  journey; journeys that cross several services come next, built on the services' own SLOs.
 - **An invitation, not a mandate.** Teams here are autonomous. The talk keeps velocity and
   reduces friction, gives the reasoning behind every default, and invites volunteer teams to go
   first.

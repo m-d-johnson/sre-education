@@ -278,7 +278,7 @@ Ask the room to guess the good event for each before you click. Everyone has use
 
 [click] The summary: not everything is requests and errors.
 
-These are whole journeys, each crossing many services. At Acme we start one level down: one SLO per microservice, scoped to its own requests. Journey SLOs come later.
+These are whole journeys, each crossing many services. The aim is an SLI for each critical user journey (CUJ): the things users come to do, like getting a quote. At Acme we start one level down, with one SLO per microservice scoped to its own requests, and build up to the journeys from there.
 -->
 
 ---
@@ -502,7 +502,7 @@ This is the "why us" slide. Make it concrete with your own team's service and, i
 
 The examples are illustrative: swap in the services your audience owns.
 
-Each of these moments runs through several services. We start by giving each service its own SLO; SLOs for the whole journey come later.
+Each of these moments is a critical user journey, and runs through several services. The aim is an SLI for each journey; we start by giving each service on it its own SLO, then build up to the whole journey.
 -->
 
 ---
@@ -667,7 +667,7 @@ Spend the time you saved on definitions here.
 </div>
 
 <div class="mt-6 text-center text-lg">
-<b>Scope:</b> one microservice, measured on its own requests. SLOs for journeys that cross several services come later.
+<b>Aim:</b> an SLI for each critical user journey. <b>Start:</b> one microservice, on its own requests.
 </div>
 
 <div class="mt-2 text-center text-muted">
@@ -677,7 +677,7 @@ Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your
 <!--
 Show the whole process first, so the tools on the next slides make sense: each one helps with some of these steps.
 
-Read the scope line out. Every team starts with one microservice, and an SLO that covers only that service's own requests. Journeys like getting a quote end to end cross several services and teams: they matter, but they come later, built on the services' own SLOs. Then each step gets its own slides. There's a worksheet at the end that walks through all eight.
+Read the line out. The aim is an SLI for each critical user journey: the things users come to do, like getting a quote end to end. Those journeys cross several services and teams, so every team starts with one microservice, and an SLO that covers only that service's own requests: the journey's first step. Journey SLIs come next, built on the services' own SLOs. The critical-user-journey-mapper AI skill can find a product's journeys from its code and behaviour. Then each step gets its own slides. There's a worksheet at the end that walks through all eight.
 -->
 
 ---
@@ -801,7 +801,7 @@ Start with **one microservice** and what its users need from it. Its users may b
 - The pricing service **answers the quote service** in time
 - The documents service **returns a document**
 
-<div class="mt-4 text-muted text-sm">Scope it to <b>this service only</b>. SLOs for journeys across several services come later.</div>
+<div class="mt-4 text-muted text-sm">Start with <b>this service only</b>: the first step towards an SLI for each critical user journey.</div>
 
 
 
@@ -811,7 +811,7 @@ Start with **one microservice** and what its users need from it. Its users may b
 <AiTip v-click tool="Acme AI skill" prompt="I own quote-api. Who calls it, and which of its requests matter most to them?" />
 
 <!--
-Say the scope plainly: one microservice, and an SLO that covers only that service's own requests. Its users are whoever calls it: customers through the website, or other services. If someone asks about end-to-end journeys like getting a quote: they matter, and they come later, built on top of each service's own SLO.
+Say the scope plainly: one microservice, and an SLO that covers only that service's own requests. Its users are whoever calls it: customers through the website, or other services. If someone asks about end-to-end journeys like getting a quote: they're the aim, an SLI for each critical user journey, and they come next, built on top of each service's own SLO.
 
 The common mistake is starting with "we should have an SLO for every endpoint". Start with the single most important thing the service does for its users.
 -->

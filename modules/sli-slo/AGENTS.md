@@ -76,8 +76,9 @@ slide you changed in a browser, in the sessions that use it, with all its clicks
    - *Code on slides is illustrative.* Label it so, and say teams always use the code the Acme AI
      skill or the Backstage SLO generator writes. Never suggest copying code from a slide.
    - *Start with one microservice.* A team's first SLIs and SLOs cover a single microservice,
-     scoped to its own requests. Customer journeys across several services matter but come
-     later. Never present a journey-level SLO as the first step.
+     scoped to its own requests. The aim is an SLI for each critical user
+     journey; journeys across several services come next, built on the services' own SLOs.
+     Never present a journey-level SLO as the first step.
 5. **Known limits to keep stating:** synthetic tests can't run from inside Acme's Kubernetes
    clusters yet (the SREs are working on it). Don't promise a date.
 6. **The Netflix examples and targets are illustrative,** and labelled so.

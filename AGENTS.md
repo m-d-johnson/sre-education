@@ -109,10 +109,10 @@ What the maintainers **have** confirmed, and may be used:
   easy recreation. Prototypes in Datadog are fine, then deleted.
 - **AI drafts; you decide:** the team owns what the AI produces, and the domain SRE can review
   it with them.
-- **Start with one microservice:** first SLOs are scoped to one service's own requests; customer
-  journeys across services come later.
 - **The aim is an SLI for each critical user journey** (CUJ): the things users come to do, such as
-  getting a quote. The `critical-user-journey-mapper` skill finds them from code and behaviour.
+  getting a quote. **Start with one microservice:** first SLOs are scoped to one service's own
+  requests, the journey's first step; journey SLIs come next, built on them. The
+  `critical-user-journey-mapper` skill finds a product's journeys from its code and behaviour.
 - **Synthetic tests can't run inside Acme's Kubernetes clusters yet.** The SREs are working on
   it. Don't promise a date.
 - **Code on slides is illustrative.** Teams use code from the AI skill or the SLO generator.

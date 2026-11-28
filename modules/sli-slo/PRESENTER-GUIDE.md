@@ -25,7 +25,7 @@ You don't need to be an SRE to present it.
 4. Know the default, and why: prototype freely, then manage every SLO and alert with Pulumi, for
    review, history and easy recreation.
 5. Know the scope: start with one microservice, and an SLO that covers only its own requests.
-   SLOs for customer journeys that cross several services come later.
+   The aim is an SLI for each critical user journey; journey SLIs come next, built on the services' own SLOs.
 6. Leave with a clear ask: one SLO for one of their services.
 
 **The one sentence to land:** SLOs turn "is it reliable enough?" from an opinion into a
@@ -229,7 +229,7 @@ this out alone.**
 
 - **Slide 23, the whole process:** show the eight steps first, so the tools on the next slide
   have something to hang on. **Read the scope line out:** one microservice, measured on its own
-  requests. Journeys across several services come later.
+  requests. Journeys across several services come next: the aim is an SLI for each critical user journey.
 - **Slide 24, the toolkit:** go through all five cards. Name each domain SRE if you can. If
   you only remember one slide in Part 3, make it this one.
 - **Slide 25, the AI conversation:** better still, **replace it with a live demo** (below).
@@ -308,7 +308,7 @@ fine to show to this audience.
 | "Is this an SLA?" | No. An SLA is a contract with customers. An SLO is our internal goal, set tighter. |
 | "What happens if we miss it?" | The error budget policy kicks in: a conversation about priorities, not blame. See the wiki policy. |
 | "How many SLOs should we have?" | Start with one service, and one or two SLIs for it. |
-| "What about end-to-end journeys, like getting a quote?" | They matter, and they come later. First each microservice gets its own SLO, scoped to its own requests. Journey SLOs build on those. |
+| "What about end-to-end journeys, like getting a quote?" | They're the aim: an SLI for each critical user journey. They come next. First each microservice gets its own SLO, scoped to its own requests. Journey SLOs build on those. |
 | "Should we delete our CPU alerts?" | Not straight away. Move them from paging to dashboards once the burn-rate alerts are trusted. |
 | "Our service is internal." | Other teams are its users. Measure what they experience. |
 | "How long will it take?" | An afternoon for the first draft with the tools, plus a conversation with product about the policy. |
