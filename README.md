@@ -79,10 +79,10 @@ own what they draft. Install them with `npm run skills:install`.
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 22.22 or later, and Python 3 to serve a built site.
+You need [Node.js](https://nodejs.org) 22.22 or later.
 
 ```bash
-npm install                # once, at the repository root: installs every module
+npm ci                     # once, at the repository root: installs every module
 cd modules/sli-slo
 npm run dev:1              # session 1, live preview with hot reload
 ```
@@ -105,8 +105,8 @@ npm run serve:site         # serve the last build as it is
 ```
 
 Then open **<http://localhost:8770/>**. The local server tells the browser not to cache, so a
-reload after a rebuild always shows the new build. (`python3 -m http.server` lets browsers keep
-stale copies, which is why the project no longer uses it for the site.) It listens on your
+reload after a rebuild always shows the new build. (Simple servers such as `python3 -m http.server`
+let browsers keep stale copies.) It listens on your
 machine only; `PORT=9000` serves on another port.
 
 **To look at a release without building it** (for example while Vercel is unavailable),
@@ -116,15 +116,18 @@ and serve it: `SITE_DIR=~/Downloads/site npm run serve:site`.
 **Port already in use?** Something else is serving there, often an old preview: `lsof -i :8770`
 shows what, and stopping it frees the port.
 
+## Hosting
 
 `npm run build:site` writes a single static site to `site/`: an index page that lists every
-module by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so on). All links are
-relative, so you can upload `site/` to any static host, at any path, without rebuilding. No
+module by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so
+on). All links are relative, so you can upload `site/` to any static host, at any path, without rebuilding. No
 server configuration is needed.
 
-Host it **internally, behind Acme sign-in**, not on a public site. The material names
-internal tools and policies, and anyone who can open a deck can read its speaker notes and open
-presenter mode.
+**This generic version is public** (it names no real organisation's tools or policies), so it's
+hosted openly on Vercel. **An organisation's own copy should be hosted internally, behind its
+sign-in:** once it names real tools, policies and incidents, anyone who can open a deck can read
+its speaker notes and open presenter mode. Point `siteUrl` (in the theme's `package.json`) at
+that internal address, so the QR codes on the slides lead there.
 
 For a live session, present from your laptop (`npm run dev:1` in the module's folder, or serve
 the module's built `site/` folder), so the network can't stop you.
@@ -140,6 +143,9 @@ the module's built `site/` folder), so the network can't stop you.
 - **Vercel:** if the `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
   variables are set, every push to `main` deploys the site to the Vercel project's production
   URL. The workflow's header comment says how to set them up.
+  CI deploys the site it built (`vercel deploy --prebuilt`), so [`vercel.json`](vercel.json) turns
+  off Vercel's own Git builds: without it, Vercel would also try to build every push itself,
+  fail (it can't build the decks), and use up the plan's quota.
   **Vercel's free (Hobby) plan has daily limits** (on deployments and on files uploaded). When a
   limit is reached, the deploy step fails but the run doesn't: the checks, the build and the
   release still happen, and the hosted site stays on the last version that deployed. Until the
@@ -174,6 +180,7 @@ scripts/
   new-module.mjs          creates a module from templates/module/ (npm run new-module)
   build-site.mjs          assembles every module's site/ into one site, with the index and skills pages
   site-html.mjs           the landing page's HTML, styles and Markdown rendering
+  serve-site.mjs          serves the built site locally, never cached (npm run serve:site, npm run preview)
   next-version.mjs        works out the next release number, yyyymmddnn
   check-contrast.mjs      checks the theme's colours meet WCAG AA contrast and colour-blind distinctness
   check-sessions.mjs      checks every session's template, 45-minute plan and house style
@@ -181,6 +188,8 @@ scripts/
   check-notes.mjs         checks a deck has one heading and speaker notes per slide
   check-skills.mjs        validates the AI skills in skills/
   install-skills.mjs      installs the AI skills for Claude Code (npm run skills:install)
+  add-skill-to-index.mjs  adds a skill to the skills index table
+  update-lockfile.mjs     regenerates package-lock.json safely, for every platform (npm run lockfile)
   export-pdfs.mjs         exports PDFs of the modules whose inputs changed (npm run pdf)
   fork-status.mjs         counts what a fork still has to customise (npm run fork:status)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
@@ -198,7 +207,7 @@ AGENTS.md                 instructions for AI coding agents working on this repo
 
 ```bash
 npm run new-module -- secure-coding --title "Secure coding" --sessions 2
-npm install
+npm run lockfile           # adds it to package-lock.json safely, then installs
 ```
 
 This creates `modules/secure-coding/` from [`templates/module/`](templates/module/): one deck per
@@ -229,6 +238,7 @@ npm run new-module -- our-deploy-pipeline --title "Our deploy pipeline" --track 
 Any track that isn't a core one appears on the site's index after the curriculum, under
 **"Beyond the SRE core"**, with its modules grouped by track. These modules use the same theme,
 template and checks, so they look and teach like the rest.
+
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). In short: start from the session template, keep to 45

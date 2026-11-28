@@ -35,7 +35,7 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 **Session 2** (18 slides): 1. Automating it away · 2. What you'll be able to do · 3. The next 45 minutes · 4. The script that ran everything · 5. Part 1 · 6. What automation buys · 7. What automation costs · 8. Part 2 · 9. From manual to autonomous · 10. Where Acme stands · 11. Part 3 · 12. Boring is good · 13. Simplicity as a habit · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
 
-The objectives, hook and exercise for each session are on its slides 2, 4 and 14.
+The objectives, hook and exercise for each session are on its slides 2, 4 and 15.
 
 ## Before it's ready
 

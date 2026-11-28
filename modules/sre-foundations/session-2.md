@@ -170,12 +170,12 @@ Works for services spread across many machines.
 
 </div>
 
-<Callout v-click kind="tip">Acme's SLOs use the request-based form: good events ÷ valid events.</Callout>
+<Callout v-click kind="tip">This course uses the request-based form: good events ÷ valid events.</Callout>
 
 <Activity v-click minutes="2" kind="solo" title="Work it out" class="mt-3">1 million requests a day, at 99.9%. How many may fail?</Activity>
 
 <!--
-Activity (2 minutes, solo): the answer is 1,000 a day. Ask someone to say how they got it. Doing the sum once makes the request-based form stick.
+Activity (2 minutes, solo): the answer is 1,000 a day. Invite a volunteer to say how they got it. Doing the sum once makes the request-based form stick.
 
 Time-based availability is the classic way: how long was it up? It works for one machine. For a service spread across many machines and regions, it's almost never fully up or fully down: some requests fail somewhere, all the time.
 

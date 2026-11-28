@@ -27,10 +27,10 @@ merging to `main` publishes a numbered release.*
 
 ## Set up
 
-You need [Node.js](https://nodejs.org) 22.22 or later, and Python 3 to serve a built site.
+You need [Node.js](https://nodejs.org) 22.22 or later.
 
 ```bash
-npm install          # once, at the repository root
+npm ci               # once, at the repository root (installs exactly what the lockfile says)
 cd modules/on-call
 npm run dev:1        # session 1, live preview with hot reload
 ```
@@ -103,7 +103,8 @@ in plain words; you still review what it produces, as you would anyone's.
 ## Things that catch people out
 
 - **Don't regenerate `package-lock.json` on macOS with `node_modules` present:** CI on Linux then
-  fails. `AGENTS.md` ("Tooling gotchas") says how to regenerate it safely.
+  fails. After adding a module or changing a dependency, run `npm run lockfile`, which does it
+  safely.
 - **Slidev is pinned** in every module. Upgrade them all together, on purpose.
 - **The SLO module composes its sessions from a source deck** by slide number. Read its
   [`AGENTS.md`](modules/sli-slo/AGENTS.md) before changing it.

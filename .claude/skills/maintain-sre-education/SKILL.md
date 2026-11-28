@@ -121,7 +121,7 @@ A slide change usually touches more than the deck:
 2. Build: the module's `npm run build:site`, or `npm run build:site` at the root for theme
    changes.
 3. **Look at every changed slide in a browser, with all clicks revealed.** Serve with
-   `python3 -m http.server -d modules 8774`, then run [`sweep.js`](sweep.js) in the page (it
+   `SITE_DIR=modules PORT=8774 npm run serve:site`, then run [`sweep.js`](sweep.js) in the page (it
    explains how) on the sessions you changed: `__sw.problems` must be `[]`. Screenshot the
    changed slides; for theme changes, check light and dark mode.
 4. Go through "Before you finish a change" in `AGENTS.md`, and the review below.

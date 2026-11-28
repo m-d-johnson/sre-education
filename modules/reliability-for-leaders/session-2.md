@@ -194,7 +194,7 @@ About 10 minutes: why we ask for sustainable on-call, and what leaders can watch
 <!--
 From chapter 11 of the SRE book. The reason behind every number: tired, overloaded people make worse decisions, and they leave. Sustainable on-call is a reliability practice and a retention practice.
 
-Don't present Google's numbers as targets. Acme's teams are smaller. The question for leaders is whether anyone is measuring the load.
+Don't present Google's numbers as targets. Many teams are smaller. The question for leaders is whether anyone is measuring the load.
 
 TODO (maintainers): Acme's on-call policy.
 -->

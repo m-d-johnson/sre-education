@@ -40,10 +40,10 @@ Install once at the repository root, then from `modules/on-call`: `npm run dev:1
 
 ## Session 1: Sustainable on-call
 
-- **Slide 4:** most guess higher than 2. Explain the 6 hours per incident. Then ask someone about
+- **Slide 4:** most guess higher than 2. Explain the 6 hours per incident. Then invite a volunteer to talk about
   their first page.
 - **Slide 6:** escalating is part of the job, not a failure.
-- **Slide 9:** these are Google's numbers. Acme's teams are smaller; the point is to measure
+- **Slide 9:** these are Google's numbers. Many teams are smaller; the point is to measure
   the load.
 - **Slide 12:** people think clearly when they feel safe.
 - **Slide 13:** too little on-call is a risk too. Point to Managing incidents, session 3.

@@ -85,7 +85,7 @@ presenting per part: keep to it.
 ## Session 2: Reviewing SLOs and readiness
 
 - **Slide 2:** retrieval warm-up: "what's the most credible first step for a platform team?"
-- **Slide 4:** most pick comment B. Ask someone who picked A why: speed matters too.
+- **Slide 4:** most pick comment B. Invite anyone who picked A to say why: speed matters too.
 - **Slide 6, spot the problems:** three minutes in pairs *before* revealing the right-hand list.
 - **Slide 7:** the hardest habit is the last row: "good enough to start".
 - **Slide 10:** a good rewrite gives the risk, the reason and an offer. Hear two pairs.

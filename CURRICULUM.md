@@ -3,8 +3,8 @@
 A framework for teaching site reliability engineering (SRE) across Acme's engineering
 organisation: VPs and senior leaders, engineering managers, software engineers, data engineers,
 and the SREs and platform engineers who support them. It is organised into **tracks**, each made
-of **modules**, each made of **45-minute sessions**. There are 15 modules and 31 sessions: about
-23 hours in all.
+of **modules**, each made of **45-minute sessions**. There are 15 modules and 32 sessions: about
+24 hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -50,7 +50,7 @@ They are why the template looks the way it does, and every written session shoul
 | **Prediction and generation** | Guessing before you're told, even wrongly, makes the answer stick better (the generation effect; pretesting). | Hooks ask the room to **vote or predict** before anything is explained. `<Activity kind="predict">`. |
 | **Worked examples** | Novices learn faster from studying a worked solution than from solving problems unaided (Sweller's worked-example effect). | Each idea comes with **one concrete, worked example**, then the room applies it to their own service. |
 | **Manage cognitive load** | Working memory is small. Extra detail, split attention and dense slides crowd out learning (cognitive load theory; Mayer's multimedia principles). | **One idea per slide**, revealed a step at a time; words and a simple visual together; nothing decorative. |
-| **Active learning** | Short activities beat lecture for learning and retention (Freeman et al., 2014). | One or two **2–4 minute activities** per session (`<Activity>`): pairs, sorting, spotting the problem. |
+| **Active learning** | Short activities beat lecture for learning and retention (Freeman et al., 2014). | A **2–4 minute activity** in each of the three parts (`<Activity>`): pairs, sorting, spotting the problem. |
 | **Relevance for adult learners** | Adults learn best from problems they recognise and can use straight away (andragogy; problem-centred learning). | Hooks start from **their** pain; examples come from **Acme's** kind of systems; every session ends with a task on their own service. |
 | **Implementation intentions** | Specific "when X, I will Y" plans make people markedly more likely to act than general good intentions (a medium-to-large effect across 94 studies: Gollwitzer and Sheeran, 2006). | **"Try it this week"** is one specific, small task, phrased as when and what. |
 | **Spacing** | Learning spread over time lasts longer than the same learning massed together (the spacing effect). | Modules are several sessions **days apart**, each recapping the last; the follow-up email repeats the "Check yourself" questions a week later. |

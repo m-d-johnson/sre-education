@@ -51,7 +51,8 @@ browser check for content that runs past the footer.
 ## Commands
 
 ```bash
-npm install          # once, at the root; Node.js 22.22 or later. Installs every module
+npm ci               # once, at the root; Node.js 22.22 or later. Installs every module
+npm run lockfile     # after adding a module or a dependency: regenerates package-lock.json safely
 npm run check        # contrast and colour blindness, sessions and 45-minute plans, language, speaker notes
 npm run build        # every module's decks
 npm run build:site   # one combined site in site/, with an index page (about a minute)
@@ -167,7 +168,7 @@ When writing one:
    content slides each), what this means for you, try it this week, check yourself, further
    reading, questions. About 18 slides.
 3. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide) and
-   exactly one `# ` heading. `scripts/check-notes.sh` relies on both. Notes say what to do and
+   exactly one `# ` heading. `scripts/check-notes.mjs` relies on both. Notes say what to do and
    say, not just what's on the slide.
 4. **Code on slides is illustrative.** Label it so. Where Acme has a tool that generates the
    code, say teams use that tool, never code copied from a slide.
@@ -286,7 +287,7 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 - **Content overflowing the slide is silent.** Slidev clips anything below the footer without a
   warning. Check every changed slide with all clicks shown.
 - **Serve the module's `site/` build** (it uses relative paths) with
-  `python3 -m http.server -d modules/<name>/site <port>`, and open
+  `SITE_DIR=modules PORT=8774 npm run serve:site`, and open
   `http://localhost:<port>/session-1/#/<n>?clicks=99`. After a rebuild, reload the page: the
   hash route alone doesn't re-render a slide you've already visited.
 - **To check a whole deck,** load it in an iframe and step through `#/<n>?clicks=99`, measuring
@@ -324,10 +325,9 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   purpose, and re-check the slides.
 - **Never regenerate `package-lock.json` on macOS with `node_modules` present.** npm then drops
   the other platforms' optional packages (such as `@rolldown/binding-linux-x64-gnu`), and CI's
-  `npm ci` fails on Linux. Regenerate it in a clean copy of the manifests: copy `package.json`,
-  `packages/*/package.json` and `modules/*/package.json` to an empty folder, run
-  `npm install --package-lock-only --ignore-scripts` there, and copy the lockfile back.
-  Afterwards, check it lists every `@rolldown/binding-*` package.
+  `npm ci` fails on Linux. Use `npm run lockfile` (`scripts/update-lockfile.mjs`): it resolves the lockfile in a clean
+  copy of the manifests, checks it lists every platform's `@rolldown/binding-*` package, copies it
+  back and runs `npm ci`.
 - **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks and
   builds the site, uploading it as an artifact. On `main` it also publishes a GitHub Release
   numbered `yyyymmddnn` (the UTC date, then a zero-padded count of that day's releases from `01`;

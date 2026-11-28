@@ -79,7 +79,7 @@ Point at "How we'll work with you": a review is where those commitments are test
 <div v-click class="mt-6 text-center text-lg">B leaves the decision with the team, and teaches the question they'll ask next time.</div>
 
 <!--
-Take a show of hands, then reveal. Most rooms pick B, but ask someone who picked A why: A is faster, and sometimes that matters. The point isn't politeness: B gives the team a reusable question, and keeps the decision with the people who own the service.
+Take a show of hands, then reveal. Most rooms pick B, but invite anyone who picked A to say why: A is faster, and sometimes that matters. The point isn't politeness: B gives the team a reusable question, and keeps the decision with the people who own the service.
 -->
 
 ---

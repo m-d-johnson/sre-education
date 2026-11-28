@@ -2,14 +2,14 @@
 
 What the deck (`slo-intro.md`), worksheet (`public/slo-worksheet.md`) and presenter guide
 (`PRESENTER-GUIDE.md`) still need before the first real delivery. Slide numbers refer to the
-44-slide source deck; the two 45-minute sessions take their slides from it.
+45-slide source deck; the two 45-minute sessions take their slides from it.
 
 ## Must do before launch
 
 ### The AI tools and Acme help (the heart of Part 3)
 
 - [ ] **Acme AI skill:** its exact name, how to install or invoke it, and a link. Use them on
-      slides 24, 25, 26–37 (🤖 callouts), 39, 42, the worksheet and the guide.
+      slides 24, 25, 26–37 (the AI tip callouts), 39, 42, the worksheet and the guide.
 - [ ] **Acme AI skill:** check every example prompt on the slides works and gives a sensible
       answer, including the ones that use Datadog through the MCP: slides 26, 29, 30, 31, 36,
       40 and 42, and the worksheet.
@@ -98,7 +98,7 @@ generator. These checks only keep the illustration from being misleading.
       apply, change the theme's `styles/tokens.css` (it affects every module). Check brand
       guidelines first.
 - [ ] **Light mode and projectors:** check every slide in light mode (`d`), especially the
-      coloured cards (slides 7, 19, 24) and the purple 🤖 callouts.
+      coloured cards (slides 7, 19, 24) and the AI tip callouts.
 - [ ] **Accessibility:** check colour contrast, and that nothing relies on colour alone.
 - [ ] **Language:** decide whether Italian and Spanish teams need translated versions.
 - [ ] **PDF export** for people who missed a session: `npx playwright install chromium`, then

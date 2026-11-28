@@ -5,7 +5,7 @@
 //
 // How to run it:
 //   1. Build:  npm run build:site            (or the module's own `npm run build:site`)
-//   2. Serve:  python3 -m http.server -d modules 8774
+//   2. Serve:  SITE_DIR=modules PORT=8774 npm run serve:site
 //   3. Open http://localhost:8774/ in a browser, paste this file into the console (or run it with
 //      a browser tool), then:
 //        await sweep('on-call', ['session-1', 'session-2'])

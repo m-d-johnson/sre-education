@@ -81,7 +81,7 @@ Take a show of hands. Most people guess higher. The figure is from chapter 11 of
 
 It's Google's number, not Acme's policy. What matters is the reasoning: handling an incident well takes far longer than acknowledging the page.
 
-Then ask someone to describe their first page: what they felt, and what they wish they'd had.
+Then invite a volunteer to describe their first page: what they felt, and what they wish they'd had. If nobody offers, describe your own first page.
 -->
 
 ---
@@ -173,7 +173,7 @@ About 10 minutes: how much on-call, and how hard each shift is.
 </div>
 <div v-click>
 
-<Callout kind="note">These are Google's numbers. Teams at Acme will have fewer people. The question is whether the load is sustainable.</Callout>
+<Callout kind="note">These are Google's numbers. Your team may well be smaller. The question is whether the load is sustainable.</Callout>
 
 </div>
 </div>
@@ -181,7 +181,7 @@ About 10 minutes: how much on-call, and how hard each shift is.
 <!--
 From chapter 11 of the SRE book: at most 25% of an SRE's time on call, and at least 8 engineers for a single-site rotation (or 6 per site for two sites), so each person is on call about one week in eight.
 
-Most Acme teams are smaller, and that's fine. The point isn't the exact numbers: it's to measure how much time on-call takes, and act if it's growing.
+Many teams are smaller than this, and that's fine. The point isn't the exact numbers: it's to measure how much time on-call takes, and act if it's growing.
 -->
 
 ---
