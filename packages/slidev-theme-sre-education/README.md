@@ -124,11 +124,40 @@ Rules:
 | `<Activity minutes="2" kind="pairs\|solo\|room\|predict">` | A short in-session activity: what the room does, and for how long. At least one per part |
 | `<OurCommitments />`, `<OurCommitments compact />` | "How we'll work with you": the platform and SRE teams' commitments to teams. Early in every session: compact on the plan slide. The wording lives in the component only |
 | `<SreLogo :size="40" />` | The mark: a reliability gauge whose last segment is the error budget |
+| `<QrCode deck="on-call/session-1" />` | On every "Try it this week" slide: a QR code (bottom right) that opens that slide on a phone, from the published site. See "QR codes" below |
+| `<NameWheel entries="A\|B\|C" />` | A spinning wheel that picks one entry: who goes first among volunteers, an order, or a scenario. See "Name wheel" below |
 
 **Card tones:** `primary` (default) for ordinary items; `accent` for the one that matters most;
 `ok`, `warn` and `danger` only when the card means good, caution or bad (the "budget left /
 running low / spent" cards); `muted` for background items and counter-examples. Don't give
 neighbouring cards different tones just to tell them apart.
+
+### QR codes
+
+`<QrCode>` encodes the deck's page on the published site, plus the current slide, so people can
+take the "Try it this week" task away on their phone. Two settings, in the theme's
+`package.json` under `slidev.defaults` (or a deck's headmatter, to change one deck):
+
+- `siteUrl`: where the site is published, such as `https://sre-education.vercel.app`. A fork
+  sets its own. Empty hides every QR code.
+- `qrCodes`: `true` to show them. **Set it to `false` where phones aren't used in sessions:**
+  every QR code disappears, and nothing else on the slides changes.
+
+The code is always black on white, in dark mode too, so phone cameras can read it, and its
+caption is a link that makes sense on its own.
+
+### Name wheel
+
+`<NameWheel>` (and the site's own page, `tools/name-wheel.html`) is a wheel like the ones on
+name-picker websites: type names or choices, one per line, and spin. It can shuffle, sort and
+remove each name once chosen. It uses the theme's colours, works with the keyboard, announces the
+result to screen readers, and skips the spin for people who prefer reduced motion. The names stay
+in the page: nothing is stored or sent.
+
+Use it for **volunteers, an order or a scenario**, never to call on someone who hasn't offered
+(see "About systems, never people" in the repository's `AGENTS.md`). Its logic is one plain
+custom element, [`utils/name-wheel.js`](utils/name-wheel.js), shared by the component and the
+site.
 
 ## Icons
 

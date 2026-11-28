@@ -8,7 +8,7 @@
 // SRE_EDUCATION_VERSION (set by CI on main) is shown on the index and written to version.txt.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
-import { byTrackAndOrder, CORE_TRACKS, COURSE_TAGLINE, readJson, readModules, ROOT, usage } from './lib.mjs'
+import { byTrackAndOrder, CORE_TRACKS, COURSE_TAGLINE, readJson, readModules, ROOT, THEME_DIR, usage } from './lib.mjs'
 import { escape, page, renderedPath, renderMarkdown } from './site-html.mjs'
 
 process.chdir(ROOT)
@@ -182,6 +182,39 @@ for (const skill of skills) {
   cpSync(join(dir, 'SKILL.md'), join(OUT, dir, 'SKILL.md'))
 }
 
+// --- Facilitator tools -------------------------------------------------------------------------
+
+// The name wheel, as a page of its own: the same custom element the theme's NameWheel uses.
+mkdirSync(join(OUT, 'tools'), { recursive: true })
+cpSync(join(THEME_DIR, 'utils', 'name-wheel.js'), join(OUT, 'tools', 'name-wheel.js'))
+writeFileSync(join(OUT, 'tools', 'name-wheel.html'), page({
+  title: `Name wheel · ${COURSE_TAGLINE}`,
+  heading: 'Name wheel',
+  intro: 'Spin to choose who goes first, the order of a round, or a scenario to practise.',
+  root: '..',
+  body: `<div class="prose">
+<name-wheel size="380"></name-wheel>
+<h2>Using it well</h2>
+<ul>
+<li><strong>Volunteers only.</strong> Put in the names of people who've offered, or choices rather than people. Anyone can pass.</li>
+<li><strong>Choose an order, not a target:</strong> who presents first, who plays the responder in a wheel of misfortune, which scenario to run.</li>
+<li><strong>The names stay in this page.</strong> Nothing is stored or sent; closing the page clears them.</li>
+</ul>
+</div>
+<script type="module" src="name-wheel.js"></script>`,
+}))
+
+const toolsSection = `<section class="group" id="tools">
+<h2>For facilitators</h2>
+<div class="cards">
+<article>
+  <header><h4>Name wheel</h4></header>
+  <p>Spin to choose who goes first among volunteers, the order of a round, or a scenario for a wheel of misfortune.</p>
+  <nav><div class="link"><a href="tools/name-wheel.html">Open the name wheel</a></div></nav>
+</article>
+</div>
+</section>`
+
 // --- The index page ----------------------------------------------------------------------------
 
 const footer = [
@@ -193,7 +226,7 @@ writeFileSync(join(OUT, 'index.html'), page({
   title: COURSE_TAGLINE,
   heading: 'Reliability, one session at a time',
   intro: 'Talks for every role, following Google\'s SRE methodology, and AI skills to put it into practice. Every session is 45 minutes.',
-  body: `${curriculum}\n${skillsSection}`,
+  body: `${curriculum}\n${skillsSection}\n${toolsSection}`,
   footer,
 }))
 if (version)
