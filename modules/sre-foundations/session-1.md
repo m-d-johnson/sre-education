@@ -59,8 +59,12 @@ Say up front: there's a small exercise at the end, to try on your own team's wor
 
 </div>
 
+<OurCommitments compact />
+
 <!--
 Don't read the table. Say: three parts, ten minutes each, and plenty of time for questions.
+
+Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
 -->
 
 ---
@@ -326,9 +330,9 @@ The Acme AI skill, the Datadog MCP and the Backstage SLO generator. Everything e
 
 </Card>
 
-<Card v-click title="The policies set the rules" icon="i-carbon-rule" tone="muted">
+<Card v-click title="The policies set shared defaults" icon="i-carbon-rule" tone="muted">
 
-The SLO policy on the Acme wiki sets Acme's rules for SLOs and error budgets.
+The SLO policy on the Acme wiki sets Acme's shared guidance on SLOs and error budgets.
 
 </Card>
 
@@ -341,7 +345,7 @@ The SLO policy on the Acme wiki sets Acme's rules for SLOs and error budgets.
 </Placeholder>
 
 <!--
-This is the Acme part. The message: SRE here isn't a team you hand your service to. Your team owns its service; your domain SRE helps; the tools do the heavy lifting; the policies set the rules.
+This is the Acme part. The message: SRE here isn't a team you hand your service to. Your team owns its service; your domain SRE helps; the tools do the heavy lifting; the policies set shared defaults, each with its reasoning.
 
 Name the domain SREs in the room if you can.
 

@@ -57,8 +57,12 @@ Tell people the exercise at the end is a toil log for their own team: session 2 
 
 </div>
 
+<OurCommitments compact />
+
 <!--
 Don't read the table. Three parts, ten minutes each, then questions.
+
+Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
 -->
 
 ---

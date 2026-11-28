@@ -75,10 +75,14 @@ layout: statement
 
 <div class="mt-6 text-muted">and a number we agreed on before anything broke</div>
 
+<OurCommitments v-click />
+
 <!--
 This is the one sentence to remember. If they forget everything else, this is the point.
 
 "Agreed before anything broke" matters: arguments during an incident are emotional. A number agreed on a calm Tuesday is not.
+
+Click once more for "How we'll work with you", and say it in your own words: the point of all this is to keep teams shipping fast and remove friction. Every standard in this talk comes with its reasoning, and if one doesn't work for a team, the platform team wants to hear it and will change it or explain why not. Teams own their services.
 -->
 
 ---
@@ -552,7 +556,7 @@ Slow down risky changes. Prioritise the fixes that would have stopped recent inc
 </Card>
 <Card v-click title="Budget spent" icon="i-carbon-stop-outline" tone="danger">
 
-Pause non-urgent releases. Reliability work comes first **until the budget recovers**.
+Reliability work comes first and risky releases wait, **until the budget recovers**. The team decides how.
 
 </Card>
 </div>
@@ -696,7 +700,7 @@ Generates the Pulumi boilerplate for your SLO and its alerts, if you prefer a fo
 
 <Card v-click title="SLO policy on the Acme wiki" icon="i-carbon-rule" tone="muted">
 
-Acme's rules for SLOs and error budgets. Your team's policy builds on it.
+Acme's shared guidance on SLOs and error budgets. Your team's own policy builds on it.
 
 <div class="eyebrow mt-2">Step 7</div>
 </Card>
@@ -745,7 +749,7 @@ Great. Now generate the code.
 </div>
 
 <div v-click class="mt-4 text-center">
-The AI skill writes the Pulumi in our format, and <b>your domain SRE</b> reviews it. <b class="text-accent">AI drafts; you decide.</b>
+The AI skill writes the Pulumi; <b>your domain SRE</b> can review it with you. <b class="text-accent">AI drafts; you decide.</b>
 <div class="text-xs text-subtle mt-1">Illustrative conversation and numbers.</div>
 </div>
 
@@ -980,9 +984,9 @@ Dependencies: ask the teams you depend on for their SLOs, and design for them. F
 </div>
 <div v-click>
 
-### 2 · Make it Pulumi <span class="text-sm text-ok">required</span>
-- **Every SLO and alert in Datadog must be managed with Pulumi**
-- The AI skill writes it in our format, or use the Backstage generator
+### 2 · Put it in Pulumi <span class="text-sm text-primary">the default</span>
+- **Manage the SLO and its alerts with Pulumi:** reviewed, versioned and easy to recreate
+- The AI skill or the Backstage generator writes it for you, in our format
 - Review it like any change, merge, then **delete the prototype**
 
 </div>
@@ -999,7 +1003,7 @@ Dependencies: ask the teams you depend on for their SLOs, and design for them. F
 </div>
 
 <!--
-The rule is simple: prototype as much as you like, but nothing hand-made stays in Datadog. Once the team has decided, the SLO and its alerts live in Pulumi, with review and history like any other change.
+Give the reason, not just the rule: prototype as much as you like, then move the SLO and its alerts into Pulumi. That gives them code review, history and an easy way to recreate them, and because the AI skill and the generator write Pulumi anyway, it's usually less work than clicking. If a team has a good reason to do something different, hear it out: the platform team would rather improve a default than have teams work around it.
 
 Metric-based covers most cases. Time slice checks a condition every 1 or 5 minutes, and is the easy way to do a latency SLO when you only have a percentile metric rather than a count of fast requests. Use a 30-day window and tag it with service: and team:.
 -->
@@ -1144,8 +1148,8 @@ Start from Acme's **SLO policy on the Acme wiki**, then agree your team's versio
 |---|---|
 | **< 50%** | Ship as normal |
 | **50–75%** | Review recent incidents at stand-up; extra care with risky changes |
-| **75–100%** | Only low-risk releases; top reliability fix goes into this sprint |
-| **> 100%** | Pause feature releases; reliability work until back under budget |
+| **75–100%** | Prefer low-risk releases; top reliability fix goes into this sprint |
+| **> 100%** | Reliability work first, risky releases wait, until back under budget |
 
 </div>
 <div>
@@ -1165,7 +1169,9 @@ Start from Acme's **SLO policy on the Acme wiki**, then agree your team's versio
 <!--
 Without a policy, an SLO is just a dashboard. The policy is what turns the number into decisions.
 
-Keep it to one page. It needs sign-off from product, otherwise it won't hold when there's a deadline.
+The policy is the team's own agreement with its product manager, not something imposed from outside. Nobody else enforces it: it works because the team chose it on a calm day, before it was needed. The table is an example to adapt.
+
+Keep it to one page, and agree it with your product manager, so it holds when there's a deadline.
 -->
 
 ---
@@ -1198,7 +1204,7 @@ The review is what keeps the SLO honest. Put it in the calendar on the day you c
 
 <Card v-click title="Too many SLOs" icon="i-carbon-close" tone="danger"><span class="text-sm">20 SLOs means none of them matter. Start with one service, and one or two SLIs.</span></Card>
 <Card v-click title='Targets of 99.99% "because it sounds good"' icon="i-carbon-close" tone="danger"><span class="text-sm">Always red, so everyone learns to ignore it.</span></Card>
-<Card v-click title="Leaving hand-made SLOs in Datadog" icon="i-carbon-close" tone="danger"><span class="text-sm">Prototypes are fine; the final SLO and alerts must be in Pulumi.</span></Card>
+<Card v-click title="Leaving hand-made SLOs in Datadog" icon="i-carbon-close" tone="danger"><span class="text-sm">Prototypes are fine. Without Pulumi, the final SLO has no review or history.</span></Card>
 <Card v-click title="No error budget policy" icon="i-carbon-close" tone="danger"><span class="text-sm">A number with no consequence is just another dashboard.</span></Card>
 <Card v-click title="Using it to blame people" icon="i-carbon-close" tone="danger"><span class="text-sm">Targets get set too low to be useful, and trust goes.</span></Card>
 <Card v-click title="Set and forget" icon="i-carbon-close" tone="danger"><span class="text-sm">Services change. Review monthly.</span></Card>
@@ -1307,7 +1313,7 @@ The fourth is the AI message. The next slide, the ask, names the tools and the p
 
 ---
 
-# What we're asking of each team
+# An invitation to every team
 
 <div class="mt-6 text-xl">
 
@@ -1323,14 +1329,14 @@ The fourth is the AI message. The next slide, the ask, names the tools and the p
 
 </div>
 
-<div v-click class="mt-10 text-muted">
-You're not on your own: the <b>AI skill</b>, the <b>Datadog MCP</b> and the <b>Backstage generator</b> do the legwork, and <b>your domain SRE</b> can help you formulate your SLIs and SLOs.
+<div v-click class="mt-8 text-muted">
+Start when it suits your team: volunteer teams go first and share what they learn. You're not on your own: the <b>AI skill</b>, the <b>Datadog MCP</b> and the <b>Backstage generator</b> do the legwork, and <b>your domain SRE</b> can help you formulate your SLIs and SLOs.
 </div>
 
 <!--
-Be explicit about the ask and about the support. Set a date that suits your organisation, and say it out loud.
+This is an invitation, not a mandate. Teams here decide how they work, and SLOs will spread because they're useful, not because they're required. Be explicit about the support on offer.
 
-Volunteer teams first: one success story sells it to the rest far better than this deck can.
+Ask for volunteer teams to go first, and offer them their domain SRE's help. If there's a date for the pilots, say it, but don't present it as a deadline for everyone. One success story sells it to the rest far better than this deck can.
 
 This is the last slide before questions: end on the ask.
 -->
@@ -1351,7 +1357,7 @@ If you don't know an answer, say so and follow up afterwards. Send SLO-design qu
 
 # Further reading
 
-- **Acme SLO policy** on the Acme wiki: the rules for SLOs and error budgets at Acme
+- **Acme SLO policy** on the Acme wiki: Acme's shared guidance on SLOs and error budgets
 - [Google SRE book, ch. 4: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): the original explanation
 - [SRE Workbook: Implementing SLOs](https://sre.google/workbook/implementing-slos/): practical, with worked examples
 - [SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/): where 14.4× and 6× come from

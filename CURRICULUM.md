@@ -1,9 +1,10 @@
 # The SRE education curriculum
 
-A framework for teaching site reliability engineering (SRE) to Acme's software engineers and
-engineering managers. It is organised into **tracks**, each made of **modules**, each made of
-**45-minute sessions**. There are 11 modules and 23 sessions: about
-17 hours in all.
+A framework for teaching site reliability engineering (SRE) across Acme's engineering
+organisation: VPs and senior leaders, engineering managers, software engineers, data engineers,
+and the SREs and platform engineers who support them. It is organised into **tracks**, each made
+of **modules**, each made of **45-minute sessions**. There are 15 modules and 31 sessions: about
+23 hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -20,6 +21,24 @@ component). Acme's own tools, policies and people sit on top of that: where Acme
 something differently from Google, the slide says so. Acme facts come from the maintainers;
 outlines mark the gaps as `TODO (maintainers)`.
 
+## Audiences and tone
+
+Teams at Acme are unusually autonomous, and practices spread because they're useful, not
+because they're enforced. The material is written to persuade:
+
+- **Velocity first.** The aim is to keep teams shipping fast and to remove friction. Every
+  session says so early, in "How we'll work with you" (the theme's `<OurCommitments>`).
+- **Defaults with reasons.** Every standard comes with the problem it solves and what it costs.
+  Nothing is presented as a rule that will be enforced, and teams can leave the paved road
+  knowing what they then own.
+- **Invitations, not mandates.** Volunteer teams go first. Error budget policies are each team's
+  own agreement with its product manager.
+- **Every role is addressed.** Leaders, managers, software and data engineers each have a path
+  (below). The SREs, many of whom came from DevOps, learn the methodology first, in
+  "Practising SRE", before teams are sent to them for help.
+- **The platform goes first.** Platform and SRE teams publish their own SLOs and toil, and hold
+  themselves to what they recommend.
+
 ## The 45-minute session
 
 Every session is a standalone Slidev deck built on the same template, so audiences always know
@@ -27,7 +46,7 @@ where they are and presenters can plan to the minute.
 
 | Segment | Minutes | Slides |
 |---|---|---|
-| Cover, objectives and plan | 1 | 3 |
+| Cover, objectives, and the plan with "How we'll work with you" | 1 | 3 |
 | Hook: a question or story that gets the room talking | 4 | 1 |
 | Part 1 | 10 | 3: a section slide and two content slides |
 | Part 2 | 10 | 3 |
@@ -56,6 +75,7 @@ What SRE is, and the ideas everything else builds on: risk, SLOs and toil.
 | [What SRE is](modules/sre-foundations/) | 1. SRE in a nutshell<br>2. Embracing risk | 90 min | SRE book 1, Workbook 1, SRE book 3, SRE book A | draft |
 | [Service level objectives](modules/sli-slo/) | 1. What they are, and why<br>2. How to set one up | 90 min | SRE book 4, Workbook 2, Workbook 5 | draft |
 | [Toil and automation](modules/toil-automation/) | 1. Recognising toil<br>2. Automating it away | 90 min | SRE book 5, Workbook 6, SRE book 7, SRE book 9, Workbook 7 | draft |
+| [Working with the platform](modules/working-with-platform/) | 1. Paved roads | 45 min | SRE book 32, Workbook 18 | placeholder |
 ### Observe and respond
 
 Knowing when users are hurting, and what to do about it: monitoring, on-call, incidents and postmortems.
@@ -76,17 +96,43 @@ Changing and growing services without hurting users: releases, overload, capacit
 | [Handling overload](modules/overload/) | 1. Graceful degradation<br>2. Cascading failures | 90 min | SRE book 21, Workbook 11, SRE book 22, Workbook 17 | placeholder |
 | [Capacity planning](modules/capacity-planning/) | 1. Planning for demand<br>2. Designing for scale | 90 min | SRE book 1, Workbook 11, Workbook 12 | placeholder |
 | [Production readiness](modules/production-readiness/) | 1. What production-ready means<br>2. Running a readiness review | 90 min | SRE book 32, SRE book B, Workbook 18, SRE book 27 | placeholder |
+### For specific roles
+
+Sessions for leaders, data engineers, and the SREs and platform engineers who support everyone else.
+
+| Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
+|---|---|---|---|---|
+| [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision | 45 min | SRE book 3, SRE book 4, Workbook 21 | placeholder |
+| [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | placeholder |
+| [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | placeholder |
 
 ## Learning paths
 
-Not everyone needs every module. Suggested paths:
+The material serves very different roles. Each role has a path: start at the top and work down.
 
-| Path | For | Modules | Sessions |
+| Role | Path | Sessions |
+|---|---|---|
+| **VPs, directors and senior leaders** | Reliability for leaders · What SRE is (session 2, Embracing risk) · Working with the platform | 3 |
+| **Engineering managers** | What SRE is · Service level objectives · Working with the platform · Reliability for leaders · Toil and automation (session 1) · Postmortems (session 2) · Production readiness (session 1) | 9 |
+| **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) | 9 |
+| **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) | 8 |
+| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 31 |
+
+Two add-ons, for any role:
+
+| Add-on | For | Modules | Sessions |
 |---|---|---|---|
-| **Core** | Every engineer and engineering manager | What SRE is, Service level objectives, Monitoring and alerting, Managing incidents (session 1), Postmortems (session 1) | 8 |
-| **On-call** | Anyone joining an on-call rotation | Core, plus Being on-call and the rest of Managing incidents | 12 |
-| **Service owner** | Tech leads and engineers who own a service | Core, plus Toil and automation, Releasing safely, Handling overload, Capacity planning, Production readiness | 18 |
-| **Manager** | Engineering managers | Core, plus Toil and automation (session 1), Postmortems (session 2), Production readiness (session 1) | 11 |
+| **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) | 4 |
+| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Handling overload · Capacity planning · Production readiness | 10 |
+
+### Rolling it out
+
+1. **SREs and platform engineers first.** Their dry runs are their training, and teams shouldn't
+   be sent to them for help before they're ready.
+2. **Leaders next.** Ask them to sponsor the work, not to mandate it.
+3. **Two or three volunteer pilot teams,** with help from their domain SRE. Present their results
+   with them: a peer saying "this helped us" persuades more than any slide.
+4. **Then everyone else,** with the pilots' story and the platform's own SLOs as evidence.
 
 ## Module status
 

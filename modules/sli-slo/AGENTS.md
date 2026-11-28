@@ -62,10 +62,15 @@ you've looked at every slide you changed in a browser, with all its clicks revea
 4. **Keep the deck's messages intact:**
    - *AI drafts; you decide.* The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
      Acme's format) helps with almost every step; the team owns the result; the domain SRE
-     reviews it.
-   - *Everything ends up in Pulumi.* Prototyping SLOs in Datadog is fine, but every SLO and alert
-     must be managed with Pulumi, and the prototype deleted. Never present a hand-made SLO or a
-     UI click-path as the finished article.
+     can review it with them.
+   - *Everything ends up in Pulumi, for good reasons.* Prototyping SLOs in Datadog is fine; the
+     finished SLO and its alerts are managed with Pulumi and the prototype deleted. Always give
+     the reasons (review, history, easy recreation, and the generators write Pulumi anyway).
+     Never present a hand-made SLO or a UI click-path as the finished article, and never present
+     Pulumi as a rule that will be enforced.
+   - *An invitation, not a mandate.* The ask is an invitation; volunteer teams go first. Error
+     budget policies are each team's own agreement with its product manager. See the root
+     `AGENTS.md`, "Persuade, don't mandate".
    - *Code on slides is illustrative.* Label it so, and say teams always use the code the Acme AI
      skill or the Backstage SLO generator writes. Never suggest copying code from a slide.
    - *Start with one microservice.* A team's first SLIs and SLOs cover a single microservice,

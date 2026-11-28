@@ -80,7 +80,8 @@ generator. These checks only keep the illustration from being misleading.
 
 ### The ask (slide 42)
 
-- [ ] Set the deadline for each team's first SLO, and say it on the slide.
+- [ ] Choose the volunteer pilot teams, and when they'll start. It's an invitation: don't present
+      a date as a deadline for every team.
 - [ ] Decide who tracks adoption and how (e.g. a Datadog SLO list filtered by `team:`).
 - [ ] Name the support channel for questions.
 

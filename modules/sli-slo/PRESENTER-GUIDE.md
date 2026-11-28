@@ -19,7 +19,8 @@ You don't need to be an SRE to present it.
 3. Know that **they won't be doing it from scratch**: the Acme AI skill (which uses the
    Datadog MCP and writes the Pulumi) can help with almost every step, alongside the Backstage
    SLO generator, the SLO policy on the Acme wiki and their domain SRE.
-4. Know the rule: prototype freely, but every SLO and alert ends up managed with Pulumi.
+4. Know the default, and why: prototype freely, then manage every SLO and alert with Pulumi, for
+   review, history and easy recreation.
 5. Know the scope: start with one microservice, and an SLO that covers only its own requests.
    SLOs for customer journeys that cross several services come later.
 6. Leave with a clear ask: one SLO for one of their services.
@@ -221,7 +222,10 @@ Session 2 leaves out "All three alerts in Pulumi" (35) and "Common mistakes" (38
 - **Slide 2:** really ask the question, and wait. Ask two or three people about the *same*
   service. The answers will differ, which is the point.
 - **Slide 3:** ask for a show of hands on each pain point. If people nod, you're halfway there.
-- **Slide 4:** say the one sentence, then pause.
+- **Slide 4:** say the one sentence, then pause. Then click for "How we'll work with you" and say it
+  in your own words: we want to keep you shipping fast and remove friction; every default in this
+  talk comes with its reasoning; if one doesn't work for your team, tell us. In a company of
+  autonomous teams, this sets the tone for everything after it.
 
 ### Part 1 · What they are (5–15)
 
@@ -254,7 +258,7 @@ Session 2 leaves out "All three alerts in Pulumi" (35) and "Common mistakes" (38
   cares, not why Google does.
 - **Slides 18–20:** three benefits: fewer pages, an end to the features-versus-reliability
   argument, and evidence that gets reliability work funded.
-- **Slide 19:** the slide for engineering managers: it's the rule they take to their product
+- **Slide 19:** the slide for engineering managers: it's the agreement they make with their product
   manager. Point out the green card: SLOs also stop us over-investing in reliability.
 - **Slide 21, objections:** ask for objections **before** clicking through. On "we'll be
   blamed", be explicit, and get leadership in the room to back you: an SLO is not a
@@ -278,8 +282,9 @@ this out alone.**
   the prompt out. It shows people how little effort the first draft takes.
 - **Slide 31, the target:** the dependency maths works both ways: your SLO is also what the
   teams that depend on you can plan around.
-- **Slide 32, prototype then Pulumi:** state the rule plainly. Prototyping in Datadog through
-  the AI skill is encouraged, but **every SLO and alert must end up managed with Pulumi**, and the
+- **Slide 32, prototype then Pulumi:** give the reasons, not just the default. Prototyping in
+  Datadog through the AI skill is encouraged; the finished SLO and alerts go into Pulumi for
+  review, history and easy recreation, and the
   prototype is deleted afterwards.
 - **Slides 33 and 35, Pulumi code:** say it's **illustrative**: nobody copies code from a slide.
   Teams always use the code the AI skill or the Backstage SLO generator writes, in Acme's
@@ -290,7 +295,8 @@ this out alone.**
 
 - **Slide 41:** read the four lines slowly. The fourth is the AI message.
 - **Slide 42, the ask:** the last slide before questions, so the ask is what people leave with.
-  Say the deadline out loud, and say who to go to for help (domain SRE).
+  It's an invitation, not a mandate: ask for volunteer teams to go first, and say who to go to for
+  help (domain SRE). If there's a date for the pilots, say it, but not as a deadline for everyone.
 - **Slide 43, questions:** go back to the prompts slide (39) and leave it up.
 - **Slide 44, further reading:** an appendix. Don't present it; it goes in the follow-up email.
 
@@ -331,7 +337,8 @@ fine to show to this audience.
 | Question | Suggested answer |
 |---|---|
 | "Can I copy the Pulumi from the slides?" | No: it's illustrative. Use the code the AI skill or the Backstage SLO generator writes for your service. |
-| "Can I just create the SLO in the Datadog UI?" | To prototype, yes: the AI skill can create one through the MCP. The final SLO and its alerts must be managed with Pulumi, and the prototype deleted. |
+| "Is this mandatory?" | No. It's an invitation. We think SLOs will help, we'll explain the reasoning behind every default, and volunteer teams go first. If something doesn't work for your team, tell us. |
+| "Can I just create the SLO in the Datadog UI?" | To prototype, yes: the AI skill can create one through the MCP. The finished SLO and its alerts go into Pulumi, so they get review and history, and the generators make that the easy path. Then delete the prototype. If Pulumi doesn't work for your team, tell us why. |
 | "Our service doesn't export the metrics we'd need." | Common. Ask the AI skill what the service needs to emit, add it, then come back to the SLO. |
 | "Can we use synthetic tests?" | Not from inside our Kubernetes clusters yet. The SREs are working on it. Start from APM or load balancer metrics. Don't promise a date. |
 | "Is this an SLA?" | No. An SLA is a contract with customers. An SLO is our internal goal, set tighter. |
@@ -360,7 +367,8 @@ If you don't know an answer, say so and follow up. Refer SLO-design questions to
 - [ ] Within a day: send the slides, the worksheet, the prompts cheat sheet, and links to the
       AI skill, the Backstage generator, the wiki policy and the Datadog MCP setup.
 - [ ] Send each team its domain SRE's name and channel.
-- [ ] Track adoption: in Datadog, filter SLOs by `team:` tag. Check in at the deadline.
+- [ ] Follow adoption: in Datadog, filter SLOs by `team:` tag. Check in with the pilot teams, and
+      ask what got in their way.
 - [ ] Collect feedback, and share what to improve with the other presenters.
 - [ ] Ask the first team to finish to present their SLO next time. One success story sells it
       better than this deck.

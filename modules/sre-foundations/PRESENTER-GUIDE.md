@@ -78,8 +78,9 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
   roughly threefold, and about 70% of outages come from changes. Both are from chapter 1 of the
   SRE book.
 - **Slide 12, SRE and DevOps:** the callout is the message. These are practices, not a job title.
-- **Slide 13, SRE at Acme:** name the domain SREs. Repeat the two Acme rules people will hear
-  again: your team owns its service, and everything ends up in Pulumi.
+- **Slide 13, SRE at Acme:** name the domain SREs. Repeat the two Acme defaults people will hear
+  again, with their reasons: your team owns its service, and everything ends up in Pulumi (for
+  review and history). They're defaults with reasoning, not rules that will be enforced.
 
 ## Session 2: Embracing risk
 

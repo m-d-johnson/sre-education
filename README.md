@@ -1,7 +1,8 @@
 # SRE education
 
-Training material on site reliability engineering (SRE) for Acme engineers and engineering
-managers, following Google's SRE methodology. It's organised into three **tracks** of
+Training material on site reliability engineering (SRE) for Acme's whole engineering
+organisation: VPs and senior leaders, engineering managers, software engineers, data engineers,
+and SREs and platform engineers. It follows Google's SRE methodology. It's organised into three **tracks** of
 **modules**, and every module is made of **45-minute sessions**: Slidev decks with speaker
 notes, a presenter guide, and handouts such as worksheets. All decks share one visual identity.
 
@@ -13,13 +14,20 @@ left, above all the Acme-specific facts, processes and policies still to be adde
 
 | Track | Modules |
 |---|---|
-| Foundations | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Toil and automation](modules/toil-automation/) |
+| Foundations | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Toil and automation](modules/toil-automation/) · [Working with the platform](modules/working-with-platform/) |
 | Observe and respond | [Monitoring and alerting](modules/monitoring-alerting/) · [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Postmortems](modules/postmortems/) |
 | Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
+| For specific roles | [Reliability for leaders](modules/reliability-for-leaders/) · [Reliability for data pipelines](modules/data-pipelines/) · [Practising SRE](modules/practising-sre/) |
 
-The Foundations track has content: **What SRE is**, **Service level objectives** and **Toil and
-automation** (status: draft). The other modules are **placeholders**: outlines built from the
-session template, with dashed boxes where the content goes. Start with a module's `README.md`; if you're presenting, read its `PRESENTER-GUIDE.md`.
+**What SRE is**, **Service level objectives** and **Toil and automation** have content (status:
+draft). The other modules are **placeholders**: outlines built from the session template, with
+dashed boxes where the content goes. Each role has a learning path in
+[`CURRICULUM.md`](CURRICULUM.md#learning-paths). Start with a module's `README.md`; if you're
+presenting, read its `PRESENTER-GUIDE.md`.
+
+The material is written for a company of autonomous teams: it aims to keep teams shipping fast
+and remove friction, gives the reasoning behind every default, and invites rather than mandates.
+Every session says so early, in "How we'll work with you".
 
 ## Quick start
 

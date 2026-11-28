@@ -6,14 +6,14 @@ Steps match the "Reliability you can measure" deck.
 **Help at Acme:** start with the Acme AI skill. It suggests SLIs and targets, reads your
 metrics and history through the Datadog MCP, writes the Pulumi in our format, and can tell you
 what metrics to add if your service doesn't emit them. The Backstage SLO generator is an
-alternative for the code. The SLO policy on the Acme wiki sets the rules, and your domain SRE can
+alternative for the code. The SLO policy on the Acme wiki sets Acme's shared guidance, and your domain SRE can
 help you formulate your SLIs and SLOs.
 
 **The scope:** one microservice, measured on its own requests. SLOs for customer journeys that
 cross several services come later.
 
-**The rule:** prototype in Datadog as much as you like, but every SLO and alert must end up
-managed with Pulumi. Delete the prototype once the Pulumi version is merged. Get the code from the
+**The default:** prototype in Datadog as much as you like, then manage the SLO and its alerts
+with Pulumi, so they get review and history. Delete the prototype once the Pulumi version is merged. Get the code from the
 AI skill or the Backstage SLO generator; the code on the slides is only illustrative.
 
 ## Prompts to get you started
@@ -68,7 +68,7 @@ domain SRE.
 - **SLO type:** metric-based / time slice / monitor-based
 - **Tags:** `service:` `team:`
 - **Prototype in Datadog (optional):** link:
-- **Pulumi PR (required; code from the AI skill or the Backstage SLO generator):**
+- **Pulumi PR (code from the AI skill or the Backstage SLO generator):**
 - **Prototype deleted after merge:** yes / no
 - **SLO link:**
 

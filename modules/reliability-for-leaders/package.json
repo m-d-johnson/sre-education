@@ -1,0 +1,31 @@
+{
+  "name": "reliability-for-leaders",
+  "description": "For VPs, directors and senior managers: reliability as a business decision, and how to sponsor it without mandating it.",
+  "private": true,
+  "sreEducation": {
+    "track": "For specific roles",
+    "order": 1,
+    "title": "Reliability for leaders",
+    "status": "placeholder",
+    "sessions": 1,
+    "links": [
+      {
+        "label": "Session 1: Reliability as a business decision",
+        "path": "session-1/"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev:1": "slidev session-1.md --open",
+    "build": "slidev build session-1.md --out dist/session-1",
+    "build:site": "rm -rf site && slidev build session-1.md --base ./ --out site/session-1",
+    "check": "sh ../../scripts/check-notes.sh session-1.md"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.1.0",
+    "slidev-theme-sre-education": "*"
+  }
+}

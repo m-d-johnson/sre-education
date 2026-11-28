@@ -19,6 +19,10 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Handling overload](modules/overload/) | Build and run reliably | 2 | placeholder | Write it |
 | [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | placeholder | Write it |
 | [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | placeholder | Write it |
+| [Working with the platform](modules/working-with-platform/) | Foundations | 1 | placeholder | Write it; needs platform facts |
+| [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | placeholder | Write it, plus a one-page brief |
+| [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | placeholder | Write it; needs data platform facts |
+| [Practising SRE](modules/practising-sre/) | For specific roles | 4 | placeholder | Write it **first**: the SREs go through it before teams |
 
 `draft` means written and checked in a browser, but not dry-run or reviewed. `placeholder`
 means an outline on the 45-minute template. See [`CURRICULUM.md`](CURRICULUM.md#module-status).
@@ -108,6 +112,30 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
       (S2); Handling overload (S2).*
 - [ ] A real transcript of the AI skill on a real service. *Used in: SLO module (slide 25).*
 
+### The platform team's commitments and ways of working
+
+- [ ] Confirm the wording of "How we'll work with you" (the theme's `OurCommitments` component):
+      keep you shipping fast and remove friction; explain the reasoning behind every standard;
+      change a standard that doesn't work for you, or explain why not; you own your service.
+      It's a promise, so only promise what the teams can keep. *Used in: every session.*
+- [ ] Where teams send feedback and friction, and how "you said, we did" is reported. *Used in:
+      Working with the platform; Practising SRE (S4).*
+- [ ] Office hours or channels for help from the platform and SRE teams. *Used in: Working with
+      the platform; every module's follow-up.*
+- [ ] The platform services teams use, and which get their own published SLOs first (for
+      example deployment, clusters, observability). *Used in: Working with the platform;
+      Practising SRE (S1); later as examples in the SLO module.*
+- [ ] Shared review checklists for SLOs and readiness reviews. *Used in: Practising SRE (S2);
+      Production readiness.*
+- [ ] What the platform team asks of leaders, and offers in return. *Used in: Reliability for
+      leaders.*
+
+### Data platform
+
+- [ ] Acme's main data consumers, and its data platform: warehouse, orchestrator, and where
+      pipeline metrics live. *Used in: Reliability for data pipelines (S1).*
+- [ ] The backup and restore policy for data. *Used in: Reliability for data pipelines (S2).*
+
 ### Links for "Further reading"
 
 - [ ] Each placeholder module's "Further reading" slide asks for Acme's policies, runbooks and
@@ -115,13 +143,21 @@ slide numbers are the session deck's (the SLO module's are its full deck's).
 
 ## 2. Module content
 
-- [ ] **Write the placeholder modules.** Suggested order, following the learning paths in
-      [`CURRICULUM.md`](CURRICULUM.md#learning-paths):
-  1. Monitoring and alerting, then Managing incidents (session 1) and Postmortems (session 1),
-     which complete the **Core** path.
-  2. Being on-call and the rest of Managing incidents, for the **On-call** path.
-  3. Releasing safely, Handling overload, Capacity planning and Production readiness, for the
-     **Service owner** path.
+- [ ] **Write the placeholder modules.** Suggested order, following the rollout in
+      [`CURRICULUM.md`](CURRICULUM.md#rolling-it-out):
+  1. **Practising SRE**, because the SREs and platform engineers go through the material first,
+     and **Working with the platform**, which every role takes.
+  2. **Reliability for leaders**, so leaders can sponsor the pilots.
+  3. Monitoring and alerting, then Managing incidents (session 1) and Postmortems (session 1),
+     which complete the software engineers' path. Then **Reliability for data pipelines** for
+     data engineers.
+  4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
+  5. Releasing safely, Handling overload, Capacity planning and Production readiness, for the
+     **Service owner** add-on.
+- [ ] **"What this means for you":** add a closing slide to each written module with one line
+      per role (leaders, managers, software engineers, data engineers, SREs).
+- [ ] **Data examples in the SLO module:** add a batch or pipeline example to the steps on
+      choosing the SLI and defining good and valid events, so data engineers see themselves.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have a domain SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).

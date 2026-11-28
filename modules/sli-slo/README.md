@@ -94,17 +94,21 @@ is also at `/#/presenter`.
 Slide numbers here and in the other documents are the full deck's. The 60-minute version keeps
 30 of these slides; the presenter guide lists which, with their numbers in that version.
 
-Three rules the talk makes a point of:
+Four messages the talk makes a point of:
 
 - **AI drafts; you decide.** The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
   our format) can help with almost every step. The team owns the result, and their domain SRE
-  reviews it.
-- **Everything ends up in Pulumi.** Prototype SLOs in Datadog as much as you like, but every SLO
-  and alert must be managed with Pulumi, and the prototype deleted. The Pulumi comes from the
+  can review it with them.
+- **Everything ends up in Pulumi, for good reasons.** Prototype SLOs in Datadog as much as you
+  like, then manage every SLO and alert with Pulumi, for review, history and easy recreation, and
+  delete the prototype. The Pulumi comes from the
   AI skill or the Backstage SLO generator: code on the slides is illustrative.
 - **Start with one microservice.** A team's first SLIs and SLOs cover a single microservice,
   scoped to its own requests. Customer journeys that cross several services matter, but they
   come later, built on the services' own SLOs.
+- **An invitation, not a mandate.** Teams here are autonomous. The talk keeps velocity and
+  reduces friction, gives the reasoning behind every default, and invites volunteer teams to go
+  first.
 
 ## Module layout
 

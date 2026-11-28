@@ -5,7 +5,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const TRACKS = ['Foundations', 'Observe and respond', 'Build and run reliably']
+const TRACKS = ['Foundations', 'Observe and respond', 'Build and run reliably', 'For specific roles']
 const out = 'site'
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out)

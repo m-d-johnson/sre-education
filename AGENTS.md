@@ -5,8 +5,11 @@ Instructions for AI coding agents working on this repository. Humans: start with
 
 ## What this is
 
-A curriculum for teaching site reliability engineering (SRE) to Acme's software engineers and
-engineering managers, following Google's SRE methodology. It's made of **modules**, grouped into
+A curriculum for teaching site reliability engineering (SRE) across Acme's engineering
+organisation, following Google's SRE methodology. The audiences are VPs and senior leaders,
+engineering managers, software engineers, data engineers, and SREs and platform engineers (many
+of whom came from DevOps and are new to the SRE methodology themselves). Each role has a learning
+path in `CURRICULUM.md`. It's made of **modules**, grouped into
 three **tracks**, and every module is made of **45-minute sessions**: [Slidev](https://sli.dev)
 decks with speaker notes, a presenter guide, and handouts. All decks share one theme.
 
@@ -15,7 +18,7 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | [`CURRICULUM.md`](CURRICULUM.md) | The framework: tracks, modules, the 45-minute session template, learning paths, statuses |
 | [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
 | `modules/<name>/` | One module: `session-N.md` decks, `README.md`, `PRESENTER-GUIDE.md`, its own `AGENTS.md`, `package.json` |
-| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder` and `SreLogo` components |
+| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments` and `SreLogo` components |
 | `scripts/check-notes.sh` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
 | `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
@@ -61,19 +64,44 @@ lists every gap and where it's used.
 
 What the maintainers **have** confirmed, and may be used:
 
-- Teams own their services. Each domain has an SRE who advises and reviews (names not yet given).
+- Teams own their services. Each domain has an SRE who advises and, when asked, reviews
+  (names not yet given). Teams are unusually autonomous.
 - Tools: the **Acme AI skill** (uses the **Datadog MCP**, writes Pulumi in Acme's format), the
   **Backstage SLO generator**, and **Datadog** for monitoring.
-- The **SLO policy on the Acme wiki** sets Acme's rules for SLOs and error budgets (link not yet
-  given).
-- Every SLO and alert ends up managed with **Pulumi**. Prototypes in Datadog are fine, then
-  deleted.
-- **AI drafts; you decide:** the team owns what the AI produces, and the domain SRE reviews it.
+- The **SLO policy on the Acme wiki** sets Acme's shared guidance on SLOs and error budgets (link not
+  yet given).
+- Every SLO and alert ends up managed with **Pulumi**: the expected default, for review, history and
+  easy recreation. Prototypes in Datadog are fine, then deleted.
+- **AI drafts; you decide:** the team owns what the AI produces, and the domain SRE can review
+  it with them.
 - **Start with one microservice:** first SLOs are scoped to one service's own requests; customer
   journeys across services come later.
 - **Synthetic tests can't run inside Acme's Kubernetes clusters yet.** The SREs are working on
   it. Don't promise a date.
 - **Code on slides is illustrative.** Teams use code from the AI skill or the SLO generator.
+
+## Audiences and tone: persuade, don't mandate
+
+Teams at Acme are unusually autonomous. Nobody will be punished for not following a standard,
+and the material must never imply they will. Its job is to help the platform and SRE teams earn
+credibility and trust, so it persuades:
+
+- **Lead with velocity.** The aim is to keep teams shipping fast and remove friction. Every
+  session shows "How we'll work with you" early (`<OurCommitments>` from the theme; compact on the
+  plan slide). Don't reword the commitments in a deck: they live in the component.
+- **Give the reason for every default.** Say what problem it solves, what it costs teams, and
+  what they take on if they leave the paved road. "Everything ends up in Pulumi" stays the
+  expected default, always with its reasons (review, history, easy recreation).
+- **Avoid mandate words** on slides and in notes: "must", "required", "the rule", "deadline",
+  "enforce", "not allowed". Prefer "the default", "we suggest", "why", "you can".
+- **Help is an offer.** Domain SREs "can review it with you"; reviews are asked for, not imposed.
+- **Asks are invitations.** Volunteer teams go first. Error budget policies are each team's own
+  agreement with its product manager, not consequences imposed from outside.
+- **Speak to every role.** Leaders want decisions and outcomes; managers, prioritisation; software
+  and data engineers, hands-on steps with examples from their own kind of system; SREs, the
+  practice itself. Don't make every example a request/response service.
+- **Be candid about the SRE practice.** It's being built; the SREs are learning alongside teams.
+  Don't promise review capacity or expertise that doesn't exist yet.
 
 ## Rules for every module
 
@@ -81,7 +109,7 @@ What the maintainers **have** confirmed, and may be used:
    part of the chapter's URL on sre.google, and the table of contents is the place to check it.
    Attribute Google's numbers to Google ("Google's SREs report…"), never present them as Acme's.
 2. **Sessions are 45 minutes,** on the template in [`CURRICULUM.md`](CURRICULUM.md#the-45-minute-session):
-   cover, objectives, plan, hook, three parts (a `section` slide with `part:` and about two
+   cover, objectives, plan (with `<OurCommitments compact />`), hook, three parts (a `section` slide with `part:` and about two
    content slides each), try it this week, recap, further reading, questions. About 17 slides.
 3. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide) and
    exactly one `# ` heading. `scripts/check-notes.sh` relies on both. Notes say what to do and
@@ -206,6 +234,7 @@ slides. The rules that matter most:
 - [ ] `npm run check` and the affected builds succeed (`npm run build:site` for theme changes).
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
 - [ ] The visual style followed: theme components, no raw colours, no emoji, icons that render.
+- [ ] Persuasive, not mandating: reasons given, no mandate words, commitments shown early.
 - [ ] No invented Acme facts. New gaps are marked `TODO (maintainers)` and listed in `TODO.md`.
 - [ ] The module's README, presenter guide and `AGENTS.md` updated, and slide numbers correct.
 - [ ] `CURRICULUM.md`, `TODO.md`, the root README and `"sreEducation"` agree on status and

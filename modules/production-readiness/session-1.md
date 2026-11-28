@@ -57,10 +57,14 @@ Read the objectives out. Come back to them in the recap.
 
 </div>
 
+<OurCommitments compact />
+
 <!--
 PLACEHOLDER: speaker notes to be written.
 
 The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
+
+Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
 -->
 
 ---

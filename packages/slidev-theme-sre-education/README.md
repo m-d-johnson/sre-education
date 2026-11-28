@@ -121,6 +121,7 @@ Rules:
 | `<blockquote>` | Spoken examples and quotations. Add `class="quote-muted"` for a "before" example |
 | `<SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />` | Citing Google's SRE books, on "Further reading" slides |
 | `<Placeholder label="To add: …">` | Content not written yet, or Acme facts still to come |
+| `<OurCommitments />`, `<OurCommitments compact />` | "How we'll work with you": the platform and SRE teams' commitments to teams. Early in every session: compact on the plan slide. The wording lives in the component only |
 | `<SreLogo :size="40" />` | The mark: a reliability gauge whose last segment is the error budget |
 
 **Card tones:** `primary` (default) for ordinary items; `accent` for the one that matters most;
