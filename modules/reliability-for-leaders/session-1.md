@@ -13,12 +13,14 @@ layout: cover
 
 # Reliability as a business decision
 
-For VPs, directors and senior managers: reliability as a business decision, and how to sponsor it without mandating it.
+How SLOs turn reliability into decisions you can make, and how to sponsor them without mandating them.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Audience: VPs, directors and senior managers. They don't need the eight steps; they need to know what SLOs let them decide, how to read the numbers, what not to do with them, and how to help them spread in a company of autonomous teams.
 
-Session goal: by the end, people can explain SLOs and error budgets in business terms; use SLO data to make trade-offs between features and reliability; sponsor reliability work without mandating it; know what the platform and SRE teams will, and won't, ask of teams.
+Session goal: by the end, people can explain SLOs and error budgets in business terms, use SLO data for feature-versus-reliability trade-offs, sponsor reliability work without mandating it, and know what the platform and SRE teams will and won't ask of their teams.
+
+Keep the register conversational: this audience learns best by discussing decisions, not by being lectured.
 -->
 
 ---
@@ -28,16 +30,14 @@ Session goal: by the end, people can explain SLOs and error budgets in business 
 <v-clicks>
 
 - Explain SLOs and error budgets in business terms
-- Use SLO data to make trade-offs between features and reliability
+- Use SLO data to trade off features and reliability
 - Sponsor reliability work without mandating it
-- Know what the platform and SRE teams will, and won't, ask of teams
+- Know what the platform and SRE teams will, and won't, ask of your teams
 
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 -->
 
 ---
@@ -50,9 +50,9 @@ Read the objectives out. Come back to them in the recap.
 |---|---|
 | Is reliability getting better or worse? | 5 |
 | Part 1 · Reliability as a number | 10 |
-| Part 2 · Decisions it enables | 10 |
+| Part 2 · The decisions it enables | 10 |
 | Part 3 · Sponsoring, not mandating | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,28 +60,27 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you": these are the commitments the platform and SRE teams make to every team. Leaders can help most by holding us to them.
 -->
 
 ---
 
 # Is reliability getting better or worse?
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="solo" title="Write it down first">How would you know if reliability in your area improved this quarter? Write your answer before we compare.</Activity>
 
-- Ask: how would you know if reliability improved this quarter?
-- Most organisations answer with anecdotes: incidents and complaints
+<div class="grid grid-cols-3 gap-4 mt-4">
+<Card v-click title="Incident count" icon="i-carbon-warning-alt" tone="muted">Lagging, and depends on what gets declared.</Card>
+<Card v-click title="Complaints" icon="i-carbon-chat" tone="muted">Late, and only from the loudest customers.</Card>
+<Card v-click title="Gut feel" icon="i-carbon-help" tone="muted">Different for every person in the room.</Card>
+</div>
 
-</Placeholder>
+<div v-click class="mt-5 text-center text-lg">None of them says whether reliability is <b>good enough</b>.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Give the room a minute to write, then ask two or three people to read theirs out. Then reveal the three common answers. Most rooms' answers fall into these buckets.
 
-Five minutes. Get the room talking before teaching anything.
+The point: we usually measure reliability by its failures, after the fact, and nobody agrees what "good enough" means.
 -->
 
 ---
@@ -94,88 +93,103 @@ part: "Part 1 · Reliability as a number"
 ## Reliability as a number
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: what SLOs and error budgets are, in business terms, and how to read a report.
 -->
 
 ---
 
 # From opinion to number
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="The SLO" icon="i-carbon-target">A promise about what users experience, agreed in advance: "99.9% of quotes return a price".</Card>
+<Card v-click title="The error budget" icon="i-carbon-wallet" tone="accent">The failure we can afford: 0.1%. Spent on speed: releases, experiments, migrations.</Card>
+<Card v-click title="Not 100%" icon="i-carbon-growth">Each extra nine costs far more, and past a point users can't tell.</Card>
+</div>
 
-- SLOs turn "is it reliable enough?" into a number teams agree in advance
-- Error budgets make the trade-off with speed explicit
-- 100% is the wrong target: each extra nine costs more, and users stop noticing
-
-</Placeholder>
+<div v-click class="mt-6 text-center text-lg">SLOs turn "is it reliable enough?" from an opinion into a number <b>agreed before anything broke</b>.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+In business terms: the SLO is the service level we promise users; the error budget is the risk appetite, how much failure we're willing to spend to move faster; and 100% is the wrong target because the cost rises steeply while the benefit disappears.
+
+"Agreed before anything broke" is the line to land. Decisions made in calm are better than decisions made mid-incident.
 -->
 
 ---
 
 # Reading an SLO report
 
-<Placeholder>
+<div class="text-sm">
 
-- Target, current level, and budget left
-- Healthy: most SLOs met, with budget spent on change, not saved
-- Red isn't a failure grade: it's a signal to prioritise
+| Service <span class="text-subtle">(illustrative)</span> | Target | Last 30 days | Budget left |
+|---|---|---|---|
+| Quote | 99.9% | 99.95% | 50% |
+| Payments | 99.5% | 99.2% | <span class="text-danger font-bold">spent</span> |
+| Documents | 99.9% | 99.999% | 99% |
+| Claims | 99.9% | 99.91% | 10% |
 
-</Placeholder>
+</div>
+
+<Activity minutes="3" kind="pairs">Which service would you ask about first? What would you ask?</Activity>
+
+<div v-click class="mt-3 text-sm"><b>Payments:</b> what's spending the budget, and does the team have time to fix it? <b>Documents:</b> are we over-investing, or could the team move faster?</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+This is the worked example. The numbers are illustrative.
+
+Give pairs three minutes, then reveal. Most pick Payments, which is right: the budget is spent, so the question is what's causing it and whether the team has time to fix it.
+
+Fewer people pick Documents, which is the interesting one: 99% of its budget unspent means either the target is too loose or the team is over-investing in reliability and could ship faster. Unspent budget is unused speed.
+
+Red is a prioritisation signal, not a grade.
 -->
 
 ---
 layout: section
-part: "Part 2 · Decisions it enables"
+part: "Part 2 · The decisions it enables"
 ---
 
 # Part 2
 
-## Decisions it enables
+## The decisions it enables
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: the decisions SLOs make easier, and the ways leaders accidentally break them.
 -->
 
 ---
 
-# Better prioritisation
+# Better decisions
 
-<Placeholder>
-
-- Reliability work funded with evidence, not anecdotes
-- Teams agree error budget policies with their product managers
-- Fewer, better pages: a lower cost of on-call
-
-</Placeholder>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<Card v-click title="Prioritisation" icon="i-carbon-list">Reliability work funded with evidence: "this used 60% of our budget".</Card>
+<Card v-click title="Speed" icon="i-carbon-rocket" tone="accent">Budget left? Ship faster, approve the risky migration.</Card>
+<Card v-click title="On-call cost" icon="i-carbon-notification">Fewer, better pages: people only woken when users are hurting.</Card>
+<Card v-click title="A shared language" icon="i-carbon-partnership">Product and engineering argue about one number, not opinions.</Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Each card is a decision that gets easier. The second matters most to leaders: SLOs aren't mainly a brake. Most of the time, a healthy error budget is permission to go faster.
+
+The fourth: teams agree an error budget policy with their product manager in advance, so the features-versus-reliability argument is settled by a rule both sides chose.
 -->
 
 ---
 
 # What not to do
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<Card v-click title="Rank teams by their SLOs" icon="i-carbon-close" tone="danger">Targets get set to be easy, not to match what users need.</Card>
+<Card v-click title="Set targets from the top" icon="i-carbon-close" tone="danger">Teams know their users; a target they didn't choose isn't theirs.</Card>
+<Card v-click title="Use SLOs in performance reviews" icon="i-carbon-close" tone="danger">People will protect the number, not the users.</Card>
+<Card v-click title="Treat a missed SLO as failure" icon="i-carbon-close" tone="danger">It's a signal to prioritise. Blame drives problems underground.</Card>
+</div>
 
-- Don't rank teams by their SLOs
-- Don't set targets from the top
-- Don't use SLOs in performance reviews: targets get set too low to be useful
-
-</Placeholder>
+<Activity v-click minutes="2" kind="room">Which of these four would be most tempting here? What would stop us?</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Each of these turns a useful signal into a target, and once a measure becomes a target, people manage the measure (Goodhart's law).
+
+Run the activity as an open discussion. It's often the most valuable part of the session: leaders naming the temptation out loud makes it less likely to happen.
 -->
 
 ---
@@ -188,41 +202,54 @@ part: "Part 3 · Sponsoring, not mandating"
 ## Sponsoring, not mandating
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: how practices actually spread in a company of autonomous teams, and what leaders can do to help.
 -->
 
 ---
 
-# How practices spread here
+# Questions beat mandates
 
-<Placeholder>
+<div class="text-sm">
 
-- Teams are autonomous: adoption follows usefulness
-- Volunteer teams go first, then share their results
-- Ask questions rather than issue mandates: "how would we know if this got worse?"
+| When… | Ask… |
+|---|---|
+| <span v-click="1">Planning</span> | <span v-click="1">"What's our most important service to customers, and how would we know if it got worse?"</span> |
+| <span v-click="2">After an incident</span> | <span v-click="2">"How much of the budget did it use, and what will we change?"</span> |
+| <span v-click="3">Reviewing a risky change</span> | <span v-click="3">"Is there budget for this risk right now?"</span> |
+| <span v-click="4">A team is always green</span> | <span v-click="4">"Could you move faster? What's the budget for?"</span> |
 
-</Placeholder>
+</div>
+
+<Callout v-click="5" kind="key">Teams adopt what's useful. A leader's questions make it useful to have the answer.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+In a company of autonomous teams, mandates produce compliance at best. Questions work better: if a leader regularly asks "how would we know if this got worse?", teams find that having an SLO is the easiest way to answer.
+
+These four questions are the practical takeaway for this audience.
 -->
 
 ---
 
-# What we ask of leaders
+# What we ask of you
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Make room" icon="i-carbon-calendar">Time in plans for one SLO per team.</Card>
+<Card v-click title="Back blameless learning" icon="i-carbon-partnership">In public, especially after a bad incident.</Card>
+<Card v-click title="Sponsor the pilots" icon="i-carbon-rocket">Help volunteer teams go first, and share their results.</Card>
+</div>
 
-- Make room in plans for one SLO per team
-- Back blameless postmortems in public
-- TODO (maintainers): the specific asks, and what the platform team offers in return
+<Placeholder v-click label="To add: the specific asks and offers">
+
+- TODO (maintainers): what the platform team asks of leaders, and offers their teams in return
 
 </Placeholder>
 
+<Activity v-click minutes="2" kind="solo">Which of your teams would make a good volunteer pilot? Why them?</Activity>
+
 <!--
-PLACEHOLDER: speaker notes to be written.
+Three asks, all sponsorship rather than mandate. The placeholder is for anything more specific the platform team agrees to ask, and what it offers in return.
+
+The activity names a specific pilot team: an implementation intention for the leader.
 -->
 
 ---
@@ -231,31 +258,24 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">In your next team review, ask: which service matters most to customers, and how would we know if it got worse?</Callout>
+<Callout kind="key" title="Your turn">In your next team review, ask: "Which service matters most to our customers, and how would we know if it got worse?" Listen to the answer.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Make the exercise small enough to do in under an hour.
+One question, one meeting, this week. The answer tells the leader how ready the team is, and asking it is the most useful sponsorship they can give.
 -->
 
 ---
 
-# What to remember
+# Check yourself
 
-<Placeholder label="Placeholder: one line per objective">
-
-- Explain SLOs and error budgets in business terms
-- Use SLO data to make trade-offs between features and reliability
-- Sponsor reliability work without mandating it
-- Know what the platform and SRE teams will, and won't, ask of teams
-
-</Placeholder>
+<div class="grid gap-3 mt-2">
+<Card title="1. A service always has 95% of its error budget left. What might that mean?" icon="i-carbon-help"><div v-click class="text-muted">The target may be too loose, or the team could move faster. Unspent budget is unused speed.</div></Card>
+<Card title="2. Why not rank teams by their SLOs?" icon="i-carbon-help"><div v-click class="text-muted">Targets would be set to be easy to hit, not to match what users need.</div></Card>
+<Card title="3. What helps SLOs spread most in a company of autonomous teams?" icon="i-carbon-help"><div v-click class="text-muted">Sponsorship: time, good questions, and public backing for blameless learning. Not mandates.</div></Card>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Three or four lines, one per objective. Read them slowly.
+Ask, wait, reveal. Send the questions again a week later.
 -->
 
 ---
@@ -266,18 +286,12 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="sre-book" ch="4" slug="service-level-objectives" title="Service Level Objectives" />
 
+<SreRef book="workbook" ch="B" slug="error-budget-policy" title="Example Error Budget Policy" />
+
 <SreRef book="workbook" ch="21" slug="organizational-change" title="Organizational Change Management in SRE" />
 
-<Placeholder label="Placeholder: Acme links">
-
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
-
-</Placeholder>
-
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-An appendix: share it in the follow-up email.
+An appendix: share it in the follow-up email. The example error budget policy is a short, readable illustration of what teams agree with their product managers.
 -->
 
 ---
@@ -289,5 +303,9 @@ layout: end
 Session 1 of 1 · Reliability as a business decision
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "How do I compare reliability across teams?" Compare whether each team has an SLO it trusts and acts on, not the numbers themselves.
+- "Should I set a target for my area?" No: help teams set their own, and ask how they chose them.
+- "What's this going to cost?" An afternoon per team for a first SLO, plus a policy conversation. The tools do most of the drafting.
 -->
