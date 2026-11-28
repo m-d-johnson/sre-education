@@ -33,6 +33,7 @@ you what it read.
 | Skill | Version | What it does | Try saying |
 | --- | --- | --- | --- |
 | [wheel-of-misfortune](wheel-of-misfortune/) | 1.0.0 | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
+| [postmortem-drafter](postmortem-drafter/) | 1.0.0 | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
 
 ## What every skill promises
 
