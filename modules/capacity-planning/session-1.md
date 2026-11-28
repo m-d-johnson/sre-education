@@ -115,7 +115,7 @@ Step changes: launches, campaigns, new partners, a new market.
 <Callout v-click kind="key" class="mt-4">Forecast both, far enough ahead to act: buying or building capacity takes time.</Callout>
 
 <!--
-Chapter 1 of the SRE book names both as mandatory parts of capacity planning: an accurate organic forecast, and accounting for inorganic demand from launches and marketing.
+Chapter 1 of the SRE book names both as essential parts of capacity planning: an accurate organic forecast, and accounting for inorganic demand from launches and marketing.
 
 Inorganic demand is the one that causes outages: a campaign the engineering team didn't hear about until it started.
 -->
@@ -249,7 +249,7 @@ About 10 minutes: load tests, and capacity for launches.
 <Callout v-click kind="tip">The forecast tells you what to expect. The load test tells you whether you'll cope.</Callout>
 
 <!--
-Chapter 1 of the SRE book lists regular load testing as a mandatory step: it's how you connect raw capacity to service capacity.
+Chapter 1 of the SRE book lists regular load testing as an essential step: it's how you connect raw capacity to service capacity.
 
 Testing only to the forecast tells you you'll survive the expected peak. Testing to the breaking point tells you how much margin you have, and how the service fails. See the Handling overload module.
 -->

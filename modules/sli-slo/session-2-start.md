@@ -28,7 +28,7 @@ This slide is only in session 2 of the 45-minute version. Read the objectives ou
 | Steps 1–2 · From service to SLI | 12 |
 | Your turn: draft an SLI | 5 |
 | Steps 3–7 · Target, Pulumi, alerts, policy | 11 |
-| What this means for you, check yourself, and this week's task | 5 |
+| What this means for you, try it this week, check yourself, and the invitation | 6 |
 | Questions | 6 |
 
 </div>

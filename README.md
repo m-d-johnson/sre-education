@@ -105,6 +105,7 @@ scripts/
   build-site.mjs          assembles every module's site/ into one site with an index page
   next-version.mjs        works out the next release number, yyyymmddnn
   check-contrast.mjs      checks the theme's colours meet WCAG AA contrast (part of npm run check)
+  check-sessions.mjs      checks every session's template, 45-minute plan and house style (part of npm run check)
   export-pdfs.mjs         exports PDFs of the modules whose inputs changed
   check-notes.sh          checks a deck has one heading and speaker notes per slide
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs

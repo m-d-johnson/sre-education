@@ -187,7 +187,7 @@ The key idea: if operations work grows in step with the service, you've designed
 <Callout v-click kind="key">The cap keeps time free to make the service better, not just keep it running.</Callout>
 
 <!--
-This is the rule that makes SRE work. SREs spend at most about half their time on operational work. The rest goes on engineering: automation, reliability fixes, better tooling.
+This is the practice that makes SRE work. SREs spend at most about half their time on operational work. The rest goes on engineering: automation, reliability fixes, better tooling.
 
 When operational work goes over the cap, it doesn't get absorbed silently. It flows back to the development team: tickets and bugs go to them, developers join on-call. That gives everyone a reason to fix the underlying problems.
 

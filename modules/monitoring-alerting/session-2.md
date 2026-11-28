@@ -47,7 +47,7 @@ Retrieval warm-up from session 1: "CPU is at 95%, errors and latency are normal.
 | Segment | Minutes |
 |---|---|
 | The 3 a.m. test | 5 |
-| Part 1 · Every page must matter | 10 |
+| Part 1 · Make every page matter | 10 |
 | Part 2 · Alerting on SLOs | 10 |
 | Part 3 · Cutting the noise | 10 |
 | What this means for you, try it this week, and check yourself | 4 |
@@ -82,12 +82,12 @@ The question behind every vote: would a human need to do something, now? If not,
 
 ---
 layout: section
-part: "Part 1 · Every page must matter"
+part: "Part 1 · Make every page matter"
 ---
 
 # Part 1
 
-## Every page must matter
+## Make every page matter
 
 <!--
 About 10 minutes: what a good page is, and what noise costs.

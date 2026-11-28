@@ -28,11 +28,13 @@ layout: center
 
 # Quick question
 
-<div class="text-4xl mt-8">Is <span class="text-accent font-bold">your service</span> reliable?</div>
+<Activity minutes="3" kind="predict" title="Answer first">Think of your own service. Is it reliable? How do you know?</Activity>
+
+<div class="text-4xl mt-6">Is <span class="text-accent font-bold">your service</span> reliable?</div>
 
 <v-click>
 
-<div class="mt-12 grid grid-cols-2 gap-4 text-xl text-muted">
+<div class="mt-8 grid grid-cols-2 gap-4 text-xl text-muted">
   <div>"Seems fine"</div>
   <div>"No alerts this week"</div>
   <div>"We had that incident on Tuesday"</div>
@@ -240,7 +242,9 @@ A server at 90% CPU serving every request quickly is fine. A server at 10% CPU r
 
 # Example: what would you measure at Netflix?
 
-<div class="text-sm">
+<Activity minutes="3" kind="room" title="Guess first">For each journey, call out the "good" event, and its kind of SLI, before the row appears.</Activity>
+
+<div class="text-sm mt-2">
 
 | Journey | A "good" event | Kind of SLI |
 |---|---|---|
@@ -566,7 +570,7 @@ Notice the green card: SLOs also protect you from <b>over-investing</b> in relia
 </div>
 
 <!--
-This is the slide for engineering managers: it's the rule you take to your product manager. The error budget isn't an SRE tool for blocking releases. Most of the time it says "go faster".
+This is the slide for engineering managers: it's the agreement you take to your product manager. The error budget isn't an SRE tool for blocking releases. Most of the time it says "go faster".
 
 The decision is made by the policy, not by whoever argues loudest during an incident.
 -->
@@ -604,7 +608,9 @@ This is why engineers should want SLOs, even if they're cynical about process. I
 
 # "But…"
 
-<div class="text-sm">
+<Activity minutes="2" kind="room" title="Before we start">What's your biggest objection? Call it out before the answers appear.</Activity>
+
+<div class="text-sm mt-2">
 
 | You might be thinking | The honest answer |
 |---|---|
@@ -1002,7 +1008,7 @@ Dependencies: ask the teams you depend on for their SLOs, and design for them. F
 </div>
 
 <!--
-Give the reason, not just the rule: prototype as much as you like, then move the SLO and its alerts into Pulumi. That gives them code review, history and an easy way to recreate them, and because the AI skill and the generator write Pulumi anyway, it's usually less work than clicking. If a team has a good reason to do something different, hear it out: the platform team would rather improve a default than have teams work around it.
+Give the reason, not just the default: prototype as much as you like, then move the SLO and its alerts into Pulumi. That gives them code review, history and an easy way to recreate them, and because the AI skill and the generator write Pulumi anyway, it's usually less work than clicking. If a team has a good reason to do something different, hear it out: the platform team would rather improve a default than have teams work around it.
 
 Metric-based covers most cases. Time slice checks a condition every 1 or 5 minutes, and is the easy way to do a latency SLO when you only have a percentile metric rather than a count of fast requests. Use a 30-day window and tag it with service: and team:.
 -->

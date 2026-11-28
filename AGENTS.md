@@ -27,11 +27,19 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 **Read the module's own `AGENTS.md` before changing a module.** This file holds the rules for
 every module; a module's file adds its own (slide numbering, its messages, its gotchas).
 
+## Maintaining with Claude Code
+
+The project skill **`maintain-sre-education`** (`.claude/skills/maintain-sre-education/`) is the
+workflow for any change: orient, check the objectives and audiences, keep within 45 minutes,
+write in the house style, keep the documents in step, and verify. Claude Code loads it
+automatically for curriculum work; you can also ask for it by name. Its `sweep.js` is the
+browser check for content that runs past the footer.
+
 ## Commands
 
 ```bash
 npm install          # once, at the root; Node.js 22.22 or later. Installs every module
-npm run check        # every module: one heading and speaker notes per slide
+npm run check        # contrast, session structure and 45-minute plans, and speaker notes in every module
 npm run build        # every module's decks
 npm run build:site   # one combined site in site/, with an index page (about a minute)
 npm run serve:site   # serve site/ at http://localhost:8770

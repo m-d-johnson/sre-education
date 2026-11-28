@@ -67,7 +67,7 @@ Point at "How we'll work with you": these are the commitments the platform and S
 
 # Is reliability getting better or worse?
 
-<Activity minutes="3" kind="solo" title="Write it down first">How would you know if reliability in your area improved this quarter? Write your answer before we compare.</Activity>
+<Activity minutes="3" kind="predict" title="Write it down first">How would you know if reliability in your area improved this quarter? Write your answer before we compare.</Activity>
 
 <div class="grid grid-cols-3 gap-4 mt-4">
 <Card v-click title="Incident count" icon="i-carbon-warning-alt" tone="muted">Lagging, and depends on what gets declared.</Card>
