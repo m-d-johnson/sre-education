@@ -38,6 +38,7 @@ you what it read.
 | [readiness-review-prep](readiness-review-prep/) | 1.0.0 | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
 | [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.0.0 | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
 | [release-risk-advisor](release-risk-advisor/) | 1.0.0 | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
+| [capacity-campaign-planner](capacity-campaign-planner/) | 1.0.0 | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
 
 ## What every skill promises
 
