@@ -237,8 +237,9 @@ this out alone.**
 - **Slide 32, prototype then Pulumi:** state the rule plainly. Prototyping in Datadog through
   the AI skill is encouraged, but **every SLO and alert must end up managed with Pulumi**, and the
   prototype is deleted afterwards.
-- **Slides 33 and 35, Pulumi code:** don't read the code line by line. The point is "the AI skill
-  writes this for you in our format, and it's reviewed like any other change".
+- **Slides 33 and 35, Pulumi code:** say it's **illustrative**: nobody copies code from a slide.
+  Teams always use the code the AI skill or the Backstage SLO generator writes, in Acme's
+  format, and it's reviewed like any other change. Don't read the code line by line.
 - **Slide 39, prompts cheat sheet:** go back to it for Q&A, and paste it into the chat.
 
 ### Close (41–44)
@@ -285,6 +286,7 @@ fine to show to this audience.
 
 | Question | Suggested answer |
 |---|---|
+| "Can I copy the Pulumi from the slides?" | No: it's illustrative. Use the code the AI skill or the Backstage SLO generator writes for your service. |
 | "Can I just create the SLO in the Datadog UI?" | To prototype, yes: the AI skill can create one through the MCP. The final SLO and its alerts must be managed with Pulumi, and the prototype deleted. |
 | "Our service doesn't export the metrics we'd need." | Common. Ask the AI skill what the service needs to emit, add it, then come back to the SLO. |
 | "Can we use synthetic tests?" | Not from inside our Kubernetes clusters yet. The SREs are working on it. Start from APM or load balancer metrics. Don't promise a date. |

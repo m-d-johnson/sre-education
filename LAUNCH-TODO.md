@@ -14,8 +14,8 @@ current 44-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its 
       answer, including the ones that use Datadog through the MCP: slides 26, 29, 30, 31, 36,
       40 and 42, and the worksheet.
 - [ ] **Acme AI skill:** run it end to end on a real service: SLIs, a prototype SLO via the MCP,
-      then the Pulumi. Use its real Pulumi output on slides 33 and 35 instead of the hand-written
-      code.
+      then the Pulumi. Optionally base the illustrative code on slides 33 and 35 on its real
+      output, so the illustration matches what teams will get. Keep it labelled illustrative.
 - [ ] **Metrics advice:** confirm whether "what should we add to emit this metric?" is the same
       AI skill or a separate one, and get its name and link. Used on slides 21, 28 and 39 and
       in the worksheet.
@@ -63,6 +63,9 @@ current 44-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its 
 
 ### Datadog and Pulumi details nobody has checked
 
+The code on the slides is illustrative: teams use code from the AI skill or the Backstage SLO
+generator. These checks only keep the illustration from being misleading.
+
 - [ ] The APM span names Acme services actually use (`trace.http.request` on slides 28 and 33).
 - [ ] The `burn_rate(...)` query syntax and window limits (slides 34–35).
 - [ ] Time slice SLOs are available on Acme's Datadog plan, and which windows they support
@@ -70,9 +73,9 @@ current 44-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its 
 - [ ] The SLO query on slide 33: that `trace.*.hits.by_http_status` and its `http.status_class`
       and `http.status_code` tags exist for a real Acme service, and the quote endpoint's real
       `resource_name` (`post_/quote` is a guess). Datadog documents the metric and tags.
-- [ ] Run the Pulumi code once against a sandbox Datadog org (`pulumi preview`), unless the
-      generator output replaces it. The arguments have been checked against `pulumi_datadog`,
-      but it hasn't been run.
+- [ ] Optional: run the illustrative Pulumi once against a sandbox Datadog org
+      (`pulumi preview`). The arguments have been checked against `pulumi_datadog`, but it hasn't
+      been run.
 
 ### The ask (slide 42)
 

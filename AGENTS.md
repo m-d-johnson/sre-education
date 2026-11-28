@@ -67,6 +67,8 @@ you've looked at every slide you changed in a browser, with all its clicks revea
    - *Everything ends up in Pulumi.* Prototyping SLOs in Datadog is fine, but every SLO and alert
      must be managed with Pulumi, and the prototype deleted. Never present a hand-made SLO or a
      UI click-path as the finished article.
+   - *Code on slides is illustrative.* Label it so, and say teams always use the code the Acme AI
+     skill or the Backstage SLO generator writes. Never suggest copying code from a slide.
    - *Start with one microservice.* A team's first SLIs and SLOs cover a single microservice,
      scoped to its own requests. Customer journeys across several services matter but come
      later. Never present a journey-level SLO as the first step.

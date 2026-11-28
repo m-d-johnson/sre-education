@@ -1022,7 +1022,7 @@ Metric-based covers most cases. Time slice checks a condition every 1 or 5 minut
 
 ---
 
-# Step 5 · The final version, in Pulumi
+# Step 5 · The final version, in Pulumi <span class="text-sm opacity-60">(illustrative)</span>
 
 ```python {3-6|8-9|14|15-18|19|20|all}{lines:false}
 import pulumi_datadog as datadog
@@ -1048,9 +1048,11 @@ quote_slo = datadog.ServiceLevelObjective(
 )
 ```
 
-<div class="text-sm opacity-80">You don't write this by hand: <b>the AI skill</b> (or the Backstage generator) produces it in our format. Good = 2xx and 3xx; bad = 5xx and 429; other 4xx don't count. The service, team, span and endpoint names are examples: check them on your service's APM page.</div>
+<div class="text-sm opacity-80"><b>Illustrative: never copy code from a slide.</b> Your code comes from <b>the AI skill</b> or the <b>Backstage SLO generator</b>, in our format. Here, good = 2xx and 3xx; bad = 5xx and 429; other 4xx don't count.</div>
 
 <!--
+Say first: this code is illustrative. Nobody copies code from a slide: the AI skill or the Backstage SLO generator writes it, in Acme's format. The slide just shows what's in it.
+
 Don't read the code out. It starts on what we count: requests to quote-api's quote endpoint, by HTTP status. Measuring one endpoint also keeps health checks out.
 
 [click] Good is 2xx and 3xx. Bad is 5xx, plus 429: we refused the caller. Other 4xx are the caller's mistake, so they're neither.
@@ -1082,7 +1084,7 @@ Put it in the same Pulumi stack as the service's other Datadog resources, so the
 
 <v-click>
 
-Datadog monitor of type `slo alert`:
+The query of a Datadog monitor of type `slo alert` <span class="text-sm opacity-60">(illustrative)</span>:
 
 ```text
 burn_rate("<slo_id>").over("30d").long_window("1h").short_window("5m") > 14.4
@@ -1102,7 +1104,7 @@ Datadog burn-rate long windows max out at 48 hours, which is why slow burns use 
 
 ---
 
-# Step 6 · All three alerts in Pulumi
+# Step 6 · All three alerts in Pulumi <span class="text-sm opacity-60">(illustrative)</span>
 
 ```python {5-9|11-18|16|3,17|all}{lines:false}
 import pulumi
@@ -1126,10 +1128,12 @@ for name, fn, condition, notify in alerts:
 ```
 
 <div class="text-sm opacity-80">
-Alerts must be in Pulumi too. A real programming language pays off here: one loop gives every SLO the same three alerts, and the SLO's ID is wired in for you. <code>@oncall-quotes</code> and <code>@quotes-tickets</code> stand in for your team's real paging and ticket handles.
+<b>Illustrative: never copy code from a slide.</b> The AI skill or the Backstage SLO generator writes your alerts, in Pulumi like the SLO. In code, one loop gives every SLO the same three alerts, and the SLO's ID is wired in for you.
 </div>
 
 <!--
+Illustrative again: the AI skill or the Backstage SLO generator writes the real thing. The handles @oncall-quotes and @quotes-tickets are placeholders.
+
 It starts on the alerts, written as data: the two burn-rate pages and the 75% budget ticket from the last slide.
 
 [click] One loop creates a monitor for each.

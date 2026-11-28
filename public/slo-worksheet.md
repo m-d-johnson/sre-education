@@ -13,7 +13,8 @@ help you formulate your SLIs and SLOs.
 cross several services come later.
 
 **The rule:** prototype in Datadog as much as you like, but every SLO and alert must end up
-managed with Pulumi. Delete the prototype once the Pulumi version is merged.
+managed with Pulumi. Delete the prototype once the Pulumi version is merged. Get the code from the
+AI skill or the Backstage SLO generator; the code on the slides is only illustrative.
 
 ## Prompts to get you started
 
@@ -67,7 +68,7 @@ domain SRE.
 - **SLO type:** metric-based / time slice / monitor-based
 - **Tags:** `service:` `team:`
 - **Prototype in Datadog (optional):** link:
-- **Pulumi PR (required):**
+- **Pulumi PR (required; code from the AI skill or the Backstage SLO generator):**
 - **Prototype deleted after merge:** yes / no
 - **SLO link:**
 

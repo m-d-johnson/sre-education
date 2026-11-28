@@ -100,7 +100,8 @@ Three rules the talk makes a point of:
   our format) can help with almost every step. The team owns the result, and their domain SRE
   reviews it.
 - **Everything ends up in Pulumi.** Prototype SLOs in Datadog as much as you like, but every SLO
-  and alert must be managed with Pulumi, and the prototype deleted.
+  and alert must be managed with Pulumi, and the prototype deleted. The Pulumi comes from the
+  AI skill or the Backstage SLO generator: code on the slides is illustrative.
 - **Start with one microservice.** A team's first SLIs and SLOs cover a single microservice,
   scoped to its own requests. Customer journeys that cross several services matter, but they
   come later, built on the services' own SLOs.
@@ -150,9 +151,10 @@ package.json            Slidev and npm scripts
 - **Acme** service names (`quote-api`, `team:quotes`, `@oncall-quotes`), the vehicle-data
   provider and the numbers on the burn-down and AI conversation slides are placeholders. Replace
   them with real ones before launch (see `LAUNCH-TODO.md`).
-- The **Pulumi code** on slides 33 and 35 was checked against the `pulumi_datadog` Python package's
-  API but hasn't been run against a Datadog account. Replace it with real output from the AI
-  skill or the Backstage generator.
+- The **code** on the slides (33, 34 and 35) is **illustrative**, and labelled so. Teams always use
+  the code the Acme AI skill or the Backstage SLO generator writes, never code copied from the
+  slides. The arguments were checked against the `pulumi_datadog` Python package and the query
+  syntax against Datadog's docs, but it hasn't been run against a Datadog account.
 - The error budget policy thresholds on slide 36 are an example. The
   **SLO policy on the Acme wiki** is the source of truth; make sure the deck agrees with it.
 
