@@ -209,7 +209,7 @@ About 10 minutes: what to do when a cascade has started.
 
 <div class="grid grid-cols-2 gap-4 mt-2">
 <Card v-click title="Add capacity, if it helps" icon="i-carbon-growth">If the problem is load, not a bug.</Card>
-<Card v-click title="Stop health checks killing servers" icon="i-carbon-health-cross">Restarting busy servers moves their load to the rest.</Card>
+<Card v-click title="Stop health checks restarting servers" icon="i-carbon-health-cross">Restarting busy servers moves their load to the rest.</Card>
 <Card v-click title="Drop traffic, then let it back" icon="i-carbon-arrow-down">Gradually, so the recovery doesn't cause a new spike.</Card>
 <Card v-click title="Turn off extras" icon="i-carbon-power">Degraded modes, batch jobs, non-essential callers.</Card>
 </div>

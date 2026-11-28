@@ -4,7 +4,8 @@
 //
 // Errors (exit 1): a session's plan adds up to more than 45 minutes; a required slide is missing;
 // a part has no activity; "Check yourself" doesn't have three questions; emoji, raw Tailwind
-// colours or opacity utilities on a slide; a Carbon icon that doesn't exist.
+// colours or opacity utilities on a slide; a Carbon icon that doesn't exist; an ok, warn or
+// danger card without an icon (colour alone mustn't carry meaning).
 // Warnings: no prediction or vote in the hook; a part's activities take over 7 minutes; mandate
 // words ("must", "enforce"…) on slides or in notes, which may be fine in context: read them.
 //
@@ -180,6 +181,10 @@ for (const m of modules) {
         report('error', at, 'a raw Tailwind colour: use the theme\'s classes or tokens')
       if (/\bopacity-\d+\b/.test(text))
         report('error', at, '`opacity-*` greys out text below accessible contrast: use text-muted or text-subtle')
+      for (const card of text.matchAll(/<Card\b[^>]*\btone="(ok|warn|danger)"[^>]*>/g)) {
+        if (!/\bicon=/.test(card[0]))
+          report('error', at, `a "${card[1]}" card without an icon: status colours never carry meaning alone`)
+      }
       if (icons) {
         for (const [, name] of text.matchAll(/i-carbon-([a-z0-9-]+)/g)) {
           if (!icons.has(name))

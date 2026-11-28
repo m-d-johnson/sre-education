@@ -618,7 +618,7 @@ This is why engineers should want SLOs, even if they're cynical about process. I
 | <span v-click="2">"We'll be blamed when we miss it."</span> | <span v-click="2">An SLO is not a performance review. Missing it triggers a conversation about priorities, not about people.</span> |
 | <span v-click="3">"We already have monitoring."</span> | <span v-click="3">Monitoring says <i>something changed</i>. An SLO says <i>whether it matters to users</i>.</span> |
 | <span v-click="4">"My service is internal / a batch job."</span> | <span v-click="4">Internal teams are users too. Batch jobs get freshness and completion SLIs.</span> |
-| <span v-click="5">"What if we pick the wrong number?"</span> | <span v-click="5">You will, at first. That's expected: your domain SRE can sanity-check it, and you review it monthly.</span> |
+| <span v-click="5">"What if we pick the wrong number?"</span> | <span v-click="5">You will, at first. That's expected: your domain SRE can double-check it, and you review it monthly.</span> |
 | <span v-click="6">"Our service doesn't export the metrics we'd need."</span> | <span v-click="6">Common, and fixable: an AI skill can tell you what to change in the service so it emits them.</span> |
 | <span v-click="7">"I don't know where to start."</span> | <span v-click="7">Ask the Acme AI skill: it suggests SLIs and targets for your service. Your domain SRE checks the result.</span> |
 

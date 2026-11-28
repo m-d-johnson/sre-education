@@ -178,8 +178,11 @@ jobs:
 
       # Vercel serves the site exactly as built here: it's uploaded as prebuilt static output
       # (Build Output API v3), so Vercel runs no build of its own.
+      # Non-fatal: Vercel's free plan allows 5,000 new file uploads a day, and a day of many pushes
+      # can reach it. The release above is already published; the next deploy catches up.
       - name: Deploy to Vercel
         if: env.VERCEL_TOKEN != ''
+        continue-on-error: true
         run: |
           mkdir -p .vercel/output
           cp -R site .vercel/output/static

@@ -84,7 +84,12 @@ The full rules are in `AGENTS.md`; these are the ones changes most often break:
 - **Visual style:** theme components (`Card`, `Callout`, `Activity`, `Placeholder`, `SreRef`),
   theme colour classes, Carbon icons that exist, no emoji, one `#` title per slide on one line,
   sentence case, British English.
-- **Accessible (WCAG 2.2 AA):** never colour alone for meaning; text no smaller than `text-sm`
+- **Respectful, inclusive language:** "they" for anyone unnamed; examples with a range of names,
+  and a named person never makes the mistake; no ableist metaphors ("sanity check", "crazy"); <!-- language-check: ignore -->
+  neutral technical terms ("allowlist", "primary/replica"); about systems, never people; plain
+  English for readers of English as a second language. `AGENTS.md` has the list.
+- **Accessible (WCAG 2.2 AA) and colour-blind friendly:** never colour alone for meaning (an ok,
+  warn or danger card always has an icon); text no smaller than `text-sm`
   except labels; a header for every table column; charts and diagrams described with
   `role="img"` and an `aria-label`; link text that makes sense alone. Colour changes go in
   `tokens.css` and must pass the contrast check.
@@ -105,8 +110,8 @@ A slide change usually touches more than the deck:
 
 ## 6. Verify
 
-1. `npm run check` from the repository root: colour contrast, session structure and timing,
-   and speaker notes. Fix every **error**. Read every **warning**: mandate words may be fine in a
+1. `npm run check` from the repository root: colour contrast and colour blindness, session
+   structure and timing, inclusive language, and speaker notes. Fix every **error**. Read every **warning**: mandate words may be fine in a
    quotation; a long activity may be a planned workshop.
 2. Build: the module's `npm run build:site`, or `npm run build:site` at the root for theme
    changes.
@@ -127,6 +132,7 @@ Answer each, and put any "no" in your summary to the user:
 - Is every Acme fact confirmed, or marked `TODO (maintainers)`?
 - Is every default given with its reason, and nothing worded as a mandate?
 - Does it follow the visual style and pass the accessibility rules?
+- Is the language respectful, gender-neutral and plain enough for second-language readers?
 - Are the README, presenter guide, `TODO.md` and `CURRICULUM.md` still true?
 
 Commit with a message that says what changed and why, in British English. Don't commit build

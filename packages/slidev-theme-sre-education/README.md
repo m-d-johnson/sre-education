@@ -46,7 +46,7 @@ rebrand (for example to Acme's brand colours), change that file only.
 | Surface, line | `--sre-surface`, `--sre-line` | `#f5f7fa`, `#e2e6ec` | Quiet backgrounds, hairlines | |
 | Primary | `--sre-primary` | `#0d7776` | Structure: section slides, links, bullets, card stripes, the top band | Emphasis |
 | Accent | `--sre-accent` | `#cd7925` | Fills, stripes and bars: the **one** thing to notice on a slide; the error budget; the progress bar | Text: use `--sre-accent-ink` (`#9f580d`), which `text-accent` already does |
-| OK, warn, danger | `--sre-ok`, `--sre-warn`, `--sre-danger` | `#27784c`, `#926019`, `#c53030` | Meaning: good, caution, bad | Decoration, or telling items apart |
+| OK, warn, danger | `--sre-ok`, `--sre-warn`, `--sre-danger` | `#1a5c2e`, `#8a5a00`, `#c43156` | Meaning: good, caution, bad | Decoration, or telling items apart |
 
 Each colour has a `-soft` tint for backgrounds (`--sre-primary-soft` and so on).
 
@@ -170,13 +170,18 @@ built in; the rest depends on how decks use it.
 - **Motion.** People whose system asks for reduced motion get no slide transitions or animated
   reveals.
 - **Focus.** Links and controls show a clear focus ring for keyboard users.
+- **Colour blindness.** The status colours (ok, warn, danger) are chosen to stay distinguishable
+  with protanopia, deuteranopia and tritanopia, which together affect about 1 in 12 men and
+  1 in 200 women. The same check simulates them: a token change that makes two status colours too
+  alike fails `npm run check`. Danger is a raspberry red, not a pure red, for this reason.
 - **Links** are underlined, not told apart by colour alone. Icons are decorative and hidden from
   screen readers; the text beside them carries the meaning.
 
 **Up to each deck:**
 
-- **Never use colour alone to carry meaning.** A green or red card also says "good" or "bad" in
-  words, or with an icon and a title that do. Charts label their lines and points.
+- **Never use colour alone to carry meaning.** An ok, warn or danger card always has an icon
+  (`npm run check` fails without one), and its title says what it means. Charts label their lines
+  and points, and use line style (solid, dashed) as well as colour.
 - **Keep text readable from the back of the room:** body text at the default size, `text-sm` at
   the smallest for dense tables, and `text-xs` only for labels.
 - **One `#` title per slide, in order,** so the slide structure makes sense read aloud. Tables

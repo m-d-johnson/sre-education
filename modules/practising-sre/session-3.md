@@ -162,15 +162,15 @@ About 10 minutes: practising incidents before they're real.
 
 <div class="grid grid-cols-4 gap-3 mt-4 text-sm">
 <Card v-click eyebrow="1" title="Pick an incident" icon="i-carbon-document">A real one, with a good postmortem.</Card>
-<Card v-click eyebrow="2" title="Prepare" icon="i-carbon-data-share">The game master gathers the timeline, graphs and logs.</Card>
-<Card v-click eyebrow="3" title="Play" icon="i-carbon-game-console">A volunteer responds out loud, asking for data; the game master reveals it.</Card>
+<Card v-click eyebrow="2" title="Prepare" icon="i-carbon-data-share">The facilitator gathers the timeline, graphs and logs.</Card>
+<Card v-click eyebrow="3" title="Play" icon="i-carbon-game-console">A volunteer responds out loud, asking for data; the facilitator reveals it.</Card>
 <Card v-click eyebrow="4" title="Debrief" icon="i-carbon-chat">What went well? What would we change in playbooks and tools?</Card>
 </div>
 
 <Callout v-click kind="tip">The volunteer isn't being tested. The playbooks and tools are.</Callout>
 
 <!--
-The wheel of misfortune is from chapter 28 of the SRE book. It's a role-play: someone plays on-call, the game master plays the system.
+The wheel of misfortune is from chapter 28 of the SRE book. It's a role-play: someone plays on-call, the facilitator plays the system.
 
 Make the callout explicit every time you run one. If it feels like an exam, nobody volunteers twice.
 -->

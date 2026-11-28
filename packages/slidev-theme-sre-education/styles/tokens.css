@@ -14,6 +14,10 @@
  * every "-soft" tint, in both modes; accent (fills only) reaches 3:1. Check any change with
  * `node scripts/check-contrast.mjs` from the repository root. accent-ink is the accent colour for
  * text: plain accent is too light for text on a light background.
+ *
+ * Colour blindness: ok, warn and danger are chosen to stay distinguishable under simulated
+ * protanopia, deuteranopia and tritanopia (the same check tests them). They still never carry
+ * meaning alone: status colours always come with an icon or a word.
  */
 :root {
   --sre-ink: #0f1b2d;
@@ -34,11 +38,11 @@
   --sre-accent-ink: #9f580d;
   --sre-accent-soft: #fbf0e3;
 
-  --sre-ok: #27784c;
+  --sre-ok: #1a5c2e;
   --sre-ok-soft: #e6f4ec;
-  --sre-warn: #926019;
+  --sre-warn: #8a5a00;
   --sre-warn-soft: #fbf3e0;
-  --sre-danger: #c53030;
+  --sre-danger: #c43156;
   --sre-danger-soft: #fbeaea;
 
   --sre-radius: 10px;
@@ -72,11 +76,11 @@ html.dark {
   --sre-accent-ink: #f0a043;
   --sre-accent-soft: #3a2a14;
 
-  --sre-ok: #4cc38a;
+  --sre-ok: #a0df81;
   --sre-ok-soft: #12321f;
-  --sre-warn: #e0b44a;
+  --sre-warn: #f3b816;
   --sre-warn-soft: #352a10;
-  --sre-danger: #f27a73;
+  --sre-danger: #f8728d;
   --sre-danger-soft: #3a1716;
 
   --sre-shadow: none;

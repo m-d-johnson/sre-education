@@ -154,7 +154,7 @@ At Google, decommissioning automation once wiped the disks of far more machines 
 <!--
 The cost side. Automation is software, with everything that implies.
 
-The second card is the important one. The SRE book ends its automation chapter with a story: a bug in Google's machine-decommissioning automation sent far more machines than intended to have their disks wiped, and it did so quickly. Recovery took days. Use the story to make the point that automation needs safety limits: rate limits, sanity checks on how much it's about to change, and a way to stop it.
+The second card is the important one. The SRE book ends its automation chapter with a story: a bug in Google's machine-decommissioning automation sent far more machines than intended to have their disks wiped, and it did so quickly. Recovery took days. Use the story to make the point that automation needs safety limits: rate limits, safety checks on how much it's about to change, and a way to stop it.
 
 Activity (2 minutes, solo): 30 minutes a week saved; 2 days is about 16 hours, so about 32 weeks, ignoring maintenance. Then ask what changes if the task grows with traffic, or if a mistake in it causes an incident: consistency and safety have value beyond the time saved.
 -->
@@ -179,11 +179,11 @@ About 10 minutes: automation isn't on or off. There's a scale, and the best end 
 <div class="text-sm mt-2">Example: failing over a database when its primary dies</div>
 
 <div class="grid grid-cols-5 gap-2 mt-4 items-end text-sm">
-<div v-click><Card title="1 · Manual" tone="danger"><div style="min-height:4.5rem">An engineer fails it over by hand, following a runbook.</div></Card></div>
-<div v-click><Card title="2 · My script" tone="warn"><div style="min-height:6.5rem">One engineer has a failover script on their laptop.</div></Card></div>
-<div v-click><Card title="3 · Our script" tone="primary"><div style="min-height:8.5rem">A shared, generic failover tool everyone uses and maintains.</div></Card></div>
-<div v-click><Card title="4 · Built in" tone="primary"><div style="min-height:10.5rem">The database ships with its own failover automation, maintained by its owners.</div></Card></div>
-<div v-click><Card title="5 · Autopilot" tone="ok"><div style="min-height:12.5rem">The system notices the failure and fails over by itself. No automation needed.</div></Card></div>
+<div v-click><Card title="1 · Manual" icon="i-carbon-touch-1" tone="danger"><div style="min-height:4.5rem">An engineer fails it over by hand, following a runbook.</div></Card></div>
+<div v-click><Card title="2 · My script" icon="i-carbon-laptop" tone="warn"><div style="min-height:6.5rem">One engineer has a failover script on their laptop.</div></Card></div>
+<div v-click><Card title="3 · Our script" icon="i-carbon-user-multiple" tone="primary"><div style="min-height:8.5rem">A shared, generic failover tool everyone uses and maintains.</div></Card></div>
+<div v-click><Card title="4 · Built in" icon="i-carbon-data-base" tone="primary"><div style="min-height:10.5rem">The database ships with its own failover automation, maintained by its owners.</div></Card></div>
+<div v-click><Card title="5 · Autopilot" icon="i-carbon-bot" tone="ok"><div style="min-height:12.5rem">The system notices the failure and fails over by itself. No automation needed.</div></Card></div>
 </div>
 
 <!--

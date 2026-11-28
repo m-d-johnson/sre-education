@@ -39,7 +39,7 @@ browser check for content that runs past the footer.
 
 ```bash
 npm install          # once, at the root; Node.js 22.22 or later. Installs every module
-npm run check        # contrast, session structure and 45-minute plans, and speaker notes in every module
+npm run check        # contrast and colour blindness, sessions and 45-minute plans, language, speaker notes
 npm run build        # every module's decks
 npm run build:site   # one combined site in site/, with an index page (about a minute)
 npm run serve:site   # serve site/ at http://localhost:8770
@@ -195,7 +195,9 @@ slides. The rules that matter most:
   headings; bold for the phrase to remember, not whole sentences.
 - **Space:** stop well above the footer. Cut words before shrinking text; split the slide
   before going below `text-sm`.
-- **Accessible by default (WCAG 2.2 AA).** Never use colour alone to carry meaning; keep text at
+- **Accessible by default (WCAG 2.2 AA), and colour-blind friendly.** Never use colour alone to
+  carry meaning: an ok, warn or danger card always has an icon (`npm run check` enforces it), and
+  coloured text has a word or icon that says the same; keep text at
   `text-sm` or larger except labels; give every table column a header; describe charts and
   diagrams (`role="img"` and an `aria-label`); write link text that makes sense on its own.
   Colour tokens must pass `scripts/check-contrast.mjs` (part of `npm run check`). The theme
@@ -224,6 +226,29 @@ slides. The rules that matter most:
 - British English (prioritise, colour, behaviour).
 - Sentence case for titles. Numbers as digits, units spelled out where it helps ("43 minutes").
 - One idea per slide. If a slide needs a scroll, it needs splitting.
+
+### Respectful, inclusive language
+
+`npm run check` runs `scripts/check-language.mjs`, which fails on the clearest cases and warns
+on the rest. The checker can't judge context, so these rules are yours to keep:
+
+- **Gender-neutral.** "They" for anyone unnamed or hypothetical, never generic "he" or "she". <!-- language-check: ignore -->
+  Address groups as "everyone" or "the room". Job titles without gender ("chair", "staff",
+  "person-hours").
+- **Examples reflect the people in the room.** Spread example names across cultures and
+  genders, and keep them neutral: a named person in an example never makes the mistake (that's
+  "the deploy", "a config change").
+- **No ableist metaphors.** "Check" or "double-check", not "sanity check"; "surprising", not <!-- language-check: ignore -->
+  "crazy"; "can't see", not "blind to". <!-- language-check: ignore -->
+- **Neutral technical terms.** "Allowlist" and "denylist"; "primary" and "replica"; "facilitator"
+  rather than "game master". <!-- language-check: ignore -->
+- **About systems, never people.** Activities, examples and postmortem language describe what
+  the system allowed, not who failed. Nobody is singled out: activities are in pairs or
+  volunteered, never cold-called.
+- **Respect every audience.** No role is the butt of a joke, and no team's experience is framed
+  as remedial.
+- **Plain English for every reader.** Many people at Acme read English as a second or third
+  language: short sentences, no idioms that only work in one culture, acronyms spelled out once.
 
 ## Checking slides
 

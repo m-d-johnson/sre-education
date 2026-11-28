@@ -151,14 +151,14 @@ About 10 minutes: how it works, and a quick tabletop now.
 
 <div class="grid grid-cols-3 gap-4 mt-2">
 <Card v-click eyebrow="Before" title="Prepare" icon="i-carbon-document">Pick a real incident with a good postmortem. Gather the graphs, logs and timeline.</Card>
-<Card v-click eyebrow="During" title="Play" icon="i-carbon-game-console">A volunteer responds out loud. The game master reveals data when asked.</Card>
+<Card v-click eyebrow="During" title="Play" icon="i-carbon-game-console">A volunteer responds out loud. The facilitator reveals data when asked.</Card>
 <Card v-click eyebrow="After" title="Debrief" icon="i-carbon-chat">What went well? What would we change in playbooks and tools?</Card>
 </div>
 
 <Callout v-click kind="tip">The volunteer isn't being tested. The playbooks and tools are.</Callout>
 
 <!--
-The wheel of misfortune is from chapter 28 of the SRE book. The game master plays the system: they answer questions like "what does the error graph show?" with the real data from the past incident.
+The wheel of misfortune is from chapter 28 of the SRE book. The facilitator plays the system: they answer questions like "what does the error graph show?" with the real data from the past incident.
 
 Say the callout every time. If it feels like an exam, nobody volunteers twice.
 -->
