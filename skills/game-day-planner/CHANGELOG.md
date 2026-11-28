@@ -1,5 +1,12 @@
 # Changelog: game-day-planner
 
+## 1.2.0
+
+2026-11-28. After a review: read-only now covers every connected tool, and no secrets are quoted; a
+reachability check comes first and data is sampled from the top down; the documentation check comes
+before the write-up; diagrams, next steps and documentation notes are included where they help, not
+always.
+
 ## 1.1.0
 
 2026-11-28. Reads the code and configuration as well as logs and metrics; makes every suggestion a

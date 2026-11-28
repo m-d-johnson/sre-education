@@ -1,7 +1,7 @@
 ---
 name: try-it-this-week-coach
 description: Turns an SRE education session's "Try it this week" task into a concrete, personal one using the person's own service data from the Datadog and GitHub MCP servers, helps them do it in under an hour, and later asks them the session's "Check yourself" questions again to make the learning stick. Use when someone has attended a session and says "help me with this week's task", asks how a session applies to their service, or wants to revise what a session covered.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # "Try it this week" coach
@@ -27,10 +27,9 @@ Not for: delivering a session, or doing the task for the person. It coaches; the
   education repository (`modules/<module>/session-<n>.md`). Look in the current directory first;
   if it isn't there, ask where the repository is, and read it locally or through the GitHub MCP.
 - **MCP servers:** Datadog and GitHub, for the person's own data. Which data depends on the task.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -43,18 +42,30 @@ Not for: delivering a session, or doing the task for the person. It coaches; the
 - **Read-only, and show the evidence** for anything taken from their data.
 - **Point onwards:** if a task needs more than coaching, suggest the skill that fits (for example
   `page-hygiene-reviewer` for "count your noisy pages").
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
   person's own code where the task needs it, for example where a request is measured or what an
   alert watches. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
+- **Short when it should be.** Keep it a conversation: a diagram only where it helps the person see
+  their service.
 
 ## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
 
 1. **Find the session** in the repository, and read its objectives, its "Try it this week" task
    and its "Check yourself" questions.
@@ -63,15 +74,16 @@ Not for: delivering a session, or doing the task for the person. It coaches; the
    night; here they are by monitor". Show the evidence.
 3. **Do the first step together:** pull the data, and ask the questions the task asks of them
    (for example "which of these would you stop paging for?"). Let them answer.
-4. **Write it down:** a short note of what they found and decided, and one next action with a
+4. **Check the documentation:** the team's documents the task touches, such as the README, an SLO
+   document or a playbook. Note what's missing, out of date or contradicts what you found, for the
+   output.
+5. **Write it down:** a short note of what they found and decided, and one next action with a
    date, in their words. Suggest they share it with their team.
-5. **Offer the revisit:** suggest coming back in a week for the "Check yourself" questions.
-6. **When they come back,** ask the three questions one at a time, wait for each answer, then
+6. **Offer the revisit:** suggest coming back in a week for the "Check yourself" questions.
+7. **When they come back,** ask for last time's note (or the session and task), since you may not
+   remember it, then ask the three questions one at a time, wait for each answer, then
    confirm or explain with a link to the slide. Finish with how the task went, and one thing to
    try next.
-7. **Check the documentation:** the team's documents the task touches, such as the README, an SLO
-   document or a playbook. If something is missing, out of date or contradicts what you found, say
-   so, and ask whether the team would like you to draft or update it, as a draft for them to review.
 
 ## Output
 
@@ -82,13 +94,14 @@ During the task, a conversation; at the end, a short Markdown note:
 3. What they decided, in their words.
 4. One next action, with a date.
 5. When to revisit, for the "Check yourself" questions.
+6. Further reading: the session's own "Further reading" slide.
 
-Every output also has:
+Where they add something, also:
 
 - **A Mermaid diagram:** a small diagram where it helps them see their own service, such as what the
-  SLI measures along the request path, with a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+  SLI measures along the request path.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -96,8 +109,6 @@ Every output also has:
 - [ ] Decisions are theirs, in their words; nothing was changed for them.
 - [ ] Quiz answers were never shown before they answered.
 - [ ] The note has one dated next action.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

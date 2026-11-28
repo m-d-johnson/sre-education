@@ -1,7 +1,7 @@
 ---
 name: readiness-review-prep
 description: Prepares a production readiness review for a service by checking the six readiness areas against real data from the Datadog and GitHub MCP servers - architecture, dependencies, capacity, SLOs and alerts, on-call and playbooks, release and rollback - and turning the gaps into "what happens when...?" questions ranked by risk to users. Use when a team is preparing a readiness review, a launch, or a handover, or asks "is this service ready for production?". Read-only; an aid to the conversation, never a sign-off.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Readiness review prep
@@ -26,10 +26,9 @@ Not for: approving or blocking a launch. The review is the team's conversation; 
 - **MCP servers:** Datadog (service map, APM, monitors, SLOs, dashboards, capacity metrics) and
   GitHub (CI and deploy configuration, playbooks, README, infrastructure code).
 - **Acme's readiness checklist, if there is one.** Ask for it; otherwise use the six areas.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -40,22 +39,34 @@ Not for: approving or blocking a launch. The review is the team's conversation; 
 - **Show the evidence** for every finding, and say what you couldn't check.
 - **About systems, not people.** No names.
 - **Don't invent Acme facts** (who signs off, the launch process): leave a marked gap.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the code
-  and configuration behind the six areas: health checks, timeouts, retries, graceful shutdown,
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
+  code and configuration behind the six areas: health checks, timeouts, retries, graceful shutdown,
   deploy and rollback settings, and resource limits. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
 
 ## Steps
 
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
+
 1. **Scope.** Confirm the service, repository, what's changing, and the failure that worries the
    team most. Start there.
-2. **Check the six areas from data:**
+2. **Check the six areas from data** (for depth, `dependency-cascade-mapper` maps the
+   dependencies and `capacity-campaign-planner` plans for a peak; suggest them rather than repeating
+   their work):
    - **Architecture:** components and single points of failure (one instance, one zone, one
      database), from the service map and infrastructure code.
    - **Dependencies:** what it calls, those services' SLOs if any, and whether the code sets
@@ -70,16 +81,15 @@ Not for: approving or blocking a launch. The review is the team's conversation; 
      gradual rollout, how rollback works, and migrations that can't be undone.
 3. **Score each area** 1 to 5 with a sentence of evidence. Be generous where the data is missing:
    say "couldn't check" rather than scoring low.
-4. **Write the questions.** For each gap, a "what happens when…?" question, such as "What happens
+4. **Check the documentation:** the service's README, architecture notes, playbooks and on-call
+   handover: a missing one is a readiness gap. Note what's missing, out of date or contradicts what
+   you found, for the output.
+5. **Write the questions.** For each gap, a "what happens when…?" question, such as "What happens
    when the pricing service takes 10 seconds to answer?". Rank them by risk to users.
-5. **Draft the agenda** for a one-hour review: the failure that worries the team most, then the
+6. **Draft the agenda** for a one-hour review: the failure that worries the team most, then the
    top questions, then the areas, and the people to invite.
-6. **Suggest first actions** for the likely findings, each specific and typed (prevent, detect,
+7. **Suggest first actions** for the likely findings, each specific and typed (prevent, detect,
    mitigate), for the team to rank after the review.
-7. **Check the documentation:** the service's README, architecture notes, playbooks and on-call
-   handover: a missing one is a readiness gap. If something is missing, out of date or contradicts
-   what you found, say so, and ask whether the team would like you to draft or update it, as a draft
-   for them to review.
 
 ## Output
 
@@ -93,12 +103,12 @@ A Markdown review pack:
 6. What couldn't be checked; Acme facts to fill in.
 7. Further reading: SRE book chapter 32 and appendix B; Production readiness, sessions 1 and 2.
 
-Every output also has:
+Where they add something, also:
 
 - **A Mermaid diagram:** an architecture flowchart of the service, its dependencies and its users,
-  with the gaps found named in the labels, with a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+  with the gaps found named in the labels.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -107,8 +117,6 @@ Every output also has:
 - [ ] Nothing reads as a pass, a fail or a sign-off.
 - [ ] No names; Acme facts not found are marked as gaps.
 - [ ] The agenda fits an hour.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

@@ -19,6 +19,8 @@
 
 ## Timeline
 
+<!-- A Mermaid timeline of the key times goes here, with one sentence describing it. -->
+
 All times {timezone}.
 
 | Time | What happened | Source |

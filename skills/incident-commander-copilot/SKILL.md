@@ -1,7 +1,7 @@
 ---
 name: incident-commander-copilot
 description: Supports the incident commander during a live incident - keeping the incident state document and timeline current, drafting regular status updates, answering "what changed?" from deploys, flags, config and traffic (via the Datadog and GitHub MCP servers), and prompting for roles, updates and handover. Use when an incident is in progress and someone asks for help coordinating, an update, a timeline, a handover note or "what changed?". It coordinates; it never debugs or changes production itself.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Incident commander co-pilot
@@ -25,13 +25,13 @@ Not for: debugging or fixing the problem itself, or the postmortem afterwards (u
 - **Required:** the affected service or services, and roughly when it started.
 - **As it goes:** what responders report (pasted messages, notes, decisions), in any order.
 - **MCP servers:** Datadog (monitors firing, key metrics, events, deploy markers, SLO burn) and
-  GitHub (recent deploys, merged pull requests, config and flag changes).
+  GitHub (recent deploys, merged pull requests, config changes; flag changes
+  if a flag service is connected, otherwise ask).
 - **Acme's incident process:** severity levels, update cadence, channels. Ask once; if unknown,
   use sensible defaults and say they're defaults.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -45,22 +45,36 @@ Not for: debugging or fixing the problem itself, or the postmortem afterwards (u
 - **No names in shared outputs.** Use roles (incident commander, operations lead, communications
   lead). No customer data.
 - **Don't invent Acme facts:** if the severity scheme or channels are unknown, say so.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: recent
-  merged changes, configuration and flag changes in the affected services: the cause is often a
-  change the metrics only hint at. Keep it quick; the incident comes first. Say where the code and
-  the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: recent
+  merged changes and configuration changes in the affected services, when the commander asks: the
+  cause is often a change the metrics only hint at. Say where the code and the data disagree.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
+- **Short when it should be.** While the incident is live, keep to the next action and short
+  updates: no code reading unless asked, no ranked improvements and no documentation review. Those
+  come at the end, in the handover or for `postmortem-drafter`.
 
 ## Steps
 
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
+
 1. **Open the state document** with `templates/incident-state.md`: what's happening, impact,
    severity (if known), roles, current hypothesis, actions in flight, next update time.
+   Offer to keep it in a local file and update it as you go, so a long incident, a handover or a
+   new conversation doesn't lose it.
 2. **Answer "what changed?"** straight away: deploys, merged pull requests, config and flag
    changes, and traffic shifts in the hours before the first symptom, newest first, each with a
    link. Present them as leads to check, not causes.
@@ -75,10 +89,9 @@ Not for: debugging or fixing the problem itself, or the postmortem afterwards (u
 7. **Draft the handover** when someone hands over or the incident is long: state, open actions,
    what's been ruled out, who holds which role.
 8. **At the end,** draft the closing update and hand the timeline to `postmortem-drafter`.
-9. **Check the documentation:** the playbook for the alert that fired, and afterwards whether it
-   helped and what to change. If something is missing, out of date or contradicts what you found,
-   say so, and ask whether the team would like you to draft or update it, as a draft for them to
-   review.
+9. **Check the documentation:** the playbook for the alert that fired: after the incident, whether
+   it helped and what to change. Note what's missing, out of date or contradicts what you found, for
+   the output.
 
 ## Output
 
@@ -89,13 +102,15 @@ As the incident goes, short messages in the conversation; on request, Markdown d
 3. Status updates: responders and stakeholder versions.
 4. "What changed?": a list of recent changes with links.
 5. A handover note, and the closing update.
+6. Further reading, at the end: SRE book chapter 14 (Managing incidents); Managing incidents,
+   sessions 1 and 2.
 
-Every output also has:
+Where they add something, also:
 
-- **A Mermaid diagram:** a timeline of the incident so far, on request or at handover, with
-  a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+- **A Mermaid diagram:** a timeline of the incident (Mermaid `timeline`), at handover or at the end,
+  not while it's live.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -104,8 +119,6 @@ Every output also has:
 - [ ] Updates are short, plain and say when the next one is.
 - [ ] Shared outputs use roles, not names, and contain no customer data.
 - [ ] Unknown Acme process details are marked as defaults.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

@@ -32,22 +32,22 @@ you what it read.
 
 | Skill | Version | Stage | What it does | Try saying |
 | --- | --- | --- | --- | --- |
-| [readiness-review-prep](readiness-review-prep/) | 1.1.0 | Before | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
-| [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.1.0 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
-| [release-risk-advisor](release-risk-advisor/) | 1.1.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
-| [capacity-campaign-planner](capacity-campaign-planner/) | 1.1.0 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
-| [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.1.0 | On call | Finds the noise in a team's pages, ranks it by pain, and drafts fixes such as burn-rate alerts in Pulumi | "Review the quotes team's pages from the last 30 days" |
-| [on-call-health-digest](on-call-health-digest/) | 1.1.0 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
-| [playbook-writer](playbook-writer/) | 1.1.0 | On call | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
-| [incident-commander-copilot](incident-commander-copilot/) | 1.1.0 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
-| [postmortem-drafter](postmortem-drafter/) | 1.1.0 | After | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
-| [incident-pattern-analyst](incident-pattern-analyst/) | 1.1.0 | After | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
-| [wheel-of-misfortune](wheel-of-misfortune/) | 1.1.0 | Practice | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
-| [game-day-planner](game-day-planner/) | 1.1.0 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
-| [error-budget-digest](error-budget-digest/) | 1.1.0 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
-| [toil-finder](toil-finder/) | 1.1.0 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
-| [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.1.0 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, with draft Pulumi | "Design SLOs for the nightly renewal pricing pipeline" |
-| [try-it-this-week-coach](try-it-this-week-coach/) | 1.1.0 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
+| [readiness-review-prep](readiness-review-prep/) | 1.2.0 | Before | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
+| [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.2.0 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
+| [release-risk-advisor](release-risk-advisor/) | 1.2.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
+| [capacity-campaign-planner](capacity-campaign-planner/) | 1.2.0 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
+| [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.2.0 | On call | Finds the noise in a team's pages, ranks it by pain, and drafts fixes such as burn-rate alerts in Pulumi | "Review the quotes team's pages from the last 30 days" |
+| [on-call-health-digest](on-call-health-digest/) | 1.2.0 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
+| [playbook-writer](playbook-writer/) | 1.2.0 | On call | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
+| [incident-commander-copilot](incident-commander-copilot/) | 1.2.0 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
+| [postmortem-drafter](postmortem-drafter/) | 1.2.0 | After | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
+| [incident-pattern-analyst](incident-pattern-analyst/) | 1.2.0 | After | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims domain's incidents last quarter?" |
+| [wheel-of-misfortune](wheel-of-misfortune/) | 1.2.0 | Practice | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
+| [game-day-planner](game-day-planner/) | 1.2.0 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
+| [error-budget-digest](error-budget-digest/) | 1.2.0 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
+| [toil-finder](toil-finder/) | 1.2.0 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
+| [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.2.0 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, with draft Pulumi | "Design SLOs for the nightly renewal pricing pipeline" |
+| [try-it-this-week-coach](try-it-this-week-coach/) | 1.2.0 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
 
 ```mermaid
 flowchart LR
@@ -82,29 +82,34 @@ in between; the ongoing skills run alongside all four.*
 | Set SLOs for a data pipeline | `data-pipeline-slo-designer` |
 | Apply a session to your own service | `try-it-this-week-coach` |
 
+More are proposed in [`IDEAS.md`](IDEAS.md), ranked, with how each would work.
+
 ## What every skill promises
 
 - **AI drafts; you decide.** Skills draft. People review, change and own the result.
-- **Read-only.** Skills read data; they don't change production, monitors, code or tickets.
-  Anything that would change something comes as a draft (a pull request, Pulumi, a document)
-  for a person to review and apply.
+- **Read-only, everywhere.** Skills read from every connected tool and write to none: no
+  comments, tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts
+  (a pull request description, Pulumi, a document) stay in the conversation for a person to
+  review and apply.
 - **Advise, never gate.** Findings are suggestions with reasons, not approvals or blocks.
-- **Blameless.** No individual names in what they produce. Findings are about systems.
+- **Blameless.** No individual names in what they produce. Findings are about systems, and small
+  groups are reported so no one person can be picked out.
 - **Show the evidence.** Every claim says where it came from: the monitor, dashboard, commit or
   query. Where data is missing, the skill says so and marks its assumptions.
-- **Mind the data.** No customer data or personal details in outputs: logs and traces are
-  summarised, and anything sensitive is removed.
+- **Mind the data.** No secrets (tokens, passwords, keys, connection strings) and no customer data
+  or personal details in outputs: logs and traces are summarised, and anything sensitive is
+  removed. Skills start from totals and the top few items, and say what they sampled.
 - **Point to the learning.** Outputs link to the curriculum session that explains the practice.
-- **Actionable.** Every suggestion is a next step someone can take: what to change, where, who
-  by role, and why, ranked. Still advice: the team decides.
+- **Check first.** Each skill checks which MCP servers it can reach before it starts, and says
+  what it can't do without a missing one.
 - **Beyond the telemetry.** Logs and metrics don't tell the whole story, so skills read the code
   and configuration too, and say where they disagree with the data.
-- **Use what you have.** Skills check which other MCP servers and skills you've connected
-  (paging, tickets, chat, documentation) and use them where they help, saying which.
-- **Diagrams in Mermaid.** Every output has at least one Mermaid diagram, described in a
-  sentence for anyone who can't see it.
-- **Documentation.** Where documentation is missing or out of date, skills say so and offer to
-  draft it.
+- **Use what you have.** Skills use the other MCP servers and skills you've connected (paging,
+  tickets, chat, documentation) where they help, and say which.
+- **Next steps, diagrams and documentation, where they help.** Suggestions are ranked next steps
+  (what, where, who by role, how big, why); a Mermaid diagram shows the shape of the problem; and
+  missing or stale documentation is named, with an offer to draft it. Short answers and live
+  incidents stay short.
 
 ## Versions
 
@@ -134,9 +139,10 @@ rules**, **Steps**, **Output**, **Before you hand it over** (a quality checklist
 `description` says what the skill does and "Use when…": it's how Claude decides to use it.
 
 Every skill keeps the promises above, and `npm run check:skills` checks that its `SKILL.md`
-covers each: reading the code, actionable suggestions, other connected tools, a Mermaid diagram
-and documentation. Name the diagram that fits the skill (a timeline for an incident, a graph of
-dependencies, a flowchart of a decision) and what in the code it should read.
+covers each: read-only on every tool, no secrets, a reachability check, reading the code, ranked
+next steps, a Mermaid diagram, other connected tools, documentation and further reading. Name
+the diagram that fits the skill (a timeline for an incident, a graph of dependencies, a bar chart
+of counts) and what in the code it should read.
 
 Write the same way as the curriculum: British English, plain words, persuasive not mandating,
 blameless, inclusive (see the root [`AGENTS.md`](../AGENTS.md)). Name MCP *capabilities* ("the

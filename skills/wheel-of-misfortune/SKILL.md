@@ -1,7 +1,7 @@
 ---
 name: wheel-of-misfortune
 description: Designs a realistic wheel of misfortune (an incident role-play) for the team that owns a service, grounded in its real deploys, dependencies, dashboards, monitors and past incidents from the Datadog and GitHub MCP servers, and produces a facilitator pack. Use when someone asks for a wheel of misfortune, an incident drill, a tabletop or a practice scenario for a service or team. Read-only; it never touches production.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Wheel of misfortune designer
@@ -32,10 +32,9 @@ investigating a live incident.
 - **MCP servers:** Datadog (APM, service map, monitors, SLOs, events, dashboards) and GitHub
   (pull requests, commits, files). If one isn't connected, say what you can't see, and carry on
   with clearly marked assumptions.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -53,18 +52,28 @@ investigating a live incident.
   pull request). Mark assumptions as assumptions.
 - **Don't invent Acme facts.** If you need an incident process, severity level or channel name
   and can't find it, leave a clearly marked gap for the facilitator to fill.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
   failure paths in the code (error handling, retries and fallbacks), so the scenario fails the way
   the system really would. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
 
 ## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
 
 1. **Confirm the scope.** Restate the service, repository, length and audience. Ask only for
    what you can't find.
@@ -82,7 +91,10 @@ investigating a live incident.
    change, a slow dependency, a traffic spike, a retry storm, a data delay) over exotic ones.
    Show the shortlist, recommend one, and let the facilitator choose. If they've said "just
    pick", choose the one with the most learning value and say why.
-5. **Write the scenario** with the template in `templates/facilitator-pack.md`:
+5. **Check the documentation:** the playbooks the scenario relies on: the exercise usually shows
+   which are missing or out of date. Note what's missing, out of date or contradicts what you found,
+   for the output.
+6. **Write the scenario** with the template in `templates/facilitator-pack.md`:
    - the **opening page**, worded as the real monitor would word it;
    - the **ground truth** (facilitator only): cause, timeline, and why it's plausible here;
    - a **reveal table**: "if they ask for or do X, show or say Y", with the real dashboard or
@@ -93,15 +105,11 @@ investigating a live incident.
    - **what good looks like** at each stage: triage, roles, communication, mitigation,
      verification, handover;
    - a **timebox** and a stop point.
-6. **Write the debrief:** the questions to ask, the gaps the scenario was designed to expose
+7. **Write the debrief:** the questions to ask, the gaps the scenario was designed to expose
    (missing playbook steps, dashboards, permissions, alerts), and a table for the actions.
-7. **Write the participant brief:** what a volunteer needs to know beforehand, without spoilers.
-8. **Check it** against "Before you hand it over", then offer to save it as
+8. **Write the participant brief:** what a volunteer needs to know beforehand, without spoilers.
+9. **Check it** against "Before you hand it over", then offer to save it as
    `wheel-of-misfortune-<service>-<yyyy-mm-dd>.md`, or wherever the facilitator prefers.
-9. **Check the documentation:** the playbooks the scenario relies on: the exercise usually shows
-   which are missing or out of date. If something is missing, out of date or contradicts what you
-   found, say so, and ask whether the team would like you to draft or update it, as a draft for them
-   to review.
 
 ## Output
 
@@ -115,12 +123,12 @@ One Markdown document, the facilitator pack, following `templates/facilitator-pa
 5. Debrief: questions, gaps to look for, actions table.
 6. Further reading: SRE book chapter 28, and Managing incidents, session 3.
 
-Every output also has:
+Where they add something, also:
 
-- **A Mermaid diagram:** a flowchart of the scenario for the facilitator: the opening page, the
-  reveals and the mitigation paths, with a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+- **A Mermaid diagram:** a flowchart of the scenario (the opening page, the reveals and the
+  mitigation paths), in the facilitator-only section because it gives the scenario away.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -131,8 +139,6 @@ Every output also has:
 - [ ] The language is blameless: the volunteer can't "fail"; the scenario tests the system.
 - [ ] Gaps in Acme facts (severity levels, channels) are marked for the facilitator, not invented.
 - [ ] The participant brief gives nothing away.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

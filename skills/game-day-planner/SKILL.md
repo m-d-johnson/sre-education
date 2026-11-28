@@ -1,7 +1,7 @@
 ---
 name: game-day-planner
 description: Plans a safe game day or recovery test for a service - a real, controlled failure such as losing an instance, slowing a dependency, failing over or restoring from backup - with a hypothesis, the smallest useful blast radius, who to tell, a stop button with agreed stop criteria, what to measure in Datadog, and a write-up template, based on the service's real architecture from the Datadog and GitHub MCP servers. Use when a team wants to run a game day, chaos experiment, failover test or restore drill. It plans; it never injects a failure.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Game day planner
@@ -31,10 +31,9 @@ outside a planned exercise.
   and restore procedures, feature flags and the tools available to inject or stop the failure).
 - **Acme's rules for testing in production,** and who to involve. Ask; if unknown, plan outside
   production and mark the gap.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -50,18 +49,28 @@ outside a planned exercise.
 - **Blameless:** findings are about the system. No names in the write-up.
 - **Don't invent Acme facts:** rules for testing in production, approval or notification
   channels. Leave marked gaps.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
   failure handling under test (timeouts, retries, failover, restore scripts and feature flags), so
   the hypothesis matches what the code would really do. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
 
 ## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
 
 1. **State the hypothesis:** "If {failure} happens, {service} will {expected behaviour}, and
    users will see {impact}, for at most {time}."
@@ -75,14 +84,13 @@ outside a planned exercise.
    hypothesis holds, and what would disprove it.
 6. **Plan the people:** roles (facilitator, operator, observer, communications), who to notify
    and when, and a quiet time chosen from traffic history.
-7. **Write the pre-flight checklist:** backups verified, rollback ready, people told, stop owner
+7. **Check the documentation:** the playbooks and restore procedures the game day exercises, which
+   it should update afterwards. Note what's missing, out of date or contradicts what you found, for
+   the output.
+8. **Write the pre-flight checklist:** backups verified, rollback ready, people told, stop owner
    present, dashboards open.
-8. **Write the write-up template:** hypothesis, what happened, what was learned, recovery time,
+9. **Write the write-up template:** hypothesis, what happened, what was learned, recovery time,
    and actions.
-9. **Check the documentation:** the playbooks and restore procedures the game day exercises, which
-   it should update afterwards. If something is missing, out of date or contradicts what you found,
-   say so, and ask whether the team would like you to draft or update it, as a draft for them to
-   review.
 
 ## Output
 
@@ -99,12 +107,12 @@ A Markdown game day plan:
 9. Gaps: Acme rules and tools to confirm.
 10. Further reading: SRE book chapter 17; Managing incidents, session 3.
 
-Every output also has:
+Where they add something, also:
 
 - **A Mermaid diagram:** a flowchart of the game day: its steps, the checks between them and the
-  stop points, with a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+  stop points.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -113,8 +121,6 @@ Every output also has:
 - [ ] The blast radius is the smallest that still teaches something, with reasons.
 - [ ] Recovery is tested, not just failure.
 - [ ] Nothing was injected or changed; Acme rules not found are marked as gaps.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

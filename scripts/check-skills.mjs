@@ -5,9 +5,9 @@
 //                 does, and "Use when…"), version (semver). Body: the sections in SECTIONS, in order.
 //   README.md     for people, with a "## How to use it" section.
 //   CHANGELOG.md  newest first; its first "## x.y.z" entry matches the version.
-// Every SKILL.md also covers the practices every skill shares (PRACTICES): reading the code as
-// well as the telemetry, actionable suggestions, Mermaid diagrams, other connected tools, and
-// prompting for documentation.
+// Every SKILL.md also covers the practices every skill shares (PRACTICES): read-only on every
+// tool, no secrets, a reachability check, reading the code, ranked next steps, Mermaid diagrams,
+// other connected tools, documentation, and further reading.
 // skills/README.md lists every skill, with its version, in the main table and in "Which skill do I
 // need?". Markdown formatting is checked separately (npm run lint:skills).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
@@ -26,11 +26,15 @@ const SECTIONS = [
 ]
 // What every skill does, and a pattern that shows its SKILL.md says so.
 const PRACTICES = [
-  ['read the code and configuration, not only logs and metrics', /Read the code and configuration/i],
-  ['make suggestions actionable', /actionable/i],
+  ['stay read-only on every connected tool', /Read-only, everywhere/],
+  ['keep secrets and personal data out', /No secrets or personal data/],
+  ['check which servers it can reach first', /First, check what you can reach/],
+  ['read the code and configuration, not only logs and metrics', /Read the code, not only the telemetry/],
+  ['make suggestions ranked next steps', /Suggestions are next steps/],
   ['draw diagrams in Mermaid', /\bMermaid\b/],
   ['use the other MCP servers and skills connected', /other MCP servers and skills/i],
-  ['prompt for documentation to create or update', /\bdocumentation\b/i],
+  ['check the documentation', /Check the documentation/],
+  ['point to further reading in the curriculum', /Further reading/],
 ]
 const KEYS = ['name', 'description', 'version']
 const SEMVER = /^\d+\.\d+\.\d+$/

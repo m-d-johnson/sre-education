@@ -1,7 +1,7 @@
 ---
 name: dependency-cascade-mapper
 description: Maps what a service depends on and how it would behave if each dependency became slow, not just down, by combining the Datadog service map and latency data with the HTTP, database and queue client settings in the GitHub code - flagging missing timeouts, retries at several layers, no backoff, no circuit breaker and shared pools. Use when a team asks how a service could cascade, what happens if a dependency is slow, or wants to harden it against overload. Read-only.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Dependency and cascade mapper
@@ -26,10 +26,9 @@ injection (use `game-day-planner`).
 - **MCP servers:** Datadog (service map, per-dependency latency and errors, traffic) and GitHub
   (the code and configuration that create clients: HTTP, gRPC, database, cache, queues, and any
   service mesh or proxy settings).
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -40,18 +39,28 @@ injection (use `game-day-planner`).
 - **Defaults count.** Where a client library's default applies (some HTTP clients wait forever),
   say which default and how sure you are, and suggest the team checks.
 - **About systems, not people.** No names.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the client
-  set-up for each dependency (timeouts, retries, circuit breakers, pools and fallbacks), which no
-  metric shows until it fails. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
+  client set-up for each dependency (timeouts, retries, circuit breakers, pools and fallbacks),
+  which no metric shows until it fails. Say where the code and the data disagree.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
 
 ## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
 
 1. **List the dependencies** from the service map: each downstream service, database, cache,
    queue and third party, with its call volume and its latency at p50 and p99 over 30 days.
@@ -66,12 +75,11 @@ injection (use `game-day-planner`).
 5. **Answer "what if it's slow?"** for each dependency: what this service would do with 10× its
    usual latency (threads held, queues filling, retries), and what its users would see.
 6. **Rank the risks** by likelihood (the dependency's own history) and impact (how central it is).
-7. **Suggest defences** for the top risks: a timeout, a retry budget or a single retry layer,
+7. **Check the documentation:** the service's architecture or dependency documentation. Note what's
+   missing, out of date or contradicts what you found, for the output.
+8. **Suggest defences** for the top risks: a timeout, a retry budget or a single retry layer,
    backoff with jitter, a circuit breaker, a separate pool (bulkhead), a fallback or degraded
    mode. Draft code or configuration changes, labelled illustrative.
-8. **Check the documentation:** the service's architecture or dependency documentation. If something
-   is missing, out of date or contradicts what you found, say so, and ask whether the team would
-   like you to draft or update it, as a draft for them to review.
 
 ## Output
 
@@ -86,12 +94,12 @@ A Markdown report:
 6. What couldn't be found (settings that may live elsewhere).
 7. Further reading: SRE book chapters 21 and 22; Handling overload, sessions 1 and 2.
 
-Every output also has:
+Where they add something, also:
 
 - **A Mermaid diagram:** a graph of the service and its dependencies, each edge labelled with its
-  timeout and retries, and the riskiest path named in its labels, with a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+  timeout and retries, and the riskiest path named in its labels.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -100,8 +108,6 @@ Every output also has:
 - [ ] Each dependency has a "what if it's slow?" answer in user terms.
 - [ ] Retry multiplication is shown wherever retries stack.
 - [ ] Drafts are labelled illustrative; nothing was changed.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

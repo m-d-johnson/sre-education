@@ -1,7 +1,7 @@
 ---
 name: error-budget-digest
-description: Writes a short, regular summary of a team's or domain's SLOs and error budgets from the Datadog MCP - budget left per service, how fast it's burning, the events that spent it matched to the deploys and incidents in GitHub and Datadog, and what the team's own error budget policy suggests - with an optional version for leaders that gives the questions worth asking rather than a ranking. Use when someone asks how a team's SLOs are doing, for a weekly or monthly error budget review, or whether there's room to ship a risky change. Read-only.
-version: 1.1.0
+description: Writes a short, regular summary of a team's or domain's SLOs and error budgets from the Datadog MCP - budget left per service, how fast it's burning, the events that spent it matched to the deploys and incidents in GitHub and Datadog, and what the team's own error budget policy suggests - with an optional version for leaders that gives the questions worth asking rather than a ranking. Use when someone asks how a team's SLOs are doing, for a weekly or monthly error budget review, or how much budget is left before a risky change (release-risk-advisor reviews the change itself). Read-only.
+version: 1.2.0
 ---
 
 # Error budget digest
@@ -30,10 +30,9 @@ Not for: designing SLOs (use Acme's SLI/SLO designer) or alert noise (use
 - **MCP servers:** Datadog (SLOs, their status and error budget history, burn-rate alerts,
   incidents, events, deploy markers) and GitHub (deploys and merged pull requests, to match
   spending to changes).
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -45,18 +44,28 @@ Not for: designing SLOs (use Acme's SLI/SLO designer) or alert noise (use
   consequences or prescribe actions they haven't agreed.
 - **Read-only,** and **show the evidence** for every spend.
 - **No names.**
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the SLO
-  definitions in Pulumi, to check each SLI measures what users experience, and the changes merged
-  around each drop in the budget. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
+  SLO definitions in Pulumi, to check each SLI measures what users experience, and the changes
+  merged around each drop in the budget. Say where the code and the data disagree.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
 
 ## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
 
 1. **List the SLOs** in scope, with target, window and type.
 2. **For each, find:** budget remaining, burn rate now and over the period, and whether any
@@ -67,14 +76,13 @@ Not for: designing SLOs (use Acme's SLI/SLO designer) or alert noise (use
    example "over 50% spent: extra review for risky changes"). If there's no policy, skip this.
 5. **Spot the outliers:** budgets nearly spent; budgets that never move (target possibly too
    loose); SLOs with no data or broken queries.
-6. **Write the digest,** shortest first.
-7. **Write the leaders' version** if asked: the overall picture in two sentences, and two or
+6. **Check the documentation:** the team's error budget policy and SLO documents; if there's no
+   policy, suggest the team writes one with its product manager. Note what's missing, out of date or
+   contradicts what you found, for the output.
+7. **Write the digest,** shortest first.
+8. **Write the leaders' version** if asked: the overall picture in two sentences, and two or
    three questions worth asking ("Is there budget for the migration?", "Could the documents team
    move faster?"), with no ranking.
-8. **Check the documentation:** the team's error budget policy and SLO documents; if there's no
-   policy, suggest the team writes one with its product manager. If something is missing, out of
-   date or contradicts what you found, say so, and ask whether the team would like you to draft or
-   update it, as a draft for them to review.
 
 ## Output
 
@@ -88,12 +96,12 @@ A Markdown digest:
 6. Further reading: SRE book chapter 3; workbook appendix B (an example policy); Service level
    objectives, session 2.
 
-Every output also has:
+Where they add something, also:
 
-- **A Mermaid diagram:** a pie chart of what spent the budget, by cause, with a one-sentence
-  description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+- **A Mermaid diagram:** a bar chart (Mermaid `xychart-beta`) of the budget spent by cause, each bar
+  named on the axis.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -102,8 +110,6 @@ Every output also has:
 - [ ] Policy actions come from the team's own policy, never invented.
 - [ ] Unspent budgets are described as information.
 - [ ] No names.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

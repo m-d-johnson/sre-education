@@ -42,6 +42,11 @@ Share this before the session.
 | T+0 | {first symptom} |
 | T+{n} | {how it develops if nobody acts} |
 
+### Scenario diagram
+
+<!-- A Mermaid flowchart of the opening page, the reveals and the mitigation paths, with one
+sentence describing it. Facilitator only: it gives the scenario away. -->
+
 ### Opening page
 
 ```text

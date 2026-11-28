@@ -1,7 +1,7 @@
 ---
 name: on-call-health-digest
 description: Summarises how sustainable a team's on-call is over a period, using page and incident data from the Datadog MCP (and a paging tool's MCP if connected) - pages per shift, night and weekend pages, repeat causes, incidents per shift, and the trend - against the sustainable levels Google's SRE book describes, and names the few alerts causing most of the load. Use when a manager, SRE lead or team asks how on-call is going, whether the load is sustainable, or for a monthly on-call review. Reports on systems and rotations, never on individuals.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # On-call health digest
@@ -27,10 +27,9 @@ Not for: judging individuals. This skill never reports on a person.
 - **MCP servers:** Datadog (monitors that page, alert history, incidents) and, if connected, the
   paging tool's MCP (pages, acknowledgements, escalations, schedules). Without the paging tool,
   work from alert history and say so.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -42,37 +41,51 @@ Not for: judging individuals. This skill never reports on a person.
   them.
 - **Don't invent Acme facts:** on-call policy, compensation or rest rules. Ask, or leave a gap.
 - **Show the evidence** behind every number.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
   definitions of the monitors behind the top pages, and recent changes to them, to see whether the
   fix belongs in the alert or in the service. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
+- **Short when it should be.** The digest stays a two-minute read: one chart, the fixes as the next
+  steps, and everything else in an appendix.
+- **Small rotations:** with fewer than four people on the rotation, per-shift figures point at
+  individuals. Report by week instead, and say why.
 
 ## Steps
 
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
+
 1. **Scope:** team or rotation, period, and the rotation's shape.
 2. **Count the load** for the period and the one before:
-   - pages in total, per shift and per week;
+   - pages in total and per week, and per shift if the paging tool's schedule is connected;
    - night pages (outside working hours) and weekend pages;
    - incidents, and incidents per shift;
    - the time from page to recovery, as a distribution (never by person).
-3. **Find the concentration:** the five monitors with the most pages, their share of the total,
+3. **Find the concentration** (for a full review of each noisy monitor, suggest
+   `page-hygiene-reviewer`): the five monitors with the most pages, their share of the total,
    and how many of their pages recovered by themselves.
 4. **Find repeat causes:** the same monitor or failure paging again and again.
 5. **Compare with the reference:** incidents per shift against Google's "at most two per
    12-hour shift", and an estimate of the share of time on-call takes, with the assumptions.
-6. **Write the digest:** the headline trend, what's driving it, and the two or three fixes that
+6. **Check the documentation:** the rotation's handover notes, and playbooks for the noisiest
+   alerts. Note what's missing, out of date or contradicts what you found, for the output.
+7. **Write the digest:** the headline trend, what's driving it, and the two or three fixes that
    would help most (usually from `page-hygiene-reviewer` or `postmortem-drafter` follow-ups).
-7. **Write a leaders' line,** if asked: one sentence on the trend, and the one question worth
+8. **Write a leaders' line,** if asked: one sentence on the trend, and the one question worth
    asking the team.
-8. **Check the documentation:** the rotation's handover notes, and playbooks for the noisiest
-   alerts. If something is missing, out of date or contradicts what you found, say so, and ask
-   whether the team would like you to draft or update it, as a draft for them to review.
 
 ## Output
 
@@ -86,12 +99,12 @@ A Markdown digest, short enough to read in two minutes:
 6. Optional leaders' line.
 7. Further reading: SRE book chapter 11; Being on-call, sessions 1 and 2.
 
-Every output also has:
+Where they add something, also:
 
-- **A Mermaid diagram:** a pie chart of the period's pages, by monitor or by cause, with a
-  one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+- **A Mermaid diagram:** a bar chart (Mermaid `xychart-beta`) of pages per week over the period, so
+  the trend shows at a glance.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -100,8 +113,6 @@ Every output also has:
 - [ ] Google's reference levels are labelled as Google's.
 - [ ] The fixes are specific monitors or causes, with the pages they'd remove.
 - [ ] Missing data (for example, no paging tool) is stated.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

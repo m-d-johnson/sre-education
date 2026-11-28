@@ -1,7 +1,7 @@
 ---
 name: incident-pattern-analyst
 description: Finds patterns across many incidents and postmortems - tagging each consistently by trigger, detection, service and contributing factor from Datadog incidents and events and postmortems in GitHub, then showing what repeats, how incidents are found, which kinds of change cause them, where error budget went, and which postmortem actions are still open. Use when someone asks for an incident review across a quarter or year, what keeps causing outages, or which reliability work would help most. Blameless; reports on systems, never people.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Incident pattern analyst
@@ -25,10 +25,9 @@ Not for: a single incident (use `postmortem-drafter`).
 - **MCP servers:** Datadog (incidents, monitors and events, deploy markers, SLOs and error budget
   history) and GitHub (postmortems kept in repositories, and issues or pull requests for their
   actions). Ask where postmortems are kept if you can't find them; don't guess.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -40,18 +39,28 @@ Not for: a single incident (use `postmortem-drafter`).
   not "37%".
 - **Google's figures are Google's.** If comparing with Google's analysis (changes trigger most
   outages), say it's Google's data.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
   services behind the top patterns, to see whether postmortem actions really landed in the code and
   whether the same fragile code shows up again. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
 
 ## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
 
 1. **Collect the incidents** in scope: from Datadog incidents, and postmortems in GitHub. Note
    which have a postmortem.
@@ -68,12 +77,12 @@ Not for: a single incident (use `postmortem-drafter`).
 4. **Link to error budgets:** which incidents used the most budget, and what kind they were.
 5. **Check the actions:** postmortem actions that are open, overdue or quietly dropped, and
    repeat incidents whose action was never done.
-6. **Recommend** the three to five improvements that would prevent or shorten the most incidents,
+6. **Check the documentation:** postmortems that are missing or have no actions, and playbooks for
+   the patterns that repeat. Note what's missing, out of date or contradicts what you found, for the
+   output.
+7. **Recommend** the three to five improvements that would prevent or shorten the most incidents,
    each linked to the pattern behind it, the module that explains it, and the skill that helps
    (for example, change-triggered incidents point to `release-risk-advisor`).
-7. **Check the documentation:** postmortems that are missing or have no actions, and playbooks for
-   the patterns that repeat. If something is missing, out of date or contradicts what you found, say
-   so, and ask whether the team would like you to draft or update it, as a draft for them to review.
 
 ## Output
 
@@ -88,12 +97,12 @@ A Markdown report:
 7. Appendix: every incident with its tags (inferred tags marked).
 8. Further reading: SRE book chapter 16; workbook appendix C; Postmortems, session 2.
 
-Every output also has:
+Where they add something, also:
 
 - **A Mermaid diagram:** a flowchart from the top triggers to the services and contributing factors
-  they share, with counts in the labels, with a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+  they share, with counts in the labels.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -102,8 +111,6 @@ Every output also has:
 - [ ] No names or per-person figures.
 - [ ] Recommendations each cite the pattern behind them.
 - [ ] Google's figures, if used, are labelled as Google's.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.

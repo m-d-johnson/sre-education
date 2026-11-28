@@ -1,7 +1,7 @@
 ---
 name: postmortem-drafter
 description: Drafts a blameless postmortem for an incident from what really happened, building the timeline from Datadog monitors, events and metrics and GitHub deploys and changes, then writing the impact, contributing factors, what went well, where we got lucky and action items (prevent, detect, mitigate). Use when someone asks for a postmortem, incident review, incident write-up or retrospective, or to make an existing postmortem blameless. Read-only; the team edits and owns the draft.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Postmortem drafter
@@ -28,10 +28,9 @@ at once (use `incident-pattern-analyst`).
 - **MCP servers:** Datadog (monitors that fired, events, metrics, SLOs and their error budget)
   and GitHub (deploys, merged pull requests, config changes, reverts in the window).
 - **Acme's template, if there is one.** Ask for it, or use `templates/postmortem.md`.
-- **Other tools:** check which other MCP servers and skills are connected, and use them where they
-  add evidence or save the team work: a paging tool, a ticket tracker, chat, a documentation wiki,
-  or the other skills in this collection. Say which you used. If one you'd need isn't connected, say
-  what it would add.
+- **Other tools:** check which other MCP servers and skills are connected (a paging tool, a ticket
+  tracker, chat, a documentation wiki, or the other skills here) and use them where they add
+  evidence. Say which you used, and what a missing one would have added.
 
 ## Ground rules
 
@@ -46,18 +45,28 @@ at once (use `incident-pattern-analyst`).
 - **Show the evidence.** Every timeline entry and every claim about impact cites its source.
 - **Don't invent Acme facts:** severity levels, triggers or where postmortems are published.
   Leave a marked gap if you can't find them.
-- **Telemetry isn't the whole story.** Logs and metrics show what happened, not why, or what the
-  system would do next time. Read the code and configuration too, through the GitHub MCP: the change
-  that triggered the incident and the code around it, to explain why it failed, not only that it
-  did. Say where the code and the data disagree.
-- **Make suggestions actionable.** Wherever you suggest something, make it a next step someone can
-  take: what to change, where (the file, monitor or document), who by role, roughly how big, and why
-  it's worth it. Rank them. They're suggestions for the team to decide on.
-- **Draw it in Mermaid.** Diagrams help people see a system quickly. Use Mermaid, which renders in
-  GitHub and most wikis: about 12 nodes at most, plain-word labels, never colour alone to carry
-  meaning, and one sentence describing each diagram for anyone who can't see it.
+- **Read-only, everywhere.** Read from every connected server; never write to one: no comments,
+  tickets, messages, wiki edits, or changes to monitors, code or configuration. Drafts go in the
+  conversation, or in a local file if the person asks, for people to review and publish.
+- **No secrets or personal data.** Never quote tokens, passwords, keys or connection strings from
+  code, configuration or logs; summarise logs; leave out customer data and people's names.
+- **Read the code, not only the telemetry.** Logs and metrics show what happened, not why, or what
+  the system would do next time. Read the code and configuration too, through the GitHub MCP: the
+  change that triggered the incident and the code around it, to explain why it failed, not only that
+  it did. Say where the code and the data disagree.
+- **Keep the data manageable.** Start from totals and the top few items, and fetch detail only for
+  what ranks highest. Say what you sampled and what you left out.
+- **Suggestions are next steps.** Where you suggest something, say what to change, where (the file,
+  monitor or document), who by role, roughly how big, and why, ranked. They're for the team to
+  decide on.
+- **A Mermaid diagram where it helps.** About 12 nodes at most, plain-word labels, never colour
+  alone to carry meaning, and one sentence describing it for anyone who can't see it.
 
 ## Steps
+
+**First, check what you can reach.** Confirm the Datadog and GitHub MCP servers respond, and see
+which other servers are connected. If one this skill needs is missing, say what you can't do without
+it, then stop or carry on with what you have, marking each assumption.
 
 1. **Pin down the incident.** Confirm the service, the start and end times (first symptom to
    full recovery), and the severity if one was declared. Ask only for what you can't find.
@@ -75,16 +84,15 @@ at once (use `incident-pattern-analyst`).
    allowed it, why it wasn't caught sooner, and what made recovery slower or faster. Mark each
    as seen in the data or inferred.
 5. **Note what went well and where we got lucky.** Both are easy to skip and worth the most.
-6. **Draft action items.** Each is specific, has a type (**prevent**, **detect** or
+6. **Check the documentation:** the playbooks, READMEs and architecture notes the incident showed to
+   be missing or wrong: each becomes an action item. Note what's missing, out of date or contradicts
+   what you found, for the output.
+7. **Draft action items.** Each is specific, has a type (**prevent**, **detect** or
    **mitigate**), a suggested owner role, and a priority by risk to users. Aim for a mix of the
    three types, and leave owners' names and dates for the team.
-7. **Check the language.** Rewrite any sentence about a person into one about the system.
-8. **Write the draft** with `templates/postmortem.md`, and list the questions the team should
+8. **Check the language.** Rewrite any sentence about a person into one about the system.
+9. **Write the draft** with `templates/postmortem.md`, and list the questions the team should
    answer in the postmortem meeting.
-9. **Check the documentation:** the playbooks, READMEs and architecture notes the incident showed to
-   be missing or wrong: each one becomes an action item. If something is missing, out of date or
-   contradicts what you found, say so, and ask whether the team would like you to draft or update
-   it, as a draft for them to review.
 
 ## Output
 
@@ -98,16 +106,17 @@ One Markdown document, following Acme's template if given, otherwise `templates/
 6. Action items: what, type, suggested owner role, priority.
 7. Questions for the postmortem meeting.
 8. Evidence and gaps: what was read, and what couldn't be found.
+9. Further reading: SRE book chapter 15 (Postmortem culture); Postmortems, sessions 1 and 2.
 
 When reviewing an existing postmortem instead, return the same document with suggested edits,
 and a short list of blameful sentences and weak actions, each with a rewrite.
 
-Every output also has:
+Where they add something, also:
 
-- **A Mermaid diagram:** a timeline of the incident, and a flowchart of its contributing
-  factors, with a one-sentence description.
-- **Next steps,** ranked: what, where, who by role, and why. Advice, not orders.
-- **Documentation** to create or update, with an offer to draft it.
+- **A Mermaid diagram:** a timeline of the incident (Mermaid `timeline`), in the template's Timeline
+  section.
+- **Next steps,** ranked: what, where, who by role, roughly how big, and why.
+- **Documentation** to create or update, with an offer to draft it here.
 
 ## Before you hand it over
 
@@ -118,8 +127,6 @@ Every output also has:
 - [ ] Action items are specific, typed (prevent, detect, mitigate) and prioritised.
 - [ ] Inferences are marked, and open questions are listed for the team.
 - [ ] No customer data; Acme facts not found are marked as gaps.
-- [ ] Every suggestion is a ranked next step: what, where, who by role, and why.
-- [ ] The code and configuration were read as well as the telemetry, and any disagreement is noted.
-- [ ] Other connected MCP servers and skills were used where they helped, and named.
-- [ ] There's a Mermaid diagram, with a one-sentence description.
-- [ ] Missing or out-of-date documentation is named, with an offer to draft it.
+- [ ] Nothing was written to any connected tool, and no secrets or personal data are quoted.
+- [ ] Suggestions are ranked next steps; the code was read where it matters; any diagram is
+      described; documentation gaps are named.
