@@ -1,0 +1,42 @@
+# Game day planner
+
+Plans a safe game day or recovery test: a real, controlled failure (an instance lost, a
+dependency slowed, a failover, a restore from backup). You get a hypothesis, the smallest useful
+blast radius, a stop button with agreed criteria, what to watch, who to tell, a pre-flight
+checklist and a write-up template. It plans; people run it.
+
+The Managing incidents module (session 3) explains why recovery tests matter: backups that don't
+restore are usually discovered in real outages.
+
+## How to use it
+
+Ask Claude Code, naming the service and what to test. For example:
+
+- "Plan a restore drill for the policy documents database, in staging."
+- "We want to test what happens to quote-api when the pricing service is slow. Plan a game day."
+- "Plan a zone failover test for claims-api, with the smallest blast radius that still tells us
+  something."
+
+## What it needs
+
+- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- The **Datadog MCP**: the service map, SLOs, dashboards, monitors and traffic patterns.
+- The **GitHub MCP**: infrastructure code, failover and restore procedures, and tools for
+  injecting failures.
+- Acme's rules for testing in production, if there are any: it asks, and plans outside
+  production if not.
+
+## What you get
+
+A Markdown game day plan: hypothesis, scope, steps with undo, stop criteria and owner, what to
+watch, people and notifications, a pre-flight checklist, a write-up template, and gaps to confirm.
+
+## Limits
+
+- It never injects a failure or changes anything.
+- Commands it can't find in your repository are left as gaps, never invented.
+- Check the plan with everyone who could be affected before running it.
+
+## Versions
+
+See [`CHANGELOG.md`](CHANGELOG.md).
