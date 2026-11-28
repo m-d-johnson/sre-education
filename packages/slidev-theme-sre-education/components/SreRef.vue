@@ -13,6 +13,7 @@ const label = computed(() => props.book === 'sre-book' ? 'SRE book' : 'SRE workb
 
 <template>
   <a class="sre-ref" :href="href" target="_blank" rel="noopener">
+    <span class="i-carbon-book book-icon" />
     <span class="book">{{ label }} · ch. {{ ch }}</span>
     <span class="title">{{ title }}</span>
   </a>
@@ -20,13 +21,16 @@ const label = computed(() => props.book === 'sre-book' ? 'SRE book' : 'SRE workb
 
 <style scoped>
 .sre-ref {
-  @apply inline-flex items-center gap-2 text-sm rounded-full px-3 py-0.5 mr-2 my-1;
+  @apply inline-flex items-center gap-2 text-sm px-3 py-1 mr-2 my-1;
+  border-radius: 999px;
   background: var(--sre-primary-soft);
   color: var(--sre-ink) !important;
-  border: none !important;
+  text-decoration: none !important;
 }
+.book-icon { color: var(--sre-primary); }
 .book {
-  @apply text-xs uppercase tracking-wider font-650;
-  color: var(--sre-primary);
+  @apply text-xs uppercase font-700;
+  letter-spacing: 0.06em;
+  color: var(--sre-primary-strong);
 }
 </style>

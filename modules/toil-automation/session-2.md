@@ -64,15 +64,15 @@ Don't read the table. Three parts, ten minutes each, then questions.
 # The script that ran everything
 
 <div class="grid grid-cols-4 gap-3 mt-6 text-sm">
-<Card v-click title="Year 1" icon="🌱" tone="ok">Someone writes a handy script to fix a recurring problem.</Card>
-<Card v-click title="Year 2" icon="🌿" tone="primary">Everyone uses it. It grows flags, special cases and a cron job.</Card>
-<Card v-click title="Year 3" icon="🌳" tone="accent">Its author leaves. It still runs, every night, as them.</Card>
-<Card v-click title="Year 4" icon="🔥" tone="danger">It breaks. Nobody knows what it did, or why.</Card>
+<Card v-click title="Year 1" icon="i-carbon-sprout" tone="ok">Someone writes a handy script to fix a recurring problem.</Card>
+<Card v-click title="Year 2" icon="i-carbon-tree" tone="primary">Everyone uses it. It grows flags, special cases and a cron job.</Card>
+<Card v-click title="Year 3" icon="i-carbon-logout" tone="warn">Its author leaves. It still runs, every night, as them.</Card>
+<Card v-click title="Year 4" icon="i-carbon-fire" tone="danger">It breaks. Nobody knows what it did, or why.</Card>
 </div>
 
 <div v-click class="mt-8 text-xl text-center">Who has a script like this?</div>
 
-<div v-click class="mt-2 text-center opacity-70 text-sm">A composite story, not a real incident.</div>
+<div v-click class="mt-2 text-center text-muted text-sm">A composite story, not a real incident.</div>
 
 <!--
 Tell the story card by card, then ask the question and wait. Most rooms have at least one.
@@ -100,11 +100,11 @@ About 10 minutes: what automation buys you, which is more than saved time, and w
 # What automation buys
 
 <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
-<Card v-click title="Consistency" icon="🎯">A machine does it the same way every time. People skip steps when tired.</Card>
-<Card v-click title="A platform" icon="🧱">Fix a bug once and every run gets the fix. Others can build on it.</Card>
-<Card v-click title="Faster repairs" icon="🩹" tone="ok">Common failures are fixed in seconds, not when someone notices.</Card>
-<Card v-click title="Faster action" icon="⚡" tone="ok">Machines react quicker than people, at any hour.</Card>
-<Card v-click title="Time saved" icon="⏱️" tone="accent">The obvious one, and often not the biggest.</Card>
+<Card v-click title="Consistency" icon="i-carbon-target">A machine does it the same way every time. People skip steps when tired.</Card>
+<Card v-click title="A platform" icon="i-carbon-layers">Fix a bug once and every run gets the fix. Others can build on it.</Card>
+<Card v-click title="Faster repairs" icon="i-carbon-tool-kit">Common failures are fixed in seconds, not when someone notices.</Card>
+<Card v-click title="Faster action" icon="i-carbon-flash">Machines react quicker than people, at any hour.</Card>
+<Card v-click title="Time saved" icon="i-carbon-hourglass" tone="muted">The obvious one, and often not the biggest.</Card>
 </div>
 
 <div v-click class="mt-6 text-center text-lg">Automation is a <b>force multiplier</b>: it makes good processes better, and bad ones fail faster.</div>
@@ -125,7 +125,7 @@ The closing line sets up the next slide: automation multiplies whatever you give
 
 <div class="grid grid-cols-2 gap-6 mt-2">
 
-<Card v-click title="It's software" icon="🧑‍💻" tone="muted">
+<Card v-click title="It's software" icon="i-carbon-code" tone="muted">
 
 - It needs an **owner**, **tests** and **review**
 - It needs maintaining as the system changes
@@ -133,7 +133,7 @@ The closing line sets up the next slide: automation multiplies whatever you give
 
 </Card>
 
-<Card v-click title="It fails fast and wide" icon="💥" tone="danger">
+<Card v-click title="It fails fast and wide" icon="i-carbon-warning-alt" tone="danger">
 
 A manual mistake hits one machine. An automation bug can hit **all of them**, in seconds.
 
@@ -175,7 +175,7 @@ About 10 minutes: automation isn't on or off. There's a scale, and the best end 
 <div class="grid grid-cols-5 gap-2 mt-4 items-end text-sm">
 <div v-click><Card title="1 · Manual" tone="danger"><div style="min-height:4.5rem">An engineer fails it over by hand, following a runbook.</div></Card></div>
 <div v-click><Card title="2 · My script" tone="warn"><div style="min-height:6.5rem">One engineer has a failover script on their laptop.</div></Card></div>
-<div v-click><Card title="3 · Our script" tone="accent"><div style="min-height:8.5rem">A shared, generic failover tool everyone uses and maintains.</div></Card></div>
+<div v-click><Card title="3 · Our script" tone="primary"><div style="min-height:8.5rem">A shared, generic failover tool everyone uses and maintains.</div></Card></div>
 <div v-click><Card title="4 · Built in" tone="primary"><div style="min-height:10.5rem">The database ships with its own failover automation, maintained by its owners.</div></Card></div>
 <div v-click><Card title="5 · Autopilot" tone="ok"><div style="min-height:12.5rem">The system notices the failure and fails over by itself. No automation needed.</div></Card></div>
 </div>
@@ -194,13 +194,13 @@ The question to ask about any toil: which step is it on, and what's the next one
 
 <div class="grid grid-cols-2 gap-6 mt-2">
 
-<Card v-click title="Infrastructure as code" icon="🧱">
+<Card v-click title="Infrastructure as code" icon="i-carbon-code">
 
 Acme manages its Datadog SLOs and alerts with **Pulumi**: reviewed, versioned and repeatable, not clicked by hand.
 
 </Card>
 
-<Card v-click title="AI as a helper" icon="🤖" tone="accent">
+<Card v-click title="AI as a helper" icon="i-carbon-machine-learning-model" tone="accent">
 
 The Acme AI skill drafts code and queries Datadog for you. **AI drafts; you decide:** the team still owns the result.
 
@@ -276,7 +276,7 @@ The callout links back to session 1's order: stop it, self-serve it, engineer it
 
 # Simplicity as a habit
 
-<div class="text-sm mt-2">Signs a system is getting too complex <span class="opacity-60">(from the SRE workbook)</span>:</div>
+<div class="text-sm mt-2">Signs a system is getting too complex <span class="text-subtle">(from the SRE workbook)</span>:</div>
 
 <div class="text-sm mt-2">
 
@@ -308,7 +308,7 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">Take the biggest item from your toil log. Can you stop doing it? If not, which step of the scale is it on, and what would move it one step up?</Callout>
 
-<div class="mt-6 opacity-80">
+<div class="mt-6 text-muted">
 One step is enough. A shared script beats a script on a laptop.
 </div>
 

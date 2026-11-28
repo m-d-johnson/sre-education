@@ -142,7 +142,7 @@ Go back to the vote. 99.99% allows 4 minutes 19 seconds of downtime a month. Cou
 
 <div class="grid grid-cols-2 gap-6 mt-4">
 
-<Card v-click title="By time" icon="⏱️" tone="muted">
+<Card v-click title="By time" icon="i-carbon-time" tone="muted">
 
 **uptime ÷ (uptime + downtime)**
 
@@ -152,7 +152,7 @@ Simple, but what counts as "down" when only some requests fail?
 
 </Card>
 
-<Card v-click title="By requests" icon="📨">
+<Card v-click title="By requests" icon="i-carbon-data-share">
 
 **successful requests ÷ all requests**
 
@@ -193,7 +193,7 @@ About 10 minutes: how to decide how much risk a service can take. Consumer-facin
 
 <div class="text-sm">
 
-| Ask | For example <span class="opacity-60">(illustrative)</span> |
+| Ask | For example <span class="text-subtle">(illustrative)</span> |
 |---|---|
 | <span v-click="1">**What do users need?** Paid or free? Is there a competitor one click away?</span> | <span v-click="1">On a comparison site, a slow quote means we're simply not in the results</span> |
 | <span v-click="2">**Which failures matter?** A steady trickle of errors, or a rare full outage?</span> | <span v-click="2">A claims form that fails once in a while is retried; one down for an hour is a story</span> |
@@ -216,16 +216,16 @@ The examples are illustrative. If you have a real one from your own team, use it
 
 <div class="grid grid-cols-2 gap-6 mt-4">
 
-<Card v-click title="Different callers, different needs" icon="🔀" tone="muted">
+<Card v-click title="Different callers, different needs" icon="i-carbon-flow" tone="muted">
 
-One internal service, two callers <span class="opacity-60">(illustrative)</span>:
+One internal service, two callers <span class="text-subtle">(illustrative)</span>:
 
 - **Live quotes** need fast answers: **low latency**
 - **Nightly renewal batches** need lots of answers: **high throughput**
 
 </Card>
 
-<Card v-click title="One target won't fit both" icon="🎚️">
+<Card v-click title="One target won't fit both" icon="i-carbon-settings-adjust">
 
 - Tuned for latency: expensive spare capacity sits idle for the batch
 - Tuned for throughput: live quotes queue behind the batch
@@ -270,7 +270,7 @@ About 10 minutes: turning the target into a rule that developers and SREs both a
 <Card v-click title="1 · Agree a target" tone="primary">The team and product agree an SLO: say 99.9% of requests succeed.</Card>
 <Card v-click title="2 · Measure it" tone="primary">Monitoring, not opinion, says how the service is doing.</Card>
 <Card v-click title="3 · The gap is the budget" tone="accent">0.1%: 1,000 failed requests in every million.</Card>
-<Card v-click title="4 · Spend it" tone="ok">While there's budget left, releases go ahead.</Card>
+<Card v-click title="4 · Spend it" tone="primary">While there's budget left, releases go ahead.</Card>
 </div>
 
 <div v-click class="mt-8 text-lg text-center">
@@ -291,19 +291,19 @@ The Service level objectives module covers how to choose the target and what the
 
 <div class="grid grid-cols-3 gap-4 mt-4">
 
-<Card v-click title="One shared rule" icon="🤝">
+<Card v-click title="One shared rule" icon="i-carbon-partnership">
 
 Developers and SREs stop arguing about risk: the **budget** decides, and both sides agreed it.
 
 </Card>
 
-<Card v-click title="Teams regulate themselves" icon="⚖️" tone="accent">
+<Card v-click title="Teams regulate themselves" icon="i-carbon-scales" tone="accent">
 
 Plenty of budget: take risks. Running low: test more, ship smaller. **No gatekeeper needed.**
 
 </Card>
 
-<Card v-click title="Failure is expected" icon="🧯" tone="ok">
+<Card v-click title="Failure is expected" icon="i-carbon-fire">
 
 The goal isn't zero incidents, it's the **agreed rate**. That makes it safe to try things.
 
@@ -331,7 +331,7 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">Pick one of your services. Which failure would users notice first: errors, slowness, or stale data? Guess its availability over the last 30 days, then check in Datadog.</Callout>
 
-<div class="mt-6 opacity-80">
+<div class="mt-6 text-muted">
 Next: the <b>Service level objectives</b> module turns your answer into an SLO.
 </div>
 

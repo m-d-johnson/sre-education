@@ -97,8 +97,11 @@ AGENTS.md                 instructions for AI coding agents working on this repo
 
 ## Visual identity
 
-Every deck uses the shared theme, [`slidev-theme-sre-education`](packages/slidev-theme-sre-education/):
-one palette, Inter and JetBrains Mono (bundled, so decks work offline), a dark cover and end
-slide, colour section dividers, a footer with progress, and components such as `<SreRef>` for
-citing the Google SRE books and `<Placeholder>` for unwritten content. Its README explains the
-tokens and layouts. Don't restyle colours or fonts in a deck: change the theme.
+Every deck uses the shared theme, [`slidev-theme-sre-education`](packages/slidev-theme-sre-education/),
+whose README is the **style guide**. In short: a calm, professional look with one palette (ink,
+teal for structure, amber for the one thing to notice), Inter and JetBrains Mono (bundled, so
+decks work offline), Carbon line icons instead of emoji, and a small set of components (cards,
+callouts, quotes, citations of the Google SRE books, placeholders). Dark cover and end slides,
+teal section dividers, and a footer with progress tie every session together.
+
+Don't restyle a deck: follow the style guide, and change the theme if something is missing.

@@ -1,53 +1,100 @@
-/* Typography and layout styles shared by every SRE education deck. */
+/* Typography and base styles shared by every SRE education deck. See the theme README. */
+
+/* Carbon line icons (class i-carbon-*): inline, sized to the text, aligned with it. */
+[class^='i-carbon-'], [class*=' i-carbon-'] {
+  display: inline-block;
+  vertical-align: -0.14em;
+  flex-shrink: 0;
+}
 
 .slidev-layout {
-  color: var(--sre-ink);
+  color: var(--sre-text);
   background: var(--sre-paper);
+  line-height: 1.5;
   font-feature-settings: 'cv11', 'ss01';
 
+  /* Titles: one per slide, sentence case. */
   h1 {
     @apply text-4xl mb-4 font-700 -ml-[0.03em];
-    letter-spacing: -0.015em;
+    color: var(--sre-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
-
   h1 + p {
-    @apply -mt-2 mb-4;
+    @apply -mt-2 mb-4 text-lg;
     color: var(--sre-muted);
   }
 
-  h2 { @apply text-3xl font-650; }
-  h3 { @apply text-2xl font-650; }
-  h4 { @apply text-xl font-600; }
+  /* h2: rare on content slides. h3: column and group headings. */
+  h2 { @apply text-3xl font-650; color: var(--sre-ink); letter-spacing: -0.015em; }
+  h3 { @apply text-xl font-650 mb-2; color: var(--sre-ink); letter-spacing: -0.01em; }
+  h4 { @apply text-lg font-600; color: var(--sre-ink); }
 
   p + h2, ul + h2, table + h2 { @apply mt-10; }
 
-  a {
-    color: var(--sre-primary);
-    border-bottom: 1px solid currentColor;
-  }
-
+  /* Bold keeps its surrounding colour (so it works on coloured backgrounds), and utility
+     classes such as text-accent can still colour it. */
   b, strong { @apply font-650; }
 
-  table { @apply w-full; }
+  a {
+    color: var(--sre-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  /* Lists: square primary bullets, a little air between items. */
+  ul { list-style: none; padding-left: 1.1em; }
+  ul > li { position: relative; margin: 0.2em 0; }
+  ul > li::before {
+    content: '';
+    position: absolute;
+    left: -1em;
+    top: 0.6em;
+    width: 0.38em;
+    height: 0.38em;
+    border-radius: 1px;
+    background: var(--sre-primary);
+  }
+  ol { padding-left: 1.4em; }
+  ol > li { margin: 0.2em 0; }
+  ol > li::marker { color: var(--sre-primary); font-weight: 650; }
+
+  /* Tables: quiet headers, hairline rows, aligned numbers. */
+  table { @apply w-full; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   th {
-    @apply text-left font-650;
-    border-bottom: 2px solid var(--sre-primary);
+    @apply text-left text-xs uppercase font-650;
+    letter-spacing: 0.06em;
+    color: var(--sre-muted);
+    border-bottom: 2px solid var(--sre-line);
   }
   td { border-bottom: 1px solid var(--sre-line); }
+  th, td { @apply px-3 py-2; }
 
+  /* Quotations and spoken examples. Add class quote-muted for a "before" or counter-example. */
   blockquote {
-    border-left: 4px solid var(--sre-accent);
+    border-left: 4px solid var(--sre-primary);
     background: var(--sre-surface);
-    @apply px-4 py-2 rounded-r;
+    color: var(--sre-ink);
+    @apply px-4 py-3 rounded-r;
+  }
+  blockquote.quote-muted {
+    border-left-color: var(--sre-subtle);
+    color: var(--sre-muted);
   }
 
   :not(pre) > code {
-    @apply px-1 rounded text-[0.9em];
+    @apply px-1.5 py-0.5 rounded text-[0.88em];
     background: var(--sre-surface);
+    color: var(--sre-ink);
+  }
+  pre, .slidev-code {
+    border: 1px solid var(--sre-line);
+    border-radius: var(--sre-radius) !important;
   }
 }
 
-/* A thin band across the top of every content slide: the theme's signature. */
+/* The theme's signature: a thin band across the top of every content slide. */
 .slidev-layout.default,
 .slidev-layout.two-cols,
 .slidev-layout.two-cols-header,
@@ -61,23 +108,35 @@
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 6px;
-  background: linear-gradient(90deg, var(--sre-primary) 0 78%, var(--sre-accent) 78% 100%);
+  height: 5px;
+  background: linear-gradient(90deg, var(--sre-primary) 0 82%, var(--sre-accent) 82% 100%);
 }
 
+/* One sentence, said with weight. */
 .slidev-layout.statement {
   @apply text-center grid h-full;
   h1 {
     @apply text-5xl font-700 leading-tight;
-    color: var(--sre-primary);
+    color: var(--sre-ink);
+  }
+  h1::after {
+    content: '';
+    display: block;
+    width: 4rem;
+    height: 4px;
+    margin: 1.2rem auto 0;
+    border-radius: 2px;
+    background: var(--sre-accent);
   }
 }
 
+/* One number, big. */
 .slidev-layout.fact {
   @apply text-center grid h-full;
   h1 {
     @apply text-8xl font-750;
     color: var(--sre-primary);
+    letter-spacing: -0.03em;
   }
   h1 + p { @apply font-600 text-2xl; color: var(--sre-ink); }
 }

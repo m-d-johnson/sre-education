@@ -1,16 +1,17 @@
 # slidev-theme-sre-education
 
-The shared [Slidev](https://sli.dev) theme for every SRE education deck. It gives all modules
-the same look: colours, fonts, title and section slides, the footer, and a few components.
+The shared [Slidev](https://sli.dev) theme for every SRE education deck, and the **style guide**
+for the material. The aim is calm, professional slides that look like one series: one palette,
+one type scale, one set of components, line icons, and colour used only to mean something.
 
 Use it in a deck's headmatter:
 
 ```yaml
 ---
 theme: sre-education
-title: "Deck title"
+title: "Module: Session title"
 module: Module name          # shown above the title on the cover
-session: Session 1 of 2      # optional
+session: Session 1 of 2 · …  # optional
 duration: 45min              # sets the presenter-mode timer, and shows "45 minutes" on the cover
 timer: countdown
 layout: cover
@@ -20,40 +21,115 @@ layout: cover
 A module gets the theme from the workspace: add `"slidev-theme-sre-education": "*"` to its
 `dependencies`.
 
-## Identity
+## Principles
 
-| Token | Light | Dark | Used for |
-|---|---|---|---|
-| `--sre-ink` | `#13203a` | `#e6e9ef` | Text, cover and end slides |
-| `--sre-primary` | `#0b6e6e` | `#3cc6bd` | Links, section slides, the top band |
-| `--sre-accent` | `#e8890c` | `#f5a524` | Progress bar, highlights: the "error budget" colour |
-| `--sre-ok` / `--sre-warn` / `--sre-danger` | | | Callouts and charts |
+1. **Calm by default.** White space, dark text, one accent. Most slides use only ink and the
+   primary teal.
+2. **Colour means something.** Teal is structure. Amber marks the one thing to notice. Green,
+   yellow and red mean good, caution and bad, and nothing else.
+3. **One idea per slide,** revealed a step at a time. If a slide needs a scroll, split it.
+4. **Components, not hand-made boxes.** Cards, callouts and quotes come from the theme, so every
+   deck matches. Decks never set colours or fonts.
+5. **Line icons, no emoji.** One icon set (Carbon), used sparingly, the same size everywhere.
 
-All colours live in [`styles/tokens.css`](styles/tokens.css). To rebrand (for example to
-Acme's brand colours), change that file only. Fonts are Inter and JetBrains Mono, bundled from
-`@fontsource`, so decks render the same offline.
+## Colour
 
-The mark is a reliability gauge whose last segment is the error budget (`SreLogo`).
+All colours live in [`styles/tokens.css`](styles/tokens.css), with a light and a dark value. To
+rebrand (for example to Acme's brand colours), change that file only.
+
+| Role | Token | Light | Use it for | Don't use it for |
+|---|---|---|---|---|
+| Ink | `--sre-ink` | `#0f1b2d` | Titles; cover and end backgrounds | |
+| Text | `--sre-text` | `#243042` | Body text | |
+| Muted | `--sre-muted` | `#5a6578` | Secondary text, captions, labels | Anything people must read to follow |
+| Subtle | `--sre-subtle` | `#8a93a3` | Fine print: "illustrative", axis labels | |
+| Surface, line | `--sre-surface`, `--sre-line` | `#f5f7fa`, `#e2e6ec` | Quiet backgrounds, hairlines | |
+| Primary | `--sre-primary` | `#0e7c7b` | Structure: section slides, links, bullets, card stripes, the top band | Emphasis |
+| Accent | `--sre-accent` | `#d9822b` | The **one** thing to notice on a slide; the error budget; the progress bar | More than one element per slide |
+| OK, warn, danger | `--sre-ok`, `--sre-warn`, `--sre-danger` | `#2f8f5b`, `#b7791f`, `#c53030` | Meaning: good, caution, bad | Decoration, or telling items apart |
+
+Each colour has a `-soft` tint for backgrounds (`--sre-primary-soft` and so on).
+
+In decks, use the theme's utility classes rather than raw colours: `text-ink`, `text-muted`,
+`text-subtle`, `text-primary`, `text-primary-strong`, `text-accent`, `text-ok`, `text-warn`,
+`text-danger`, `bg-surface`, `eyebrow` (a small uppercase label) and `lead` (a larger opening
+sentence). Where a utility class doesn't exist, use the token: `bg-[var(--sre-primary)]`. Never
+use Tailwind's named colours (`text-blue-500`) or `opacity-*` to grey out text.
+
+## Type
+
+Inter for text and JetBrains Mono for code, both bundled (`@fontsource`), so decks render the
+same offline.
+
+| Element | Size and weight | Notes |
+|---|---|---|
+| Cover title | 3.75rem, 750 | One or two lines |
+| Section title (`##` on a section slide) | 3.75rem, 750 | Above it, `# Part N` becomes a small uppercase label |
+| Slide title (`#`) | 2.25rem, 700, tight tracking | **One per slide, sentence case, one line** |
+| Subtitle (paragraph after the title) | 1.125rem, muted | Optional |
+| Group heading (`###`) | 1.25rem, 650 | Column and group headings |
+| Body | 1.1rem, line height 1.5 | |
+| Card title | 1.125rem, 650 | |
+| Label (`eyebrow`, card `eyebrow`, table headers) | 0.75rem, uppercase, tracked | |
+
+Bold text keeps its surrounding colour. Use it for the phrase to remember, not for whole
+sentences.
 
 ## Layouts
 
 | Layout | Use it for |
 |---|---|
-| `cover` | The title slide. Shows `module`, `session` and `duration` from the headmatter |
-| `section` | Part dividers: `# Part 1` (small kicker) and `## Title` (large) |
-| `statement`, `fact` | One sentence or one number, in the primary colour |
-| `end` | The closing slide, usually `# Questions?` |
+| `cover` | The title slide: ink background, `module` and `session` above the title, duration below |
+| `section` | Part dividers: teal gradient, `# Part 1` (small label) and `## Title` (large) |
+| `statement` | One sentence, large, with an amber rule under it |
+| `fact` | One number, very large, in teal, with a caption |
+| `end` | The closing slide, usually `# Questions?`. Matches the cover |
 | everything else | Slidev's built-in layouts, with the theme's top band and typography |
 
-Every slide except the cover and end gets a footer: the current part, the slide number, and a
-progress bar. A slide with `part: Name` in its front matter starts a new part.
+Every slide except the cover and end gets a **footer**: the current part, the slide number, and
+a progress bar in amber. A slide with `part: Name` in its front matter starts a new part.
 
 ## Components
 
-| Component | What it does |
+| Component | Use it for |
 |---|---|
-| `<Placeholder>…</Placeholder>` | A dashed box for content not written yet. Search for `<Placeholder` to find gaps |
-| `<SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />` | Cites a chapter of Google's SRE book or workbook, linked to sre.google |
-| `<Callout kind="tip">…</Callout>` | A tip, `note`, `warn` or `key` point |
-| `<Card title="…" icon="🎯" tone="accent">…</Card>` | A bordered card for grids of ideas; `tone` is `primary`, `accent`, `ok`, `warn`, `danger` or `muted` |
-| `<SreLogo :size="40" />` | The mark |
+| `<Card title="…" icon="i-carbon-…" tone="…" eyebrow="…">` | Grids of two to six related ideas. Hairline box with a coloured top stripe |
+| `<Callout kind="note\|tip\|warn\|key" title="…">` | One highlighted point per slide: the key point, a tip or a warning |
+| `<blockquote>` | Spoken examples and quotations. Add `class="quote-muted"` for a "before" example |
+| `<SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />` | Citing Google's SRE books, on "Further reading" slides |
+| `<Placeholder label="To add: …">` | Content not written yet, or Acme facts still to come |
+| `<SreLogo :size="40" />` | The mark: a reliability gauge whose last segment is the error budget |
+
+**Card tones:** `primary` (default) for ordinary items; `accent` for the one that matters most;
+`ok`, `warn` and `danger` only when the card means good, caution or bad (the "budget left /
+running low / spent" cards); `muted` for background items and counter-examples. Don't give
+neighbouring cards different tones just to tell them apart.
+
+## Icons
+
+Use [Carbon](https://icones.js.org/collection/carbon) line icons, through UnoCSS classes:
+`<span class="i-carbon-time" />` or `<Card icon="i-carbon-time" …>`. Slidev bundles the set, so it
+works offline.
+
+- **No emoji** anywhere on a slide. They render differently on every machine and look informal.
+- **Icons belong in cards, callouts and group headings,** one per item, never as decoration in
+  running text.
+- **Same meaning, same icon** across modules: `i-carbon-target` for SLOs, `i-carbon-wallet` for
+  error budgets, `i-carbon-time` for time, `i-carbon-machine-learning-model` for the AI skill,
+  `i-carbon-user-favorite` for the domain SRE, `i-carbon-warning-alt` for warnings.
+- Check a new icon name exists: a wrong name silently renders nothing.
+
+## Layout rules
+
+- **Grids:** two to four columns, `gap-4` or `gap-5`. Cards in a row share a height.
+- **Reveal one idea per click** with `v-click` and `<v-clicks>`. Don't animate anything else.
+- **Leave space.** Content stops well above the footer. If it doesn't fit, cut words before you
+  shrink text, and split the slide before you go below `text-sm`.
+- **Tables** for comparisons of three or more rows; cards for two to six parallel ideas; a list
+  for anything else.
+- **Diagrams** use cards or SVG drawn with the tokens. No screenshots of other decks' styles.
+
+## Dark mode
+
+Every token has a dark value, and the components and layouts use the tokens, so decks work in
+dark mode (`d`) without changes. Check both after any theme change.

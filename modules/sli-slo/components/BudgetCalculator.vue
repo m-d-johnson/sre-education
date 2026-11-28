@@ -32,44 +32,44 @@ function duration(min: number) {
   <div class="grid grid-cols-2 gap-8 text-left">
     <div class="flex flex-col gap-4">
       <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">SLO target</span>
+        <span class="text-sm text-muted">SLO target</span>
         <div class="flex gap-2">
           <button
             v-for="o in sloOptions" :key="o"
             class="px-3 py-1 rounded border"
-            :class="o === slo ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-gray-400'"
+            :class="o === slo ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-line)]'"
             @click="slo = o"
           >{{ o }}%</button>
         </div>
       </label>
       <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">Window (Datadog offers 7, 30 or 90 days)</span>
+        <span class="text-sm text-muted">Window (Datadog offers 7, 30 or 90 days)</span>
         <div class="flex gap-2">
           <button
             v-for="o in windowOptions" :key="o"
             class="px-3 py-1 rounded border"
-            :class="o === windowDays ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-gray-400'"
+            :class="o === windowDays ? 'bg-[var(--sre-primary)] text-[var(--sre-on-primary)] border-[var(--sre-primary)]' : 'border-[var(--sre-line)]'"
             @click="windowDays = o"
           >{{ o }} days</button>
         </div>
       </label>
       <label class="flex flex-col gap-1">
-        <span class="text-sm opacity-70">Requests in that window</span>
+        <span class="text-sm text-muted">Requests in that window</span>
         <input
           v-model.number="requests" type="number" min="0" step="100000"
-          class="px-3 py-1 rounded border border-gray-400 bg-transparent w-60"
+          class="px-3 py-1 rounded border border-[var(--sre-line)] bg-transparent w-60"
         >
       </label>
     </div>
 
     <div class="flex flex-col gap-3">
       <div>
-        <div class="text-sm opacity-70">Error budget</div>
+        <div class="text-sm text-muted">Error budget</div>
         <div class="text-4xl font-bold text-[var(--sre-primary)]">{{ duration(budgetMin) }}</div>
-        <div class="text-sm opacity-70">of full outage, or about {{ duration(perDayMin) }} a day</div>
+        <div class="text-sm text-muted">of full outage, or about {{ duration(perDayMin) }} a day</div>
       </div>
       <div>
-        <div class="text-sm opacity-70">Failed requests allowed</div>
+        <div class="text-sm text-muted">Failed requests allowed</div>
         <div class="text-3xl font-bold">{{ failures.toLocaleString() }}</div>
       </div>
       <div class="text-sm">

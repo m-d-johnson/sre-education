@@ -69,15 +69,15 @@ Don't read the table. Say: three parts, ten minutes each, and plenty of time for
 
 <div class="grid grid-cols-[1fr_auto_1fr] gap-6 mt-8 items-stretch">
 
-<Card v-click title="Developers" icon="⚡" tone="accent">
+<Card v-click title="Developers" icon="i-carbon-flash" tone="accent">
 
 Paid to **ship features**. Every change is progress.
 
 </Card>
 
-<div v-click class="flex items-center text-4xl">🧱</div>
+<div v-click class="flex flex-col items-center justify-center text-muted"><span class="i-carbon-firewall-classic text-4xl" /><span class="eyebrow mt-1 text-muted">the wall</span></div>
 
-<Card v-click title="Operations" icon="🛡️" tone="primary">
+<Card v-click title="Operations" icon="i-carbon-security" tone="primary">
 
 Paid to **keep it stable**. Every change is a risk.
 
@@ -116,7 +116,7 @@ About 10 minutes for this part: how Google started SRE, and the one rule that ma
 
 <div class="grid grid-cols-2 gap-8 mt-4">
 
-<Card title="The traditional way" icon="🧑‍💻" tone="muted">
+<Card title="The traditional way" icon="i-carbon-user-multiple" tone="muted">
 
 - Hire system administrators to run what developers build
 - More traffic and more services mean **more people**
@@ -124,7 +124,7 @@ About 10 minutes for this part: how Google started SRE, and the one rule that ma
 
 </Card>
 
-<Card v-click title="Google's answer, from 2003" icon="⚙️">
+<Card v-click title="Google's answer, from 2003" icon="i-carbon-settings">
 
 - Ask **software engineers** to run production
 - They write software to do the operations work
@@ -203,19 +203,19 @@ About 10 minutes: the handful of practices that SRE teams are responsible for. E
 
 <div class="grid grid-cols-3 gap-4 mt-6">
 
-<Card v-click title="SLOs" icon="🎯">
+<Card v-click title="SLOs" icon="i-carbon-target">
 
 A **target** for how reliable a service needs to be, measured the way users feel it.
 
 </Card>
 
-<Card v-click title="Error budget" icon="💰" tone="accent">
+<Card v-click title="Error budget" icon="i-carbon-wallet" tone="accent">
 
 The **failure we can afford** below 100%. Spend it on releases and experiments.
 
 </Card>
 
-<Card v-click title="Change velocity" icon="🚀" tone="ok">
+<Card v-click title="Change velocity" icon="i-carbon-rocket">
 
 Ship as fast as you like, **as long as** the SLO is met.
 
@@ -243,15 +243,15 @@ Don't go deep here: session 2 covers risk and error budgets, and the Service lev
 
 | Tenet | What it means |
 |---|---|
-| <span v-click="1">📈 **Monitoring**</span> | <span v-click="1">Software watches the service. Humans only see alerts that need action now</span> |
-| <span v-click="2">🚨 **Emergency response**</span> | <span v-click="2">Restore service fast. Practised playbooks cut repair time roughly threefold</span> |
-| <span v-click="3">🔁 **Change management**</span> | <span v-click="3">About 70% of outages come from changes: roll out gradually, detect fast, roll back safely</span> |
-| <span v-click="4">📊 **Capacity planning**</span> | <span v-click="4">Forecast demand, provision ahead of it, and test that it holds</span> |
-| <span v-click="5">⚡ **Efficiency**</span> | <span v-click="5">Use resources well: capacity costs money</span> |
+| <span v-click="1">**Monitoring**</span> | <span v-click="1">Software watches the service. Humans only see alerts that need action now</span> |
+| <span v-click="2">**Emergency response**</span> | <span v-click="2">Restore service fast. Practised playbooks cut repair time roughly threefold</span> |
+| <span v-click="3">**Change management**</span> | <span v-click="3">About 70% of outages come from changes: roll out gradually, detect fast, roll back safely</span> |
+| <span v-click="4">**Capacity planning**</span> | <span v-click="4">Forecast demand, provision ahead of it, and test that it holds</span> |
+| <span v-click="5">**Efficiency**</span> | <span v-click="5">Use resources well: capacity costs money</span> |
 
 </div>
 
-<div v-click="6" class="mt-4 text-center opacity-80">Each of these has its own module later in the curriculum.</div>
+<div v-click="6" class="mt-4 text-center text-muted">Each of these has its own module later in the curriculum.</div>
 
 <!--
 The rest of the tenets, from chapter 1 of the SRE book. Click through one at a time.
@@ -308,25 +308,25 @@ The callout is the main point for this audience: these are practices, not a job 
 
 <div class="grid grid-cols-2 gap-4 mt-2">
 
-<Card v-click title="Your team owns its service" icon="🧑‍🤝‍🧑">
+<Card v-click title="Your team owns its service" icon="i-carbon-group">
 
 Reliability is part of the job of the team that builds the service, not a separate team's.
 
 </Card>
 
-<Card v-click title="Your domain SRE helps" icon="🧑‍🔧" tone="accent">
+<Card v-click title="Your domain SRE helps" icon="i-carbon-user-favorite" tone="accent">
 
 Each domain has an SRE for advice, reviews and a second opinion on SLOs.
 
 </Card>
 
-<Card v-click title="The tools do the legwork" icon="🤖" tone="ok">
+<Card v-click title="The tools do the legwork" icon="i-carbon-machine-learning-model">
 
 The Acme AI skill, the Datadog MCP and the Backstage SLO generator. Everything ends up in Pulumi.
 
 </Card>
 
-<Card v-click title="The policies set the rules" icon="📜" tone="muted">
+<Card v-click title="The policies set the rules" icon="i-carbon-rule" tone="muted">
 
 The SLO policy on the Acme wiki sets Acme's rules for SLOs and error budgets.
 
@@ -358,7 +358,7 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">List the operational work your team did last week: tickets, pages, manual tasks. How much of the week was it, and which of it could a computer have done?</Callout>
 
-<div class="mt-6 opacity-80">
+<div class="mt-6 text-muted">
 Keep the list: session 2 and the Toil and automation module use it.
 </div>
 

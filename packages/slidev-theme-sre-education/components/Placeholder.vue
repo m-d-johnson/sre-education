@@ -6,21 +6,25 @@ defineProps<{ label?: string }>()
 
 <template>
   <div class="placeholder">
-    <div class="label">✎ {{ label ?? 'Placeholder: to be written' }}</div>
+    <div class="label"><span class="i-carbon-pen mr-1" />{{ label ?? 'Placeholder: to be written' }}</div>
     <div class="content"><slot /></div>
   </div>
 </template>
 
 <style scoped>
 .placeholder {
-  @apply mt-4 px-5 py-3 rounded-lg text-base;
-  border: 2px dashed var(--sre-accent);
-  background: color-mix(in srgb, var(--sre-accent) 7%, transparent);
+  @apply mt-4 px-5 py-3 text-base;
+  border: 1.5px dashed var(--sre-warn);
+  border-radius: var(--sre-radius);
+  background: var(--sre-warn-soft);
+  color: var(--sre-text);
 }
 .label {
-  @apply text-xs uppercase tracking-widest font-650 mb-1;
+  @apply flex items-center text-xs uppercase font-700 mb-1;
+  letter-spacing: 0.08em;
   color: var(--sre-warn);
 }
 .content :deep(ul) { @apply my-0; }
 .content :deep(li) { @apply my-0.5; }
+.content :deep(li)::before { background: var(--sre-warn); }
 </style>

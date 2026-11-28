@@ -68,13 +68,13 @@ Don't read the table. Three parts, ten minutes each, then questions.
 <div class="text-xl mt-4">What did you do last week that you also did the week before?</div>
 
 <div class="grid grid-cols-2 gap-4 mt-8">
-<Card v-click title="Restarting the stuck worker" icon="🔁" tone="muted">Again. It's in the runbook.</Card>
-<Card v-click title="Granting access on request" icon="🔑" tone="muted">A ticket, a click, a reply.</Card>
-<Card v-click title="Renewing a certificate by hand" icon="📜" tone="muted">Every few months, from memory.</Card>
-<Card v-click title="Copying release notes around" icon="📋" tone="muted">Into three different places.</Card>
+<Card v-click title="Restarting the stuck worker" icon="i-carbon-restart" tone="muted">Again. It's in the runbook.</Card>
+<Card v-click title="Granting access on request" icon="i-carbon-password" tone="muted">A ticket, a click, a reply.</Card>
+<Card v-click title="Renewing a certificate by hand" icon="i-carbon-certificate" tone="muted">Every few months, from memory.</Card>
+<Card v-click title="Copying release notes around" icon="i-carbon-copy" tone="muted">Into three different places.</Card>
 </div>
 
-<div v-click class="mt-6 text-center opacity-70 text-sm">Illustrative examples. Yours will be better.</div>
+<div v-click class="mt-6 text-center text-muted text-sm">Illustrative examples. Yours will be better.</div>
 
 <!--
 Ask the question first and wait. Collect two or three answers from the room, and write them down: you'll come back to them in Part 1 to check them against the definition.
@@ -102,12 +102,12 @@ About 10 minutes: Google's definition of toil, and what doesn't count.
 # The definition
 
 <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
-<Card v-click title="Manual" icon="✋">A person has to do it, even if they only run a script.</Card>
-<Card v-click title="Repetitive" icon="🔁">You've done it before, and you'll do it again.</Card>
-<Card v-click title="Automatable" icon="🤖">A machine could do it just as well.</Card>
-<Card v-click title="Tactical" icon="🚨" tone="accent">Interrupt-driven and reactive, not planned.</Card>
-<Card v-click title="No enduring value" icon="🫥" tone="accent">Afterwards, the service is no better than before.</Card>
-<Card v-click title="Grows with the service" icon="📈" tone="danger">Twice the traffic or customers, twice the work.</Card>
+<Card v-click title="Manual" icon="i-carbon-touch-1">A person has to do it, even if they only run a script.</Card>
+<Card v-click title="Repetitive" icon="i-carbon-renew">You've done it before, and you'll do it again.</Card>
+<Card v-click title="Automatable" icon="i-carbon-bot">A machine could do it just as well.</Card>
+<Card v-click title="Tactical" icon="i-carbon-warning-alt">Interrupt-driven and reactive, not planned.</Card>
+<Card v-click title="No enduring value" icon="i-carbon-subtract-alt">Afterwards, the service is no better than before.</Card>
+<Card v-click title="Grows with the service" icon="i-carbon-growth" tone="accent">Twice the traffic or customers, twice the work.</Card>
 </div>
 
 <div v-click class="mt-6 text-center">The more of these a task has, the more it's <b>toil</b>.</div>
@@ -128,13 +128,13 @@ Toil isn't all-or-nothing. A task can tick four of the six boxes. The more it ti
 
 <div class="grid grid-cols-2 gap-6 mt-4">
 
-<Card v-click title="Overhead" icon="🗓️" tone="muted">
+<Card v-click title="Overhead" icon="i-carbon-calendar" tone="muted">
 
 Meetings, planning, goal-setting, HR paperwork. Necessary, but not tied to running a service.
 
 </Card>
 
-<Card v-click title="Grungy work with lasting value" icon="🧹" tone="ok">
+<Card v-click title="Grungy work with lasting value" icon="i-carbon-clean" tone="ok">
 
 Cleaning up alert rules, a painful migration that removes a whole class of problem. Dull, but the service is **better afterwards**.
 
@@ -144,7 +144,7 @@ Cleaning up alert rules, a painful migration that removes a whole class of probl
 
 <Callout v-click kind="key" title="The test">After you've done it, is the service permanently better? If not, it's probably toil.</Callout>
 
-<div v-click class="mt-4 text-center opacity-80">"Work I don't enjoy" isn't the test. And a little toil is fine: some people find it calming.</div>
+<div v-click class="mt-4 text-center text-muted">"Work I don't enjoy" isn't the test. And a little toil is fine: some people find it calming.</div>
 
 <!--
 Two things often get mislabelled as toil.
@@ -223,7 +223,7 @@ TODO (maintainers): point to Acme's ticket and paging data, so teams can measure
 
 <div class="text-sm">
 
-| Task <span class="opacity-60">(illustrative)</span> | How often | Time each | Hours a week | Grows with… |
+| Task <span class="text-subtle">(illustrative)</span> | How often | Time each | Hours a week | Grows with… |
 |---|---|---|---|---|
 | <span v-click="1">Restart the stuck worker</span> | <span v-click="1">4 a week</span> | <span v-click="1">20 min</span> | <span v-click="1">1.3</span> | <span v-click="1">Traffic</span> |
 | <span v-click="2">Grant access on request</span> | <span v-click="2">15 a week</span> | <span v-click="2">10 min</span> | <span v-click="2">2.5</span> | <span v-click="2">Headcount</span> |
@@ -266,7 +266,7 @@ About 10 minutes: what too much toil does to people and to teams, and how to kee
 
 <div class="grid grid-cols-2 gap-6 mt-4">
 
-<Card v-click title="For people" icon="🧑" tone="danger">
+<Card v-click title="For people" icon="i-carbon-user" tone="danger">
 
 - **Career stagnation:** nobody gets promoted for restarting workers
 - **Low morale and burnout**
@@ -274,7 +274,7 @@ About 10 minutes: what too much toil does to people and to teams, and how to kee
 
 </Card>
 
-<Card v-click title="For the team" icon="🧑‍🤝‍🧑" tone="danger">
+<Card v-click title="For the team" icon="i-carbon-group" tone="danger">
 
 - **Slower progress:** engineering time gets squeezed out
 - **It sets a precedent:** take on toil and others send you more
@@ -344,7 +344,7 @@ part: Wrap-up
 
 <Callout kind="key" title="Your turn">Log your team's toil for one week: the task, how long it took, how often it happens, and what makes it grow.</Callout>
 
-<div class="mt-6 opacity-80">
+<div class="mt-6 text-muted">
 Bring it to session 2: we'll decide what to do with the biggest item.
 </div>
 

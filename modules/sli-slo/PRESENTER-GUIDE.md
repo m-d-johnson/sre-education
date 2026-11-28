@@ -255,7 +255,7 @@ Session 2 leaves out "All three alerts in Pulumi" (35) and "Common mistakes" (38
 - **Slides 18–20:** three benefits: fewer pages, an end to the features-versus-reliability
   argument, and evidence that gets reliability work funded.
 - **Slide 19:** the slide for engineering managers: it's the rule they take to their product
-  manager. Point out the green box: SLOs also stop us over-investing in reliability.
+  manager. Point out the green card: SLOs also stop us over-investing in reliability.
 - **Slide 21, objections:** ask for objections **before** clicking through. On "we'll be
   blamed", be explicit, and get leadership in the room to back you: an SLO is not a
   performance review. If SLOs become a stick, teams set them too low to be useful.

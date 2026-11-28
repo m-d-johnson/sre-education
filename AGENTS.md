@@ -15,7 +15,7 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | [`CURRICULUM.md`](CURRICULUM.md) | The framework: tracks, modules, the 45-minute session template, learning paths, statuses |
 | [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
 | `modules/<name>/` | One module: `session-N.md` decks, `README.md`, `PRESENTER-GUIDE.md`, its own `AGENTS.md`, `package.json` |
-| `packages/slidev-theme-sre-education/` | The shared theme: tokens, fonts, layouts, footer, and the `Card`, `Callout`, `SreRef`, `Placeholder` and `SreLogo` components |
+| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder` and `SreLogo` components |
 | `scripts/check-notes.sh` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
 | `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
@@ -90,15 +90,41 @@ What the maintainers **have** confirmed, and may be used:
    code, say teams use that tool, never code copied from a slide.
 5. **Modules stand alone.** A deck may suggest another module, but must not need it. Don't make
    one module depend on another's files. Shared things go in the theme.
-6. **One visual identity.** Every deck uses `theme: sre-education`. Don't set colours or fonts in
-   a deck: use the theme's components and tokens (`var(--sre-primary)` and so on), and add to
-   the theme if something is missing. A theme change affects every module: rebuild them all and
-   check light and dark mode.
+6. **One visual identity.** Every deck uses `theme: sre-education` and follows the
+   [visual style](#visual-style). A theme change affects every module: rebuild them all and check
+   light and dark mode.
 7. **Keep the documents in step.** When a deck changes, update the module's `README.md`,
    `PRESENTER-GUIDE.md` and handouts, including slide numbers. When a module's status or
    sessions change, update its `package.json` (`"sreEducation"`), [`CURRICULUM.md`](CURRICULUM.md),
    [`TODO.md`](TODO.md) and the root [`README.md`](README.md).
 8. **Don't commit build output** (`dist/`, `dist-*/`, `site/`, PDFs) or `node_modules/`.
+
+## Visual style
+
+Every deck shares one visual style, defined by the theme. **The full style guide is the theme's
+[README](packages/slidev-theme-sre-education/README.md)**; read it before writing or restyling
+slides. The rules that matter most:
+
+- **Use the theme, not hand-made styling.** Grids of ideas are `<Card>`s, highlighted points are
+  `<Callout>`s, spoken examples are `<blockquote>`s, citations are `<SreRef>`s, gaps are
+  `<Placeholder>`s. Don't build boxes from `div`s with borders.
+- **No raw colours.** Never use Tailwind's named colours (`text-blue-500`, `bg-green-600`) or
+  `opacity-*` to grey out text. Use the theme's classes (`text-muted`, `text-subtle`,
+  `text-primary`, `text-accent`, `text-ok`, `text-warn`, `text-danger`, `bg-surface`,
+  `eyebrow`, `lead`) or a token (`bg-[var(--sre-primary)]`).
+- **Colour means something.** Teal (primary) is structure. Amber (accent) marks the one thing to
+  notice on a slide, and the error budget. Green, yellow and red (`ok`, `warn`, `danger`) mean
+  good, caution and bad: never decoration, never just to tell cards apart.
+- **No emoji on slides.** Use Carbon line icons (`<span class="i-carbon-time" />`,
+  `<Card icon="i-carbon-time">`), in cards, callouts and group headings only. Use the same icon
+  for the same idea across modules (the theme README lists them), and check the name exists in
+  `node_modules/@iconify-json/carbon/icons.json`: a wrong name renders nothing.
+- **Type:** one `#` title per slide, sentence case, on one line; `###` for column and group
+  headings; bold for the phrase to remember, not whole sentences.
+- **Space:** stop well above the footer. Cut words before shrinking text; split the slide
+  before going below `text-sm`.
+- **Change the theme, not the deck,** when something is missing, and check light and dark mode
+  in every module afterwards.
 
 ## Writing a module from a placeholder
 
@@ -175,6 +201,7 @@ What the maintainers **have** confirmed, and may be used:
 
 - [ ] `npm run check` and the affected builds succeed (`npm run build:site` for theme changes).
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
+- [ ] The visual style followed: theme components, no raw colours, no emoji, icons that render.
 - [ ] No invented Acme facts. New gaps are marked `TODO (maintainers)` and listed in `TODO.md`.
 - [ ] The module's README, presenter guide and `AGENTS.md` updated, and slide numbers correct.
 - [ ] `CURRICULUM.md`, `TODO.md`, the root README and `"sreEducation"` agree on status and

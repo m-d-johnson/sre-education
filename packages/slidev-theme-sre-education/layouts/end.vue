@@ -12,16 +12,27 @@
 .slidev-layout.end {
   display: grid;
   grid-template-rows: 1fr auto;
-  background: var(--sre-ink);
-  color: var(--sre-paper);
+  background-color: var(--sre-cover);
+  color: var(--sre-on-cover);
+  background-image: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--sre-primary) 30%, transparent) 0, transparent 45%);
 }
-html.dark .slidev-layout.end { background: #08101d; color: #e6e9ef; }
 .slidev-layout.end :deep(h1) {
   @apply text-6xl font-750;
-  letter-spacing: -0.02em;
+  color: inherit;
+  letter-spacing: -0.03em;
 }
-.slidev-layout.end :deep(p) { @apply text-xl opacity-75; color: inherit; }
+.slidev-layout.end :deep(h1)::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin: 1.1rem auto 0;
+  border-radius: 2px;
+  background: var(--sre-accent);
+}
+.slidev-layout.end :deep(p) { @apply text-lg mt-4; color: inherit; opacity: 0.7; }
 .brand {
-  @apply flex items-center justify-center gap-2 text-sm font-650 opacity-80;
+  @apply flex items-center justify-center gap-2 text-sm font-650;
+  opacity: 0.75;
 }
 </style>

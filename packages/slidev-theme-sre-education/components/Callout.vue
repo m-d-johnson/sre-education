@@ -1,34 +1,40 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-// A highlighted box for a tip, a warning or a key point.
+// A highlighted box for a tip, a warning or the key point of a slide. At most one per slide.
 //   <Callout kind="warn">Synthetic tests can't run inside the clusters yet.</Callout>
+// kind: note (default), tip, warn, key
 const props = defineProps<{ kind?: 'note' | 'tip' | 'warn' | 'key', title?: string }>()
 
 const styles = {
-  note: { colour: 'var(--sre-primary)', icon: 'ℹ', title: 'Note' },
-  tip: { colour: 'var(--sre-ok)', icon: '✓', title: 'Tip' },
-  warn: { colour: 'var(--sre-danger)', icon: '!', title: 'Watch out' },
-  key: { colour: 'var(--sre-accent)', icon: '★', title: 'Key point' },
-}
+  note: { tone: 'primary', icon: 'i-carbon-information', title: 'Note' },
+  tip: { tone: 'ok', icon: 'i-carbon-idea', title: 'Tip' },
+  warn: { tone: 'danger', icon: 'i-carbon-warning-alt', title: 'Watch out' },
+  key: { tone: 'accent', icon: 'i-carbon-star', title: 'Key point' },
+} as const
 const s = computed(() => styles[props.kind ?? 'note'])
 </script>
 
 <template>
-  <div class="callout" :style="{ '--c': s.colour }">
-    <span class="title">{{ s.icon }} {{ title ?? s.title }}</span>
+  <div class="callout" :style="{ '--c': `var(--sre-${s.tone})`, '--soft': `var(--sre-${s.tone}-soft)` }">
+    <span class="label"><span :class="s.icon" class="mr-1" />{{ title ?? s.title }}</span>
     <span class="body"><slot /></span>
   </div>
 </template>
 
 <style scoped>
 .callout {
-  @apply mt-4 px-4 py-2 rounded-lg text-base;
-  border-left: 5px solid var(--c);
-  background: color-mix(in srgb, var(--c) 9%, transparent);
+  @apply mt-4 px-4 py-2.5 text-base leading-normal;
+  border-left: 4px solid var(--c);
+  border-radius: 0 var(--sre-radius) var(--sre-radius) 0;
+  background: var(--soft);
+  color: var(--sre-text);
 }
-.title {
-  @apply font-650 mr-2;
+.label {
+  @apply inline-flex items-center text-xs uppercase font-700 mr-2;
+  letter-spacing: 0.08em;
   color: var(--c);
+  vertical-align: 0.1em;
 }
+.body :deep(p) { @apply inline; }
 </style>

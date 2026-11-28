@@ -43,7 +43,7 @@ const sections = tracks.map((t) => {
   return mods.length ? `<section><h2>${escape(t)}</h2>\n${mods.map(card).join('\n')}\n</section>` : ''
 }).join('\n')
 
-const logo = `<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M8.7 31.3 A16 16 0 1 1 31.3 31.3" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M27.3 33.9 A16 16 0 0 0 31.3 31.3" fill="none" stroke="#e8890c" stroke-width="4.5" stroke-linecap="round"/><line x1="20" y1="20" x2="29" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>`
+const logo = `<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M8.7 31.3 A16 16 0 1 1 31.3 31.3" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M27.3 33.9 A16 16 0 0 0 31.3 31.3" fill="none" stroke="#d9822b" stroke-width="4.5" stroke-linecap="round"/><line x1="20" y1="20" x2="29" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>`
 
 writeFileSync(join(out, 'index.html'), `<!doctype html>
 <html lang="en-GB">
@@ -52,34 +52,37 @@ writeFileSync(join(out, 'index.html'), `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SRE education</title>
 <style>
-  /* The same tokens as the Slidev theme (packages/slidev-theme-sre-education/styles/tokens.css). */
-  :root { --ink: #13203a; --muted: #5b6577; --paper: #fff; --surface: #f3f5f9; --line: #d9dee7;
-          --primary: #0b6e6e; --primary-soft: #e2f1f0; --accent: #e8890c; }
+  /* The same tokens and card style as the Slidev theme (packages/slidev-theme-sre-education). */
+  :root { --ink: #0f1b2d; --text: #243042; --muted: #5a6578; --paper: #fff; --surface: #f5f7fa; --line: #e2e6ec;
+          --primary: #0e7c7b; --primary-strong: #0a5e5d; --primary-soft: #e5f2f1; --accent: #d9822b;
+          --ok: #2f8f5b; --ok-soft: #e6f4ec; --warn: #b7791f; --warn-soft: #fbf3e0;
+          --radius: 10px; --shadow: 0 1px 2px rgb(15 27 45 / 6%), 0 4px 14px rgb(15 27 45 / 5%); }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.5 "Inter Variable", Inter, system-ui, sans-serif; color: var(--ink); background: var(--surface); }
-  .top { background: var(--ink); color: #fff; padding: 2.5rem 1.5rem 2rem;
-         background-image: radial-gradient(circle at 90% 20%, rgba(11,110,110,.55) 0, transparent 40%); }
-  .top div { max-width: 60rem; margin: 0 auto; }
-  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 650; }
-  h1 { font-size: 2.4rem; margin: 1rem 0 .3rem; letter-spacing: -.02em; }
-  .top p { margin: 0; opacity: .8; max-width: 40rem; }
-  main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
-  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--primary); margin: 1.8rem 0 .6rem; }
-  section { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
-  section h2 { grid-column: 1 / -1; }
-  article { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--primary); border-radius: 8px; padding: 1rem 1.1rem; }
+  body { margin: 0; font: 16px/1.55 "Inter Variable", Inter, system-ui, sans-serif; color: var(--text); background: var(--surface); }
+  .top { background-color: var(--ink); color: #fff; padding: 2.6rem 1.5rem 2.2rem;
+         background-image: radial-gradient(circle at 88% 16%, rgb(14 124 123 / 45%) 0, transparent 36%),
+                           radial-gradient(circle at 8% 120%, rgb(217 130 43 / 18%) 0, transparent 30%); }
+  .top div { max-width: 62rem; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: .6rem; font-weight: 650; opacity: .85; }
+  h1 { font-size: 2.6rem; line-height: 1.1; margin: 1.1rem 0 .5rem; letter-spacing: -.03em; color: #fff; }
+  .top p { margin: 0; opacity: .78; max-width: 40rem; font-size: 1.1rem; }
+  main { max-width: 62rem; margin: 0 auto; padding: 1.5rem; }
+  section { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+  h2 { grid-column: 1 / -1; font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; color: var(--primary); margin: 1.6rem 0 .2rem; }
+  h2::after { content: ''; display: block; width: 2rem; height: 3px; margin-top: .5rem; border-radius: 2px; background: var(--accent); }
+  article { background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--primary); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.1rem; display: flex; flex-direction: column; }
   article header { display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
-  h3 { font-size: 1.1rem; margin: 0; }
+  h3 { font-size: 1.1rem; margin: 0; color: var(--ink); letter-spacing: -.01em; }
   p { margin: .4rem 0; }
   .meta { color: var(--muted); font-size: .85rem; }
-  .status { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; padding: .1rem .5rem; border-radius: 99px; white-space: nowrap; }
-  .status.placeholder { background: #fdf0dc; color: #8a5200; }
-  .status.draft { background: var(--primary-soft); color: var(--primary); }
-  .status.ready { background: #dff3e7; color: #1d6b40; }
-  nav { display: flex; flex-direction: column; gap: .2rem; margin-top: .5rem; }
+  .status { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: .15rem .55rem; border-radius: 99px; white-space: nowrap; }
+  .status.placeholder { background: var(--warn-soft); color: var(--warn); }
+  .status.draft { background: var(--primary-soft); color: var(--primary-strong); }
+  .status.ready { background: var(--ok-soft); color: var(--ok); }
+  nav { display: flex; flex-direction: column; gap: .25rem; margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--line); }
   a { color: var(--primary); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  footer { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem 2rem; color: var(--muted); font-size: .85rem; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  footer { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem 2.5rem; color: var(--muted); font-size: .85rem; }
 </style>
 </head>
 <body>

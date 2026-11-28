@@ -27,11 +27,11 @@ layout: center
 
 # Quick question
 
-<div class="text-4xl mt-8">Is <span class="text-orange-400 font-bold">your service</span> reliable?</div>
+<div class="text-4xl mt-8">Is <span class="text-accent font-bold">your service</span> reliable?</div>
 
 <v-click>
 
-<div class="mt-12 grid grid-cols-2 gap-4 text-xl opacity-80">
+<div class="mt-12 grid grid-cols-2 gap-4 text-xl text-muted">
   <div>"Seems fine"</div>
   <div>"No alerts this week"</div>
   <div>"We had that incident on Tuesday"</div>
@@ -52,11 +52,11 @@ Click to show the typical answers. Point out that every answer is a feeling or a
 
 <v-clicks>
 
-- 🔔 **Paged at 3 a.m.** for high CPU, while every customer was perfectly happy
-- 📞 **Hearing about an outage from customers** before any dashboard turned red
-- ⚖️ **The same argument every sprint:** "ship the feature" versus "fix the flaky stuff"
-- 🤷 **After an incident:** "How bad was it?" and nobody can answer with a number
-- 📉 **Reliability work that never gets prioritised**, because "it's a bit flaky" doesn't beat a feature on a roadmap
+- **Paged at 3 a.m.** for high CPU, while every customer was perfectly happy
+- **Hearing about an outage from customers** before any dashboard turned red
+- **The same argument every sprint:** "ship the feature" versus "fix the flaky stuff"
+- **After an incident:** "How bad was it?" and nobody can answer with a number
+- **Reliability work that never gets prioritised**, because "it's a bit flaky" doesn't beat a feature on a roadmap
 
 </v-clicks>
 
@@ -72,7 +72,7 @@ layout: statement
 
 # SLOs turn "is it reliable enough?" from an opinion into a number
 
-<div class="mt-6 opacity-70">and a number we agreed on before anything broke</div>
+<div class="mt-6 text-muted">and a number we agreed on before anything broke</div>
 
 <!--
 This is the one sentence to remember. If they forget everything else, this is the point.
@@ -101,20 +101,20 @@ Part 1 is vocabulary only. Nobody needs to know any SRE to follow it.
 <div class="grid grid-cols-2 gap-10 mt-6">
 <div>
 
-### 🚆 A train operator
+### A train operator
 
 Doesn't promise every train is on time. It promises:
 
-<div class="text-xl mt-4 p-4 border-l-4 border-blue-500">"<b>95%</b> of trains arrive <b>within 5 minutes</b> of schedule, <b>each month</b>"</div>
+<blockquote class="text-xl mt-4">"<b>95%</b> of trains arrive <b>within 5 minutes</b> of schedule, <b>each month</b>"</blockquote>
 
 </div>
 <div v-click>
 
-### 🚗 Our quote service
+### Our quote service
 
 Shouldn't promise every quote succeeds. It should promise:
 
-<div class="text-xl mt-4 p-4 border-l-4 border-green-500">"<b>99.9%</b> of quote requests <b>return a price</b>, measured over <b>30 days</b>"</div>
+<blockquote class="text-xl mt-4">"<b>99.9%</b> of quote requests <b>return a price</b>, measured over <b>30 days</b>"</blockquote>
 
 </div>
 </div>
@@ -135,39 +135,30 @@ The three parts (measurement, target, period) map directly onto SLI, target, win
 
 <div class="grid grid-cols-3 gap-6 mt-8">
 
-<div v-click class="p-5 rounded-lg border-2 border-blue-500">
-
-### SLI
-**Service Level Indicator**
+<Card v-click eyebrow="SLI" title="Service Level Indicator" icon="i-carbon-meter">
 
 A measurement of what users experience
 
-<div class="mt-3 opacity-70 text-sm">"% of quote requests that returned a price"</div>
-</div>
+<div class="mt-3 text-muted text-sm">"% of quote requests that returned a price"</div>
+</Card>
 
-<div v-click class="p-5 rounded-lg border-2 border-green-500">
-
-### SLO
-**Service Level Objective**
+<Card v-click eyebrow="SLO" title="Service Level Objective" icon="i-carbon-target">
 
 The target for that measurement, over a window
 
-<div class="mt-3 opacity-70 text-sm">"99.9%, over 30 days"</div>
-</div>
+<div class="mt-3 text-muted text-sm">"99.9%, over 30 days"</div>
+</Card>
 
-<div v-click class="p-5 rounded-lg border-2 border-orange-500">
-
-### Error budget
-**What's left: 100% − SLO**
+<Card v-click eyebrow="Error budget" title="What's left: 100% − SLO" icon="i-carbon-wallet" tone="accent">
 
 How much failure we can afford. More on this shortly
 
-<div class="mt-3 opacity-70 text-sm">"0.1%: about 43 minutes a month"</div>
-</div>
+<div class="mt-3 text-muted text-sm">"0.1%: about 43 minutes a month"</div>
+</Card>
 
 </div>
 
-<div v-click class="mt-8 text-sm opacity-70">
+<div v-click class="mt-8 text-sm text-muted">
 You may also hear <b>SLA</b>: a contract with customers, with penalties. It's a business document, set looser than the SLO. Today is about SLOs, which are our own internal goal.
 </div>
 
@@ -179,16 +170,18 @@ Keep SLA out of the main story. People conflate them, and SLA brings legal and b
 
 # An SLI is a ratio: good events ÷ valid events
 
-<div class="text-center text-3xl mt-10">
+<div class="text-center text-3xl mt-10 whitespace-nowrap">
 
-<span class="text-blue-500 font-bold">999,200</span> quotes returned ÷ <span class="text-green-500 font-bold">1,000,000</span> quote requests = <span class="text-orange-500 font-bold">99.92%</span>
+<span class="text-primary font-bold">999,200</span> returned ÷ <span class="text-ink font-bold">1,000,000</span> requests = <span class="text-accent font-bold">99.92%</span>
 
 </div>
 
-<div class="grid grid-cols-3 gap-6 mt-14 text-center">
-<div v-click><b class="text-blue-500">Good</b><br>succeeded, and fast enough</div>
-<div v-click><b class="text-green-500">Valid</b><br>everything that counts<br><span class="text-sm opacity-70">(not health checks or bots)</span></div>
-<div v-click><b class="text-orange-500">The SLI</b><br>always between 0 and 100%</div>
+<div class="text-center text-muted mt-2">quotes returned ÷ quote requests</div>
+
+<div class="grid grid-cols-3 gap-5 mt-12">
+<Card v-click eyebrow="Good" title="Succeeded, and fast enough" icon="i-carbon-checkmark" />
+<Card v-click eyebrow="Valid" title="Everything that counts" icon="i-carbon-filter" tone="muted"><span class="text-sm text-muted">Not health checks or bots</span></Card>
+<Card v-click eyebrow="The SLI" title="Always between 0 and 100%" icon="i-carbon-percentage" tone="accent" />
 </div>
 
 <!--
@@ -204,26 +197,26 @@ Why a ratio? Because it's comparable across services, it doesn't change meaning 
 <div class="grid grid-cols-2 gap-10 mt-6">
 <div>
 
-### ❌ Not an SLI
+### <span class="i-carbon-close-outline text-danger mr-1" />Not an SLI
 
 - CPU at 90%
 - A pod restarted
 - Queue depth is high
 - Disk is 80% full
 
-<div class="mt-4 opacity-70">Useful for debugging. But users can't feel any of these directly.</div>
+<div class="mt-4 text-muted">Useful for debugging. But users can't feel any of these directly.</div>
 
 </div>
 <div v-click>
 
-### ✅ An SLI
+### <span class="i-carbon-checkmark-outline text-ok mr-1" />An SLI
 
 - The film started without buffering
 - The home screen loaded in under 2 seconds
 - The customer got their quote
 - Renewal notices went out on time
 
-<div class="mt-4 opacity-70">Each is something a user would notice and complain about.</div>
+<div class="mt-4 text-muted">Each is something a user would notice and complain about.</div>
 
 </div>
 </div>
@@ -246,17 +239,17 @@ A server at 90% CPU serving every request quickly is fine. A server at 10% CPU r
 
 | Journey | A "good" event | Kind of SLI |
 |---|---|---|
-| <span v-click="1">🏠 Browsing</span> | <span v-click="1">The home screen loads in under 2 seconds</span> | <span v-click="1">Latency</span> |
-| <span v-click="2">▶️ Watching</span> | <span v-click="2">Playback starts quickly and never stops to buffer</span> | <span v-click="2">Latency + quality</span> |
-| <span v-click="3">🔑 Logging in</span> | <span v-click="3">Login succeeds first time</span> | <span v-click="3">Availability</span> |
-| <span v-click="4">🎯 Recommendations</span> | <span v-click="4">Personalised rows shown, not the generic fallback</span> | <span v-click="4">Quality</span> |
-| <span v-click="5">📧 Marketing emails</span> | <span v-click="5">The campaign goes out by its scheduled time</span> | <span v-click="5">Completion</span> |
-| <span v-click="6">💳 Payments</span> | <span v-click="6">The monthly charge goes through</span> | <span v-click="6">Correctness</span> |
+| <span v-click="1">Browsing</span> | <span v-click="1">The home screen loads in under 2 seconds</span> | <span v-click="1">Latency</span> |
+| <span v-click="2">Watching</span> | <span v-click="2">Playback starts quickly and never stops to buffer</span> | <span v-click="2">Latency + quality</span> |
+| <span v-click="3">Logging in</span> | <span v-click="3">Login succeeds first time</span> | <span v-click="3">Availability</span> |
+| <span v-click="4">Recommendations</span> | <span v-click="4">Personalised rows shown, not the generic fallback</span> | <span v-click="4">Quality</span> |
+| <span v-click="5">Marketing emails</span> | <span v-click="5">The campaign goes out by its scheduled time</span> | <span v-click="5">Completion</span> |
+| <span v-click="6">Payments</span> | <span v-click="6">The monthly charge goes through</span> | <span v-click="6">Correctness</span> |
 
 </div>
 
 <div v-click="7" class="mt-4">
-Not all of these are requests and errors. Some measure <b>quality</b>, <b>timeliness</b> or <b>money</b>. <span class="opacity-60 text-sm">(Illustrative, not Netflix's real SLOs.)</span>
+Not all of these are requests and errors. Some measure <b>quality</b>, <b>timeliness</b> or <b>money</b>. <span class="text-subtle text-sm">(Illustrative, not Netflix's real SLOs.)</span>
 </div>
 
 <!--
@@ -305,7 +298,7 @@ These are whole journeys, each crossing many services. At Acme we start one leve
 | 99.99% | 4 min 19 s |
 | 99.999% | 26 s |
 
-<div class="text-sm opacity-70 mt-2">At 99.999%, one slow rollback uses up the month.</div>
+<div class="text-sm text-muted mt-2">At 99.999%, one slow rollback uses up the month.</div>
 
 </div>
 </div>
@@ -321,32 +314,29 @@ The 99.999% row usually gets a laugh. Nobody's on-call process can react within 
 # The gap below 100% is your error budget
 
 <div class="mt-6">
-<div class="flex h-14 rounded-lg overflow-hidden text-white font-bold">
-  <div class="flex items-center justify-center bg-green-600" style="width:80%">SLO: 99.9% of quote requests must succeed</div>
-  <div class="flex items-center justify-center bg-orange-500" style="width:20%">0.1% may fail</div>
+<div class="flex h-14 rounded-lg overflow-hidden font-650 text-[var(--sre-on-primary)]">
+  <div class="flex items-center justify-center bg-[var(--sre-primary)]" style="width:80%">SLO: 99.9% of quote requests must succeed</div>
+  <div class="flex items-center justify-center bg-[var(--sre-accent)]" style="width:20%">0.1% may fail</div>
 </div>
-<div class="flex justify-between text-xs opacity-60 mt-1"><span>0%</span><span>not to scale</span><span>100%</span></div>
+<div class="flex justify-between text-xs text-subtle mt-1"><span>0%</span><span>not to scale</span><span>100%</span></div>
 </div>
 
-<div class="grid grid-cols-3 gap-6 mt-8">
-<div v-click>
+<div class="grid grid-cols-3 gap-5 mt-8">
+<Card v-click title="In requests" icon="i-carbon-data-share">
 
-### 🔢 In requests
 **1,000** of every 1,000,000 quote requests may fail
 
-</div>
-<div v-click>
+</Card>
+<Card v-click title="In time" icon="i-carbon-time">
 
-### ⏱️ In time
 About **43 minutes** of full outage in 30 days
 
-</div>
-<div v-click>
+</Card>
+<Card v-click title="As a budget" icon="i-carbon-wallet" tone="accent">
 
-### 💰 As a budget
-Every failure **spends** some of it. As old failures leave the 30-day window, it **refills**
+Every failure **spends** some of it. As old failures leave the window, it **refills**
 
-</div>
+</Card>
 </div>
 
 <div v-click class="mt-8 text-lg text-center">
@@ -372,7 +362,7 @@ Don't go into policies yet: Part 2 shows what teams do as the budget runs low.
 
 <BurnDown />
 
-<div class="text-sm opacity-80 mt-2">
+<div class="text-sm text-muted mt-2">
 The dashed line is a <b>burn rate of 1×</b>: the pace that uses up the budget exactly on day 30. Steeper means we're spending faster than we can afford.
 <span v-click="3">Here, two incidents used most of the budget, but we finished the month with 10% left: <b>SLO met</b>.</span>
 </div>
@@ -410,7 +400,7 @@ Then put in a real request volume for one of our services. Seeing "you can affor
 <div class="grid grid-cols-2 gap-10 mt-4">
 <div>
 
-### Back at Netflix <span class="text-sm opacity-60">(illustrative)</span>
+### Back at Netflix <span class="text-sm text-subtle">(illustrative)</span>
 
 <div class="text-sm">
 
@@ -463,28 +453,28 @@ Engineers get fewer pages and a licence to ship. Engineering managers get a rule
 
 <div v-click>
 
-### 💬 Getting a quote
+### <span class="i-carbon-calculator text-primary mr-1" />Getting a quote
 If a quote fails or is slow, on our site or on a comparison site, the customer doesn't wait. **They pick another insurer.**
 
 </div>
 
 <div v-click>
 
-### 🚨 Reporting a claim
+### <span class="i-carbon-warning-alt text-primary mr-1" />Reporting a claim
 Customers come to us at a stressful moment, often just after an accident. **Reliability here is trust.**
 
 </div>
 
 <div v-click>
 
-### 💳 Buying and renewing
+### <span class="i-carbon-purchase text-primary mr-1" />Buying and renewing
 This is where revenue happens. Every error becomes a lost sale or **a call to customer care**.
 
 </div>
 
 <div v-click>
 
-### 📄 Documents and the app
+### <span class="i-carbon-document text-primary mr-1" />Documents and the app
 A customer at the roadside needs their policy documents **now**, not after a retry.
 
 </div>
@@ -548,29 +538,26 @@ The error budget gives both sides the same rule, **agreed in advance**:
 
 </div>
 
-<div class="grid grid-cols-3 gap-6 mt-8">
-<div v-click class="p-5 rounded-lg bg-green-500 bg-opacity-15">
+<div class="grid grid-cols-3 gap-5 mt-8">
+<Card v-click title="Budget left" icon="i-carbon-rocket" tone="ok">
 
-### 🟢 Budget left
 Ship features. Take risks. Run experiments. **Reliability is good enough: don't gold-plate it.**
 
-</div>
-<div v-click class="p-5 rounded-lg bg-yellow-500 bg-opacity-15">
+</Card>
+<Card v-click title="Budget running low" icon="i-carbon-warning" tone="warn">
 
-### 🟡 Budget running low
 Slow down risky changes. Prioritise the fixes that would have stopped recent incidents.
 
-</div>
-<div v-click class="p-5 rounded-lg bg-red-500 bg-opacity-15">
+</Card>
+<Card v-click title="Budget spent" icon="i-carbon-stop-outline" tone="danger">
 
-### 🔴 Budget spent
 Pause non-urgent releases. Reliability work comes first **until the budget recovers**.
 
-</div>
+</Card>
 </div>
 
-<div v-click class="mt-8 text-center opacity-80">
-Notice the green box: SLOs also protect you from <b>over-investing</b> in reliability.
+<div v-click class="mt-8 text-center text-muted">
+Notice the green card: SLOs also protect you from <b>over-investing</b> in reliability.
 </div>
 
 <!--
@@ -588,18 +575,18 @@ The decision is made by the policy, not by whoever argues loudest during an inci
 
 ### Without SLOs
 
-<div class="text-xl mt-4 p-4 border-l-4 border-gray-500">"The database is a bit flaky. We should probably look at it at some point."</div>
+<blockquote class="text-xl mt-4 quote-muted">"The database is a bit flaky. We should probably look at it at some point."</blockquote>
 
-<div class="mt-4 opacity-70">Loses to every feature, every time.</div>
+<div class="mt-4 text-muted">Loses to every feature, every time.</div>
 
 </div>
 <div v-click>
 
 ### With SLOs
 
-<div class="text-xl mt-4 p-4 border-l-4 border-green-500">"Timeouts from the vehicle-data lookup used <b>60% of quote-api's error budget</b> this quarter. Caching the lookups is two sprints."</div>
+<blockquote class="text-xl mt-4">"Timeouts from the vehicle-data lookup used <b>60% of quote-api's error budget</b> this quarter. Caching the lookups is two sprints."</blockquote>
 
-<div class="mt-4 opacity-70">A specific cost, a specific fix. That's a decision product can make.</div>
+<div class="mt-4 text-muted">A specific cost, a specific fix. That's a decision product can make.</div>
 
 </div>
 </div>
@@ -654,22 +641,22 @@ Spend the time you saved on definitions here.
 
 # The whole process on one slide
 
-<div class="grid grid-cols-4 gap-4 mt-8 text-lg">
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 1</div><b>Pick a service and its users</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 2</div><b>Choose the SLI</b><div class="text-xs opacity-70 mt-1">AI skill</div></div>
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 3</div><b>Measure today</b><div class="text-xs opacity-70 mt-1">AI skill, via Datadog MCP</div></div>
-<div class="p-3 rounded-lg border-2 border-blue-500"><div class="text-xs opacity-60">Step 4</div><b>Set the target</b><div class="text-xs opacity-70 mt-1">AI skill · domain SRE</div></div>
-<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 5</div><b>Prototype, then Pulumi</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
-<div class="p-3 rounded-lg border-2 border-green-500"><div class="text-xs opacity-60">Step 6</div><b>Add burn-rate alerts</b><div class="text-xs opacity-70 mt-1">AI skill · Backstage</div></div>
-<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 7</div><b>Agree the policy</b><div class="text-xs opacity-70 mt-1">wiki policy</div></div>
-<div class="p-3 rounded-lg border-2 border-orange-500"><div class="text-xs opacity-60">Step 8</div><b>Review monthly ↺</b><div class="text-xs opacity-70 mt-1">domain SRE</div></div>
+<div class="grid grid-cols-4 gap-4 mt-6">
+<Card eyebrow="Step 1" tone="primary"><b class="text-base">Pick a service and its users</b><div class="text-xs text-muted mt-1">AI skill · domain SRE</div></Card>
+<Card eyebrow="Step 2" tone="primary"><b class="text-base">Choose the SLI</b><div class="text-xs text-muted mt-1">AI skill</div></Card>
+<Card eyebrow="Step 3" tone="primary"><b class="text-base">Measure today</b><div class="text-xs text-muted mt-1">AI skill, via Datadog MCP</div></Card>
+<Card eyebrow="Step 4" tone="primary"><b class="text-base">Set the target</b><div class="text-xs text-muted mt-1">AI skill · domain SRE</div></Card>
+<Card eyebrow="Step 5" tone="primary"><b class="text-base">Prototype, then Pulumi</b><div class="text-xs text-muted mt-1">AI skill · Backstage</div></Card>
+<Card eyebrow="Step 6" tone="primary"><b class="text-base">Add burn-rate alerts</b><div class="text-xs text-muted mt-1">AI skill · Backstage</div></Card>
+<Card eyebrow="Step 7" tone="primary"><b class="text-base">Agree the policy</b><div class="text-xs text-muted mt-1">wiki policy</div></Card>
+<Card eyebrow="Step 8" tone="primary"><b class="text-base">Review monthly</b><div class="text-xs text-muted mt-1">domain SRE</div></Card>
 </div>
 
 <div class="mt-6 text-center text-lg">
 <b>Scope:</b> one microservice, measured on its own requests. SLOs for journeys that cross several services come later.
 </div>
 
-<div class="mt-2 text-center opacity-80">
+<div class="mt-2 text-center text-muted">
 Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your product manager. Step 8 is 15 minutes a month.
 </div>
 
@@ -683,47 +670,42 @@ Read the scope line out. Every team starts with one microservice, and an SLO tha
 
 # You won't be doing this alone
 
-<div class="grid grid-cols-3 gap-4 mt-2 text-sm">
+<div class="grid grid-cols-3 gap-4 mt-2">
 
-<div v-click class="px-4 py-3 rounded-lg border-2 border-blue-500">
+<Card v-click title="Acme AI skill" icon="i-carbon-machine-learning-model" tone="primary">
 
-<div class="text-lg font-bold mb-1">🤖 Acme AI skill</div>
 Your starting point for almost everything: suggests SLIs and targets, checks your real data through the Datadog MCP, and writes the Pulumi in our format.
 
-<div class="opacity-60 mt-1">Every step</div>
-</div>
+<div class="eyebrow mt-2">Every step</div>
+</Card>
 
-<div v-click class="px-4 py-3 rounded-lg border-2 border-blue-500">
+<Card v-click title="Datadog MCP" icon="i-carbon-chart-line" tone="primary">
 
-<div class="text-lg font-bold mb-1">🐶 Datadog MCP</div>
 The AI skill uses it to read your metrics and history. Also for <b>prototyping</b> an SLO before it goes into Pulumi.
 
-<div class="opacity-60 mt-1">Steps 2–5</div>
-</div>
+<div class="eyebrow mt-2">Steps 2–5</div>
+</Card>
 
-<div v-click class="px-4 py-3 rounded-lg border-2 border-green-500">
+<Card v-click title="Backstage SLO generator" icon="i-carbon-template" tone="primary">
 
-<div class="text-lg font-bold mb-1">🧱 Backstage SLO generator</div>
 Generates the Pulumi boilerplate for your SLO and its alerts, if you prefer a form.
 
-<div class="opacity-60 mt-1">Steps 5–6</div>
-</div>
+<div class="eyebrow mt-2">Steps 5–6</div>
+</Card>
 
-<div v-click class="px-4 py-3 rounded-lg border-2 border-orange-500">
+<Card v-click title="SLO policy on the Acme wiki" icon="i-carbon-rule" tone="muted">
 
-<div class="text-lg font-bold mb-1">📜 SLO policy on the Acme wiki</div>
 Acme's rules for SLOs and error budgets. Your team's policy builds on it.
 
-<div class="opacity-60 mt-1">Step 7</div>
-</div>
+<div class="eyebrow mt-2">Step 7</div>
+</Card>
 
-<div v-click class="px-4 py-3 rounded-lg border-2 border-orange-500">
+<Card v-click title="Your domain SRE" icon="i-carbon-user-favorite" tone="accent">
 
-<div class="text-lg font-bold mb-1">🧑‍🔧 Your domain SRE</div>
 Advice on formulating your SLIs and SLOs, and a second opinion on the target.
 
-<div class="opacity-60 mt-1">Any step</div>
-</div>
+<div class="eyebrow mt-2">Any step</div>
+</Card>
 
 </div>
 
@@ -739,31 +721,31 @@ Before presenting: add links to the AI skill, the Backstage template and the wik
 
 <div class="flex flex-col gap-3 mt-2 text-sm">
 
-<div v-click class="self-end max-w-xl px-4 py-2 rounded-lg bg-blue-600 text-white">
+<div v-click class="self-end max-w-xl px-4 py-2 rounded-xl rounded-br-sm bg-[var(--sre-primary)] text-[var(--sre-on-primary)]">
 I own <b>quote-api</b>. Help me choose SLIs and an SLO for it.
 </div>
 
-<div v-click class="self-start max-w-2xl px-4 py-2 rounded-lg border border-purple-400">
-<b class="text-purple-400">🤖 Acme AI skill</b> · quote-api's main job is <b>returning a price</b>, to our website and to comparison sites. Start with <b>availability</b> (quote responses that aren't errors) and <b>latency</b> (answered within the comparison sites' timeout). Exclude health checks and invalid requests.
+<div v-click class="self-start max-w-2xl px-4 py-2 rounded-xl rounded-bl-sm border border-[var(--sre-line)] bg-surface">
+<span class="eyebrow"><span class="i-carbon-machine-learning-model mr-1" />Acme AI skill</span><br> quote-api's main job is <b>returning a price</b>, to our website and to comparison sites. Start with <b>availability</b> (quote responses that aren't errors) and <b>latency</b> (answered within the comparison sites' timeout). Exclude health checks and invalid requests.
 </div>
 
-<div v-click class="self-end max-w-xl px-4 py-2 rounded-lg bg-blue-600 text-white">
+<div v-click class="self-end max-w-xl px-4 py-2 rounded-xl rounded-br-sm bg-[var(--sre-primary)] text-[var(--sre-on-primary)]">
 How are we doing on those today?
 </div>
 
-<div v-click class="self-start max-w-2xl px-4 py-2 rounded-lg border border-purple-400">
-<b class="text-purple-400">🤖 Acme AI skill, using the Datadog MCP</b> · Over the last 90 days, about <b>99.96%</b> of quote requests were non-5xx. The worst days line up with timeouts from the vehicle-data lookup. A <b>99.9%</b> target over 30 days leaves you a 43-minute budget.
+<div v-click class="self-start max-w-2xl px-4 py-2 rounded-xl rounded-bl-sm border border-[var(--sre-line)] bg-surface">
+<span class="eyebrow"><span class="i-carbon-machine-learning-model mr-1" />Acme AI skill, using the Datadog MCP</span><br> Over the last 90 days, about <b>99.96%</b> of quote requests were non-5xx. The worst days line up with timeouts from the vehicle-data lookup. A <b>99.9%</b> target over 30 days leaves you a 43-minute budget.
 </div>
 
-<div v-click class="self-end max-w-xl px-4 py-2 rounded-lg bg-blue-600 text-white">
+<div v-click class="self-end max-w-xl px-4 py-2 rounded-xl rounded-br-sm bg-[var(--sre-primary)] text-[var(--sre-on-primary)]">
 Great. Now generate the code.
 </div>
 
 </div>
 
 <div v-click class="mt-4 text-center">
-🤖 The AI skill writes the Pulumi in our format, and 🧑‍🔧 <b>your domain SRE</b> reviews it. <b>AI drafts; you decide.</b>
-<div class="text-xs opacity-60 mt-1">Illustrative conversation and numbers.</div>
+The AI skill writes the Pulumi in our format, and <b>your domain SRE</b> reviews it. <b class="text-accent">AI drafts; you decide.</b>
+<div class="text-xs text-subtle mt-1">Illustrative conversation and numbers.</div>
 </div>
 
 <!--
@@ -797,7 +779,7 @@ Start with **one microservice** and what its users need from it. Its users may b
 </div>
 <div v-click>
 
-### Good first SLOs <span class="text-sm opacity-60">(illustrative)</span>
+### Good first SLOs <span class="text-sm text-subtle">(illustrative)</span>
 
 - The quote service **returns a price**
 - The policy service **issues the policy**
@@ -805,7 +787,7 @@ Start with **one microservice** and what its users need from it. Its users may b
 - The pricing service **answers the quote service** in time
 - The documents service **returns a document**
 
-<div class="mt-4 opacity-70 text-sm">Scope it to <b>this service only</b>. SLOs for journeys across several services come later.</div>
+<div class="mt-4 text-muted text-sm">Scope it to <b>this service only</b>. SLOs for journeys across several services come later.</div>
 
 
 
@@ -839,7 +821,7 @@ Pick by **what kind of thing your service is**:
 
 </div>
 
-<div class="mt-4 opacity-80">Most request-driven services want <b>availability + latency</b>. One or two SLIs per service is plenty.</div>
+<div class="mt-4 text-muted">Most request-driven services want <b>availability + latency</b>. One or two SLIs per service is plenty.</div>
 
 <!--
 People ask "which one should I pick?" Use this table. If in doubt, availability on its own is a perfectly good first SLO.
@@ -858,8 +840,8 @@ The closer to the user you measure, the more honest the SLI.
 | **APM traces** (`trace.*.hits` / `.errors`) | Rich, per-endpoint, already there | Misses failures before the app |
 | **Logs** | Flexible | Easy to miss events, slower |
 
-<div class="text-sm mt-2">Start with APM if you have it. 🤖 <b>No suitable metric?</b> An AI skill can tell you what your service needs to emit.</div>
-<div class="text-sm mt-1">⚠️ Synthetic tests can't run from inside our Kubernetes clusters yet. The SREs are working on it.</div>
+<div class="text-sm mt-2">Start with APM if you have it. <b>No suitable metric?</b> An AI skill can tell you what your service needs to emit.</div>
+<Callout kind="warn">Synthetic tests can't run from inside our Kubernetes clusters yet. The SREs are working on it.</Callout>
 
 <!--
 The closer to the user, the more honest the SLI. If the load balancer returns 503 because every pod crashed, the app's own metrics see nothing at all, and your SLI says 100%.
@@ -871,26 +853,26 @@ The closer to the user, the more honest the SLI. If the load balancer returns 50
 
 Worked example: **quote availability and latency**
 
-<div class="grid grid-cols-2 gap-8 mt-4">
+<div class="grid grid-cols-2 gap-8 mt-2 text-base">
 <div>
 
-### ✅ Good
+### <span class="i-carbon-checkmark-outline text-ok mr-1" />Good
 - **Availability:** the response isn't an error (2xx or 3xx)
 - **Latency:** the price came back in under **2 seconds**
 
-### ⚪ Valid, for both
-- Requests to quote-api's **quote endpoint** (so no health checks)
+### <span class="i-carbon-filter text-muted mr-1" />Valid, for both
+- Requests to the **quote endpoint** (no health checks)
 - **minus** load tests
 - **minus** 4xx: the caller sent a bad request
 
 </div>
 <div v-click>
 
-### ⚠️ Watch out for
+### <span class="i-carbon-warning-alt text-danger mr-1" />Watch out for
 
 - **429 Too Many Requests** is a 4xx, but *we* refused the user: count it as **bad**
 - A **fast error** isn't good: errors must count even when quick
-- **Timeouts** may never reach your app logs: another reason to measure at the edge
+- **Timeouts** may never reach your app logs: measure at the edge
 
 </div>
 </div>
@@ -966,10 +948,10 @@ Never set a target without data. Teams that pick a target first almost always pi
 If your service calls three others, each at 99.9%:
 
 <div class="text-2xl mt-4 text-center">
-99.9% × 99.9% × 99.9% ≈ <b class="text-red-500">99.7%</b>
+99.9% × 99.9% × 99.9% ≈ <b class="text-danger">99.7%</b>
 </div>
 
-<div class="mt-4 opacity-80 text-sm">You can't promise 99.99% on top of them without extra work: retries, caching, fallbacks. And it works both ways: <b>your SLO is what the teams that depend on you can plan around.</b></div>
+<div class="mt-4 text-muted text-sm">You can't promise 99.99% on top of them without extra work: retries, caching, fallbacks. And it works both ways: <b>your SLO is what the teams that depend on you can plan around.</b></div>
 
 </div>
 </div>
@@ -997,7 +979,7 @@ Dependencies: ask the teams you depend on for their SLOs, and design for them. F
 </div>
 <div v-click>
 
-### 2 · Make it Pulumi <span class="text-sm text-green-500">required</span>
+### 2 · Make it Pulumi <span class="text-sm text-ok">required</span>
 - **Every SLO and alert in Datadog must be managed with Pulumi**
 - The AI skill writes it in our format, or use the Backstage generator
 - Review it like any change, merge, then **delete the prototype**
@@ -1023,7 +1005,7 @@ Metric-based covers most cases. Time slice checks a condition every 1 or 5 minut
 
 ---
 
-# Step 5 · The final version, in Pulumi <span class="text-sm opacity-60">(illustrative)</span>
+# Step 5 · The final version, in Pulumi <span class="text-sm text-subtle">(illustrative)</span>
 
 ```python {3-6|8-9|14|15-18|19|20|all}{lines:false}
 import pulumi_datadog as datadog
@@ -1049,7 +1031,7 @@ quote_slo = datadog.ServiceLevelObjective(
 )
 ```
 
-<div class="text-sm opacity-80"><b>Illustrative: never copy code from a slide.</b> Your code comes from <b>the AI skill</b> or the <b>Backstage SLO generator</b>, in our format. Here, good = 2xx and 3xx; bad = 5xx and 429; other 4xx don't count.</div>
+<div class="text-sm text-muted"><b>Illustrative: never copy code from a slide.</b> Your code comes from <b>the AI skill</b> or the <b>Backstage SLO generator</b>, in our format. Here, good = 2xx and 3xx; bad = 5xx and 429; other 4xx don't count.</div>
 
 <!--
 Say first: this code is illustrative. Nobody copies code from a slide: the AI skill or the Backstage SLO generator writes it, in Acme's format. The slide just shows what's in it.
@@ -1079,13 +1061,13 @@ Put it in the same Pulumi stack as the service's other Datadog resources, so the
 
 | Burn rate | Budget gone in | Datadog windows | What to do |
 |---|---|---|---|
-| **14.4×** | ~2 days | 1 h long, 5 min short | 🚨 **Page**: users are hurting now |
-| **6×** | 5 days | 6 h long, 30 min short | 🚨 **Page**: a serious ongoing problem |
-| Budget **75% used** | | 30-day window | 🎫 **Ticket**: look at it this week |
+| **14.4×** | ~2 days | 1 h long, 5 min short | **Page**: users are hurting now |
+| **6×** | 5 days | 6 h long, 30 min short | **Page**: a serious ongoing problem |
+| Budget **75% used** | | 30-day window | **Ticket**: look at it this week |
 
 <v-click>
 
-The query of a Datadog monitor of type `slo alert` <span class="text-sm opacity-60">(illustrative)</span>:
+The query of a Datadog monitor of type `slo alert` <span class="text-sm text-subtle">(illustrative)</span>:
 
 ```text
 burn_rate("<slo_id>").over("30d").long_window("1h").short_window("5m") > 14.4
@@ -1093,7 +1075,7 @@ burn_rate("<slo_id>").over("30d").long_window("1h").short_window("5m") > 14.4
 
 </v-click>
 
-<div v-click class="text-sm opacity-80 mt-2">
+<div v-click class="text-sm text-muted mt-2">
 Both windows must be burning fast: the long one proves it's real, the short one lets the alert clear soon after it's fixed.
 </div>
 
@@ -1105,7 +1087,7 @@ Datadog burn-rate long windows max out at 48 hours, which is why slow burns use 
 
 ---
 
-# Step 6 · All three alerts in Pulumi <span class="text-sm opacity-60">(illustrative)</span>
+# Step 6 · All three alerts in Pulumi <span class="text-sm text-subtle">(illustrative)</span>
 
 ```python {5-9|11-18|16|3,17|all}{lines:false}
 import pulumi
@@ -1128,7 +1110,7 @@ for name, fn, condition, notify in alerts:
     )
 ```
 
-<div class="text-sm opacity-80">
+<div class="text-sm text-muted">
 <b>Illustrative: never copy code from a slide.</b> The AI skill or the Backstage SLO generator writes your alerts, in Pulumi like the SLO. In code, one loop gives every SLO the same three alerts, and the SLO's ID is wired in for you.
 </div>
 
@@ -1213,12 +1195,12 @@ The review is what keeps the SLO honest. Put it in the calendar on the day you c
 
 <div class="grid grid-cols-2 gap-x-10 gap-y-4 mt-6">
 
-<div v-click>❌ <b>Too many SLOs</b><br><span class="opacity-70">20 SLOs means none of them matter. Start with one service, and one or two SLIs.</span></div>
-<div v-click>❌ <b>Targets of 99.99% "because it sounds good"</b><br><span class="opacity-70">Always red, so everyone learns to ignore it.</span></div>
-<div v-click>❌ <b>Leaving hand-made SLOs in Datadog</b><br><span class="opacity-70">Prototypes are fine; the final SLO and alerts must be in Pulumi.</span></div>
-<div v-click>❌ <b>No error budget policy</b><br><span class="opacity-70">A number with no consequence is just another dashboard.</span></div>
-<div v-click>❌ <b>Using it to blame people</b><br><span class="opacity-70">Targets get set too low to be useful, and trust goes.</span></div>
-<div v-click>❌ <b>Set and forget</b><br><span class="opacity-70">Services change. Review monthly.</span></div>
+<Card v-click title="Too many SLOs" icon="i-carbon-close" tone="danger"><span class="text-sm">20 SLOs means none of them matter. Start with one service, and one or two SLIs.</span></Card>
+<Card v-click title='Targets of 99.99% "because it sounds good"' icon="i-carbon-close" tone="danger"><span class="text-sm">Always red, so everyone learns to ignore it.</span></Card>
+<Card v-click title="Leaving hand-made SLOs in Datadog" icon="i-carbon-close" tone="danger"><span class="text-sm">Prototypes are fine; the final SLO and alerts must be in Pulumi.</span></Card>
+<Card v-click title="No error budget policy" icon="i-carbon-close" tone="danger"><span class="text-sm">A number with no consequence is just another dashboard.</span></Card>
+<Card v-click title="Using it to blame people" icon="i-carbon-close" tone="danger"><span class="text-sm">Targets get set too low to be useful, and trust goes.</span></Card>
+<Card v-click title="Set and forget" icon="i-carbon-close" tone="danger"><span class="text-sm">Services change. Review monthly.</span></Card>
 
 </div>
 
@@ -1263,7 +1245,7 @@ Leave this slide up during Q&A, or share it in the meeting chat. It's also in th
 
 <div class="grid grid-cols-2 gap-6 mt-2 text-sm">
 
-<div class="p-4 rounded-lg border border-gray-400">
+<div class="p-4 rounded-lg border border-[var(--sre-line)] bg-surface">
 
 **Service:** ________________ **Team:** ____________
 
@@ -1277,7 +1259,7 @@ Leave this slide up during Q&A, or share it in the meeting chat. It's also in th
 
 </div>
 
-<div class="p-4 rounded-lg border border-gray-400">
+<div class="p-4 rounded-lg border border-[var(--sre-line)] bg-surface">
 
 **Last 30 days, actual:** ________ %
 
@@ -1294,7 +1276,7 @@ Leave this slide up during Q&A, or share it in the meeting chat. It's also in th
 </div>
 
 <div class="mt-6 text-center">
-📄 Download the full worksheet: <a href="slo-worksheet.md" target="_blank">slo-worksheet.md</a>
+<span class="i-carbon-document-download text-primary mr-1" />Download the full worksheet: <a href="slo-worksheet.md" target="_blank">slo-worksheet.md</a>
 </div>
 
 <!--
@@ -1310,10 +1292,10 @@ part: Close
 # Four things to remember
 
 <div class="text-2xl mt-10 flex flex-col gap-6">
-<div v-click>📏 <b>Measure what users feel</b>, as a ratio of good to valid events</div>
-<div v-click>🎯 <b>100% is the wrong target.</b> Aim for "good enough", and spend the rest</div>
-<div v-click>💰 <b>The error budget decides</b>: ship when there's budget, fix when there isn't</div>
-<div v-click>🤖 <b>You don't start from a blank page</b>: AI drafts; you decide</div>
+<div v-click><span class="i-carbon-ruler text-primary mr-2" /><b>Measure what users feel</b>, as a ratio of good to valid events</div>
+<div v-click><span class="i-carbon-target text-primary mr-2" /><b>100% is the wrong target.</b> Aim for "good enough", and spend the rest</div>
+<div v-click><span class="i-carbon-wallet text-primary mr-2" /><b>The error budget decides</b>: ship when there's budget, fix when there isn't</div>
+<div v-click><span class="i-carbon-machine-learning-model text-primary mr-2" /><b>You don't start from a blank page</b>: AI drafts; you decide</div>
 </div>
 
 <!--
@@ -1340,7 +1322,7 @@ The fourth is the AI message. The next slide, the ask, names the tools and the p
 
 </div>
 
-<div v-click class="mt-10 opacity-80">
+<div v-click class="mt-10 text-muted">
 You're not on your own: the <b>AI skill</b>, the <b>Datadog MCP</b> and the <b>Backstage generator</b> do the legwork, and <b>your domain SRE</b> can help you formulate your SLIs and SLOs.
 </div>
 

@@ -49,6 +49,7 @@ const hidden = computed(() => ['cover', 'end'].includes(layout.value))
   color: var(--sre-muted);
 }
 .sre-footer.inverse { color: var(--sre-on-primary); }
+html.dark .sre-footer.inverse { color: #ffffff; }
 .row {
   @apply flex justify-between px-4 pb-1 text-xs;
   opacity: 0.8;
