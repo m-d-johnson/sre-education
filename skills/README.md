@@ -46,7 +46,7 @@ you what it read.
 | [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.3.0 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
 | [release-risk-advisor](release-risk-advisor/) | 1.3.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
 | [capacity-campaign-planner](capacity-campaign-planner/) | 1.3.0 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
-| [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.3.0 | On call | Finds the noise in a team's pages, ranks it by pain, and specifies fixes such as burn-rate alerts for the generators | "Review the quotes team's pages from the last 30 days" |
+| [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.3.1 | On call | Finds the noise in a team's pages, ranks it by pain, and specifies fixes such as burn-rate alerts for the generators | "Review the quotes team's pages from the last 30 days" |
 | [on-call-health-digest](on-call-health-digest/) | 1.3.0 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
 | [playbook-writer](playbook-writer/) | 1.3.0 | On call | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
 | [incident-commander-copilot](incident-commander-copilot/) | 1.3.0 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
@@ -64,6 +64,7 @@ you what it read.
 | [action-item-tracker](action-item-tracker/) | 1.1.0 | After | Follows postmortem actions to the change that did them: open, stale, dropped, or done but undone | "Which of the quotes team's postmortem actions are still open?" |
 | [slo-review-facilitator](slo-review-facilitator/) | 1.1.0 | Ongoing | Prepares a quarterly SLO review: user pain the SLO missed, budget burned without pain, and the questions to ask | "Prepare the quotes team's quarterly SLO review" |
 | [backup-restore-auditor](backup-restore-auditor/) | 1.1.0 | Before | Checks each datastore's backups and whether a restore has ever been proven, and briefs the first drill | "Could we restore the policy documents database?" |
+| [pulumi-drift-finder](pulumi-drift-finder/) | 1.0.0 | Ongoing | Finds Datadog SLOs and monitors that have drifted from their Pulumi: prototypes, hand edits, missing; scoped by team, service or type | "Which of the quotes team's monitors and SLOs aren't in Pulumi?" |
 
 ```mermaid
 flowchart LR
@@ -71,7 +72,7 @@ flowchart LR
   O --> A["After<br/>postmortems, actions,<br/>incident patterns"]
   A --> P["Practice<br/>wheel of misfortune,<br/>game days"]
   P --> B
-  G["Ongoing<br/>error budgets, SLO reviews, toil,<br/>data pipeline SLOs, coach"] -.-> B
+  G["Ongoing<br/>error budgets, SLO reviews, Pulumi drift,<br/>toil, data pipeline SLOs, coach"] -.-> B
 ```
 
 *The skills follow a service's life: before a change, on call, after an incident, and practice
@@ -100,6 +101,7 @@ in between; the ongoing skills run alongside all four.*
 | Test a failure or a restore for real, safely | `game-day-planner` |
 | See where error budgets stand | `error-budget-digest` |
 | Check your SLOs still match what users feel | `slo-review-facilitator` |
+| Find SLOs and monitors that aren't in Pulumi, or were changed by hand | `pulumi-drift-finder` |
 | Find repetitive manual work to remove | `toil-finder` |
 | Set SLOs for a data pipeline | `data-pipeline-slo-designer` |
 | Apply a session to your own service | `try-it-this-week-coach` |

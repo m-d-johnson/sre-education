@@ -1,21 +1,7 @@
 # Skill ideas
 
-Proposed skills, not yet written. The six proposed after the first review are now in the
-[index](README.md); this one came from the second.
-
-## pulumi-drift-finder
-
-- **For:** teams and SREs keeping to the default that every SLO and alert ends up in Pulumi.
-- **Stage:** Ongoing. **Size:** medium.
-- **Reads:** Datadog (live SLOs and monitors, with their tags and creators' roles left out) and
-  GitHub (the Pulumi that defines them).
-- **Steps:** match each live SLO and monitor to its Pulumi definition; list prototypes left behind
-  in Datadog (no Pulumi), definitions in Pulumi that aren't live, and differences between the two
-  (a threshold changed by hand).
-- **Output:** a table of each object and its state (managed, prototype, drifted, missing), and a
-  bar chart of counts by state. Moves into Pulumi go to the Acme AI skill as a specification.
-- **Limits:** read-only; never deletes a prototype or edits a monitor. Matching relies on names
-  and tags, so it marks uncertain matches.
+Proposed skills, not yet written. There are none waiting at the moment: every idea so far,
+including `pulumi-drift-finder` from the second review, is now in the [index](README.md).
 
 ## Proposing one
 

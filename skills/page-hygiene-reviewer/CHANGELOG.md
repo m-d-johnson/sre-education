@@ -1,5 +1,9 @@
 # Changelog: page-hygiene-reviewer
 
+## 1.3.1
+
+2026-11-28. Suggests `pulumi-drift-finder` for monitors outside Pulumi or changed by hand.
+
 ## 1.3.0
 
 2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as

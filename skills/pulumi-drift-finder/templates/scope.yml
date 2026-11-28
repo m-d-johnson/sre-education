@@ -1,0 +1,33 @@
+# Scope for the pulumi-drift-finder skill. Keep it in the team's repository as
+# .sre/pulumi-drift.yml; the skill reads it, and anything said in the conversation overrides it.
+# Every filter is optional. Leave one out to use its default.
+
+# Whose objects to check: Datadog tags, matched against live objects and the Pulumi that defines them.
+teams:
+  - team:quotes
+services:
+  - service:quote-api
+  - service:quote-pricing
+
+# Which Pulumi resource types to compare. Default: monitors and SLOs.
+include_types:
+  - datadog:index/monitor:Monitor
+  - datadog:index/serviceLevelObjective:ServiceLevelObjective
+  # - datadog:index/syntheticsTest:SyntheticsTest
+  # - datadog:index/dashboardJson:DashboardJson
+  # - datadog:index/downtimeSchedule:DowntimeSchedule
+
+# Resource types to leave out, even if included above.
+exclude_types: []
+
+# Within a resource type, only these Datadog kinds. Leave empty for all.
+datadog_types:
+  monitor: []          # for example: metric alert, query alert, service check
+  slo: []              # metric, monitor, time_slice
+
+# Leave out objects with any of these tags, or whose names match these patterns.
+exclude_tags:
+  - drift:ignore
+  - env:sandbox
+exclude_names:
+  - "[prototype] *"

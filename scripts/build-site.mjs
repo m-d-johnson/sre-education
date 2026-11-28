@@ -161,6 +161,9 @@ for (const skill of skills) {
     renderSkillPage(join(dir, file), { root, intro })
   }
   cpSync(join(dir, 'SKILL.md'), join(OUT, dir, 'SKILL.md'))
+  // Other files a skill ships (a scope file, a sample config) are served as they are.
+  for (const file of readdirSync(dir, { recursive: true }).filter(name => /\.(?:ya?ml|json|txt)$/.test(name)))
+    cpSync(join(dir, file), join(OUT, dir, file))
 }
 
 // --- Facilitator tools -------------------------------------------------------------------------
