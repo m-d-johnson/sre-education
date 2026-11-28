@@ -4,6 +4,7 @@ node_modules/
 # Build and export output
 dist/
 dist-*/
+site/
 *.pdf
 
 # Slidev and Vite caches

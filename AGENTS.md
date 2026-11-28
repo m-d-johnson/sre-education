@@ -32,7 +32,8 @@ npm run export       # PDF; needs playwright-chromium installed first
 ```
 
 Each has a `:60` twin for the 60-minute version (`npm run build:60` writes `dist-60/`,
-`npm run serve:60` serves it at http://localhost:8768).
+`npm run serve:60` serves it at http://localhost:8768). `npm run build:site` builds both into
+`site/` (60-minute version in `site/60/`) with relative paths, for uploading to a static host.
 
 There are no tests. **A change is done when `npm run build` and `npm run build:60` succeed and
 you've looked at every slide you changed in a browser, with all its clicks revealed.**
@@ -70,7 +71,7 @@ you've looked at every slide you changed in a browser, with all its clicks revea
    clusters yet (the SREs are working on it). Don't promise a date.
 7. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide).
    Presenters rely on them. Update them when the slide changes.
-8. **Don't commit build output** (`dist/`, PDFs) or `node_modules/`.
+8. **Don't commit build output** (`dist/`, `dist-60/`, `site/`, PDFs) or `node_modules/`.
 
 ## Writing style
 

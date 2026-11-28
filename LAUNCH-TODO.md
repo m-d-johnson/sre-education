@@ -94,8 +94,11 @@ current 47-slide full deck; the 60-minute version (`slo-intro-60.md`) takes its 
 - [ ] **Language:** decide whether Italian and Spanish teams need translated versions.
 - [ ] **PDF export** for people who missed the session: `npm i -D playwright-chromium`, then
       `npx slidev export slo-intro.md`. Export with clicks expanded.
-- [ ] **Hosting:** publish the built deck somewhere internal (e.g. Backstage TechDocs or
-      internal static hosting), so `localhost` isn't needed.
+- [ ] **Hosting:** publish `site/` (`npm run build:site`) somewhere internal, behind Acme
+      sign-in. Find out whether Acme's GitHub organisation offers private GitHub Pages (Enterprise
+      Cloud); if not, ask the domain SRE what internal static hosting exists. Not TechDocs (it
+      renders Markdown, not an interactive deck), and not a public host. Link it from Backstage
+      and the follow-up email.
 - [ ] **Dry run** of both versions with at least one domain SRE and one engineering manager.
       Time each section: the 90-minute and 60-minute timings in the presenter guide are
       estimates, not measured. Correct them afterwards.

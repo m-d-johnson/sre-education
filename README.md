@@ -43,7 +43,21 @@ npm run serve:60   # http://localhost:8768
 ```
 
 The build is a web app: serve `dist/` over HTTP rather than opening `index.html` from disk.
-Any static host will do.
+
+### Hosting both versions
+
+```bash
+npm run build:site   # writes site/: the 90-minute deck at the top, the 60-minute one in site/60/
+```
+
+Upload the whole `site/` folder to any static host, at any path: it uses relative links, so it
+works at `https://…/slo/` and `https://…/slo/60/` without rebuilding. No server configuration
+is needed.
+
+Host it **internally, behind Acme sign-in**, not on a public site: the decks name internal
+tools and policies, and anyone who can open the site can read the speaker notes and open
+presenter mode. For the talk itself, present from your laptop with `npm run serve`, so the
+network can't stop you.
 
 To export a PDF (with every click step as its own page):
 
