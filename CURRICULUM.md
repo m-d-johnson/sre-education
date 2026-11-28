@@ -128,6 +128,14 @@ Sessions for leaders, data engineers, and the SREs and platform engineers who su
 | [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | draft |
 | [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | draft |
 
+### Beyond the SRE core: your organisation's own modules
+
+The tracks above teach Google's SRE methodology. An organisation can add modules outside it, such
+as secure coding, its cloud platform or its incident tooling, on the same template and theme.
+Create one with `npm run new-module -- <name> --title "…" --track "<your track>"`: any track not
+listed above appears on the site after the curriculum, under "Beyond the SRE core". Add a table
+for each such track here, in the same format, and add the modules to the learning paths below.
+
 ## Learning paths
 
 The material serves very different roles. Each role has a path: start at the top and work down.

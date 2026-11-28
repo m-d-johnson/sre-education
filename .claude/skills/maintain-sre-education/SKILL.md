@@ -96,6 +96,9 @@ The full rules are in `AGENTS.md`; these are the ones changes most often break:
 
 ## 5. Keep the documents in step
 
+**A new module** starts from `npm run new-module` (see "Adding a module" in the README), never
+from a copy of another module. A module outside the SRE methodology gets its own `--track`.
+
 A slide change usually touches more than the deck:
 
 - The module's `README.md` slide list (regenerate it from the deck's `# ` headings) and

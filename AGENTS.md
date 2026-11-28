@@ -17,9 +17,13 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 |---|---|
 | [`CURRICULUM.md`](CURRICULUM.md) | The framework: tracks, modules, the 45-minute session template, learning paths, statuses |
 | [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
+| [`FORKING.md`](FORKING.md) | What another organisation customises when it forks this; `npm run fork:status` counts what's left |
 | `modules/<name>/` | One module: `session-N.md` decks, `README.md`, `PRESENTER-GUIDE.md`, its own `AGENTS.md`, `package.json` |
 | `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments` and `SreLogo` components |
-| `scripts/check-notes.sh` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
+| `scripts/lib.mjs` | Shared helpers every script uses: modules, decks, slides, tokens, reporting. Read it before writing a script |
+| `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
+| `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
+| `scripts/check-notes.mjs` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
 | `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
@@ -53,6 +57,8 @@ npm run build        # every module's decks
 npm run build:site   # one combined site in site/, with an index page (about a minute)
 npm run serve:site   # serve site/ at http://localhost:8770
 npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` for every module)
+npm run lint         # ESLint on the scripts, theme and components (part of check); lint:fix fixes
+npm run new-module -- <name> --title "…" [--track "…"] [--sessions n] [--single-role]
 ```
 
 In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
@@ -213,6 +219,21 @@ slides. The rules that matter most:
   README's "Accessibility" section has the full list.
 - **Change the theme, not the deck,** when something is missing, and check light and dark mode
   in every module afterwards.
+
+## Scripts
+
+Scripts are Node.js ES modules in `scripts/`, built on `scripts/lib.mjs`. Keep to its conventions:
+`process.chdir(ROOT)` first; findings through `reporter()` (to stderr), exit code 0 for success, 1
+for findings, 2 for a usage error (`usage()`); reuse `readModules()`, `deckSlides()` and the other
+helpers rather than parsing again. `npm run lint` (ESLint, antfu's config) checks the style.
+
+## Modules beyond the SRE core
+
+An organisation can add modules outside the core tracks: `npm run new-module` with
+`--track "<its own track>"`. Any track not in `CORE_TRACKS` (in `scripts/lib.mjs`) appears on the
+site under "Beyond the SRE core". The same rules, template and checks apply. A module only one
+role takes sets `"singleRole": true` under `"sreEducation"`, and has no "What this means for you"
+slide.
 
 ## Writing a module from a placeholder
 

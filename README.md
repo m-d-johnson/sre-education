@@ -15,6 +15,9 @@ the organisation that adopts it. To use it at your organisation, fork it, replac
 own name, fill in the `TODO (maintainers)` gaps, and set `EXPORT_PDFS` (see below) if you want
 PDF copies.
 
+> **Using this in your own organisation?** Start with [`FORKING.md`](FORKING.md): a checklist of
+> everything to customise, and `npm run fork:status` shows what's left.
+
 ## Modules
 
 | Track | Modules |
@@ -47,7 +50,7 @@ npm run dev:1              # session 1, live preview with hot reload
 Each module's README lists its own commands. From the repository root:
 
 ```bash
-npm run check              # every module: one heading and speaker notes per slide
+npm run check              # contrast, sessions and timing, language, skills, speaker notes
 npm run build              # every module's decks
 npm run build:site         # one site with every module, in site/
 npm run serve:site         # serve site/ at http://localhost:8770
@@ -64,10 +67,10 @@ Host it **internally, behind Acme sign-in**, not on a public site. The material 
 internal tools and policies, and anyone who can open a deck can read its speaker notes and open
 presenter mode.
 
-For a live session, present from your laptop (`npm run serve` in the module's folder), so the
-network can't stop you.
+For a live session, present from your laptop (`npm run dev:1` in the module's folder, or serve
+the module's built `site/` folder), so the network can't stop you.
 
-## Hosting, PDFs and releases
+## Releases and PDFs
 
 - **Every push to `main` makes a release,** numbered `yyyymmddnn`: the date in UTC, then a
   two-digit number that starts at `01` each day and goes up by one per release (so
@@ -102,16 +105,23 @@ packages/
   slidev-theme-sre-education/   the shared theme: colours, fonts, layouts, footer, components
 pdf/                      PDF exports, if you make them (npm run pdf); not committed
 scripts/
-  build-site.mjs          assembles every module's site/ into one site with an index page
+  lib.mjs                 shared helpers: reading modules, decks, slides and tokens; reporting findings
+  module.mjs              a module's dev, build, site and check commands (each module's npm scripts call it)
+  new-module.mjs          creates a module from templates/module/ (npm run new-module)
+  build-site.mjs          assembles every module's site/ into one site, with the index and skills pages
+  site-html.mjs           the landing page's HTML, styles and Markdown rendering
   next-version.mjs        works out the next release number, yyyymmddnn
-  check-contrast.mjs      checks the theme's colours meet WCAG AA contrast (part of npm run check)
-  check-sessions.mjs      checks every session's template, 45-minute plan and house style (part of npm run check)
-  check-language.mjs      checks for gendered, ableist and non-inclusive language (part of npm run check)
-  check-skills.mjs        validates the AI skills in skills/ (part of npm run check)
+  check-contrast.mjs      checks the theme's colours meet WCAG AA contrast and colour-blind distinctness
+  check-sessions.mjs      checks every session's template, 45-minute plan and house style
+  check-language.mjs      checks for gendered, ableist and non-inclusive language
+  check-notes.mjs         checks a deck has one heading and speaker notes per slide
+  check-skills.mjs        validates the AI skills in skills/
   install-skills.mjs      installs the AI skills for Claude Code (npm run skills:install)
+  export-pdfs.mjs         exports PDFs of the modules whose inputs changed (npm run pdf)
+  fork-status.mjs         counts what a fork still has to customise (npm run fork:status)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
-  export-pdfs.mjs         exports PDFs of the modules whose inputs changed
-  check-notes.sh          checks a deck has one heading and speaker notes per slide
+templates/module/         the starting point for a new module
+eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module
 AGENTS.md                 instructions for AI coding agents working on this repository
@@ -119,26 +129,39 @@ AGENTS.md                 instructions for AI coding agents working on this repo
 
 ## Adding a module
 
-1. Add it to [`CURRICULUM.md`](CURRICULUM.md) first: track, sessions and objectives.
-   Create `modules/<name>/` with its own `package.json`. The `name` must be unique. Depend on
-   `@slidev/cli` and `"slidev-theme-sre-education": "*"`, and set `theme: sre-education` in
-   every deck.
-2. Give it these npm scripts, so the repository's scripts and CI pick it up:
-   - `check`: run `../../scripts/check-notes.sh` on each deck;
-   - `build` (and any variants), writing to `dist/`;
-   - `build:site`: build every deck into the module's own `site/` folder with `--base ./`.
-3. Describe it for the index page under `"sreEducation"` in its `package.json`:
-   ```json
-   "sreEducation": {
-     "track": "Foundations", "order": 12, "title": "Module title", "status": "placeholder",
-     "sessions": 2,
-     "links": [{ "label": "Session 1: …", "path": "session-1/" }]
-   }
-   ```
-4. Write one deck per 45-minute session (`session-1.md`, …) following the session template in
-   the curriculum, and a `README.md`, a `PRESENTER-GUIDE.md` and an `AGENTS.md`. Any placeholder
-   module, such as [`modules/on-call`](modules/on-call/), is a starting point to copy;
-   [`modules/sli-slo`](modules/sli-slo/) shows a finished one. Add it to the table above.
+```bash
+npm run new-module -- secure-coding --title "Secure coding" --sessions 2
+npm install
+```
+
+This creates `modules/secure-coding/` from [`templates/module/`](templates/module/): one deck per
+45-minute session, already on the session template, with a `README.md`, `PRESENTER-GUIDE.md`,
+`AGENTS.md` and a `package.json` that the repository's scripts and CI pick up. It passes every
+check as it is, so you can build and preview it straight away (`npm run dev:1` in its folder).
+Then:
+
+1. Write the sessions, replacing each `<Placeholder>` box and template line.
+   [`modules/sli-slo`](modules/sli-slo/) shows a finished module.
+2. Add it to [`CURRICULUM.md`](CURRICULUM.md): its track's table and the learning paths it
+   belongs in.
+3. When it's written, set `"status": "draft"` under `"sreEducation"` in its `package.json`.
+
+Options: `--track "…"`, `--sessions n` (1 to 8), `--description "…"`, and `--single-role` for a
+module only one role takes (it has no "What this means for you" slide).
+
+### Modules beyond the SRE core
+
+The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles) teach Google's SRE methodology. An
+organisation can add its own modules alongside them: secure coding, a cloud platform, its
+incident tooling. Give such a module its own track name:
+
+```bash
+npm run new-module -- our-deploy-pipeline --title "Our deploy pipeline" --track "Our organisation"
+```
+
+Any track that isn't a core one appears on the site's index after the curriculum, under
+**"Beyond the SRE core"**, with its modules grouped by track. These modules use the same theme,
+template and checks, so they look and teach like the rest.
 
 ## Visual identity
 
