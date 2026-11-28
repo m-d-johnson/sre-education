@@ -35,7 +35,7 @@
     "check": "sh ../../scripts/check-notes.sh session-1.md && sh ../../scripts/check-notes.sh session-2.md && sh ../../scripts/check-notes.sh session-3.md"
   },
   "dependencies": {
-    "@slidev/cli": "^53.1.0",
+    "@slidev/cli": "53.1.0",
     "slidev-theme-sre-education": "*"
   }
 }

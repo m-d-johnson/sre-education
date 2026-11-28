@@ -50,7 +50,7 @@
     "check": "sh ../../scripts/check-notes.sh slo-intro.md"
   },
   "dependencies": {
-    "@slidev/cli": "^53.1.0",
+    "@slidev/cli": "53.1.0",
     "slidev-theme-sre-education": "*"
   }
 }

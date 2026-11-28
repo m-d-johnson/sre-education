@@ -121,8 +121,8 @@ generator. These checks only keep the illustration from being misleading.
       as a backup slide or an appendix. It's the most convincing thing you can show.
 - [ ] **Feedback form** linked from the last slide.
 - [ ] **Recording:** record one delivery for people who can't attend.
-- [ ] **Pin versions:** pin `@slidev/cli` and the theme in `package.json`, so a later Slidev
-      release doesn't change the layout.
+- [x] **Pin versions:** `@slidev/cli` is pinned to an exact version in every module's
+      `package.json`, and the theme comes from this repository.
 
 ## Nice to have
 
