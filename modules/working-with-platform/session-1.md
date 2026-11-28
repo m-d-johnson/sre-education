@@ -16,9 +16,11 @@ layout: cover
 What the platform and SRE teams offer, why each default exists, and how your feedback shapes it.
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Audience: every role. This is the session where the platform team explains itself: what it offers, why its defaults exist, and how teams can shape it.
 
-Session goal: by the end, people can describe what the platform team offers, and how to get help; explain why each platform default exists, and what it saves you; leave the paved road knowingly, when your team needs to; give feedback that changes the platform.
+Session goal: by the end, people can describe what the platform team offers and how to get help, explain why a platform default exists and what it saves them, leave the paved road knowingly when they need to, and give feedback that changes the platform.
+
+Ideally a member of the platform team presents this, with a product engineer co-presenting the "you said, we did" part.
 -->
 
 ---
@@ -28,16 +30,14 @@ Session goal: by the end, people can describe what the platform team offers, and
 <v-clicks>
 
 - Describe what the platform team offers, and how to get help
-- Explain why each platform default exists, and what it saves you
+- Explain why a platform default exists, and what it saves you
 - Leave the paved road knowingly, when your team needs to
 - Give feedback that changes the platform
 
 </v-clicks>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-Read the objectives out. Come back to them in the recap.
+Read the objectives out. Come back to them in "Check yourself".
 -->
 
 ---
@@ -48,11 +48,11 @@ Read the objectives out. Come back to them in the recap.
 
 | | Minutes |
 |---|---|
-| Two ways to the same place | 5 |
+| The last time you needed something | 5 |
 | Part 1 · What the platform offers | 10 |
 | Part 2 · Why the defaults exist | 10 |
 | Part 3 · Shaping the platform | 10 |
-| Recap, and try it this week | 3 |
+| Try it this week, and check yourself | 3 |
 | Questions | 7 |
 
 </div>
@@ -60,28 +60,28 @@ Read the objectives out. Come back to them in the recap.
 <OurCommitments compact />
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-The 45-minute session template: a 5-minute hook, three 10-minute parts, a 3-minute recap and 7 minutes of questions.
-
-Then point at "How we'll work with you": we want to keep teams shipping fast and remove friction, every default comes with its reasoning, and if one doesn't work for a team we want to hear it.
+Point at "How we'll work with you": this whole session is about those four lines. Say you'll come back to them at the end, and that the room should hold the platform team to them.
 -->
 
 ---
 
-# Two ways to the same place
+# The last time you needed something
 
-<Placeholder label="Placeholder: the hook">
+<Activity minutes="3" kind="predict" title="Vote, then guess">The last time your team needed something from the platform, what did you do? Then guess how the room voted.</Activity>
 
-- A well-lit road and your own path both get you there; one comes with help
-- Ask: what slowed your team down last week that wasn't your own code?
+<div class="grid grid-cols-4 gap-3 mt-4 text-sm">
+<Card title="Found it" icon="i-carbon-search" tone="muted">It was documented, and easy.</Card>
+<Card title="Asked" icon="i-carbon-chat" tone="muted">In a channel, or a ticket.</Card>
+<Card title="Built our own" icon="i-carbon-tool-kit" tone="muted">Quicker than waiting.</Card>
+<Card title="Gave up" icon="i-carbon-close" tone="muted">Not worth the effort.</Card>
+</div>
 
-</Placeholder>
+<div v-click class="mt-6 text-center text-lg">Every "built our own" and "gave up" is something the platform should make easier.</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Ask for a show of hands on each card. Before revealing the line, ask the room to guess which card got the most hands. Thank people who say "built our own" or "gave up": that's the most useful feedback in the room.
 
-Five minutes. Get the room talking before teaching anything.
+If you're on the platform team, write the answers down. They're your backlog.
 -->
 
 ---
@@ -94,41 +94,63 @@ part: "Part 1 · What the platform offers"
 ## What the platform offers
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: what a paved road is, and what's on offer today.
 -->
 
 ---
 
-# Paved roads
+# Paved roads, not rules
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Easier than the alternatives" icon="i-carbon-road">The quickest way to do a common job well.</Card>
+<Card v-click title="Maintained for you" icon="i-carbon-tool-kit">Upgrades, security fixes and support come with it.</Card>
+<Card v-click title="Optional, with reasons" icon="i-carbon-idea">You can leave it. Each default says why it exists.</Card>
+</div>
 
-- Defaults that are easier than the alternatives, not rules
-- The tools: the Acme AI skill, the Datadog MCP, the Backstage SLO generator, Pulumi
-- TODO (maintainers): the list of platform services and what each gives teams
+<div v-click class="mt-6">
 
-</Placeholder>
+### Worked example: an SLO on the paved road
+
+<div class="grid grid-cols-4 gap-2 mt-2 text-sm">
+<Card eyebrow="1" title="The AI skill drafts it" />
+<Card eyebrow="2" title="The generator writes the Pulumi" />
+<Card eyebrow="3" title="You review and merge" />
+<Card eyebrow="4" title="Alerts come with it" />
+</div>
+
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+A paved road is the easiest route to somewhere many teams need to go. Nobody has to take it, but it's quicker, someone else maintains it, and it comes with its reasons.
+
+The worked example is the SLO path from the Service level objectives module: the Acme AI skill drafts the SLO, the Backstage SLO generator writes Pulumi, the team reviews and merges, and burn-rate alerts come by default. A team that goes off-road has to build each of those steps itself.
 -->
 
 ---
 
-# Getting help
+# What's on offer today
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-3 mt-2">
+<Card title="Acme AI skill" icon="i-carbon-machine-learning-model" />
+<Card title="Datadog and the MCP" icon="i-carbon-chart-line" />
+<Card title="Backstage SLO generator" icon="i-carbon-template" />
+<Card title="Pulumi" icon="i-carbon-code" />
+<Card title="Your domain SRE" icon="i-carbon-user-favorite" tone="accent" />
+<Card title="The SLO policy" icon="i-carbon-rule" tone="muted" />
+</div>
 
-- Your domain SRE: advice and, when you ask, reviews
-- TODO (maintainers): office hours and channels
-- Asking early is cheaper than asking late
+<Placeholder label="To add: the platform's services and how to reach us">
+
+- TODO (maintainers): the platform services teams use (for example CI/CD, clusters, observability), with links; office hours and channels
 
 </Placeholder>
 
+<Activity v-click minutes="2" kind="pairs">Which of these have you used? Which didn't you know existed?</Activity>
+
 <!--
-PLACEHOLDER: speaker notes to be written.
+The six cards are the tools and help the curriculum already mentions. Say one line about each: the Acme AI skill drafts SLOs, queries and code (AI drafts; you decide); Datadog is the monitoring, and the Datadog MCP gives the AI skill access to your metrics; the Backstage SLO generator is the paved road for SLOs and alerts; Pulumi keeps infrastructure and monitoring as reviewed code; your domain SRE gives advice and reviews when you ask; the SLO policy on the Acme wiki is the shared guidance. The placeholder is for the full list of platform services and how to reach the team: fill it before presenting.
+
+The activity surfaces what people don't know exists, which is a discovery problem the platform team should hear about.
 -->
 
 ---
@@ -141,41 +163,60 @@ part: "Part 2 · Why the defaults exist"
 ## Why the defaults exist
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: every default should come with its reasons. If it can't, it probably shouldn't exist.
 -->
 
 ---
 
 # Every default has a reason
 
-<Placeholder>
+<div class="text-sm">
 
-- Example: SLOs and alerts in Pulumi give review, history and easy recreation
-- Example: SLOs per microservice first, because they're quick to set up and own
-- If a default has no good reason, it should go
+| Default | The problem it solves | What it costs you | If you leave it |
+|---|---|---|---|
+| <span v-click="1">**SLOs and alerts in Pulumi**</span> | <span v-click="1">Hand-made SLOs drift, can't be reviewed, and vanish</span> | <span v-click="1">Minutes: the generator writes it</span> | <span v-click="1">You own review, history and recreation</span> |
+| <span v-click="2">**First SLOs per microservice**</span> | <span v-click="2">Journey SLOs need many teams before anyone starts</span> | <span v-click="2">Journeys wait until later</span> | <span v-click="2">You coordinate several teams' data</span> |
+| <span v-click="3">**Alert on burn rate, not CPU**</span> | <span v-click="3">Cause-based pages wake people when users are fine</span> | <span v-click="3">Setting up an SLO first</span> | <span v-click="3">You own the noise, and the missed outages</span> |
 
-</Placeholder>
+</div>
+
+<Callout v-click="4" kind="key">If a default can't explain its problem, cost and way out, tell us. It should change.</Callout>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Every default has three things: the problem it solves, what it costs teams, and what they take on if they leave it. These three examples come from the SLO module.
+
+The callout is the commitment in action: a default without a convincing reason is a default the platform team should change.
 -->
 
 ---
 
 # Leaving the paved road
 
-<Placeholder>
+<div class="grid grid-cols-2 gap-6 mt-2">
+<div>
 
-- You can: teams here decide how they work
-- You then own what the road gave you: tooling, upgrades, support
-- Tell us why: your reason may improve the road for everyone
+<v-clicks>
 
-</Placeholder>
+- **You can.** Teams here decide how they work
+- **You then own** what the road gave you: tooling, upgrades, support
+- **Tell us why.** Your reason may improve the road for everyone
+
+</v-clicks>
+
+</div>
+<div v-click>
+
+<Activity minutes="2" kind="solo">Think of a default your team works around. What's the reason? Is it worth telling the platform team?</Activity>
+
+</div>
+</div>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Leaving the road is legitimate. The point is to do it knowingly: you pick up the work the road was doing for you.
+
+The third point turns workarounds into improvements. Many platform defaults change because one team explained why it didn't fit.
+
+After the activity, ask one or two people to share. Note them down.
 -->
 
 ---
@@ -188,41 +229,42 @@ part: "Part 3 · Shaping the platform"
 ## Shaping the platform
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
-About 10 minutes for this part.
+About 10 minutes: how feedback turns into changes, and the commitments the platform team makes.
 -->
 
 ---
 
 # Your feedback changes it
 
-<Placeholder>
+<div class="grid grid-cols-3 gap-4 mt-2">
+<Card v-click title="Friction is our backlog" icon="i-carbon-list">What slows you down decides what we build next.</Card>
+<Card v-click title="Examples help most" icon="i-carbon-document">"It took two days to get X" beats "X is slow".</Card>
+<Card v-click title="We report back" icon="i-carbon-chat">What changed, and why some things didn't.</Card>
+</div>
 
-- The friction you report is the platform team's backlog
-- TODO (maintainers): "you said, we did" examples
-- TODO (maintainers): how and where to send feedback
+<Placeholder v-click label="To add: you said, we did">
+
+- TODO (maintainers): two or three real examples of feedback that changed the platform
+- TODO (maintainers): where and how to send feedback
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+The strongest version of this slide has real examples: "a team told us X, and we changed Y". Fill the placeholder with them, and ideally ask the team that gave the feedback to tell the story.
+
+TODO (maintainers): the feedback channel and "you said, we did" examples.
 -->
 
 ---
 
-# Our commitments
+# Hold us to it
 
-<Placeholder>
+<OurCommitments />
 
-- Keep you shipping fast, and remove friction
-- Explain the reasoning behind every standard
-- Change a standard that doesn't work for you, or explain why not
-
-</Placeholder>
+<Activity v-click minutes="2" kind="room">Which commitment matters most to your team? Tell us, and hold us to it.</Activity>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+Every session shows these commitments. Here, ask the room which matters most to them, and write the answers down. It tells the platform team where it's on probation.
 -->
 
 ---
@@ -231,31 +273,30 @@ part: Wrap-up
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Write down the one thing about the platform that slows your team down most, and send it to the platform team.</Callout>
+<Callout kind="key" title="Your turn">Send the platform team the one thing that slows your team down most, with a concrete example: how long it took, and what you were trying to do.</Callout>
 
-<!--
-PLACEHOLDER: speaker notes to be written.
+<Placeholder label="To add: where to send it">
 
-Make the exercise small enough to do in under an hour.
--->
-
----
-
-# What to remember
-
-<Placeholder label="Placeholder: one line per objective">
-
-- Describe what the platform team offers, and how to get help
-- Explain why each platform default exists, and what it saves you
-- Leave the paved road knowingly, when your team needs to
-- Give feedback that changes the platform
+- TODO (maintainers): the channel or form for platform feedback
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
+One thing, with an example, this week. The example is what makes it actionable.
+-->
 
-Three or four lines, one per objective. Read them slowly.
+---
+
+# Check yourself
+
+<div class="grid gap-3 mt-2">
+<Card title="1. What makes a default a paved road, not a rule?" icon="i-carbon-help"><div v-click class="text-muted">It's easier than the alternatives, it's maintained for you, and it's optional, with reasons.</div></Card>
+<Card title="2. What do you take on if you leave the paved road?" icon="i-carbon-help"><div v-click class="text-muted">What the road gave you: the tooling, upgrades and support.</div></Card>
+<Card title="3. Why does your team's friction matter to the platform team?" icon="i-carbon-help"><div v-click class="text-muted">It's their backlog: it decides what they build next.</div></Card>
+</div>
+
+<!--
+Ask, wait, reveal. Repeat the questions in the follow-up email a week later.
 -->
 
 ---
@@ -266,15 +307,13 @@ Three or four lines, one per objective. Read them slowly.
 
 <SreRef book="workbook" ch="18" slug="engagement-model" title="SRE Engagement Model" />
 
-<Placeholder label="Placeholder: Acme links">
+<Placeholder label="To add: Acme links">
 
-- TODO (maintainers): Acme's policies, runbooks and tools for this topic
+- TODO (maintainers): the platform service catalogue, documentation, and the SLO policy on the Acme wiki
 
 </Placeholder>
 
 <!--
-PLACEHOLDER: speaker notes to be written.
-
 An appendix: share it in the follow-up email.
 -->
 
@@ -287,5 +326,9 @@ layout: end
 Session 1 of 1 · Paved roads
 
 <!--
-Seven minutes of questions. If you don't know an answer, say so and follow up.
+Likely questions:
+
+- "Is the paved road mandatory?" No. It's the easiest route, with reasons. You can leave it, knowing what you then own.
+- "What if the platform is the thing slowing us down?" Tell us, with an example. That's exactly what we want to hear.
+- "Who decides the defaults?" The platform team, with your feedback, and each default comes with its reasons.
 -->

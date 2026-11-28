@@ -19,8 +19,8 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 | [Handling overload](modules/overload/) | Build and run reliably | 2 | placeholder | Write it |
 | [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | placeholder | Write it |
 | [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | placeholder | Write it |
-| [Working with the platform](modules/working-with-platform/) | Foundations | 1 | placeholder | Write it; needs platform facts |
-| [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | placeholder | Write it, plus a one-page brief |
+| [Working with the platform](modules/working-with-platform/) | Foundations | 1 | draft | Acme facts, dry run, review |
+| [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 1 | draft | Acme facts, dry run, review |
 | [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | placeholder | Write it; needs data platform facts |
 | [Practising SRE](modules/practising-sre/) | For specific roles | 4 | draft | Acme facts, dry run, review |
 

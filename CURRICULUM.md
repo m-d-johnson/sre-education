@@ -94,7 +94,7 @@ What SRE is, and the ideas everything else builds on: risk, SLOs and toil.
 | [What SRE is](modules/sre-foundations/) | 1. SRE in a nutshell<br>2. Embracing risk | 90 min | SRE book 1, Workbook 1, SRE book 3, SRE book A | draft |
 | [Service level objectives](modules/sli-slo/) | 1. What they are, and why<br>2. How to set one up | 90 min | SRE book 4, Workbook 2, Workbook 5 | draft |
 | [Toil and automation](modules/toil-automation/) | 1. Recognising toil<br>2. Automating it away | 90 min | SRE book 5, Workbook 6, SRE book 7, SRE book 9, Workbook 7 | draft |
-| [Working with the platform](modules/working-with-platform/) | 1. Paved roads | 45 min | SRE book 32, Workbook 18 | placeholder |
+| [Working with the platform](modules/working-with-platform/) | 1. Paved roads | 45 min | SRE book 32, Workbook 18 | draft |
 ### Observe and respond
 
 Knowing when users are hurting, and what to do about it: monitoring, on-call, incidents and postmortems.
@@ -121,7 +121,7 @@ Sessions for leaders, data engineers, and the SREs and platform engineers who su
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 |---|---|---|---|---|
-| [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision | 45 min | SRE book 3, SRE book 4, Workbook 21 | placeholder |
+| [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision | 45 min | SRE book 3, SRE book 4, Workbook 21 | draft |
 | [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | placeholder |
 | [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | draft |
 

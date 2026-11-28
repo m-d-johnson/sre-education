@@ -3,8 +3,9 @@
 The `working-with-platform` module of [SRE education](../../README.md), in the **Foundations** track.
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
-> **Status: placeholder.** The sessions below are outlines. Each deck follows the 45-minute
-> session template, with dashed "Placeholder" boxes where the content is still to be written.
+> **Status: draft.** Every session is written and checked in a browser. It hasn't been
+> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> [Before it's ready](#before-its-ready).
 
 What the platform and SRE teams offer, why each default exists, and how your feedback shapes it.
 
@@ -24,43 +25,22 @@ npm run build       # every session, into dist/
 npm run check       # one heading and speaker notes per slide
 ```
 
-## Outline
+Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
-### Session 1: Paved roads
+## What's in each session
 
-**By the end, people can:**
+**Session 1** (17 slides): 1. Paved roads · 2. What you'll be able to do · 3. The next 45 minutes · 4. The last time you needed something · 5. Part 1 · 6. Paved roads, not rules · 7. What's on offer today · 8. Part 2 · 9. Every default has a reason · 10. Leaving the paved road · 11. Part 3 · 12. Your feedback changes it · 13. Hold us to it · 14. Try it this week · 15. Check yourself · 16. Further reading · 17. Questions?
 
-- Describe what the platform team offers, and how to get help
-- Explain why each platform default exists, and what it saves you
-- Leave the paved road knowingly, when your team needs to
-- Give feedback that changes the platform
+Each session follows the template in `CURRICULUM.md`: a prediction to open, an activity in every part, "Try it this week" (slide 14) and a "Check yourself" retrieval quiz (slide 15).
 
-**Hook (5 minutes):** Two ways to the same place
+## Before it's ready
 
-**Part 1 (10 minutes): What the platform offers**
+- [ ] **Platform services and how to reach the team:** slide 7: the services teams use (for
+      example CI/CD, clusters, observability), office hours and channels.
+- [ ] **You said, we did:** slide 12: two or three real examples of feedback that changed the
+      platform, and where to send feedback (also slide 14).
+- [ ] **Acme links:** slide 16: the service catalogue, documentation and the SLO policy.
+- [ ] Dry-run each session with a small audience and time it.
+- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
 
-- Paved roads: Defaults that are easier than the alternatives, not rules; The tools: the Acme AI skill, the Datadog MCP, the Backstage SLO generator, Pulumi; TODO (maintainers): the list of platform services and what each gives teams
-- Getting help: Your domain SRE: advice and, when you ask, reviews; TODO (maintainers): office hours and channels; Asking early is cheaper than asking late
-
-**Part 2 (10 minutes): Why the defaults exist**
-
-- Every default has a reason: Example: SLOs and alerts in Pulumi give review, history and easy recreation; Example: SLOs per microservice first, because they're quick to set up and own; If a default has no good reason, it should go
-- Leaving the paved road: You can: teams here decide how they work; You then own what the road gave you: tooling, upgrades, support; Tell us why: your reason may improve the road for everyone
-
-**Part 3 (10 minutes): Shaping the platform**
-
-- Your feedback changes it: The friction you report is the platform team's backlog; TODO (maintainers): "you said, we did" examples; TODO (maintainers): how and where to send feedback
-- Our commitments: Keep you shipping fast, and remove friction; Explain the reasoning behind every standard; Change a standard that doesn't work for you, or explain why not
-
-**Try it this week:** Write down the one thing about the platform that slows your team down most, and send it to the platform team.
-
-**Reference:** [SRE book, ch. 32: The Evolving SRE Engagement Model](https://sre.google/sre-book/evolving-sre-engagement-model/); [SRE workbook, ch. 18: SRE Engagement Model](https://sre.google/workbook/engagement-model/)
-
-## Writing it
-
-1. Replace each `<Placeholder>` with real slides. Keep to the 45-minute template: about 15 to
-   18 slides, and no more than 10 minutes per part.
-2. Fill every `TODO (maintainers)` with Acme facts from the maintainers. Don't invent them.
-3. Write speaker notes for every slide, and a presenter guide.
-4. Dry-run each session, time it, and ask a domain SRE to review it.
-5. Change the module's `"status"` in `package.json` to `"draft"`, then `"ready"`.
+Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/working-with-platform/*.md`.
