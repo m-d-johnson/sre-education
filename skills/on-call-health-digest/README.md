@@ -1,0 +1,39 @@
+# On-call health digest
+
+How sustainable is a team's on-call? This skill counts pages per shift, night and weekend pages,
+incidents per shift and repeat causes, shows the trend, compares it with the levels Google's SRE
+book describes, and names the few alerts causing most of the load. It reports on rotations and
+systems, never on people.
+
+The Being on-call module explains why it matters.
+
+## How to use it
+
+Ask Claude Code, naming the team or rotation. For example:
+
+- "How was the quotes team's on-call last month?"
+- "Is the platform rotation's load sustainable? Compare this quarter with last."
+- "Give me a one-line on-call summary for each team in the claims domain, for the leadership
+  review."
+
+## What it needs
+
+- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- The **Datadog MCP**: monitors, alert history and incidents.
+- Optionally, your paging tool's MCP, for schedules, acknowledgements and escalations.
+
+## What you get
+
+A two-minute Markdown digest: the headline trend, the load against last period, what's driving
+it, the comparison with Google's reference levels, and the two or three fixes that would help
+most. Optionally, one line for leaders.
+
+## Limits
+
+- Never about individuals: no names, rankings or per-person times.
+- Google's levels are a reference, not Acme policy.
+- Without the paging tool, it works from alert history and says so.
+
+## Versions
+
+See [`CHANGELOG.md`](CHANGELOG.md).
