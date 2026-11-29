@@ -350,6 +350,10 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   release. Nothing is committed back.
 - **Vercel's Hobby plan caps an upload at 100 MB.** The deploy step prints the site's size; if it
   nears the cap, look at what each module's build adds before adding more.
+- **Deploy to Vercel with `--archive=tgz`.** The Hobby plan also allows only 5,000 file uploads
+  a day. The site has about 3,000 files, so uploading them one by one failed from the second
+  deploy of a day ("api-upload-free"). As one archive, a deploy is a single upload. The step
+  doesn't fail CI, so check its log or the site's `version.txt` when the site looks stale.
 - **PDF export needs Chromium:** `npx playwright install chromium` once, locally. Export uses
   Slidev's default mode (not `--per-slide`, which triples the size), shows every slide with all
   its clicks revealed, and adds a PDF outline (`--with-toc`). `pdf/manifest.json` holds a hash of
