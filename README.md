@@ -157,6 +157,55 @@ docker compose run --rm --build pdf                   # PDFs of every deck, into
 Ports listen on your machine only. Inside a container, previews and `npm run serve:site` listen on
 every interface (`SRE_EDUCATION_IN_CONTAINER` and `HOST`), so the published ports reach them.
 
+### Cleaning up
+
+The images take several gigabytes (`dev` alone is about 2.6 GB). To remove everything this
+project created, from this folder:
+
+```bash
+docker compose down --rmi all --volumes   # Compose's images, the node_modules volume, its network
+docker rmi sre-education                  # an image you built yourself with docker build -t
+```
+
+Two more free space but are shared with your other projects, so run them only if you mean to:
+
+```bash
+docker rmi node:22-bookworm-slim nginxinc/nginx-unprivileged:1.27-alpine   # the base images
+docker builder prune --all                                                 # Docker's build cache
+```
+
+The next build downloads the base images again. PDFs exported from the `pdf` service are in
+`pdf/`, which git ignores: delete the folder when you're done with them.
+
+### Troubleshooting
+
+**`docker: unknown command: docker compose`.** Your `docker` command can't find the Compose
+plugin. It happens when the `docker` command comes from Homebrew and the engine from OrbStack,
+which keeps its plugins inside its app. Link them where `docker` looks, then check:
+
+```bash
+mkdir -p ~/.docker/cli-plugins
+ln -s /Applications/OrbStack.app/Contents/MacOS/xbin/docker-compose ~/.docker/cli-plugins/docker-compose
+ln -s /Applications/OrbStack.app/Contents/MacOS/xbin/docker-buildx ~/.docker/cli-plugins/docker-buildx
+docker compose version
+```
+
+The links follow OrbStack's updates; if you uninstall OrbStack, delete them. Without OrbStack,
+`brew install docker-compose docker-buildx` installs the plugins instead: follow Homebrew's note
+about `cliPluginsExtraDirs` in `~/.docker/config.json`. Or skip `docker compose` and use OrbStack's
+own `~/.orbstack/bin/docker-compose`, with the same arguments.
+
+**`Cannot connect to the Docker daemon`.** The engine isn't running: start OrbStack or Docker
+Desktop (`orb start` for OrbStack), then try again.
+
+**A dependency changed and the container doesn't have it.** The `node_modules` volume keeps the
+packages from the first run. Refresh it with `docker compose run --rm dev npm ci`, or remove it
+with `docker compose down --volumes` so the next run starts fresh.
+
+**A port is already in use.** Something else is serving on 8770 or 3030, often a local
+`npm run serve:site` or preview: `lsof -i :8770` shows what, or change the left-hand port in
+`compose.yaml`.
+
 ## Hosting
 
 `npm run build:site` writes a single static site to `site/`: an index page that lists every
