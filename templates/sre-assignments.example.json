@@ -1,5 +1,6 @@
 {
-  "$schema": "../sre-assignments.schema.json",
+  "$schema": "../schemas/sre-assignments.schema.json",
+  "organisation": { "name": "An example insurer", "illustrative": true },
   "$comment": "Illustrative only: invented people, departments, teams and services, to show the shape of sre-assignments.json. Try it: npm run sre -- --file templates/sre-assignments.example.json service claims-api",
   "sreTeam": "sre",
   "departments": [
@@ -59,7 +60,7 @@
     { "id": "quote-api", "team": "pricing" },
     { "id": "price-engine", "team": "pricing" },
     { "id": "claims-api", "team": "claims-intake" },
-    { "id": "claims-documents", "team": "claims-intake", "sre": "amara-okafor", "notes": "Shares the quote document store." },
+    { "id": "claims-documents", "team": "claims-intake", "notes": "Shares the quote document store." },
     { "id": "policy-events-pipeline", "team": "analytics" }
   ]
 }

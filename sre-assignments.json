@@ -1,12 +1,565 @@
 {
-  "$schema": "./sre-assignments.schema.json",
-  "$comment": "Departments contain teams, and teams contain people. Every SRE is a person in one team, the SRE team (\"sreTeam\"), in the Infrastructure department. Which SRE covers what is held once: a department names its SRE, a team names its department, a service names its team. A team or service can name its own SRE instead (\"sre\"), which wins over its department's. npm run sre answers both ways (a service's, team's or department's SRE; an SRE's departments, teams and services), and npm run check keeps the references valid. Only the Infrastructure department and the SRE team are here so far: the other departments, the SREs and their assignments haven't been given (TODO.md, section 1), and the SRE team's id and name are placeholders to confirm. templates/sre-assignments.example.json shows the shape with illustrative entries.",
+  "$schema": "./schemas/sre-assignments.schema.json",
+  "$comment": "ILLUSTRATIVE DATA: Ámbar Island Biopark is a fictional dinosaur park, invented to show what sre-assignments.json, npm run sre, npm run org and the site's API do. Every person, team, service, email address (the reserved .example domain) and telephone number (Ofcom's range for drama, 01632 960xxx) is made up. An organisation replaces it all with its own (TODO.md, section 1). Departments contain teams, teams contain people, and services belong to teams. Every SRE is a person in one team, the SRE team (\"sreTeam\"), in the Infrastructure department. A department names its SRE, and a team can name its own instead; a service's SRE is its team's. npm run check keeps the references valid.",
+  "organisation": {
+    "name": "Ámbar Island Biopark",
+    "description": "A fictional island dinosaur park: paddocks, a hatchery, tours and a lot of fences.",
+    "illustrative": true
+  },
   "sreTeam": "sre",
   "departments": [
-    { "id": "infrastructure", "name": "Infrastructure" }
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "sre": "ngozi-adeyemi",
+      "channel": "#sre-infrastructure"
+    },
+    {
+      "id": "containment",
+      "name": "Containment and safety",
+      "sre": [
+        "mateo-ruiz",
+        "ngozi-adeyemi"
+      ],
+      "channel": "#sre-containment"
+    },
+    {
+      "id": "genetics",
+      "name": "Genetics and hatchery",
+      "sre": "hana-kobayashi",
+      "channel": "#sre-genetics"
+    },
+    {
+      "id": "visitor-experience",
+      "name": "Visitor experience",
+      "sre": "arjun-mehta",
+      "channel": "#sre-visitors"
+    },
+    {
+      "id": "animal-care",
+      "name": "Animal care",
+      "sre": "freya-lindqvist",
+      "channel": "#sre-animal-care"
+    },
+    {
+      "id": "data",
+      "name": "Data and analytics",
+      "sre": "hana-kobayashi",
+      "channel": "#sre-data"
+    }
   ],
   "teams": [
-    { "id": "sre", "name": "SRE", "department": "infrastructure", "people": [] }
+    {
+      "id": "sre",
+      "name": "Site reliability engineering",
+      "department": "infrastructure",
+      "people": [
+        {
+          "id": "ngozi-adeyemi",
+          "name": "Ngozi Adeyemi",
+          "title": "SRE lead",
+          "email": "ngozi.adeyemi@ambar-island.example",
+          "phone": "+44 1632 960 101"
+        },
+        {
+          "id": "mateo-ruiz",
+          "name": "Mateo Ruiz",
+          "title": "Senior site reliability engineer",
+          "email": "mateo.ruiz@ambar-island.example",
+          "phone": "+44 1632 960 102"
+        },
+        {
+          "id": "hana-kobayashi",
+          "name": "Hana Kobayashi",
+          "title": "Site reliability engineer",
+          "email": "hana.kobayashi@ambar-island.example",
+          "phone": "+44 1632 960 103"
+        },
+        {
+          "id": "arjun-mehta",
+          "name": "Arjun Mehta",
+          "title": "Site reliability engineer",
+          "email": "arjun.mehta@ambar-island.example",
+          "phone": "+44 1632 960 104"
+        },
+        {
+          "id": "freya-lindqvist",
+          "name": "Freya Lindqvist",
+          "title": "Site reliability engineer",
+          "email": "freya.lindqvist@ambar-island.example",
+          "phone": "+44 1632 960 105"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Platform engineering",
+      "department": "infrastructure",
+      "people": [
+        {
+          "id": "tomasz-nowak",
+          "name": "Tomasz Nowak",
+          "title": "Engineering manager",
+          "email": "tomasz.nowak@ambar-island.example",
+          "phone": "+44 1632 960 106",
+          "role": "engineering manager"
+        },
+        {
+          "id": "leila-haddad",
+          "name": "Leila Haddad",
+          "title": "Platform engineer",
+          "email": "leila.haddad@ambar-island.example",
+          "phone": "+44 1632 960 107"
+        },
+        {
+          "id": "kwame-mensah",
+          "name": "Kwame Mensah",
+          "title": "Platform engineer",
+          "email": "kwame.mensah@ambar-island.example",
+          "phone": "+44 1632 960 108"
+        }
+      ]
+    },
+    {
+      "id": "island-network",
+      "name": "Island network",
+      "department": "infrastructure",
+      "people": [
+        {
+          "id": "siobhan-byrne",
+          "name": "Siobhán Byrne",
+          "title": "Network engineering manager",
+          "email": "siobhan.byrne@ambar-island.example",
+          "phone": "+44 1632 960 109",
+          "role": "engineering manager"
+        },
+        {
+          "id": "rafael-costa",
+          "name": "Rafael Costa",
+          "title": "Network engineer",
+          "email": "rafael.costa@ambar-island.example",
+          "phone": "+44 1632 960 110"
+        }
+      ]
+    },
+    {
+      "id": "paddock-systems",
+      "name": "Paddock systems",
+      "department": "containment",
+      "people": [
+        {
+          "id": "aisha-bello",
+          "name": "Aisha Bello",
+          "title": "Engineering manager",
+          "email": "aisha.bello@ambar-island.example",
+          "phone": "+44 1632 960 111",
+          "role": "engineering manager"
+        },
+        {
+          "id": "lars-eriksen",
+          "name": "Lars Eriksen",
+          "title": "Controls engineer",
+          "email": "lars.eriksen@ambar-island.example",
+          "phone": "+44 1632 960 112"
+        },
+        {
+          "id": "mei-lin",
+          "name": "Mei Lin",
+          "title": "Software engineer",
+          "email": "mei.lin@ambar-island.example",
+          "phone": "+44 1632 960 113"
+        }
+      ]
+    },
+    {
+      "id": "perimeter-security",
+      "name": "Perimeter security",
+      "department": "containment",
+      "sre": "ngozi-adeyemi",
+      "people": [
+        {
+          "id": "dmitri-volkov",
+          "name": "Dmitri Volkov",
+          "title": "Security engineering manager",
+          "email": "dmitri.volkov@ambar-island.example",
+          "phone": "+44 1632 960 114",
+          "role": "engineering manager"
+        },
+        {
+          "id": "priya-nair",
+          "name": "Priya Nair",
+          "title": "Security engineer",
+          "email": "priya.nair@ambar-island.example",
+          "phone": "+44 1632 960 115"
+        }
+      ]
+    },
+    {
+      "id": "emergency-response",
+      "name": "Emergency response",
+      "department": "containment",
+      "people": [
+        {
+          "id": "carmen-delgado",
+          "name": "Carmen Delgado",
+          "title": "Head of emergency response",
+          "email": "carmen.delgado@ambar-island.example",
+          "phone": "+44 1632 960 116"
+        },
+        {
+          "id": "tunde-okafor",
+          "name": "Tunde Okafor",
+          "title": "Software engineer",
+          "email": "tunde.okafor@ambar-island.example",
+          "phone": "+44 1632 960 117"
+        }
+      ]
+    },
+    {
+      "id": "hatchery",
+      "name": "Hatchery systems",
+      "department": "genetics",
+      "people": [
+        {
+          "id": "elena-petrova",
+          "name": "Elena Petrova",
+          "title": "Engineering manager",
+          "email": "elena.petrova@ambar-island.example",
+          "phone": "+44 1632 960 118",
+          "role": "engineering manager"
+        },
+        {
+          "id": "yusuf-demir",
+          "name": "Yusuf Demir",
+          "title": "Software engineer",
+          "email": "yusuf.demir@ambar-island.example",
+          "phone": "+44 1632 960 119"
+        },
+        {
+          "id": "grace-mwangi",
+          "name": "Grace Mwangi",
+          "title": "Embedded engineer",
+          "email": "grace.mwangi@ambar-island.example",
+          "phone": "+44 1632 960 120"
+        }
+      ]
+    },
+    {
+      "id": "genome-lab",
+      "name": "Genome lab engineering",
+      "department": "genetics",
+      "people": [
+        {
+          "id": "sofia-marchetti",
+          "name": "Sofia Marchetti",
+          "title": "Bioinformatics lead",
+          "email": "sofia.marchetti@ambar-island.example",
+          "phone": "+44 1632 960 121"
+        },
+        {
+          "id": "ravi-shankar",
+          "name": "Ravi Shankar",
+          "title": "Data engineer",
+          "email": "ravi.shankar@ambar-island.example",
+          "phone": "+44 1632 960 122"
+        }
+      ]
+    },
+    {
+      "id": "specimen-records",
+      "name": "Specimen records",
+      "department": "genetics",
+      "people": [
+        {
+          "id": "noor-rahman",
+          "name": "Noor Rahman",
+          "title": "Software engineer",
+          "email": "noor.rahman@ambar-island.example",
+          "phone": "+44 1632 960 123"
+        }
+      ]
+    },
+    {
+      "id": "ticketing",
+      "name": "Ticketing",
+      "department": "visitor-experience",
+      "people": [
+        {
+          "id": "lucas-moreau",
+          "name": "Lucas Moreau",
+          "title": "Product engineering manager",
+          "email": "lucas.moreau@ambar-island.example",
+          "phone": "+44 1632 960 124",
+          "role": "engineering manager"
+        },
+        {
+          "id": "ama-owusu",
+          "name": "Ama Owusu",
+          "title": "Software engineer",
+          "email": "ama.owusu@ambar-island.example",
+          "phone": "+44 1632 960 125"
+        },
+        {
+          "id": "jonas-weber",
+          "name": "Jonas Weber",
+          "title": "Software engineer",
+          "email": "jonas.weber@ambar-island.example",
+          "phone": "+44 1632 960 126"
+        }
+      ]
+    },
+    {
+      "id": "tours",
+      "name": "Tour vehicles",
+      "department": "visitor-experience",
+      "people": [
+        {
+          "id": "isabel-santos",
+          "name": "Isabel Santos",
+          "title": "Engineering manager",
+          "email": "isabel.santos@ambar-island.example",
+          "phone": "+44 1632 960 127",
+          "role": "engineering manager"
+        },
+        {
+          "id": "kenji-watanabe",
+          "name": "Kenji Watanabe",
+          "title": "Software engineer",
+          "email": "kenji.watanabe@ambar-island.example",
+          "phone": "+44 1632 960 128"
+        }
+      ]
+    },
+    {
+      "id": "guest-app",
+      "name": "Guest app",
+      "department": "visitor-experience",
+      "people": [
+        {
+          "id": "chloe-laurent",
+          "name": "Chloé Laurent",
+          "title": "Mobile engineering manager",
+          "email": "chloe.laurent@ambar-island.example",
+          "phone": "+44 1632 960 129",
+          "role": "engineering manager"
+        },
+        {
+          "id": "omar-farouk",
+          "name": "Omar Farouk",
+          "title": "Mobile engineer",
+          "email": "omar.farouk@ambar-island.example",
+          "phone": "+44 1632 960 130"
+        }
+      ]
+    },
+    {
+      "id": "veterinary",
+      "name": "Veterinary systems",
+      "department": "animal-care",
+      "people": [
+        {
+          "id": "ingrid-holm",
+          "name": "Ingrid Holm",
+          "title": "Engineering manager",
+          "email": "ingrid.holm@ambar-island.example",
+          "phone": "+44 1632 960 131",
+          "role": "engineering manager"
+        },
+        {
+          "id": "samuel-adebayo",
+          "name": "Samuel Adebayo",
+          "title": "Software engineer",
+          "email": "samuel.adebayo@ambar-island.example",
+          "phone": "+44 1632 960 132"
+        }
+      ]
+    },
+    {
+      "id": "feeding-logistics",
+      "name": "Feeding logistics",
+      "department": "animal-care",
+      "people": [
+        {
+          "id": "valentina-rossi",
+          "name": "Valentina Rossi",
+          "title": "Software engineer",
+          "email": "valentina.rossi@ambar-island.example",
+          "phone": "+44 1632 960 133"
+        },
+        {
+          "id": "hiroshi-tanaka",
+          "name": "Hiroshi Tanaka",
+          "title": "Logistics engineer",
+          "email": "hiroshi.tanaka@ambar-island.example",
+          "phone": "+44 1632 960 134"
+        }
+      ]
+    },
+    {
+      "id": "park-analytics",
+      "name": "Park analytics",
+      "department": "data",
+      "people": [
+        {
+          "id": "zainab-yusuf",
+          "name": "Zainab Yusuf",
+          "title": "Analytics engineering manager",
+          "email": "zainab.yusuf@ambar-island.example",
+          "phone": "+44 1632 960 135",
+          "role": "engineering manager"
+        },
+        {
+          "id": "patrick-o-connell",
+          "name": "Patrick O'Connell",
+          "title": "Data engineer",
+          "email": "patrick.o.connell@ambar-island.example",
+          "phone": "+44 1632 960 136"
+        },
+        {
+          "id": "ana-lima",
+          "name": "Ana Lima",
+          "title": "Data engineer",
+          "email": "ana.lima@ambar-island.example",
+          "phone": "+44 1632 960 137"
+        }
+      ]
+    }
   ],
-  "services": []
+  "services": [
+    {
+      "id": "kubernetes-platform",
+      "name": "Kubernetes platform",
+      "team": "platform"
+    },
+    {
+      "id": "ci-runners",
+      "name": "CI runners",
+      "team": "platform"
+    },
+    {
+      "id": "island-wifi",
+      "name": "Island Wi-Fi",
+      "team": "island-network"
+    },
+    {
+      "id": "radio-dispatch",
+      "name": "Staff radio dispatch",
+      "team": "island-network"
+    },
+    {
+      "id": "paddock-fence-controller",
+      "name": "Paddock fence controller",
+      "team": "paddock-systems"
+    },
+    {
+      "id": "paddock-gate-api",
+      "name": "Paddock gate API",
+      "team": "paddock-systems"
+    },
+    {
+      "id": "motion-tracker",
+      "name": "Animal motion tracker",
+      "team": "paddock-systems"
+    },
+    {
+      "id": "perimeter-cameras",
+      "name": "Perimeter cameras",
+      "team": "perimeter-security"
+    },
+    {
+      "id": "access-control",
+      "name": "Door and gate access control",
+      "team": "perimeter-security"
+    },
+    {
+      "id": "storm-alerts",
+      "name": "Storm alerts",
+      "team": "emergency-response"
+    },
+    {
+      "id": "evacuation-broadcast",
+      "name": "Evacuation broadcast",
+      "team": "emergency-response"
+    },
+    {
+      "id": "incubator-monitor",
+      "name": "Incubator monitor",
+      "team": "hatchery"
+    },
+    {
+      "id": "embryo-cold-storage",
+      "name": "Embryo cold storage",
+      "team": "hatchery"
+    },
+    {
+      "id": "sequencing-pipeline",
+      "name": "Genome sequencing pipeline",
+      "team": "genome-lab"
+    },
+    {
+      "id": "genome-catalogue",
+      "name": "Genome catalogue",
+      "team": "genome-lab"
+    },
+    {
+      "id": "specimen-registry",
+      "name": "Specimen registry",
+      "team": "specimen-records"
+    },
+    {
+      "id": "ticket-api",
+      "name": "Ticket API",
+      "team": "ticketing"
+    },
+    {
+      "id": "visitor-passes",
+      "name": "Visitor passes",
+      "team": "ticketing"
+    },
+    {
+      "id": "tour-vehicle-dispatch",
+      "name": "Tour vehicle dispatch",
+      "team": "tours"
+    },
+    {
+      "id": "tour-track-telemetry",
+      "name": "Tour track telemetry",
+      "team": "tours"
+    },
+    {
+      "id": "guest-app-backend",
+      "name": "Guest app backend",
+      "team": "guest-app"
+    },
+    {
+      "id": "park-map",
+      "name": "Live park map",
+      "team": "guest-app"
+    },
+    {
+      "id": "vet-records",
+      "name": "Veterinary records",
+      "team": "veterinary"
+    },
+    {
+      "id": "feeding-schedule",
+      "name": "Feeding schedule",
+      "team": "feeding-logistics"
+    },
+    {
+      "id": "feed-inventory",
+      "name": "Feed inventory",
+      "team": "feeding-logistics"
+    },
+    {
+      "id": "visitor-flow-pipeline",
+      "name": "Visitor flow pipeline",
+      "team": "park-analytics"
+    },
+    {
+      "id": "animal-health-dashboard",
+      "name": "Animal health dashboard",
+      "team": "park-analytics"
+    }
+  ]
 }
