@@ -195,11 +195,12 @@ jobs:
         if: env.ON_MAIN == 'true' && env.VERSION != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: |
           # Like the release: a re-run of an older run, or one main has moved past, mustn't tag an
           # older build as latest.
-          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          # git, not gh: the homelab runner image has no gh. The checkout's credentials reach origin.
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          [ -n "$head" ] || { echo "::error::Couldn't read main's newest commit."; exit 1; }
           if [ "$head" != "$GITHUB_SHA" ]; then
             echo "::notice::main has moved on to ${head::7}; not publishing an image of ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
