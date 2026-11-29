@@ -130,6 +130,33 @@ and serve it: `SITE_DIR=~/Downloads/site npm run serve:site`.
 **Port already in use?** Something else is serving there, often an old preview: `lsof -i :8770`
 shows what, and stopping it frees the port.
 
+## Running in Docker
+
+Everything runs in containers too, with nothing installed but Docker (or OrbStack, Podman or
+another engine with Compose). The [`Dockerfile`](Dockerfile) has four targets, and
+[`compose.yaml`](compose.yaml) runs them:
+
+```bash
+docker compose up --build site                        # the built site at http://localhost:8770
+docker compose run --rm --build dev                   # npm run check
+docker compose run --rm dev npm run build:site        # any npm command, on this folder
+MODULE=on-call SESSION=2 docker compose up slides     # live preview at http://localhost:3030
+docker compose run --rm --build pdf                   # PDFs of every deck, into ./pdf
+```
+
+- **`site`** builds every module and the index, then serves only the result with nginx, as a
+  non-root user, never cached. The image is all a host needs:
+  `docker build -t sre-education .` then `docker run -p 8770:8080 sre-education`.
+- **`dev`** has the full toolchain (Node.js, git, zip). In Compose it works on this folder, so
+  edits show straight away; its `node_modules` lives in a Docker volume, so Linux packages never
+  mix with your machine's. After a dependency changes: `docker compose run --rm dev npm ci`.
+- **`slides`** is a live preview of one session (`MODULE` and `SESSION` choose it), with hot reload
+  as you edit.
+- **`pdf`** adds Chromium for `npm run pdf`.
+
+Ports listen on your machine only. Inside a container, previews and `npm run serve:site` listen on
+every interface (`SRE_EDUCATION_IN_CONTAINER` and `HOST`), so the published ports reach them.
+
 ## Hosting
 
 `npm run build:site` writes a single static site to `site/`: an index page that lists every
@@ -212,6 +239,7 @@ scripts/
 skills/                   AI skills for SRE practice, with an index: skills/README.md
 templates/module/         the starting point for a new module
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
+Dockerfile, compose.yaml  the project in containers: dev, build, pdf and site targets (docker/ holds nginx's config)
 audiences.json            who each session and skill is for: the site's role filter reads it
 .claude-plugin/           the Claude Code plugin marketplace, for installing the skills (Copilot reads it too)
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs

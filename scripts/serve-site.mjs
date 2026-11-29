@@ -10,7 +10,7 @@
 //
 // Unlike `python3 -m http.server`, it tells the browser not to cache anything, so a reload
 // after a rebuild always shows the new build rather than a stale copy. It listens on this
-// machine only. For hosting, upload site/ anywhere static (see the README).
+// machine only (HOST=0.0.0.0 to listen on every interface, as the Docker image does). For hosting, upload site/ anywhere static (see the README).
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize, resolve, sep } from 'node:path'
@@ -18,6 +18,9 @@ import { ROOT, usage } from './lib.mjs'
 
 const SITE = resolve(ROOT, process.env.SITE_DIR ?? 'site')
 const PORT = Number(process.env.PORT ?? 8770)
+// This machine only, unless HOST says otherwise (the Docker image sets 0.0.0.0, so the published
+// port reaches it).
+const HOST = process.env.HOST ?? '127.0.0.1'
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -81,4 +84,4 @@ server.on('error', (error) => {
     usage(`Port ${PORT} is in use: stop whatever is serving there (lsof -i :${PORT}), or set PORT.`)
   throw error
 })
-server.listen(PORT, '127.0.0.1', () => console.log(`Serving ${SITE} at http://localhost:${PORT}/ (Ctrl+C to stop)`))
+server.listen(PORT, HOST, () => console.log(`Serving ${SITE} at http://localhost:${PORT}/ (Ctrl+C to stop)`))

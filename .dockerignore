@@ -1,0 +1,18 @@
+# Kept out of the Docker build context: installed and built output (the image makes its own) and
+# local state.
+**/node_modules
+**/dist
+**/dist-*
+**/site
+**/.slidev
+**/.vite
+pdf
+.git
+.github
+# Local Claude Code settings, but not the maintainer skill the checks read.
+.claude/*
+!.claude/skills
+.vercel
+.env
+.env.*
+**/.DS_Store

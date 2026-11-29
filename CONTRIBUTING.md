@@ -38,6 +38,9 @@ npm run dev:1        # session 1, live preview with hot reload
 To see the whole site as it will be published: `npm run preview`, then open
 <http://localhost:8770/>.
 
+With only Docker installed: `docker compose run --rm --build dev` runs the checks, and
+`docker compose up --build site` serves the site. See "Running in Docker" in the README.
+
 ## What kind of change?
 
 | You want to… | Do this |

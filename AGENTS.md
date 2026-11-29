@@ -62,6 +62,7 @@ npm run serve:site   # serve site/ at http://localhost:8770, never cached (npm r
 npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` for every module)
 npm run lint         # ESLint on the scripts, theme and components (part of check); lint:fix fixes
 npm run new-module -- <name> --title "…" [--track "…"] [--sessions n] [--single-role]
+docker compose run --rm dev  # the same toolchain in a container (README: "Running in Docker")
 ```
 
 In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
@@ -341,8 +342,9 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   builds the site, uploading it as an artifact. On `main` it also publishes a GitHub Release
   numbered `yyyymmddnn` (the UTC date, then a zero-padded count of that day's releases from `01`;
   `scripts/next-version.mjs` works it out) with the site bundle and, if `VERCEL_TOKEN` is set, deploys the site to Vercel as
-  prebuilt static output. A change that breaks any module fails it. The workflow's header comment
-  lists its settings.
+  prebuilt static output. A change that breaks any module fails it. A separate job builds the Docker
+  image (`Dockerfile`, target `site`) and checks the container serves the site, so a change
+  that breaks running in Docker fails too. The workflow's header comment lists its settings.
 - **PDFs are off for now:** with the repository variable `EXPORT_PDFS` set to `true`, CI exports
   a PDF of every deck, links them from the site, and adds them to the run's artifacts and the
   release. Nothing is committed back.

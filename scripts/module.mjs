@@ -34,7 +34,12 @@ switch (command) {
     const session = `session-${arg ?? 1}.md`
     if (!sessions.includes(session))
       usage(`No ${session} here. Sessions: ${sessions.join(', ')}`)
-    slidev(session, '--open')
+    // In a container, listen on every interface so the published port reaches the preview, and
+    // don't try to open a browser (compose.yaml publishes the port on the host only).
+    if (process.env.SRE_EDUCATION_IN_CONTAINER)
+      slidev(session, '--remote', '--port', process.env.PORT ?? '3030')
+    else
+      slidev(session, '--open')
     break
   }
   case 'build':
