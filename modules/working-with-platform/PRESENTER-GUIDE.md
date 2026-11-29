@@ -47,9 +47,9 @@ Open presenter mode from the toolbar (bottom-left) for notes and the timer.
   team would do itself off the road.
 - **Slide 7:** one line per tool (the notes have them). The pairs activity surfaces what people
   didn't know existed: a discovery problem worth fixing.
-- **Slide 9:** every default has a problem, a cost and a way out. The callout is the commitment
-  in action.
-- **Slide 10:** leaving the road is legitimate; doing it knowingly is the point. Note the
+- **Slide 9:** every default has a problem, a cost and a way out. The callout is a promise: a
+  default with no convincing reason should change.
+- **Slide 10:** leaving the road is legitimate, as long as the team does it knowingly. Note the
   workarounds people share.
 - **Slide 12:** real "you said, we did" stories are the most persuasive part of the session.
 - **Slide 13:** write down which commitment each team cares about most.

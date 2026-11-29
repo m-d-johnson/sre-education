@@ -76,10 +76,10 @@ Point at "How we'll work with you" briefly, then move on.
 <Card tone="muted"><div class="text-2xl font-bold">I don't know</div></Card>
 </div>
 
-<div v-click class="mt-5 text-center text-lg">If "I don't know" is the honest answer, <b>that's the first finding.</b></div>
+<div v-click class="mt-5 text-center text-lg">If you answered "I don't know", that's your first finding.</div>
 
 <!--
-Take a show of hands. In most rooms, the honest answer is "I don't know". That's the point: actions that nobody tracks are actions that mostly don't happen, and the incident repeats.
+Take a show of hands. If many answer "I don't know", say so plainly: actions that nobody tracks mostly don't happen, and the incident repeats.
 -->
 
 ---
@@ -161,7 +161,7 @@ The example is illustrative. The vague version could mean anything; the specific
 <!--
 Actions in a separate document are out of sight. Putting them in the normal backlog makes them compete fairly with other work, which is where they belong.
 
-"Consciously dropped" is legitimate: sometimes an action isn't worth it any more. The point is to decide, not to forget.
+"Consciously dropped" is legitimate: sometimes an action isn't worth it any more. Decide it openly, so it isn't simply forgotten.
 
 TODO (maintainers): where Acme teams track postmortem actions.
 -->
@@ -191,7 +191,7 @@ About 10 minutes: making one team's lesson everyone's.
 </div>
 
 <!--
-A lesson that stays in one team is half-learned. These four ideas come from chapter 15 of the SRE book and workbook chapter 10, and they're cheap to run.
+These four ideas come from chapter 15 of the SRE book and workbook chapter 10. Each helps other teams learn from an incident they didn't have.
 
 Ask the room which already happens at Acme, and which they'd try first.
 
@@ -203,7 +203,7 @@ TODO (maintainers): where Acme publishes postmortems, and any existing reading o
 # Recognising good postmortems
 
 <div class="grid grid-cols-3 gap-4 mt-2">
-<Card v-click title="Celebrate learning" icon="i-carbon-idea">Not just fixing. A good write-up is a gift to everyone.</Card>
+<Card v-click title="Celebrate learning" icon="i-carbon-idea">A good write-up helps every team that reads it.</Card>
 <Card v-click title="Thank the authors" icon="i-carbon-partnership">Publicly, especially after a bad incident.</Card>
 <Card v-click title="Leaders show up" icon="i-carbon-user-favorite">Their attention says postmortems matter.</Card>
 </div>
@@ -255,7 +255,7 @@ About 10 minutes: spotting patterns across many incidents.
 <!--
 Chapter 16 of the SRE book describes a tool Google built for exactly this: every alert and incident tagged consistently, so patterns show up.
 
-Consistent tags are the whole trick. Free-text descriptions can't be counted; "trigger: config change" can.
+Use the same tags every time. Free-text descriptions can't be counted; "trigger: config change" can.
 -->
 
 ---
@@ -276,13 +276,13 @@ Consistent tags are the whole trick. Free-text descriptions can't be counted; "t
 </div>
 <div v-click>
 
-<Callout kind="key">One postmortem fixes one incident. A pattern across twenty fixes the next fifty.</Callout>
+<Callout kind="key">A pattern across many incidents shows which fix will prevent the most.</Callout>
 
 </div>
 </div>
 
 <!--
-The figure is from appendix C of the SRE workbook, which analysed thousands of Google postmortems: binary pushes and configuration pushes together were the top triggers, at roughly two-thirds. It's Google's data, not Acme's, but most organisations find something similar.
+The figure is from appendix C of the SRE workbook, which analysed a sample of thousands of Google postmortems from 2010 to 2017: binary pushes (37%) and configuration pushes (31%) were the top triggers, roughly two-thirds together. It's Google's data, not Acme's. It's worth checking whether Acme's incidents show the same pattern.
 
 This links to the Releasing safely module: if changes cause most outages, making changes safer is the highest-leverage reliability work.
 -->
@@ -318,7 +318,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="postmortems/session-2" />
 
 <!--
-One list, one decision per item. It usually takes 20 minutes, and clears a lot of guilt.
+Make one decision per item. It's designed to take under an hour.
 -->
 
 ---

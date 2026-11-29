@@ -6,7 +6,7 @@
 <v-clicks>
 
 - Choose an SLI for one microservice, and define its good and valid events
-- Set a target from real data, not from what sounds impressive
+- Set a target from real data
 - Turn a prototype into an SLO and alerts managed in Pulumi, with the tools doing the legwork
 - Agree an error budget policy with your product manager
 
@@ -54,12 +54,12 @@ This slide is only in session 2 of the 45-minute version. Point at "How we'll wo
 <Card title="Number of deploys" icon="i-carbon-deploy" tone="muted" />
 </div>
 
-<div v-click class="mt-5 text-center text-lg">The third: <b>measure what users feel.</b> The others describe machines, not users.</div>
+<div v-click class="mt-5 text-center text-lg">The third. The other three describe machines.</div>
 
 <!--
 This slide is only in session 2 of the 45-minute version.
 
 The recall comes first: give pairs 30 seconds to explain an error budget, then ask one pair to say theirs. Recalling it fixes it far better than hearing it again.
 
-Then take a vote on the SLI. Most rooms pick the third, and that's the point to confirm: CPU and pods can look healthy while users get errors, and the reverse. The rest of the session turns that answer into a real SLO.
+Then take a vote on the SLI. The third is the answer to confirm: CPU and pods can look healthy while users get errors, and the reverse. The rest of the session turns that answer into a real SLO.
 -->

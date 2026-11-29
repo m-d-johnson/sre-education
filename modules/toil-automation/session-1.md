@@ -74,7 +74,7 @@ Then point at "How we'll work with you": we want to keep teams shipping fast and
 <Activity minutes="3" kind="predict" title="Guess first">How much of your last week went on work you also did the week before? Write a percentage, and one example.</Activity>
 
 <div class="grid grid-cols-2 gap-4 mt-4">
-<Card v-click title="Restarting the stuck worker" icon="i-carbon-restart" tone="muted">Again. It's in the runbook.</Card>
+<Card v-click title="Restarting the stuck worker" icon="i-carbon-restart" tone="muted">Again. It's in the playbook.</Card>
 <Card v-click title="Granting access on request" icon="i-carbon-password" tone="muted">A ticket, a click, a reply.</Card>
 <Card v-click title="Renewing a certificate by hand" icon="i-carbon-certificate" tone="muted">Every few months, from memory.</Card>
 <Card v-click title="Copying release notes around" icon="i-carbon-copy" tone="muted">Into three different places.</Card>
@@ -87,7 +87,7 @@ Run the activity first: people write a percentage and an example. Collect two or
 
 Then click through the illustrative examples if the room is slow to start. Everyone recognises at least one.
 
-The point: everyone does work like this, and nobody planned to.
+Say that everyone does work like this, and nobody planned to.
 -->
 
 ---
@@ -249,7 +249,7 @@ TODO (maintainers): point to Acme's ticket and paging data, so teams can measure
 <Activity v-click="6" minutes="2" kind="solo" class="mt-3">Size one toil task of your own: how often, how long, and what makes it grow?</Activity>
 
 <!--
-The numbers are illustrative: a made-up team. What matters is the shape: how often, how long, and what makes it grow.
+The numbers are illustrative: a made-up team. Focus on the shape: how often, how long, and what makes it grow.
 
 Three columns are easy to fill in from a week's log. The last one, "grows with…", needs a moment's thought, and it's the one that decides priorities. Toil that grows with traffic will double when traffic does.
 
@@ -296,7 +296,7 @@ About 10 minutes: what too much toil does to people and to teams, and how to kee
 </div>
 
 <div v-click class="mt-5 text-lg text-center">
-Toil invites more toil. Left alone, it <b>grows until it fills the team</b>.
+Left alone, toil <b>keeps growing</b> and squeezes out engineering.
 </div>
 
 <Activity v-click minutes="2" kind="pairs" class="mt-3">Which of these costs is your team feeling most? What's causing it?</Activity>
@@ -304,9 +304,9 @@ Toil invites more toil. Left alone, it <b>grows until it fills the team</b>.
 <!--
 From chapter 5 of the SRE book. The costs to individuals are easy to see. The costs to the team are slower but worse.
 
-The precedent point lands with engineering managers: if your team quietly absorbs manual work, other teams learn to send it to you. The more you do, the more you get.
+The precedent point lands with engineering managers: if your team quietly absorbs manual work, other teams learn to send it to you.
 
-The closing line is the reason the 50% cap exists.
+That growth is why the 50% cap exists.
 
 Activity (2 minutes, pairs): keep it about systems and habits, not people. "Slower progress" is the usual answer.
 -->

@@ -42,7 +42,7 @@ or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes
   boring. The DORA research backs this: speed and stability go together.
 - **Slide 6:** the callout is the message for autonomous teams: a paved road that's faster, not
   more gates.
-- **Slide 10:** "we've never tried" a rollback is a common, honest answer.
+- **Slide 10:** "we've never tried" a rollback is a common answer.
 - **Slide 12:** keep the Pulumi claim narrow: SLOs and alerts, by default.
 - **Slide 13:** "validate early" is the usual answer to the activity.
 
@@ -51,7 +51,7 @@ or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes
 - **Slide 4:** a narrow failure may not move the overall error rate. That's why canaries compare.
 - **Slide 7:** the 10 to 30 minutes in the notes is a suggestion, not a Google figure.
 - **Slide 9:** "expand, then contract" answers most migration worries.
-- **Slide 10:** the show of hands on old flags usually gets a laugh.
+- **Slide 10:** the show of hands on old flags: old flags are hidden branches nobody tests.
 - **Slide 12:** department SREs can review a launch if asked. Don't promise capacity that doesn't
   exist.
 

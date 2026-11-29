@@ -43,8 +43,8 @@ and `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for note
 
 ## Session 1: What to monitor
 
-- **Slide 4:** vote before revealing. Three red or amber panels, and everything users feel is
-  fine: red isn't broken.
+- **Slide 4:** vote before revealing. Three panels are red or amber, and everything users feel
+  is fine.
 - **Slide 6:** the four jobs are a test for every metric and dashboard.
 - **Slide 7:** it's fine, even good, if pairs find metrics with no job.
 - **Slide 9:** draw out "a fast error isn't a success" and "averages hide pain".
@@ -56,9 +56,9 @@ and `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for note
 ## Session 2: Alerts that matter
 
 - **Slide 2:** retrieval warm-up: "CPU at 95%, errors and latency normal: page?" (No.)
-- **Slide 4:** vote on each alert. Expect disagreement on the last one; the answer depends on
-  whether it repeats.
-- **Slide 6:** the callout about "acknowledge and ignore" lands well. Say it plainly.
+- **Slide 4:** vote on each alert. If people disagree on the last one, explain that the answer
+  depends on whether it repeats.
+- **Slide 6:** say the callout about "acknowledge and ignore" plainly.
 - **Slide 7:** ask pairs for their ratio of actionable pages, not the details.
 - **Slide 9:** 14.4× means an hour uses 2% of a 30-day budget.
 - **Slide 10:** work the prediction through: 20× for 10 minutes averages 3.3× over the hour (no

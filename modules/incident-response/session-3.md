@@ -75,9 +75,9 @@ Point at "How we'll work with you" briefly. Practice sessions are offered, not i
 </div>
 
 <!--
-Take the show of hands. In most rooms, few people have practised. Then click through the two cards.
+Take the show of hands. If few have practised, say that's what this session is for. Then click through the two cards.
 
-The analogy does the work: we'd never expect someone to learn a fire extinguisher during a fire, yet that's how most engineers learn incident response.
+Draw the comparison: we'd never expect someone to learn a fire extinguisher during a fire, yet that's how most engineers learn incident response.
 -->
 
 ---
@@ -106,9 +106,9 @@ About 10 minutes: why rehearsal works, and the kinds of practice.
 <Callout v-click kind="key">Practice turns an incident from something new into something familiar.</Callout>
 
 <!--
-The middle card is the key idea: under stress, attention narrows and people rely on habits. If the habits are rehearsed, they're good ones.
+Spend longest on the middle card: under stress, attention narrows and people rely on habits. If the habits are rehearsed, they're good ones.
 
-The third card is the practical payoff for the team: drills find broken links, missing permissions and out-of-date playbooks before a real incident does.
+The third card is what the team gets out of it: drills find broken links, missing permissions and out-of-date playbooks before a real incident does.
 -->
 
 ---
@@ -129,9 +129,9 @@ The third card is the practical payoff for the team: drills find broken links, m
 <Activity v-click="5" minutes="2" kind="pairs">Which would suit your team as a first step? Why?</Activity>
 
 <!--
-A ladder from cheap to realistic. Most teams should start at the top: a tabletop takes 20 minutes and no preparation. The wheel of misfortune (Part 2) is the best balance for most teams.
+A ladder from cheap to realistic. We suggest starting at the top: a tabletop is the cheapest, with little preparation. A wheel of misfortune (Part 2) adds realism for moderate effort.
 
-In the activity, most pairs pick a tabletop or a wheel. That's right for a first step.
+In the activity, if pairs pick a tabletop or a wheel, agree: either is a good first step.
 -->
 
 ---
@@ -189,7 +189,7 @@ What are the first three things you do, in order?
 <!--
 Run a four-minute tabletop with the whole room. Take answers, and write the first steps people suggest. The scenario is made up.
 
-Then reveal one good order: confirm the impact (is it real, how big, is it growing?), ask what changed (the most common cause), then mitigate if there's an obvious move (roll back), or declare an incident if not. There's no single right answer; the point is to have an order before it's real.
+Then reveal one good order: confirm the impact (is it real, how big, is it growing?), ask what changed (the most common cause), then mitigate if there's an obvious move (roll back), or declare an incident if not. There's no single right answer. Having an order in mind before a real page is what helps.
 -->
 
 ---
@@ -275,7 +275,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="incident-response/session-3" />
 
 <!--
-A date in the calendar is the commitment. Department SREs can help facilitate the first one: offer it.
+The task is to get a date in the calendar. Department SREs can help facilitate the first one: offer it.
 -->
 
 ---

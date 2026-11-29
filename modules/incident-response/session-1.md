@@ -115,7 +115,7 @@ About 10 minutes: when something becomes an incident, and why to declare early.
 <!--
 These three criteria come from chapter 14 of the SRE book: if any is true, declare. Teams can use their own, but they should be this simple.
 
-The callout matters most. People hesitate to declare because it feels like an overreaction. It isn't: standing down costs minutes; managing an incident late costs much more.
+Spend most time on the callout. People hesitate to declare because it feels like an overreaction. Standing down costs minutes; managing an incident late costs much more.
 
 TODO (maintainers): Acme's severity levels and how to declare.
 -->
@@ -193,12 +193,12 @@ The incident commander is the single role that matters most. Everything else is 
 
 <Activity v-click minutes="2" kind="predict">In a small, 20-minute incident, who holds these four roles?</Activity>
 
-<div v-click class="mt-3 text-center">Often one or two people. What matters is that <b>someone</b> holds each.</div>
+<div v-click class="mt-3 text-center">Often one or two people, as long as <b>someone</b> holds each.</div>
 
 <!--
 These roles are from chapter 14 of the SRE book. The operations lead stops freelancing: only their team changes things. The communications lead stops the "any update?" messages. Planning matters in long incidents: shift changes, follow-ups, even food.
 
-For the prediction, most people expect four people. In small incidents, one person can be commander and communications lead, for example. The point is that each job is someone's.
+For the prediction, if people expect four people, point out that in small incidents one person can be commander and communications lead, for example. Each job still needs an owner.
 -->
 
 ---
@@ -246,7 +246,7 @@ About 10 minutes: the incident document, handover and closing.
 </div>
 
 <!--
-The SRE book's appendix C has a full example of an incident state document. The key property: anyone can read the top and know the current state without interrupting the responders.
+The SRE book's appendix C has a full example of an incident state document. Anyone can read the top and know the current state without interrupting the responders.
 
 The example is illustrative; names are made up.
 -->
@@ -285,7 +285,7 @@ An explicit handover prevents the worst moment in an incident: two people both t
 
 Close the incident when users are no longer affected; the root-cause work continues as follow-ups and the postmortem (the Postmortems module).
 
-The activity feels awkward the first time, which is the point: practise it before it's real.
+The activity feels awkward the first time. Better to feel that now than in a real incident.
 -->
 
 ---
@@ -319,7 +319,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="incident-response/session-1" />
 
 <!--
-A quick look back, and one decision: a name. That's the smallest step that changes the next incident.
+A quick look back, and one decision: who would be commander next time.
 -->
 
 ---
@@ -361,7 +361,7 @@ Session 1 of 3 · Running an incident
 <!--
 Likely questions:
 
-- "Isn't this overkill for small incidents?" One person can hold several roles. The roles are jobs, not headcount.
+- "Isn't this overkill for small incidents?" One person can hold several roles.
 - "What if the most senior person wants to debug?" Let them, and make someone else commander.
 - "Who decides severity?" The incident commander, using Acme's levels (fill in from the placeholder).
 -->

@@ -4,7 +4,7 @@ For whoever delivers "Practising SRE" to the SRE and platform team. It has four 
 sessions, best run a week apart:
 
 1. **From DevOps to SRE:** what SRE adds, SLOs for the platform itself, and earning trust.
-2. **Reviewing SLOs and readiness:** reviews that help, not gate.
+2. **Reviewing SLOs and readiness:** reviews that help teams move faster and more safely.
 3. **Facilitating learning:** postmortems, wheels of misfortune, coaching incident roles.
 4. **Influence and teaching:** influence without authority, standards with reasons, and
    presenting this course.
@@ -76,8 +76,9 @@ presenting per part: keep to it.
   people for them. "Who knew about it?" is usually "almost nobody": that's the case for Part 2.
 - **Slide 9:** the deployment-pipeline SLO is illustrative. Walk good, valid and target slowly:
   it's the same method teams will use.
-- **Slide 10:** the credibility slide. Publish our own SLOs before asking anyone else to.
-- **Slide 12:** influence earned this way is the strongest kind, not a consolation prize.
+- **Slide 10:** publish our own SLOs before asking anyone else to: our own example is the
+  strongest argument.
+- **Slide 12:** trust earned this way lasts longer than any mandate.
 - **Slide 13:** collect the answers about which commitment is hardest to keep, and what support
   the team needs: they're input for the platform team's planning, and the room should see them
   acted on.
@@ -85,7 +86,7 @@ presenting per part: keep to it.
 ## Session 2: Reviewing SLOs and readiness
 
 - **Slide 2:** retrieval warm-up: "what's the most credible first step for a platform team?"
-- **Slide 4:** most pick comment B. Invite anyone who picked A to say why: speed matters too.
+- **Slide 4:** if most pick comment B, invite anyone who picked A to say why: speed matters too.
 - **Slide 6, spot the problems:** three minutes in pairs *before* revealing the right-hand list.
 - **Slide 7:** the hardest habit is the last row: "good enough to start".
 - **Slide 10:** a good rewrite gives the risk, the reason and an offer. Hear two pairs.
@@ -93,7 +94,7 @@ presenting per part: keep to it.
 
 ## Session 3: Facilitating learning
 
-- **Slide 4:** everyone picks opening B; the point is that A is what many meetings sound like.
+- **Slide 4:** if everyone picks opening B, say so: A is what many meetings sound like.
   The evidence is Edmondson's work on psychological safety.
 - **Slide 7:** if nobody shares a question that shut people down, share your own first.
 - **Slide 9:** say the callout every time: the volunteer isn't being tested.

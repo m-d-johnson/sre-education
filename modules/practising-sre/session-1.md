@@ -85,7 +85,7 @@ Point at "How we'll work with you". For this audience it's different from every 
 </div>
 
 <!--
-Run it as a quick vote. Read each card, let the room call out an answer, then click to reveal. Don't argue about the answers: the point is to notice that the room's own practice is a mix of both, plus some habits.
+Run it as a quick vote. Read each card, let the room call out an answer, then click to reveal. Don't argue about the answers. Let the room notice that its own practice is a mix of both, plus some habits.
 
 Listen for anyone who says "we do the CPU one". That's the bridge to Part 1: a habit DevOps teams often carry, and the first thing SRE changes.
 -->
@@ -144,13 +144,13 @@ Point out that two of the rows have whole sessions later in this module. The res
 <Activity v-click minutes="2" kind="pairs">Name one thing you did this month that kept another team shipping. Who knew about it?</Activity>
 
 <!--
-Say this one sincerely: it's the most important slide in the module for this audience. Infrastructure work has a cruel property: when it goes well, nobody notices, and the only time it's visible is when something breaks. That's not a reflection of its value. Acme couldn't ship or recover without it.
+Say this one sincerely: it's the most important slide in the module for this audience. When infrastructure work goes well, nobody notices; people mostly see it when something breaks. That says nothing about its value: Acme couldn't ship or recover without it.
 
-The callout is the practical point, not a pep talk: SLOs for platform services, measured toil and published postmortems are how this work becomes visible to the rest of the company, and to leaders. Reliability for leaders asks leaders to protect time for exactly this kind of work.
+The callout is practical: SLOs for platform services, measured toil and published postmortems are how this work becomes visible to the rest of the company, and to leaders. Reliability for leaders asks leaders to protect time for exactly this kind of work.
 
 Run the activity for two minutes. Answers are usually small and unglamorous: a quiet fix, a pipeline unblocked, an incident nobody outside heard about. Take two or three, and thank people for them. Then note: "who knew about it?" is usually "almost nobody". Part 2 is about changing that.
 
-Two habits the hook touched on (paging on causes like CPU, and relying on the one person who always fixes it) come up again in the Monitoring and alerting and Being on-call modules. Heroics in particular deserve a kind word: the people who always fix it are often the most exhausted. The fix is a system that doesn't need heroes, not more heroism.
+Two habits the hook touched on (paging on causes like CPU, and relying on the one person who always fixes it) come up again in the Monitoring and alerting and Being on-call modules. Heroics in particular deserve a kind word: the people who always fix it are often the most exhausted. What helps them is a system that needs fewer rescues.
 -->
 
 ---
@@ -206,7 +206,7 @@ The same method teams will use: users, what they need, an SLI that measures it. 
 
 The worked example is illustrative: the numbers are placeholders. Walk through it slowly: good events, valid events, target. Ask: would a product team agree that "finished in under 15 minutes" is what they feel? That's the same question they'll ask about their customers.
 
-Activity (2 minutes, pairs): listen for answers phrased as users would put them ("my deploy finished", "my logs showed up"), not as machine metrics.
+Activity (2 minutes, pairs): listen for answers phrased as users would put them ("my deploy finished", "my logs showed up"). If an answer is a machine metric, ask what the user would notice.
 -->
 
 ---
@@ -228,9 +228,9 @@ Activity (2 minutes, pairs): listen for answers phrased as users would put them 
 </Placeholder>
 
 <!--
-This is the credibility slide. In a company where nobody has to follow our advice, the strongest argument is our own example: our SLOs published, our budget visible, our toil measured.
+In a company where nobody has to follow our advice, our own example is the strongest argument: our SLOs published, our budget visible, our toil measured.
 
-The toil point matters for this audience: tickets from other teams are a signal about what we should build, not just work to clear.
+The toil point matters for this audience: tickets from other teams show what we should build next.
 
 TODO (maintainers): name the first platform services to get published SLOs.
 -->
@@ -260,7 +260,7 @@ About 10 minutes. Our role in a company of autonomous teams, and what our commit
 </div>
 
 <!--
-Teams here are unusually autonomous, and nobody is punished for ignoring a standard. That's not a weakness of our position: trust earned this way lasts longer than any mandate. It's also a quality bar. If teams don't adopt something, either it isn't useful enough yet, or we haven't explained it well.
+Teams here are unusually autonomous, and nobody is punished for ignoring a standard. Trust earned this way lasts longer than any mandate. It's also a quality bar. If teams don't adopt something, either it isn't useful enough yet, or we haven't explained it well.
 
 Ask the room: which of these four do we find hardest? Usually "accept no".
 -->
@@ -294,7 +294,7 @@ Bring it to session 2, where we'll review SLOs.
 <QrCode deck="practising-sre/session-1" />
 
 <!--
-This is the implementation intention: one service, one SLO, one conversation, this week. It also gives everyone a real SLO to use in session 2's review practice.
+Keep the task specific: draft the SLI for one service and talk to one team that uses it, this week. It also gives everyone a real SLO to use in session 2's review practice.
 -->
 
 ---
@@ -308,7 +308,7 @@ This is the implementation intention: one service, one SLO, one conversation, th
 </div>
 
 <!--
-Retrieval practice: ask each question and give the room ten seconds to think, or to answer out loud, before clicking for the answer. Recalling is what makes it stick; reading the answer isn't.
+Retrieval practice: ask each question and give the room ten seconds to think, or to answer out loud, before clicking for the answer. Recalling an answer helps people remember it much more than reading it.
 -->
 
 ---

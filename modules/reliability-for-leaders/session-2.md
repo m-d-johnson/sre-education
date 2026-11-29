@@ -16,7 +16,7 @@ layout: cover
 Incidents, on-call, releases and launches: what the platform and SRE teams suggest, the reasons, and how leaders help.
 
 <!--
-Audience: VPs, directors and senior managers. Session 1 covered SLOs and error budgets. This session covers the rest of what teams will hear from the platform and SRE teams: how to handle incidents, learn from them, keep on-call sustainable, and release and launch safely.
+Audience: VPs, directors and senior leaders. Session 1 covered SLOs and error budgets. This session covers the rest of what teams will hear from the platform and SRE teams: how to handle incidents, learn from them, keep on-call sustainable, and release and launch safely.
 
 Leaders don't need the details. They need the reason for each ask, what it costs their teams, and what they can do to help, so they can back the asks they agree with and question the ones they don't.
 
@@ -83,7 +83,7 @@ Point at "How we'll work with you": every ask in this session comes with its rea
 <div v-click class="mt-5 text-center text-lg">About <b>70%</b>. So most of what we ask is about two things: <b>changing safely</b>, and <b>recovering fast</b> when a change goes wrong.</div>
 
 <!--
-Take a show of hands. Most guess lower. The figure is from chapter 1 of the SRE book: Google found roughly 70% of outages come from changes to a live system. It's Google's number, not Acme's, but most organisations find something similar.
+Take a show of hands. If most guess lower, say so as you reveal it. The figure is from chapter 1 of the SRE book: Google found roughly 70% of outages come from changes to a live system. It's Google's number, not Acme's. It's worth checking whether Acme's incidents show the same pattern.
 
 This frames the session: incidents and on-call are about recovering fast; releases and launches are about changing safely. Every ask that follows serves one of the two.
 -->
@@ -122,7 +122,7 @@ About 10 minutes: why we ask teams to declare incidents early and use clear role
 </Placeholder>
 
 <!--
-These come from chapter 14 of the SRE book, "Managing Incidents". The third column is the point for leaders: in an incident, the most helpful thing a senior person can do is support the process, not join the debugging.
+These come from chapter 14 of the SRE book, "Managing Incidents". The third column is for leaders: in an incident, the most helpful thing a senior person can do is support the process and leave the debugging to the responders.
 
 A common anti-pattern: a senior leader joins the incident channel and asks for updates every few minutes. It's well meant, and it slows the response. Read the updates; ask the commander what they need.
 
@@ -159,7 +159,7 @@ From chapter 15 of the SRE book. Research on psychological safety (Edmondson) ba
 
 Leaders set this more than anyone. The first question a leader asks after an incident teaches the team what matters. "Who did this?" teaches people to hide mistakes. "What will we change?" teaches them to report them.
 
-The activity is reflective, not an accusation. Keep it about what was said, not about people. The Postmortems module covers writing them.
+The activity is reflective. Keep it about what was said, and don't name anyone. The Postmortems module covers writing them.
 -->
 
 ---
@@ -185,7 +185,7 @@ About 10 minutes: why we ask for sustainable on-call, and what leaders can watch
 <Card v-click title="Not alone" icon="i-carbon-user-multiple">A secondary, playbooks, and escalation that's welcome.</Card>
 </div>
 
-<Callout v-click kind="note">These are Google's numbers, not Acme policy. The point is that on-call load can be measured, and should be.</Callout>
+<Callout v-click kind="note">These are Google's numbers, not Acme policy. On-call load can be measured, and it's worth measuring.</Callout>
 
 <Placeholder v-click label="To add: Acme's on-call policy">
 
@@ -304,7 +304,7 @@ Activity (2 minutes, pairs): if the answer is "not sure", that's the action: tel
 | Sustainable on-call | Tired people make worse calls, and leave | Protect time to fix noisy alerts |
 | Small, reversible releases | Most outages start with a change | Don't add gates; ask for the rollback plan |
 | Launch readiness | Risks are cheapest to fix before launch | Tell engineering about campaigns early |
-| A cap on toil | Manual work grows until it fills the team | Fund the automation that removes it |
+| A cap on toil | Manual work grows with the service | Fund the automation that removes it |
 
 </div>
 
@@ -325,7 +325,7 @@ part: Wrap-up
 <QrCode deck="reliability-for-leaders/session-2" />
 
 <!--
-One question, one meeting. The answers tell the leader where their teams are, and the question itself is the sponsorship.
+Ask it in one meeting. The answers tell the leader where their teams are, and asking shows the teams that the leader wants to know.
 -->
 
 ---

@@ -76,10 +76,10 @@ Point at "How we'll work with you" briefly, then move on.
 <Card tone="muted"><div class="text-2xl font-bold">1,000</div></Card>
 </div>
 
-<div v-click class="mt-5 text-center text-lg">The guesses spread widely. <b>A few real numbers narrow them fast.</b> We'll work it out in Part 2.</div>
+<div v-click class="mt-5 text-center text-lg">The guesses spread widely. We'll work it out in Part 2.</div>
 
 <!--
-Get three guesses from the room, and write them down. They usually span two orders of magnitude. That spread is the point: without numbers, design discussions are opinions.
+Get three guesses from the room, and write them down. They usually span two orders of magnitude. Point out the spread: without numbers, a design discussion can only compare opinions.
 
 Come back to the guesses at the end of Part 2.
 -->
@@ -108,7 +108,7 @@ About 10 minutes: non-abstract design, and the numbers it uses.
 <Card v-click eyebrow="4" title="Is it resilient?" icon="i-carbon-security">What happens when parts fail?</Card>
 </div>
 
-<Callout v-click kind="key">Boxes and arrows aren't a design until they have numbers on them.</Callout>
+<Callout v-click kind="key">Put a number on every box and arrow: requests, bytes, machines.</Callout>
 
 <Activity v-click minutes="2" kind="pairs" class="mt-3">Think of your team's last design discussion. Which number, if anyone had known it, would have settled it faster?</Activity>
 
@@ -136,10 +136,10 @@ Activity (2 minutes, pairs): common answers are expected traffic, data size and 
 
 </div>
 
-<Callout v-click="6" kind="tip">Orders of magnitude, not exact values. Write your assumptions down.</Callout>
+<Callout v-click="6" kind="tip">Approximate, widely published figures. Write your assumptions down.</Callout>
 
 <!--
-These are rough, widely quoted figures, good to within a factor of a few. The point is the ratios: memory is a thousand times faster than SSD, and a cross-ocean round trip costs as much as hundreds of local ones.
+These are approximate figures, widely published in engineering articles and talks, and good to within a factor of a few. They aren't from the SRE books, so don't present them as Google's. Draw attention to the ratios: memory is a thousand times faster than SSD, and a cross-ocean round trip costs as much as hundreds of local ones.
 
 "About 100,000 seconds a day" makes daily-to-per-second conversion easy: a million a day is about 10 a second.
 -->
@@ -193,7 +193,7 @@ About 10 minutes: the quote pricing example, start simple, then scale.
 <!--
 Walk through it line by line. Every number is illustrative, and every one is an assumption to check: the peak factor and the CPU per quote matter most.
 
-Then go back to the room's guesses from the hook. Most were far off: that's what three numbers do.
+Then go back to the room's guesses from the hook. Compare them with 24 cores: three assumptions and some arithmetic settle what the guesses couldn't.
 
 TODO (maintainers): replace with an Acme-like example, with real numbers if they can be shared.
 -->
@@ -251,7 +251,7 @@ Groups of three or four. Six minutes. The scenario and numbers are illustrative.
 
 The working: 1,000,000 × 50 KB = 50 GB a day; × 365 ≈ 18 TB a year; × 7 ≈ 128 TB. Reads: 3 million a week ÷ about 600,000 seconds a week ≈ 5 a second on average. Peaks will be higher.
 
-The point: storage is the big number here, not reads. That changes the design: cheap, durable storage matters more than a fast database.
+Draw out that storage is the big number here, and reads are modest. That changes the design: cheap, durable storage matters more than a fast database.
 -->
 
 ---
@@ -260,11 +260,11 @@ The point: storage is the big number here, not reads. That changes the design: c
 
 <div class="grid grid-cols-3 gap-4 mt-2">
 <Card v-click title="Which assumptions mattered?" icon="i-carbon-idea">Document size and retention drive everything.</Card>
-<Card v-click title="Where did designs differ?" icon="i-carbon-compare">Usually the storage type, and peaks.</Card>
+<Card v-click title="Where did designs differ?" icon="i-carbon-compare">Compare storage types and peaks.</Card>
 <Card v-click title="How would you check?" icon="i-carbon-task">Measure real sizes. Ask about retention rules.</Card>
 </div>
 
-<Callout v-click kind="tip">Half the value is finding which numbers you don't know.</Callout>
+<Callout v-click kind="tip">The exercise also shows which numbers you don't know yet.</Callout>
 
 <!--
 Ask each group for its storage number. Small differences in assumptions lead to big differences in answers. Discuss which assumptions moved the result most.
@@ -303,7 +303,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="capacity-planning/session-2" />
 
 <!--
-For example: CPU per request, connections to the database, and the partner's rate limit. "How you know" is the important part: measured, documented, or guessed.
+For example: CPU per request, connections to the database, and the partner's rate limit. Ask people to note how they know each one: measured, documented, or guessed. The guessed ones are worth checking first.
 -->
 
 ---

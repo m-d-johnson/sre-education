@@ -24,5 +24,5 @@ This slide is only in session 2 of the 45-minute version. It replaces the step 1
 
 Five minutes in pairs: one person's service, then swap if there's time. Walk around and listen for two common slips: a machine metric ("CPU under 80%") instead of what users feel, and valid events that include health checks or load tests.
 
-Take one or two drafts from the room and improve them together: it's the most useful five minutes of the session. Then say: the AI skill would have drafted this for you; now you know what to check in its draft.
+Take one or two drafts from the room and improve them together: it's the most useful five minutes of the session. Then say: the Acme AI skill would have drafted this for you; now you know what to check in its draft.
 -->

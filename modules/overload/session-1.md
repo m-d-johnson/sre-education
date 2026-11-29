@@ -75,7 +75,7 @@ Point at "How we'll work with you": department SREs can help plan a load test or
 <Card title="Everyone gets slow, then everyone gets errors" icon="i-carbon-warning-alt" tone="muted" />
 </div>
 
-<div v-click class="mt-5 text-center text-lg">Usually the last. <b>A service that accepts everything can end up serving nobody.</b></div>
+<div v-click class="mt-5 text-center text-lg">Usually the last.</div>
 
 <!--
 Take a vote. Many pick the first, which is what we'd want: serve what we can, reject the rest. Without limits, the service tries to serve everything, slows down for everyone, runs out of memory or threads, and fails for everyone.
@@ -138,11 +138,11 @@ The tip is from chapter 21 of the SRE book: "queries per second" hides that some
 </div>
 
 <!--
-Most teams don't know their limit until they hit it. A load test, even a rough one, tells you where it is.
+If you don't know your limit, you find out when you hit it. A load test, even a rough one, tells you where it is.
 
 Per-client limits protect everyone from one misbehaving caller, often another internal service with a bug.
 
-In the activity, the honest answer is often "we'd find out in production".
+In the activity, if pairs say "we'd find out in production", a rough load test is the way to find out sooner.
 -->
 
 ---
@@ -204,7 +204,7 @@ Client-side throttling, from the same chapter: clients track how often their req
 <!--
 Graceful degradation means users get something useful instead of an error. The examples are illustrative.
 
-A degraded mode that's never used is a degraded mode that doesn't work. Test it, or turn it on briefly in a game day.
+A degraded mode nobody has used may not work when it's needed. Test it, or turn it on briefly in a game day.
 
 In the activity, push pairs to be specific: which feature, and what users would see instead.
 -->
@@ -302,7 +302,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="overload/session-1" />
 
 <!--
-One call, three checks. Often under an hour to fix too. The most valuable call to check is the one to your slowest dependency.
+Checking a single call is enough for this week. Suggest starting with the call to the slowest dependency.
 -->
 
 ---

@@ -76,12 +76,12 @@ Point at "How we'll work with you": postmortems are owned by the team that had t
 <Card title="No confirmation step" icon="i-carbon-checkbox" tone="muted" />
 </div>
 
-<div v-click class="mt-5 text-center text-lg">The last three. <b>"Human error" is where an investigation starts, not where it ends.</b></div>
+<div v-click class="mt-5 text-center text-lg">The last three: each is something the system could change.</div>
 
 <!--
 Take a vote. Some rooms pick "the engineer"; ask them what would stop the next person making the same mistake. Firing or blaming the engineer doesn't change the script, the environments or the missing confirmation. The scenario is made up, and common.
 
-This is the core idea of the session: people make mistakes; systems should make them hard to make and easy to catch.
+The session builds on this: people make mistakes, and systems can make them hard to make and easy to catch. "Human error" is where an investigation starts.
 -->
 
 ---
@@ -117,7 +117,7 @@ About 10 minutes: when a postmortem is worth writing, and what it's for.
 </Placeholder>
 
 <!--
-These triggers are adapted from chapter 15 of the SRE book. Teams set their own thresholds; what matters is that the triggers are agreed in advance, so writing a postmortem isn't a judgement about anyone.
+These triggers are adapted from chapter 15 of the SRE book. Teams set their own thresholds. Agreeing the triggers in advance means writing a postmortem isn't a judgement about anyone.
 
 "Monitoring missed it" is the one people forget: an incident found by a human means a monitoring gap.
 
@@ -137,7 +137,7 @@ TODO (maintainers): Acme's triggers and template.
 <Activity v-click minutes="2" kind="pairs">Your team's last incident: was there a postmortem? If not, which trigger did it meet?</Activity>
 
 <!--
-A postmortem isn't paperwork or punishment. It's the cheapest way to learn from an expensive event, and it lets other teams learn too.
+A postmortem is the cheapest way to learn from an expensive event, and it lets other teams learn too.
 
 In the activity, don't judge teams that skipped one: the question is whether a trigger would have helped.
 -->
@@ -230,13 +230,13 @@ About 10 minutes: what goes in a postmortem, and what makes one useful.
 <Card v-click title="Contributing factors" icon="i-carbon-flow">Usually several. Rarely one root cause.</Card>
 <Card v-click title="What went well" icon="i-carbon-checkmark-outline" tone="ok">So we keep doing it.</Card>
 <Card v-click title="Where we got lucky" icon="i-carbon-warning-alt" tone="warn">The near-misses that will bite next time.</Card>
-<Card v-click title="Action items" icon="i-carbon-task" tone="accent">Owned and dated. The point of the whole thing.</Card>
+<Card v-click title="Action items" icon="i-carbon-task" tone="accent">Owned and dated, so they get done.</Card>
 </div>
 
 <!--
 This structure follows the example postmortem in appendix D of the SRE book. Two sections people skip: "what went well" (it tells you what to protect) and "where we got lucky" (it finds the next incident).
 
-Action items are the point of the whole document: session 2 is about making them happen.
+Session 2 is about making the action items happen.
 -->
 
 ---
@@ -266,7 +266,7 @@ Action items are the point of the whole document: session 2 is about making them
 <!--
 The test for a postmortem is whether it's useful to someone who wasn't there. A peer review before publishing catches jargon and blame.
 
-The activity often prompts a laugh of recognition. It's a gentle way to show the gap.
+If the activity prompts a laugh of recognition, let it: it's a gentle way to show the gap.
 -->
 
 ---

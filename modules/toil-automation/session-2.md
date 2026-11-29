@@ -83,9 +83,9 @@ Then point at "How we'll work with you": we want to keep teams shipping fast and
 <div v-click class="mt-2 text-center text-muted text-sm">A composite story, not a real incident.</div>
 
 <!--
-Take two or three predictions first. Then tell the story card by card, ask the question and wait. Most rooms have at least one.
+Take two or three predictions first. Then tell the story card by card, ask the question and wait. If nobody answers, that's fine: move on.
 
-The point isn't that the script was bad. It removed toil, which was right. The trouble is that it became critical without anyone treating it as software: no owner, no tests, no review.
+The script wasn't bad: it removed toil, which was right. The trouble is that it became critical without anyone treating it as software: no owner, no tests, no review.
 
 That's today's theme: automation is worth a lot, but it's software, and it needs looking after like software.
 -->
@@ -110,7 +110,7 @@ About 10 minutes: what automation buys you, which is more than saved time, and w
 <div class="grid grid-cols-3 gap-3 mt-4 text-sm">
 <Card v-click title="Consistency" icon="i-carbon-target">A machine does it the same way every time. People skip steps when tired.</Card>
 <Card v-click title="A platform" icon="i-carbon-layers">Fix a bug once and every run gets the fix. Others can build on it.</Card>
-<Card v-click title="Faster repairs" icon="i-carbon-tool-kit">Common failures are fixed in seconds, not when someone notices.</Card>
+<Card v-click title="Faster repairs" icon="i-carbon-tool-kit">Common failures are fixed in seconds.</Card>
 <Card v-click title="Faster action" icon="i-carbon-flash">Machines react quicker than people, at any hour.</Card>
 <Card v-click title="Time saved" icon="i-carbon-hourglass" tone="muted">The obvious one, and often not the biggest.</Card>
 </div>
@@ -118,9 +118,9 @@ About 10 minutes: what automation buys you, which is more than saved time, and w
 <div v-click class="mt-6 text-center text-lg">Automation is a <b>force multiplier</b>: it makes good processes better, and bad ones fail faster.</div>
 
 <!--
-From chapter 7 of the SRE book. Most people start and end with "it saves time". Click through the others.
+From chapter 7 of the SRE book. Ask what automation buys before clicking: if the answer stops at "it saves time", click through the others.
 
-Consistency is often the biggest win: manual processes drift, and people under pressure skip steps.
+Consistency can be the biggest win: manual processes drift, and people under pressure skip steps.
 
 The platform point is the one engineers underrate: once a process is code, fixing it fixes it for everyone, and other tools can build on it.
 
@@ -156,7 +156,7 @@ At Google, decommissioning automation once wiped the disks of far more machines 
 <!--
 The cost side. Automation is software, with everything that implies.
 
-The second card is the important one. The SRE book ends its automation chapter with a story: a bug in Google's machine-decommissioning automation sent far more machines than intended to have their disks wiped, and it did so quickly. Recovery took days. Use the story to make the point that automation needs safety limits: rate limits, safety checks on how much it's about to change, and a way to stop it.
+Spend most of the time on the second card. The SRE book ends its automation chapter with a story: a bug in Google's machine-decommissioning automation sent far more machines than intended to have their disks wiped, and it did so quickly. Recovery took days. Use the story to show that automation needs safety limits: rate limits, safety checks on how much it's about to change, and a way to stop it.
 
 Activity (2 minutes, solo): 30 minutes a week saved; 2 days is about 16 hours, so about 32 weeks, ignoring maintenance. Then ask what changes if the task grows with traffic, or if a mistake in it causes an incident: consistency and safety have value beyond the time saved.
 -->
@@ -181,7 +181,7 @@ About 10 minutes: automation isn't on or off. There's a scale, and the best end 
 <div class="text-sm mt-2">Example: failing over a database when its primary dies</div>
 
 <div class="grid grid-cols-5 gap-2 mt-4 items-end text-sm">
-<div v-click><Card title="1 · Manual" icon="i-carbon-touch-1" tone="danger"><div style="min-height:4.5rem">An engineer fails it over by hand, following a runbook.</div></Card></div>
+<div v-click><Card title="1 · Manual" icon="i-carbon-touch-1" tone="danger"><div style="min-height:4.5rem">An engineer fails it over by hand, following a playbook.</div></Card></div>
 <div v-click><Card title="2 · My script" icon="i-carbon-laptop" tone="warn"><div style="min-height:6.5rem">One engineer has a failover script on their laptop.</div></Card></div>
 <div v-click><Card title="3 · Our script" icon="i-carbon-user-multiple" tone="primary"><div style="min-height:8.5rem">A shared, generic failover tool everyone uses and maintains.</div></Card></div>
 <div v-click><Card title="4 · Built in" icon="i-carbon-data-base" tone="primary"><div style="min-height:10.5rem">The database ships with its own failover automation, maintained by its owners.</div></Card></div>
@@ -281,7 +281,7 @@ From chapter 9 of the SRE book. A reliable system is a boring one: predictable, 
 
 Essential complexity can't be removed: insurance pricing is complicated. Accidental complexity can: three ways of deploying, a cache nobody remembers adding.
 
-The callout links back to session 1's order: stop it, self-serve it, engineer it out, then automate. Automation is the last resort, not the first.
+The callout links back to session 1's order: stop it, self-serve it, engineer it out, then automate. Automation comes last.
 -->
 
 ---
@@ -305,11 +305,11 @@ The callout links back to session 1's order: stop it, self-serve it, engineer it
 <Activity v-click="6" minutes="2" kind="room" class="mt-3">Which of these five would your service score worst on?</Activity>
 
 <!--
-From chapter 7 of the workbook. These are rough measures, not precise metrics, but they're enough to spot a system that's drifting.
+From chapter 7 of the workbook. These are rough measures, but they're enough to spot a system that's drifting.
 
-Activity (2 minutes, whole room): training time usually gets a laugh.
+Activity (2 minutes, whole room): ask which measure their service scores worst on.
 
-Then say the point for engineering managers: treat simplification as real work. Simplification projects need time on the roadmap, like features. The toil log from session 1 is the evidence that justifies them.
+Then, for engineering managers: treat simplification as real work. Simplification projects need time on the roadmap, like features. The toil log from session 1 is the evidence that justifies them.
 -->
 
 ---
@@ -403,9 +403,9 @@ Session 2 of 2 · Automating it away
 <!--
 Seven minutes of questions. Common ones:
 
-- "We don't have time to automate." Use the toil log: hours a week, and the growth trend. Toil that grows will take more time next year, not less.
+- "We don't have time to automate." Use the toil log: hours a week, and the growth trend. Toil that grows will take more time next year.
 - "Should we buy a tool or build one?" Prefer existing and shared tools. Build only what's specific to your system, and give it an owner.
-- "Can the AI skill automate this for us?" It can draft the code. The team still owns it, reviews it and maintains it.
+- "Can the Acme AI skill automate this for us?" It can draft the code. The team still owns it, reviews it and maintains it.
 
 If you don't know an answer, say so and follow up.
 -->

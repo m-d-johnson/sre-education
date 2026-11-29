@@ -13,7 +13,7 @@ layout: cover
 
 # Release engineering
 
-Building, deploying and configuring software so that releases are routine, not risky.
+Building, deploying and configuring software so that releases are routine.
 
 <!--
 Session goal: by the end, people can name the principles of release engineering, describe a reliable path from commit to production, treat configuration as carefully as code, and find Acme's release tooling.
@@ -74,14 +74,14 @@ Point at "How we'll work with you": the aim of this session is faster, safer rel
 <Card tone="muted"><div class="text-xl font-bold">20 small releases</div></Card>
 </div>
 
-<div v-click class="mt-5 text-center text-lg">Small releases. <b>Each one is easier to test, understand and roll back.</b></div>
+<div v-click class="mt-5 text-center text-lg">Small releases: each one is easier to test, understand and roll back.</div>
 
 <!--
 Take a vote. Some people pick the big release: fewer changes to production feels safer. Then ask: "who here avoids deploying on a Friday? Why?"
 
 The DORA research programme (Forsgren, Humble and Kim, "Accelerate") found that teams that deploy more often also have lower change failure rates and recover faster. Speed and stability go together. Small changes are easier to review, to test, to find the cause of, and to roll back.
 
-If Friday deploys feel risky, the fix is to make every deploy boring, not to stop deploying on Fridays.
+If Friday deploys feel risky, work on making every deploy boring. That helps on every day of the week.
 -->
 
 ---
@@ -110,9 +110,9 @@ About 10 minutes: the principles from Google's release engineering chapter.
 <Callout v-click kind="key">Good release engineering makes teams <b>faster</b>, not slower.</Callout>
 
 <!--
-These come from chapter 8 of the SRE book. Google's teams release on their own, often many times a day, and the automation enforces the checks that matter.
+These come from chapter 8 of the SRE book. Google's teams release on their own, often many times a day, and the automation runs the checks that matter.
 
-This fits Acme's autonomous teams well: the aim is a paved road that's faster than doing it by hand, not a release manager who approves everything.
+This fits Acme's autonomous teams well: the aim is a paved road that's faster than doing it by hand, so nobody has to wait for a release manager to approve each change.
 -->
 
 ---
@@ -143,7 +143,7 @@ Google calls these "hermetic" builds: they don't depend on whatever happens to b
 
 "Build once, promote" means the artefact tested in staging is exactly the one that reaches production. Rebuilding for each environment is how untested changes slip in.
 
-In the activity, the honest answer is often "not sure". Lockfiles and pinned base images are the usual fix.
+In the activity, if pairs say "not sure", lockfiles and pinned base images are the usual fix.
 -->
 
 ---
@@ -269,7 +269,7 @@ TODO (maintainers): Acme's Pulumi and configuration conventions.
 <div class="grid grid-cols-3 gap-4 mt-2">
 <Card v-click title="Fewer knobs" icon="i-carbon-settings-adjust">Good defaults. Every option is something to get wrong.</Card>
 <Card v-click title="Validate early" icon="i-carbon-checkmark-outline">Reject bad values before they deploy.</Card>
-<Card v-click title="Fail safely" icon="i-carbon-security">Bad config keeps the last good one, not nothing.</Card>
+<Card v-click title="Fail safely" icon="i-carbon-security">Bad config keeps the last good one.</Card>
 </div>
 
 <Activity v-click minutes="3" kind="pairs">Think of a config change that caused trouble. Which of these three would have caught it?</Activity>
@@ -311,7 +311,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="release-engineering/session-1" />
 
 <!--
-One measurement. The slowest and riskiest steps are often the same, and often a manual one.
+Timing it once is enough. The slowest and riskiest steps are often the same, and often a manual one.
 -->
 
 ---

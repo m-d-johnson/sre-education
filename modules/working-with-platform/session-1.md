@@ -187,7 +187,7 @@ About 10 minutes: every default should come with its reasons. If it can't, it pr
 <!--
 Every default has three things: the problem it solves, what it costs teams, and what they take on if they leave it. These three examples come from the SLO module.
 
-The callout is the commitment in action: a default without a convincing reason is a default the platform team should change.
+Read the callout as a promise: if a default has no convincing reason, the platform team should change it.
 -->
 
 ---
@@ -214,7 +214,7 @@ The callout is the commitment in action: a default without a convincing reason i
 </div>
 
 <!--
-Leaving the road is legitimate. The point is to do it knowingly: you pick up the work the road was doing for you.
+Leaving the road is legitimate. Do it knowingly: you pick up the work the road was doing for you.
 
 The third point turns workarounds into improvements. Many platform defaults change because one team explained why it didn't fit.
 
@@ -266,7 +266,7 @@ TODO (maintainers): the feedback channel and "you said, we did" examples.
 <Activity v-click minutes="2" kind="room">Which commitment matters most to your team? Tell us, and hold us to it.</Activity>
 
 <!--
-Every session shows these commitments. Here, ask the room which matters most to them, and write the answers down. It tells the platform team where it's on probation.
+Every session shows these commitments. Here, ask the room which matters most to them, and write the answers down. It tells the platform team which commitments to work on first.
 -->
 
 ---
@@ -306,7 +306,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="working-with-platform/session-1" />
 
 <!--
-One thing, with an example, this week. The example is what makes it actionable.
+One thing, with an example, this week. With an example, the platform team can act on it.
 -->
 
 ---

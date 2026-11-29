@@ -18,7 +18,7 @@ What site reliability engineering is, where it came from, and how it works at Ac
 <!--
 Session goal: by the end, people can explain what SRE is and the problem it solves, name its core tenets, say how it relates to DevOps, and know who to ask for help at Acme.
 
-This is the first session of the curriculum. Many people in the room will have heard "SRE" as a job title. The point of today is that it's a set of practices any team can use.
+This is the first session of the curriculum. Some people in the room may know "SRE" only as a job title. Today shows that it's a set of practices any team can use.
 
 Session 2, "Embracing risk", follows on from this one.
 -->
@@ -104,7 +104,7 @@ Start with the activity: ask the room who is responsible for production reliabil
 
 Then click through the classic split. Developers are rewarded for change; operations are rewarded for stability. Put a wall between them and each side starts protecting itself: launch reviews, change freezes, "throw it over the wall".
 
-Ask: who wins? The honest answer is usually "whoever shouts loudest, until the next outage". SRE is one answer to this conflict, and the rest of the session explains how.
+Ask: who wins? In many organisations it's "whoever shouts loudest, until the next outage". SRE is one answer to this conflict, and the rest of the session explains how.
 -->
 
 ---
@@ -157,7 +157,7 @@ The traditional model is easy to understand and easy to hire for. Its problem is
 
 Google started SRE in 2003, when Ben Treynor Sloss was asked to run a production team and staffed it with software engineers. Their instinct was to automate anything they had to do twice.
 
-The key idea: if operations work grows in step with the service, you've designed the work badly. Engineers should be making the service easier to run, not just running it.
+The key idea: if operations work grows in step with the service, you've designed the work badly. Engineers should spend their time making the service easier to run.
 -->
 
 ---
@@ -188,10 +188,10 @@ The key idea: if operations work grows in step with the service, you've designed
 </div>
 </div>
 
-<Callout v-click kind="key">The cap keeps time free to make the service better, not just keep it running.</Callout>
+<Callout v-click kind="key">The cap keeps time free to make the service better.</Callout>
 
 <!--
-This is the practice that makes SRE work. SREs spend at most about half their time on operational work. The rest goes on engineering: automation, reliability fixes, better tooling.
+Spend time here: SRE depends on this practice. SREs spend at most about half their time on operational work. The rest goes on engineering: automation, reliability fixes, better tooling.
 
 When operational work goes over the cap, it doesn't get absorbed silently. It flows back to the development team: tickets and bugs go to them, developers join on-call. That gives everyone a reason to fix the underlying problems.
 
@@ -270,7 +270,7 @@ Don't go deep here: session 2 covers risk and error budgets, and the Service lev
 <!--
 The rest of the tenets, from chapter 1 of the SRE book. Click through one at a time.
 
-Activity (2 minutes, solo): people pick one. Ask for a show of hands per tenet. It tells you which modules the room wants next, and helps people see the curriculum as a menu, not a course to sit through.
+Activity (2 minutes, solo): people pick one. Ask for a show of hands per tenet. It tells you which modules the room wants next, and helps people see the curriculum as a menu to choose from.
 
 Two numbers worth saying out loud, both from Google's experience:
 - Writing down playbooks ahead of time gives roughly a threefold improvement in time to repair.
@@ -313,13 +313,13 @@ About 10 minutes: how SRE relates to the DevOps ideas most people already know, 
 <Activity v-click="7" minutes="2" kind="room" class="mt-3">Which row does your team already do? Which is missing?</Activity>
 
 <!--
-Activity (2 minutes, whole room): most teams already do several rows. Point that out: SRE builds on what they do, it isn't a new regime.
+Activity (2 minutes, whole room): if teams already do several rows, point that out: SRE builds on what they do, it isn't a new regime.
 
 People often ask whether SRE and DevOps are competitors. Google's SRE workbook answers with a programmer's joke: SRE is a class that implements the DevOps interface. DevOps describes what good looks like; SRE is a specific, opinionated way to get there.
 
 Click through the five DevOps ideas and SRE's practice for each.
 
-The callout is the main point for this audience: these are practices, not a job title. Any team at Acme can use them, and this curriculum is about how.
+Say the callout clearly, because it matters most to this audience: any team at Acme can use these practices, whatever its job titles, and this curriculum is about how.
 -->
 
 ---
@@ -330,7 +330,7 @@ The callout is the main point for this audience: these are practices, not a job 
 
 <Card v-click title="Your team owns its service" icon="i-carbon-group">
 
-Reliability is part of the job of the team that builds the service, not a separate team's.
+Reliability is part of the job of the team that builds the service.
 
 </Card>
 
@@ -361,7 +361,7 @@ The SLO policy on the Acme wiki sets Acme's shared guidance on SLOs and error bu
 </Placeholder>
 
 <!--
-This is the Acme part. The message: SRE here isn't a team you hand your service to. Your team owns its service; your department's SRE helps; the tools do the heavy lifting; the policies set shared defaults, each with its reasoning.
+This slide covers Acme. Say that SRE here isn't a team you hand your service to. Your team owns its service; your department's SRE helps; the tools do the heavy lifting; the policies set shared defaults, each with its reasoning.
 
 Name the department SREs in the room if you can.
 
@@ -382,7 +382,7 @@ part: Wrap-up
 |---|---|
 | **Leaders** | Reliability is engineering work: fund it like features, not with headcount |
 | **Engineering managers** | Watch how much of your team's week goes on operational work, and protect the rest |
-| **Software engineers** | Your team owns its service: SRE practices are tools you can use, not a separate job |
+| **Software engineers** | Your team owns its service: SRE practices are tools you can use |
 | **Data engineers** | The same ideas apply to pipelines: measure what your data's users feel |
 | **SREs and platform engineers** | You're the bridge: help teams adopt the practices, starting where it hurts most |
 
@@ -405,7 +405,7 @@ Keep the list: session 2 and the Toil and automation module use it.
 <QrCode deck="sre-foundations/session-1" />
 
 <!--
-The exercise should take under an hour. A rough list is fine: the point is to see how much time goes on operational work, and to compare it with the 50% rule.
+The exercise should take under an hour. A rough list is fine: it shows how much time goes on operational work, and to compare it with the 50% rule.
 
 If someone asks "what counts as operational work?", the answer is anything from the "What counts as operations" list on the 50% rule slide.
 -->
@@ -416,7 +416,7 @@ If someone asks "what counts as operational work?", the answer is anything from 
 
 <div class="grid gap-3 mt-2">
 <Card title="1. What problem was SRE invented to solve?" icon="i-carbon-help"><div v-click class="text-muted">Operations work that grows with the service, and developers and operations pulling in opposite directions.</div></Card>
-<Card title="2. What does the 50% rule protect?" icon="i-carbon-help"><div v-click class="text-muted">Time for engineering: at least half the time goes on making the service better, not just running it.</div></Card>
+<Card title="2. What does the 50% rule protect?" icon="i-carbon-help"><div v-click class="text-muted">Time for engineering: at least half the time goes on making the service better.</div></Card>
 <Card title="3. Do you need an SRE job title to do SRE?" icon="i-carbon-help"><div v-click class="text-muted">No. It's a set of practices. At Acme, your team owns its service and your department's SRE helps.</div></Card>
 </div>
 

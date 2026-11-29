@@ -84,11 +84,11 @@ Today: a number that settles the argument.
 </div>
 
 <!--
-Ask the room to vote with a show of hands, before you explain anything. Most people vote for 99.99% or 100%. Leave the result on the board: you'll come back to it at the end of Part 1.
+Ask the room to vote with a show of hands, before you explain anything. Leave the result on the board, whatever it is: you'll come back to it at the end of Part 1.
 
 Then click for the one-line recap of session 1: the conflict between change and stability. This session is about the number that settles it.
 
-The quote service is an example the whole room knows. Its real target isn't the point: the reasoning is.
+The quote service is an example the whole room knows. We use it for the reasoning, so don't get stuck on its real target.
 -->
 
 ---
@@ -139,7 +139,7 @@ About 10 minutes: what each extra nine costs, and how to measure availability in
 <!--
 Two kinds of cost: the redundant capacity you pay for, and the features you don't build because engineers are working on reliability instead. Both grow steeply with each extra nine.
 
-The third point is the one that changes minds. Users reach our services over their own Wi-Fi and phone networks, which fail far more often than our services do. Past a certain point, extra reliability is invisible to them.
+The third point is the one to dwell on. Users reach our services over their own Wi-Fi and phone networks, which fail far more often than our services do. Past a certain point, extra reliability is invisible to them.
 
 Go back to the vote. 99.99% allows 4 minutes 19 seconds of downtime a month. Could we even notice and fix a problem that fast? And 100% means no deploy may ever fail. So the right target is "as reliable as users need, and no more".
 -->
@@ -221,7 +221,7 @@ Activity (2 minutes, pairs): take two answers. Listen for answers that aren't "e
 
 For services customers use directly, risk tolerance is a business decision as much as a technical one. Click through the four questions; each has an illustrative Acme example.
 
-The point to draw out: different services, and different failures, deserve different targets. A renewal reminder email and a quote on a comparison site shouldn't have the same SLO.
+Draw out that different services, and different failures, deserve different targets. A renewal reminder email and a quote on a comparison site shouldn't have the same SLO.
 
 The examples are illustrative. If you have a real one from your own team, use it instead.
 -->
@@ -284,7 +284,7 @@ About 10 minutes: turning the target into a rule that developers and SREs both a
 
 <div class="grid grid-cols-4 gap-3 mt-6 text-sm">
 <Card v-click title="1 · Agree a target" tone="primary">The team and product agree an SLO: say 99.9% of requests succeed.</Card>
-<Card v-click title="2 · Measure it" tone="primary">Monitoring, not opinion, says how the service is doing.</Card>
+<Card v-click title="2 · Measure it" tone="primary">Monitoring says how the service is doing.</Card>
 <Card v-click title="3 · The gap is the budget" tone="accent">0.1%: 1,000 failed requests in every million.</Card>
 <Card v-click title="4 · Spend it" tone="primary">While there's budget left, releases go ahead.</Card>
 </div>
@@ -325,7 +325,7 @@ Plenty of budget: take risks. Running low: test more, ship smaller. **No gatekee
 
 <Card v-click title="Failure is expected" icon="i-carbon-fire">
 
-The goal isn't zero incidents, it's the **agreed rate**. That makes it safe to try things.
+The goal is the **agreed rate** of failure. That makes it safe to try things.
 
 </Card>
 
@@ -334,7 +334,7 @@ The goal isn't zero incidents, it's the **agreed rate**. That makes it safe to t
 <Callout v-click kind="key" title="Back to the vote">The right target is the lowest one users are happy with. The rest is budget to spend.</Callout>
 
 <!--
-This is the payoff. The error budget turns the developers-versus-operations argument from session 1 into a shared rule, agreed before anything broke.
+Give this slide time. The error budget turns the developers-versus-operations argument from session 1 into a shared rule, agreed before anything broke.
 
 It also means no gatekeeper: teams with plenty of budget move fast, teams running low slow themselves down, because both care about the same number.
 
@@ -378,7 +378,7 @@ Next: the <b>Service level objectives</b> module turns your answer into an SLO.
 <QrCode deck="sre-foundations/session-2" />
 
 <!--
-The exercise should take under an hour. The guess-then-check part is the useful bit: most people are surprised, in one direction or the other.
+The exercise should take under an hour. The guess-then-check part is the useful bit: the gap between the guess and the real number, in either direction.
 
 If they don't know how to check availability in Datadog, the Acme AI skill can do it through the Datadog MCP. The SLO module shows how.
 -->

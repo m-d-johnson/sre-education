@@ -7,7 +7,7 @@ See the [curriculum](../../CURRICULUM.md) for where it fits.
 > dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
-For VPs, directors and senior managers: reliability as a business decision, what the platform and SRE teams ask of teams and why (incidents, postmortems, on-call, releases and launches), and how to sponsor it without mandating it.
+For VPs, directors and senior leaders: reliability as a business decision, what the platform and SRE teams ask of teams and why (incidents, postmortems, on-call, releases and launches), and how to sponsor it without mandating it.
 
 ## Sessions
 

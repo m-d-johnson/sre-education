@@ -78,12 +78,12 @@ Point at "How we'll work with you" briefly: the monitoring defaults in this sess
 <Card title="Requests: normal" icon="i-carbon-data-share" tone="ok" />
 </div>
 
-<div v-click class="mt-4 text-center text-lg">Probably not. What users feel, <b>errors and latency</b>, looks normal. Red isn't the same as broken.</div>
+<div v-click class="mt-4 text-center text-lg">Probably not. What users feel, <b>errors and latency</b>, looks normal.</div>
 
 <!--
 Take a vote: hands up if users are affected. Then reveal.
 
-This dashboard is illustrative. Most rooms split. The point: three red or amber panels, and every signal users can feel is fine. CPU and queues matter for debugging and capacity, but they aren't what users experience. The rest of the session explains how to tell the difference.
+This dashboard is illustrative. If the room splits, that's useful: ask each side why. Three panels are red or amber, and every signal users can feel is fine. CPU and queues matter for debugging and capacity, but they aren't what users experience. The rest of the session explains how to tell the difference.
 -->
 
 ---
@@ -150,7 +150,7 @@ Simplicity is a theme of chapter 6: monitoring that's hard to understand gets ig
 
 Acme uses Datadog for monitoring. The placeholder is for what's standard for every service.
 
-In the activity, it's fine if people find metrics with no job: that's the point. Ask one or two pairs what they'd delete.
+In the activity, it's fine if people find metrics with no job: finding them is what the activity is for. Ask one or two pairs what they'd delete.
 -->
 
 ---
@@ -280,7 +280,7 @@ part: Wrap-up
 | Your role | One thing to take away |
 |---|---|
 | **Leaders** | Good monitoring shortens outages: ask whether teams see what users see |
-| **Engineering managers** | Fund dashboards and alerts built on what users feel, not on every metric |
+| **Engineering managers** | Fund dashboards and alerts built on what users feel |
 | **Software engineers** | Check your service shows latency, traffic, errors and saturation, as users feel them |
 | **Data engineers** | Watch the freshness and completeness of your outputs, not only job status |
 | **SREs and platform engineers** | Help teams move pages from causes to symptoms, and keep causes on dashboards |
@@ -300,7 +300,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="monitoring-alerting/session-1" />
 
 <!--
-One dashboard, one minute, one fix. The Acme AI skill can help find the right Datadog metrics through the Datadog MCP.
+Keep it to one dashboard and one fix. The Acme AI skill can help find the right Datadog metrics through the Datadog MCP.
 -->
 
 ---

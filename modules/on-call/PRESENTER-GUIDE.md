@@ -40,30 +40,34 @@ Install once at the repository root, then from `modules/on-call`: `npm run dev:1
 
 ## Session 1: Sustainable on-call
 
-- **Slide 4:** most guess higher than 2. Explain the 6 hours per incident. Then invite a volunteer to talk about
+- **Slide 4:** if people guess higher than 2, explain the 6 hours per incident. Then invite a volunteer to talk about
   their first page.
 - **Slide 6:** escalating is part of the job, not a failure.
-- **Slide 9:** these are Google's numbers. Many teams are smaller; the point is to measure
-  the load.
-- **Slide 12:** people think clearly when they feel safe.
+- **Slide 9:** these are Google's numbers. Your team may be smaller: measure the load, and act
+  if it grows.
+- **Slide 12:** stress makes people hasty; support lets them slow down and think.
 - **Slide 13:** too little on-call is a risk too. Point to Managing incidents, session 3.
 
 ## Session 2: Interrupts, playbooks and handovers
 
-- **Slide 4:** give people a minute to count from their chat history. Most are surprised.
-- **Slide 6:** tickets and ongoing duties usually take more time than pages.
-- **Slide 9:** the interrupt handler is the core idea. Expect "people message me directly".
+- **Slide 4:** give people a minute to count from their chat history. Ask whether anyone's count
+  was higher than their guess.
+- **Slide 6:** ask which kind took most time. If it's tickets or ongoing duties, point out that
+  they're less visible than pages.
+- **Slide 9:** the interrupt handler is the core idea. If someone says "people message me
+  directly", suggest a team channel or a pinned note.
 - **Slide 12:** the worked example is illustrative. Every step is an action with a decision.
-- **Slide 13:** reverse shadowing is the step teams skip.
+- **Slide 13:** make sure reverse shadowing isn't skipped: the new person leads, with an expert
+  watching.
 
 ## Questions you'll get
 
 | Question | Suggested answer |
 |---|---|
-| "Our team is too small for a rotation of 8." | Most are. Measure the load, keep it low, and consider sharing a rotation with a related team. |
+| "Our team is too small for a rotation of 8." | That's fine: 8 is Google's number. Measure the load, keep it low, and consider sharing a rotation with a related team. |
 | "Should developers be on call for their own services?" | At Acme, teams own their services. The aim is to make that sustainable. |
 | "People still message me directly." | Point them to the handler, kindly, every time. It takes a few weeks to stick. |
-| "Can the AI skill write playbooks?" | It can draft one from an alert and past incidents. AI drafts; you decide. |
+| "Can the Acme AI skill write playbooks?" | It can draft one from an alert and past incidents. AI drafts; you decide. |
 
 ## Things not to say
 

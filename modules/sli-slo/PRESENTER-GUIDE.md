@@ -152,7 +152,7 @@ worksheet covers all of them: point people to it during the activity and in the 
 - **Session 1 ends before the ask.** Its "Try it this week" asks people to pick the service
   they'd start with, and check its success rate: they bring it to session 2.
 - **Session 2's activity is the heart of it.** Protect its five minutes: if you're running late,
-  shorten the toolkit (24) or the AI conversation (25), not the activity.
+  shorten the toolkit (24) or the AI conversation (25), and keep the activity.
 - **If you're running late in either session,** shorten the burn-down (13) or the toolkit (24),
   never the activities, "Check yourself" or questions.
 
@@ -174,8 +174,8 @@ the calculator (14) if you want to add it back.
 ### Hook (1–4)
 
 - **Slide 2:** really ask the question, and wait. Invite two or three volunteers to answer about the *same*
-  service. The answers will differ, which is the point.
-- **Slide 3:** ask for a show of hands on each pain point. If people nod, you're halfway there.
+  service. The answers will differ: there's no shared definition of "reliable".
+- **Slide 3:** ask for a show of hands on each pain point. If people nod, they'll listen for the fix.
 - **Slide 4:** say the one sentence, then pause. Then click for "How we'll work with you" and say it
   in your own words: we want to keep you shipping fast and remove friction; every default in this
   talk comes with its reasoning; if one doesn't work for your team, tell us. In a company of
@@ -190,13 +190,13 @@ the calculator (14) if you want to add it back.
   good ÷ valid. Make sure the data engineers in the room see their row.
 - **Slide 10, Netflix:** have the room guess the "good" event before you reveal each row, and
   call out the kind of SLI from the slide before.
-  Buffering is the crowd-pleaser. Draw out the recommendations fallback (degraded, not down)
+  Buffering is the crowd-pleaser. Draw out the recommendations fallback (degraded, but still working)
   and payments (a card the bank declines isn't a valid event).
 - If the audience has done "What SRE is", recap slides 8, 11 and 12 quickly: see
   [the table above](#if-the-audience-has-done-what-sre-is).
 - **Slide 12, the error budget:** this is where the idea is properly introduced; slide 7
-  only named it. Land the reframe: it's a resource to spend, not a failure allowance to feel
-  guilty about. Use the mobile-data-allowance analogy: you don't aim to use none, you spend it
+  only named it. Say that it's a resource to spend, so nobody needs to feel guilty about
+  spending it. Use the mobile-data-allowance analogy: you don't aim to use none, you spend it
   on things you value and change behaviour when it runs low. Failure means anything that misses
   the SLI, including slow responses.
 - **Slide 13, the burn-down:** start by naming the dashed line: a burn rate of 1×. The term
@@ -213,11 +213,11 @@ the calculator (14) if you want to add it back.
 
 ### Part 2 · Why it's worth it (16–21)
 
-- **Slide 17:** make it concrete with the real number you pulled. This slide is why *Acme*
-  cares, not why Google does.
+- **Slide 17:** make it concrete with the real number you pulled. This slide is about why
+  *Acme* cares.
 - **Slides 18–20:** three benefits: fewer pages, an end to the features-versus-reliability
   argument, and evidence that gets reliability work funded.
-- **Slide 19:** the slide for engineering managers: it's the agreement they make with their product
+- **Slide 19:** for engineering managers, it's the agreement they make with their product
   manager. Point out the green card: SLOs also stop us over-investing in reliability.
 - **Slide 21, objections:** ask for objections **before** clicking through. On "we'll be
   blamed", be explicit, and get leadership in the room to back you: an SLO is not a
@@ -225,7 +225,7 @@ the calculator (14) if you want to add it back.
 
 ### Part 3 · How to do it (22–40): lean on the tools
 
-This is where adoption is won or lost. The message on every slide: **you don't have to work
+This part decides whether teams try it. Repeat on every slide: **you don't have to work
 this out alone.**
 
 - **Slide 23, the whole process:** show the eight steps first, so the tools on the next slide
@@ -248,7 +248,7 @@ this out alone.**
   usually means our bug.
 - **Slide 31, the target:** the dependency maths works both ways: your SLO is also what the
   teams that depend on you can plan around.
-- **Slide 32, prototype then Pulumi:** give the reasons, not just the default. Prototyping in
+- **Slide 32, prototype then Pulumi:** give the reasons with the default. Prototyping in
   Datadog through the AI skill is encouraged; the finished SLO and alerts go into Pulumi for
   review, history and easy recreation, and the
   prototype is deleted afterwards.
@@ -315,7 +315,7 @@ fine to show to this audience.
 | "What about end-to-end journeys, like getting a quote?" | They're the aim: an SLI for each critical user journey. They come next. First each microservice gets its own SLO, scoped to its own requests. Journey SLOs build on those. |
 | "Should we delete our CPU alerts?" | Not straight away. Move them from paging to dashboards once the burn-rate alerts are trusted. |
 | "Our service is internal." | Other teams are its users. Measure what they experience. |
-| "How long will it take?" | An afternoon for the first draft with the tools, plus a conversation with product about the policy. |
+| "How long will it take?" | We aim for an afternoon for the first draft with the tools, plus a conversation with product about the policy. TODO (maintainers): confirm how long this takes once a pilot team has done it. |
 | "Where do the 14.4× and 6× come from?" | The Google SRE Workbook, "Alerting on SLOs" (slide 44). |
 
 If you don't know an answer, say so and follow up. Refer SLO-design questions to the department's SRE.

@@ -8,7 +8,7 @@ part: Close
 
 | Your role | One thing to take away |
 |---|---|
-| **Leaders** | Make room in plans: a first draft is an afternoon with the tools |
+| **Leaders** | Make room in plans: aim for a first draft in an afternoon |
 | **Engineering managers** | Agree the error budget policy with your product manager, from the wiki policy |
 | **Software engineers** | Draft one SLO with the AI skill, prototype it, then put it in Pulumi |
 | **Data engineers** | Start with one dataset's freshness, and follow the same steps |
@@ -18,6 +18,8 @@ part: Close
 
 <!--
 One line per role. Don't read them all: ask people to find their own row, then invite one or two volunteers from different roles to say what they'll do first. About a minute.
+
+The leaders' afternoon is a goal: nobody has measured it yet. TODO (maintainers): confirm how long this takes once a pilot team has done it.
 -->
 
 ---

@@ -1,7 +1,7 @@
 # Presenter guide: Reliability for leaders
 
 For whoever delivers "Reliability for leaders": two 45-minute sessions for VPs, directors and
-senior managers, best run a week or two apart.
+senior leaders, best run a week or two apart.
 
 1. **Reliability as a business decision:** SLOs and error budgets, the decisions they enable,
    and sponsoring without mandating.
@@ -51,20 +51,20 @@ Install once at the repository root, then from `modules/reliability-for-leaders`
 - **Slide 4:** make people write their answer before you reveal the three cards. Writing first is
   what makes the comparison land.
 - **Slide 6:** the line to land is "agreed before anything broke".
-- **Slide 7, reading an SLO report:** the worked example. Most pick Payments (budget spent). Draw
-  out Documents: 99% of its budget unspent is speed the team isn't using.
+- **Slide 7, reading an SLO report:** the worked example. Payments (budget spent) is the right first pick.
+  Draw out Documents: 99% of its budget unspent is speed the team isn't using.
 - **Slide 9:** the second card matters most here. SLOs are mainly permission to go faster.
-- **Slide 10, what not to do:** often the most valuable discussion of the session. Let it run.
+- **Slide 10, what not to do:** it can be the most valuable discussion of the session. Let it run.
 - **Slide 12:** the four questions are the practical takeaway. Suggest leaders copy them.
 - **Slide 13:** the activity names a pilot team: follow up on it.
 
 ## Session 2: What we ask of teams, and why
 
-- **Slide 4:** most guess lower than 70%. The figure is Google's (SRE book chapter 1). It frames
+- **Slide 4:** if most guess lower than 70%, say so. The figure is Google's (SRE book chapter 1). It frames
   the session: changing safely, and recovering fast.
 - **Slide 6:** the third column is for leaders. The most helpful thing a senior person does in
   an incident is support the process: read the updates, and ask the commander what they need.
-- **Slide 7:** the activity is reflective. Keep it about what was said, not who said it.
+- **Slide 7:** the activity is reflective. Keep it about what was said, and don't name anyone.
 - **Slide 9:** Google's on-call numbers are a reference, not Acme policy.
 - **Slide 10:** "I don't know" is a useful answer to the activity: pages per shift is one number
   from the paging tool.
@@ -78,7 +78,7 @@ Install once at the repository root, then from `modules/reliability-for-leaders`
 |---|---|
 | "How do I compare reliability across teams?" | Compare whether each team has an SLO it trusts and acts on, not the numbers. |
 | "Should I set a target for my area?" | No. Help teams set their own, and ask how they chose them. |
-| "What will this cost?" | An afternoon per team for a first SLO, plus a conversation about the policy. The tools draft most of it. |
+| "What will this cost?" | We aim for an afternoon per team for a first SLO, plus a conversation about the policy. The tools draft most of it. TODO (maintainers): confirm how long this takes once a pilot team has done it. |
 | "Can SLOs go in team OKRs?" | Having an SLO the team uses can be a goal; hitting a particular number shouldn't be. |
 | "What if a team doesn't want to?" | That's their call. Ask what would make it useful to them, and share pilot teams' results. |
 | "Isn't declaring every small issue noisy?" | Standing down is cheap. A missed escalation isn't. |

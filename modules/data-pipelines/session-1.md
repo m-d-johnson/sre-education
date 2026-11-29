@@ -76,12 +76,12 @@ Point at "How we'll work with you": data teams choose their own SLIs and targets
 <Card tone="muted"><div class="text-xl font-bold">When finance asks</div></Card>
 </div>
 
-<div v-click class="mt-5 text-center text-lg">Usually when someone downstream asks. <b>A successful job isn't the same as good data.</b></div>
+<div v-click class="mt-5 text-center text-lg">Usually when someone downstream asks.</div>
 
 <!--
 Take a show of hands. The scenario is made up, and most data engineers have lived a version of it. Ask: "how would you know your pipeline's output is wrong?"
 
-The point: the job's status says the code ran. It doesn't say the data is fresh, complete or right. That's what this session measures.
+Then say: the job's status tells you the code ran. It doesn't tell you whether the data is fresh, complete or right, and this session is about measuring those.
 -->
 
 ---
@@ -150,9 +150,9 @@ TODO (maintainers): Acme's main data consumers.
 </div>
 
 <!--
-Workbook chapter 13 makes this point: pipeline SLOs should describe the data that users receive, not the health of the machinery.
+Workbook chapter 13 says pipeline SLOs should describe the data that users receive.
 
-Most teams monitor job status: succeeded, failed, retried. That's useful for debugging, but it's not what users experience. In the activity, most pairs find they monitor jobs, not data.
+Job status (succeeded, failed, retried) is useful for debugging. Users experience the data. In the activity, ask pairs whether they monitor jobs or data. If it's mostly jobs, that's the gap this session fills.
 -->
 
 ---
@@ -322,7 +322,7 @@ part: Wrap-up
 | **Leaders** | Data reliability is measurable: ask how late or wrong data can be before it hurts |
 | **Engineering managers** | Agree freshness targets with the teams that use your data |
 | **Software engineers** | If your service feeds a pipeline, its SLO matters to data teams too |
-| **Data engineers** | Measure the output, not the job: start with freshness and completeness |
+| **Data engineers** | Measure the output: start with freshness and completeness |
 | **SREs and platform engineers** | Help data teams set up data SLOs with the same tools as services |
 
 </div>
@@ -340,7 +340,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="data-pipelines/session-1" />
 
 <!--
-One conversation with one consumer. Their answer is the first SLO target. It's also often the first time the consumer and producer have talked about it.
+One conversation with one consumer. Their answer is the first SLO target. It may also be the first time the consumer and producer have talked about it.
 -->
 
 ---

@@ -174,7 +174,7 @@ package.json            npm scripts, and the module's entry on the site's index 
 
 ## Further reading
 
-- [Google SRE book, ch. 4: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
+- [Google SRE book, chapter 4: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/)
 - [SRE Workbook: Implementing SLOs](https://sre.google/workbook/implementing-slos/)
 - [SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
 - [Datadog: Service Level Objectives](https://docs.datadoghq.com/service_management/service_level_objectives/)

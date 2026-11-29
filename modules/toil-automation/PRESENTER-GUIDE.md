@@ -71,8 +71,8 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
   grows with the service.
 - **Slide 7, what isn't toil:** the test on the callout is the thing to remember. Say that a
   little toil is fine.
-- **Slide 10, sizing it:** the numbers are illustrative. The point is the last column: toil that
-  grows is the toil to fix first.
+- **Slide 10, sizing it:** the numbers are illustrative. Draw attention to the last column: toil
+  that grows is the toil to fix first.
 - **Slide 13, keeping it in check:** the 50% cap and Google's figure of around a third are
   reference points, not Acme targets. The right-hand list is in order: automation comes last.
 - **Activities:** a percentage guess on slide 4; sorting three tasks on slide 7 (toil,
@@ -93,17 +93,16 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 | Questions (slide 17, further reading, is an appendix) | 18 | 6 |
 
 - **Slide 4, the hook:** it's a composite story, not a real incident; say so if asked. Ask who
-  has a script like this. The point isn't that the script was wrong, but that nobody treated it
-  as software.
-- **Slide 6, what automation buys:** most people stop at "saves time". Consistency and the
-  platform effect are usually bigger.
+  has a script like this. The script wasn't wrong; the trouble is that nobody treated it as
+  software.
+- **Slide 6, what automation buys:** if people stop at "saves time", point out that consistency
+  and the platform effect can matter more.
 - **Slide 7, what automation costs:** tell the decommissioning story from chapter 7 of the SRE
   book briefly, and draw the lesson: automation needs limits on how much it can change at once.
 - **Slide 9, the scale:** the database-failover example is the SRE book's. Ask "which step is
   your biggest toil on?"
 - **Slide 10, Acme:** only claim what the slide says until the placeholders are filled.
-- **Slide 13, simplicity measures:** ask which measure their service scores worst on. Training
-  time usually gets a laugh.
+- **Slide 13, simplicity measures:** ask which measure their service scores worst on.
 - **Activities:** predictions of how the script's story ends on slide 4; the payback sum on
   slide 7 (about 32 weeks, before maintenance); placing their biggest toil item on the scale on
   slide 10; the complexity measure their service scores worst on, on slide 13.

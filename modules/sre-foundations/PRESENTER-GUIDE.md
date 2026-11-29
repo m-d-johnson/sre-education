@@ -69,7 +69,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 - **Slide 4, the hook:** ask "who is responsible for production reliability here?" before you
   click. Then reveal developers versus operations, and the wall. Don't resolve it yet: the
   session does.
-- **Slide 6, operations as a software problem:** the point is that operations work that grows
+- **Slide 6, operations as a software problem:** make clear that operations work that grows
   with the service is a design problem. Keep the history short.
 - **Slide 7, the 50% rule:** the most important slide in Part 1. Stress that any team can apply
   the cap to its own operational work.
@@ -77,7 +77,8 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 - **Slide 10, the tenets table:** say the two numbers out loud: playbooks cut repair time
   roughly threefold, and about 70% of outages come from changes. Both are from chapter 1 of the
   SRE book.
-- **Slide 12, SRE and DevOps:** the callout is the message. These are practices, not a job title.
+- **Slide 12, SRE and DevOps:** say the callout clearly: any team can use these practices,
+  whatever its job titles.
 - **Slide 13, SRE at Acme:** name the department SREs. Repeat the two Acme defaults people will hear
   again, with their reasons: your team owns its service, and everything ends up in Pulumi (for
   review and history). They're defaults with reasoning, not rules that will be enforced.
@@ -99,8 +100,8 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 | Questions (slide 17, further reading, is an appendix) | 18 | 6 |
 
 - **Slide 4, the vote:** take a show of hands before explaining anything, and note the result.
-  Most people pick 99.99% or 100%. You come back to it on slides 6 and 13.
-- **Slide 6, each nine costs more:** the phone example changes minds. Then go back to the vote:
+  You come back to it on slides 6 and 13, whatever the room picked.
+- **Slide 6, each nine costs more:** use the phone example. Then go back to the vote:
   99.99% allows 4 minutes 19 seconds a month.
 - **Slide 7, measuring risk:** request-based availability is the form the SLO module uses
   (good events ÷ valid events). Make the link.
@@ -112,7 +113,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 - **Sums:** slide 7 asks how many of 1 million requests may fail at 99.9% (1,000); slide 12
   asks for the weekly budget at 99.9% and 2 million requests (2,000). Let people work them out.
 - **Slide 9, activity:** which failure would users of their service mind most? Listen for
-  slowness, stale data or wrong data, not only errors.
+  slowness, stale data or wrong data, as well as errors.
 - **Slide 16, Check yourself:** ask each question and wait for answers before revealing.
 
 ## Questions you'll get

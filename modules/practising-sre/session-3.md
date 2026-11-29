@@ -74,10 +74,10 @@ Point at "How we'll work with you": in postmortems, "you own your service" means
 <Card title="Opening B" icon="i-carbon-chat" tone="muted">"We're here to understand how the system let this happen. Nobody's in trouble, and the people closest to it know the most."</Card>
 </div>
 
-<div v-click class="mt-6 text-center text-lg">People only volunteer mistakes when it feels safe. <b>The first minute sets that.</b></div>
+<div v-click class="mt-6 text-center text-lg">B. People volunteer mistakes only when it feels safe to.</div>
 
 <!--
-Take a vote, then reveal. Everyone picks B, which is the point: we all know it, and yet A is what many meetings sound like.
+Take a vote, then reveal. If everyone picks B, say so: we all know it, and yet A is what many meetings sound like.
 
 The research behind this is Amy Edmondson's work on psychological safety: teams where it's safe to speak up report more errors, and learn more from them.
 -->
@@ -117,7 +117,7 @@ About 10 minutes: how to run the meeting, and the questions that open people up.
 </div>
 
 <!--
-Most of a good postmortem happens before the meeting: a draft timeline means the meeting spends its time on understanding, not reconstructing.
+Most of a good postmortem happens before the meeting: with a draft timeline, the meeting can spend its time on understanding what happened.
 
 "Where we got lucky" is the question people forget. It finds the near-misses that will bite next time.
 -->
@@ -241,7 +241,7 @@ About 10 minutes: making one team's lesson everyone's.
 </Placeholder>
 
 <!--
-A lesson that stays in one team is half-learned. Reading clubs are cheap and popular; trends need consistent tags, which is something the platform team can make easy.
+A reading club needs little more than a postmortem and a time to meet. Trends need consistent tags, which the platform team can make easy.
 
 TODO (maintainers): where postmortems live at Acme, and any existing forums.
 -->
@@ -275,7 +275,7 @@ part: Wrap-up
 <QrCode deck="practising-sre/session-3" />
 
 <!--
-Booking it is the commitment: a date in the calendar this week. Offer to co-facilitate the first one with anyone who's nervous.
+The task is to get a date in the calendar this week. Offer to co-facilitate the first one with anyone who's nervous.
 -->
 
 ---

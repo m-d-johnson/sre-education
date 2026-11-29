@@ -75,7 +75,7 @@ Point at "How we'll work with you": the review is the team's, and the department
 <Card title="Release and rollback" icon="i-carbon-deploy" tone="muted" />
 </div>
 
-<div v-click class="mt-5 text-center text-lg">Keep your answer. <b>We'll check it in the workshop.</b></div>
+<div v-click class="mt-5 text-center text-lg">Keep your answer: we'll check it in the workshop.</div>
 
 <!--
 Writing the prediction down makes the workshop more interesting: people want to know if they were right. Many are surprised.
@@ -109,7 +109,7 @@ About 8 minutes: preparation and scope.
 <Callout v-click kind="tip">Gathering often finds the first gaps: the dashboard nobody can find, the playbook that doesn't exist.</Callout>
 
 <!--
-Preparation is half the value. Product's presence matters: they can say which risks matter most to users, and agree the time to fix them.
+Preparation does a lot of the work, because gathering the material often finds gaps. Invite product: they can say which risks matter most to users, and agree the time to fix them.
 -->
 
 ---
@@ -136,7 +136,7 @@ Preparation is half the value. Product's presence matters: they can say which ri
 </div>
 
 <!--
-A review that tries to cover everything finds nothing in depth. Start with the failure that would hurt most, and work outwards.
+A review that tries to cover everything rarely goes deep on anything. Start with the failure that would hurt most, and work outwards.
 
 The answer to the activity is the first thing the workshop will look at.
 -->
@@ -212,7 +212,7 @@ Write down the **top three findings**. Was your prediction right?
 <!--
 Groups of three. One person presents their service; the other two review it using the six areas and "what happens when…?" questions. Ten minutes. Call time at 5 minutes to make sure they reach the operations areas.
 
-Walk around and listen. Good groups are curious, not critical. If a group stalls, suggest: "what happens when your biggest dependency is down?"
+Walk around and listen. Encourage curious questions, and steer any group that starts to criticise back to the system. If a group stalls, suggest: "what happens when your biggest dependency is down?"
 
 Then ask two or three groups for their top finding, and whether the prediction was right.
 -->
@@ -293,7 +293,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="production-readiness/session-2" />
 
 <!--
-The findings are already written. Putting one in the backlog is the commitment. Asking the department's SRE to join is an offer, not a step.
+The findings are already written, so the task is to put one in the backlog. Asking the department's SRE to join is optional: an offer, not a step.
 -->
 
 ---

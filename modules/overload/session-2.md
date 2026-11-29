@@ -75,12 +75,12 @@ Point at "How we'll work with you" briefly, then move on.
 </div>
 <div class="text-xs text-subtle text-right mt-1">Illustrative services</div>
 
-<div v-click class="mt-5 text-center text-lg">Pricing's threads fill up waiting. Quotes times out and retries. Web fails. <b>Slow can be worse than down.</b></div>
+<div v-click class="mt-5 text-center text-lg">Pricing's threads fill up waiting. Quotes times out and retries. Web fails.</div>
 
 <!--
 The services are illustrative. Take predictions, then reveal.
 
-If the partner API were down, calls would fail fast. Because it's slow, every call holds a thread or a connection for 10 seconds. Pricing runs out, Quotes retries (adding load), and soon Web fails, though only the partner was slow.
+If the partner API were down, calls would fail fast. Because it's slow, every call holds a thread or a connection for 10 seconds. Pricing runs out, Quotes retries (adding load), and soon Web fails, though only the partner was slow. A slow dependency can do more harm than one that's down.
 -->
 
 ---
@@ -112,7 +112,7 @@ About 10 minutes: positive feedback, and the usual triggers.
 <!--
 This loop is the heart of chapter 22 of the SRE book. Each step makes the next more likely, so a small problem grows quickly.
 
-Resource exhaustion is usually what fails: not CPU, often, but threads or connections held by slow calls, as in the dominoes example.
+Resource exhaustion is usually what fails. Often what runs out first is threads or connections held by slow calls, as in the dominoes example.
 -->
 
 ---
@@ -128,9 +128,9 @@ Resource exhaustion is usually what fails: not CPU, often, but threads or connec
 <Activity v-click minutes="2" kind="pairs">Which of these three is most likely for your service? What would happen?</Activity>
 
 <!--
-The third card surprises people: recovery can trigger a cascade. When a service comes back, every client that was waiting retries at once, and it falls over again. That's why backoff with jitter matters.
+The third card may surprise people: recovery can trigger a cascade. When a service comes back, every client that was waiting retries at once, and it falls over again. That's why backoff with jitter matters.
 
-In the activity, most pairs pick the slow dependency.
+In the activity, if pairs pick the slow dependency, ask what their timeout to it is.
 -->
 
 ---
@@ -252,7 +252,7 @@ Dropping traffic and letting it back gradually is how you escape the loop: give 
 </div>
 
 <!--
-The postmortem for a cascade usually finds several missing defences, not one. Pick the cheapest one that would have stopped the spread.
+The postmortem for a cascade usually finds several missing defences. Pick the cheapest one that would have stopped the spread.
 
 TODO (maintainers): an Acme incident that cascaded, if one can be shared, with the team's permission.
 -->

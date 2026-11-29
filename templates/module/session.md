@@ -71,7 +71,8 @@ Don't read the table. Point at "How we'll work with you" briefly.
 <div v-click class="mt-5 text-center text-lg">The answer, and the idea it leads to.</div>
 
 <!--
-Take answers before revealing. Say what the hook shows, and what most rooms guess.
+Take answers before revealing. Say what the hook shows, and what to say if most of the room
+guesses one way.
 -->
 
 ---

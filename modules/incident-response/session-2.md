@@ -74,12 +74,12 @@ Point at "How we'll work with you" briefly, then move on.
 <Card title="A traffic spike" icon="i-carbon-growth" tone="muted" />
 </div>
 
-<div v-click class="mt-5 text-center text-lg">In this story, a partner's traffic doubled at 14:02. The deploy was a coincidence. <b>Timing isn't proof.</b></div>
+<div v-click class="mt-5 text-center text-lg">In this story, a partner's traffic doubled at 14:02. The deploy was a coincidence.</div>
 
 <!--
-Take a vote. Most pick the deploy, and in real life recent changes are the usual suspect, so that's a good first guess. The story is made up to show the trap: correlation in time isn't causation.
+Take a vote. If most pick the deploy, say that's a good first guess: in real life, recent changes are the usual suspect. The story is made up to show the trap of trusting timing alone.
 
-The right move would still be to check the deploy first. The lesson is to test the hypothesis, not assume it. That's the method in Part 1.
+The right move would still be to check the deploy first. Test the hypothesis before acting on it: that's the method in Part 1.
 -->
 
 ---
@@ -209,7 +209,7 @@ Keeping evidence matters, because rolling back can erase the clues. A quick snap
 <!--
 These lessons are from chapter 13 of the SRE book, which tells stories of real emergencies: some caused by tests, some by changes, some by process.
 
-The prediction reinforces the last slide: rolling back is cheap and usually safe; debugging while users suffer isn't. The exception is changes that can't be rolled back, like some data migrations.
+The prediction reinforces the last slide: rolling back is cheap and usually safe, while debugging first leaves users waiting. The exception is changes that can't be rolled back, like some data migrations.
 -->
 
 ---
@@ -232,14 +232,14 @@ About 10 minutes: the mistakes everyone makes, and how telemetry helps avoid the
 <div class="grid grid-cols-2 gap-4 mt-2">
 <Card v-click title="Chasing irrelevant symptoms" icon="i-carbon-search" tone="muted">That error has been in the logs for months.</Card>
 <Card v-click title="Correlation as cause" icon="i-carbon-time" tone="muted">It started after the deploy, so it must be the deploy.</Card>
-<Card v-click title="Fixating on the first idea" icon="i-carbon-view" tone="muted">Every new fact gets bent to fit it.</Card>
+<Card v-click title="Last time's cause" icon="i-carbon-recently-viewed" tone="muted">It was DNS last time, so it's DNS again.</Card>
 <Card v-click title="Zebras, not horses" icon="i-carbon-idea" tone="muted">Exotic causes first, before the common ones.</Card>
 </div>
 
 <Activity v-click minutes="2" kind="solo">Which of these four have you fallen into? (Everyone has.)</Activity>
 
 <!--
-These traps come from chapter 12 of the SRE book. The third is confirmation bias: once we have a theory, we notice evidence that fits and ignore what doesn't. The fourth is the medical saying: when you hear hoofbeats, think horses, not zebras.
+These traps are pitfalls named in chapter 12 of the SRE book. The first is looking at symptoms that aren't relevant. The second is the chapter's spurious correlations: correlation is not causation. The third is latching on to the causes of past problems: assuming that because it happened once, it's happening again. The fourth is coming up with wildly improbable theories; the chapter quotes the medical saying: when you hear hoofbeats, think of horses, not zebras.
 
 Go first in the activity with your own example. It makes it easier for others to admit theirs.
 -->
@@ -256,14 +256,14 @@ Go first in the activity with your own example. It makes it easier for others to
 
 <Placeholder v-click label="To add: Acme's debugging tools">
 
-- TODO (maintainers): Acme's debugging tools and guides: Datadog APM, logs, deploy history, and asking the AI skill through the Datadog MCP
+- TODO (maintainers): Acme's debugging tools and guides: Datadog APM, logs, deploy history, and asking the Acme AI skill via the Datadog MCP
 
 </Placeholder>
 
 <!--
 Use them in that order, roughly: traces to find where, metrics to measure how much, logs to see exactly what. Each tests a hypothesis quickly.
 
-The Acme AI skill can query Datadog through the Datadog MCP, which helps under pressure: ask it a question rather than build a query. As always, AI drafts and you decide: check what it tells you.
+The Acme AI skill can query Datadog through the Datadog MCP, which helps under pressure: you can ask it in plain words. As always, AI drafts and you decide: check what it tells you.
 
 TODO (maintainers): link Acme's debugging tools and guides.
 -->

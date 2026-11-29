@@ -47,9 +47,9 @@ Install once at the repository root, then from `modules/overload`: `npm run dev:
 
 ## Session 2: Cascading failures
 
-- **Slide 4:** the services are illustrative. "Slow can be worse than down" is the idea to
-  leave with.
-- **Slide 7:** recovery storms surprise people: coming back can cause the next outage.
+- **Slide 4:** the services are illustrative. The idea to leave with: a slow dependency can do
+  more harm than one that's down.
+- **Slide 7:** recovery storms may surprise people: coming back can cause the next outage.
 - **Slide 9:** bulkheads would have saved Pricing in the opening example.
 - **Slide 12:** health checks that restart busy servers make cascades worse.
 

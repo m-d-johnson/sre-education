@@ -75,7 +75,7 @@ Point at "How we'll work with you": department SREs can help with a forecast or 
 </div>
 
 <!--
-Give people a minute to write an answer, then ask for a few. Many will guess. Then ask: "how do we know we'll cope?"
+Give people a minute to write an answer, then ask for a few. If the answers are guesses, that's fine. Then ask: "how do we know we'll cope?"
 
 TODO (maintainers): Acme's seasonal and campaign peaks, such as renewal periods or comparison-site traffic, if they can be shared.
 -->

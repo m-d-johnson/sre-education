@@ -73,12 +73,12 @@ Point at "How we'll work with you" briefly, then move on.
 <Card title="Duplicate rows appear" icon="i-carbon-copy" tone="muted" />
 </div>
 
-<div v-click class="mt-5 text-center text-lg">Often both of the last two. <b>Recovery can cause the next incident.</b></div>
+<div v-click class="mt-5 text-center text-lg">Often both of the last two.</div>
 
 <!--
 Take a vote, then ask: "who has had a backfill go wrong?" Most data engineers have a story. The scenario is made up.
 
-Six hours of reruns at once compete with normal work, and if the jobs aren't safe to run twice, they duplicate data. Part 2 covers both.
+Then say that the recovery itself can cause the next incident. Six hours of reruns at once compete with normal work, and if the jobs aren't safe to run twice, they duplicate data. Part 2 covers both.
 -->
 
 ---
@@ -113,7 +113,7 @@ About 10 minutes: what to page on, and how to cut the noise.
 <!--
 The same rule as for services: page on fast burn of the SLO, ticket slow burn, and don't involve a person for things that fixed themselves.
 
-The third row is the most common source of noise in data teams: alerting on every failed attempt, even when the retry worked.
+The third row is worth checking first: alerting on every failed attempt, even when the retry worked, pages people for problems that fixed themselves.
 -->
 
 ---
@@ -131,7 +131,7 @@ The third row is the most common source of noise in data teams: alerting on ever
 <!--
 Pipelines are chains, so one upstream failure can fire an alert at every stage. Alert on the first, and suppress the downstream ones that follow from it.
 
-In the activity, most pairs find at least one alert that should become a ticket or be deleted.
+In the activity, ask pairs whether they found an alert that should become a ticket or be deleted. Each one is a small, real improvement.
 -->
 
 ---
@@ -177,7 +177,7 @@ Telling consumers early saves them from building on bad data.
 <v-clicks>
 
 - **Idempotent jobs:** safe to run twice, with the same result
-- **Limit reruns:** a few at a time, not all at once
+- **Limit reruns:** a few at a time
 - **Back off retries** after an outage, so they don't pile up
 
 </v-clicks>
@@ -224,7 +224,7 @@ About 10 minutes: what you read is what you wrote, and practising recovery.
 <!--
 These three layers are "defence in depth" from chapter 26 of the SRE book: each catches what the others miss. Soft deletion catches the most common loss, people deleting the wrong thing, fastest.
 
-The callout paraphrases the chapter's point: a backup you've never restored is a hope, not a plan.
+The callout paraphrases the chapter: what people want is their data back, and until you've tried a restore you don't know you can get it.
 -->
 
 ---
@@ -257,7 +257,7 @@ The callout paraphrases the chapter's point: a backup you've never restored is a
 </div>
 
 <!--
-A drill tells you whether the restore works and how long it takes. Most teams find out at the worst moment otherwise.
+A drill tells you whether the restore works and how long it takes. Otherwise, you find out at the worst moment.
 
 The activity is a guess on purpose: the gap between the guess and the real answer is what this week's task finds.
 

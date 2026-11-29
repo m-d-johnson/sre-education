@@ -44,29 +44,30 @@ Install once at the repository root, then from `modules/incident-response`: `npm
 
 - **Slide 4:** take answers before revealing the three cards: freelancing, nobody in charge,
   nobody told.
-- **Slide 6:** the callout matters most: declare early; standing down is cheap.
+- **Slide 6:** spend most time on the callout: declare early; standing down is cheap.
 - **Slide 9:** "doesn't debug" is the counter-intuitive point. The callout explains why.
-- **Slide 10:** in small incidents one person holds several roles; what matters is that each job
-  is someone's.
-- **Slide 13:** the handover practice feels awkward. That's the point.
+- **Slide 10:** in small incidents one person holds several roles, as long as each job has
+  an owner.
+- **Slide 13:** the handover practice feels awkward. Better now than in a real incident.
 
 ## Session 2: Troubleshooting under pressure
 
-- **Slide 4:** most pick the deploy, which is a good first guess. The lesson: test it, don't
-  assume it.
+- **Slide 4:** if most pick the deploy, say it's a good first guess. Test the hypothesis before
+  acting on it.
 - **Slide 6:** under pressure, people skip from "examine" to "fix". Write hypotheses down.
 - **Slide 9:** mitigation before root cause is the biggest shift for many engineers.
 - **Slide 12:** go first with your own example of a trap.
-- **Slide 13:** the AI skill can query Datadog through the Datadog MCP; people still form and
+- **Slide 13:** the Acme AI skill can query Datadog through the Datadog MCP; people still form and
   test hypotheses.
 
 ## Session 3: Practising for incidents
 
-- **Slide 4:** in most rooms, few have practised. The fire-drill analogy does the work.
-- **Slide 7:** most teams should start with a tabletop or a wheel of misfortune.
+- **Slide 4:** if few have practised, say that's what this session is for. Draw the fire-drill
+  comparison.
+- **Slide 7:** we suggest starting with a tabletop or a wheel of misfortune.
 - **Slide 9:** say the callout every time: the volunteer isn't being tested.
-- **Slide 10:** a four-minute tabletop with the whole room. There's no single right answer; the
-  point is to have an order before it's real.
+- **Slide 10:** a four-minute tabletop with the whole room. There's no single right answer. Having
+  an order in mind before a real page is what helps.
 - **Slide 12:** "test the recovery" matters most: backups that don't restore are discovered in
   real outages.
 
@@ -74,7 +75,7 @@ Install once at the repository root, then from `modules/incident-response`: `npm
 
 | Question | Suggested answer |
 |---|---|
-| "Isn't this overkill for small incidents?" | One person can hold several roles. Roles are jobs, not headcount. |
+| "Isn't this overkill for small incidents?" | One person can hold several roles. |
 | "Who decides severity?" | The incident commander, using Acme's levels. |
 | "What if rolling back is risky?" | Use another mitigation: a feature flag, failover or load shedding. Plan for irreversible changes before deploying. |
 | "We don't have time for drills." | A 20-minute tabletop needs no preparation. Start there. |

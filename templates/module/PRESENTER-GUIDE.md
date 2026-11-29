@@ -22,7 +22,7 @@ for each session). Open presenter mode from the toolbar (bottom-left) for notes 
 | Part 2 | 8–10 | 10 |
 | Part 3 | 11–13 | 10 |
 | What this means for you, Try it this week, Check yourself | 14–16 | 4 |
-| Questions (slide 17, further reading, is an appendix) | 18 | 6 |
+| Questions (slide 18; slide 17, further reading, isn't presented) | 18 | 6 |
 
 ## Questions you'll get
 

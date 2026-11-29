@@ -45,16 +45,16 @@ Install once at the repository root, then from `modules/postmortems`: `npm run d
 - **Slide 4:** take the vote before revealing. If people pick "the engineer", ask what would
   stop the next person making the same mistake.
 - **Slide 6:** "monitoring missed it" is the trigger people forget.
-- **Slide 9:** blameless isn't unaccountable: the team still owns the actions.
+- **Slide 9:** the team still owns the actions, even in a blameless postmortem.
 - **Slide 10:** the rewrite activity is the heart of the session. Take two or three rewrites
   and praise the ones that lead to a system fix.
 - **Slide 12:** point out "what went well" and "where we got lucky": the sections people skip.
 
 ## Session 2: From postmortem to change
 
-- **Slide 4:** "I don't know" is the most common honest answer, and the first finding.
+- **Slide 4:** if many answer "I don't know", say so: untracked actions mostly don't happen.
 - **Slide 6:** the worked example is illustrative. Stress the mix: prevent, detect, mitigate.
-- **Slide 7:** "consciously dropped" is legitimate. The point is to decide, not to forget.
+- **Slide 7:** "consciously dropped" is legitimate. Decide it openly, so it isn't simply forgotten.
 - **Slide 10:** note the room's answers for whoever runs postmortem sharing.
 - **Slide 13:** the two-thirds figure is Google's data, not Acme's. Link it to Releasing safely.
 

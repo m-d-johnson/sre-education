@@ -75,7 +75,7 @@ Point at "How we'll work with you": readiness reviews are something teams ask fo
 <Card tone="muted"><div class="text-xl font-bold">Please, no</div></Card>
 </div>
 
-<div v-click class="mt-5 text-center text-lg">Your worries are a readiness checklist. <b>A review finds them before users do.</b></div>
+<div v-click class="mt-5 text-center text-lg">Your worries are the start of a readiness checklist.</div>
 
 <!--
 Take a vote, then invite two or three volunteers from the middle or right-hand group to say what worries them. Write the worries down: they'll usually map onto the review areas in Part 2. Come back to the list then.
@@ -101,7 +101,7 @@ About 10 minutes: the purpose of a review, and how SREs engage.
 <div class="grid grid-cols-3 gap-4 mt-2">
 <Card v-click title="Find risks early" icon="i-carbon-search">Before users find them, when they're cheap to fix.</Card>
 <Card v-click title="Agree what &quot;ready&quot; means" icon="i-carbon-partnership">Monitoring, on-call, rollback: who has what.</Card>
-<Card v-click title="Spread good practice" icon="i-carbon-share">What one team learned, the next one uses.</Card>
+<Card v-click title="Spread good practice" icon="i-carbon-share">Lessons from one team reach the next.</Card>
 </div>
 
 <Callout v-click kind="key">A review is a conversation between people who want the service to work, not an exam.</Callout>
@@ -126,7 +126,7 @@ Activity (2 minutes, pairs): most answers are "at design time" or "before launch
 <v-clicks>
 
 - **At Acme, teams own their services.** Department SREs advise and, when asked, review
-- **Early is cheaper:** at design time, not the week before launch
+- **Early is cheaper:** at design time, well before launch
 - **Their time is limited and valuable,** and the method is new here for everyone
 
 </v-clicks>
@@ -221,7 +221,7 @@ About 10 minutes: Google's best practices, and Acme's checklist.
 <Card v-click title="Fail sanely" icon="i-carbon-security">Bad input or config keeps the last good state.</Card>
 <Card v-click title="Roll out progressively" icon="i-carbon-deploy">Canaries, then more.</Card>
 <Card v-click title="Define SLOs" icon="i-carbon-chart-line">From what users need.</Card>
-<Card v-click title="Alert on what matters" icon="i-carbon-notification">Pages for users, not for noise.</Card>
+<Card v-click title="Alert on what matters" icon="i-carbon-notification">Page when users are affected.</Card>
 <Card v-click title="Plan capacity" icon="i-carbon-growth">With headroom, and load tests.</Card>
 <Card v-click title="Write postmortems" icon="i-carbon-document">Blameless, with actions.</Card>
 </div>
@@ -290,7 +290,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="production-readiness/session-1" />
 
 <!--
-Fifteen minutes of scoring, one conversation, one improvement. Session 2 runs a full review.
+The scoring takes about fifteen minutes, then a short conversation with the team to pick the improvement. Session 2 runs a full review.
 -->
 
 ---

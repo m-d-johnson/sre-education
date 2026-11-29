@@ -41,7 +41,7 @@ Install once at the repository root, then from `modules/capacity-planning`: `npm
 
 ## Session 1: Planning for demand
 
-- **Slide 4:** many will guess their peak. That's fine: finding out is the week's task.
+- **Slide 4:** if people guess their peak, that's fine: finding out is the week's task.
 - **Slide 6:** inorganic demand causes the outages. Ask who would tell the team about a campaign.
 - **Slide 9:** N+2 is Google's rule of thumb, not an Acme standard.
 - **Slide 10:** the SLO decides how much risk the spare capacity buys down.
@@ -50,8 +50,8 @@ Install once at the repository root, then from `modules/capacity-planning`: `npm
 ## Session 2: Designing for scale
 
 - **Slide 4:** write down three guesses. Come back to them after slide 9.
-- **Slide 7:** the figures are rough orders of magnitude. "A day is about 100,000 seconds" is
-  the most useful.
+- **Slide 7:** the figures are approximate, widely published orders of magnitude; they don't come
+  from the SRE books. "A day is about 100,000 seconds" is the most useful.
 - **Slide 9:** walk through the working line by line. All numbers are illustrative.
 - **Slide 12:** six minutes in groups of three or four. The answers are in the notes.
 - **Slide 13:** the main lesson is finding which numbers you don't know.

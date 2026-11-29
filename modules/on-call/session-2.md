@@ -68,14 +68,14 @@ Point at "How we'll work with you" briefly, then move on.
 <Activity minutes="3" kind="predict" title="Guess first">How many times were you interrupted yesterday? Write a number, then count properly: messages, pings, "quick questions".</Activity>
 
 <div v-click class="mt-6 grid grid-cols-2 gap-4">
-<Card title="Most people underestimate" icon="i-carbon-chart-line" tone="muted">The count is usually higher than the guess.</Card>
+<Card title="Guess, then count" icon="i-carbon-chart-line" tone="muted">Was the count higher than your guess?</Card>
 <Card title="Each one costs more than its minutes" icon="i-carbon-time" tone="muted">Getting back into focus takes time too.</Card>
 </div>
 
 <!--
-Give people a minute to guess, then a minute to count from their chat history. Ask for a few numbers. Most are surprised.
+Give people a minute to guess, then a minute to count from their chat history. Ask for a few numbers, and whether anyone's count was higher than their guess.
 
-The cost of an interruption isn't just the time it takes: research on office work finds that getting back to the interrupted task takes time, and people often switch to something else first. That's the problem this session addresses.
+An interruption costs more than the time it takes. Chapter 29 of the SRE book says a 20-minute interruption means two context switches, and can cost a couple of hours of truly productive work. This session is about reducing that cost.
 -->
 
 ---
@@ -106,7 +106,7 @@ About 10 minutes: the three kinds, and what they cost.
 <!--
 These three come from chapter 29 of the SRE book, "Dealing with Interrupts". Each needs different handling: pages need an immediate response, tickets a response within days, and ongoing duties a schedule.
 
-In the activity, most people find tickets and ongoing duties take more time than pages, but feel less visible.
+In the activity, ask which kind took most time. If it's tickets or ongoing duties, point out that they're less visible than pages, so they're easy to underestimate.
 -->
 
 ---
@@ -127,7 +127,7 @@ In the activity, most people find tickets and ongoing duties take more time than
 </div>
 <div v-click>
 
-<Callout kind="key">A team where everyone takes some interrupts is a team where nobody gets deep work done.</Callout>
+<Callout kind="key">When interrupts are spread across the team, nobody gets long blocks of focus.</Callout>
 
 </div>
 </div>
@@ -135,7 +135,7 @@ In the activity, most people find tickets and ongoing duties take more time than
 <!--
 Chapter 29 of the SRE book uses the idea of "flow": the state of deep focus where hard problems get solved. Interrupts break it, and it takes time to get back.
 
-If everyone takes a share of interrupts, everyone's day is fragmented. Part 2 shows the alternative.
+Part 2 shows the alternative: one person takes the interrupts for a while.
 -->
 
 ---
@@ -178,7 +178,7 @@ About 10 minutes: one person takes the interrupts, and the team works to reduce 
 <!--
 This is the core recommendation of chapter 29: concentrate interrupts on one person at a time, so the rest of the team can focus. The handler's week is about responsiveness; their project work waits.
 
-Common obstacles in the activity: people message whoever they know, not the handler. A team channel, or a pinned "who's on interrupts" note, helps.
+If pairs say people would still message whoever they know, suggest a team channel, or a pinned "who's on interrupts" note.
 -->
 
 ---
@@ -198,7 +198,7 @@ Common obstacles in the activity: people message whoever they know, not the hand
 </Placeholder>
 
 <!--
-The interrupt handler should spend some of their week reducing interrupts, not just handling them. That's the link to the Toil and automation module: repeated interrupts are toil.
+The interrupt handler should spend some of their week reducing interrupts as well as handling them. That's the link to the Toil and automation module: repeated interrupts are toil.
 
 TODO (maintainers): Acme's ticketing and request channels.
 -->
@@ -270,7 +270,7 @@ The example is illustrative. Point out what makes it good: every step is an acti
 <!--
 A written handover note takes five minutes and saves the next person from rediscovering everything.
 
-Shadowing and reverse shadowing are from chapter 28 of the SRE book. Reverse shadowing is the step teams skip: the new person leads, with an expert watching, before they're on their own.
+Shadowing and reverse shadowing are from chapter 28 of the SRE book. Make sure reverse shadowing isn't skipped: the new person leads, with an expert watching, before they're on their own.
 -->
 
 ---
@@ -304,7 +304,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="on-call/session-2" />
 
 <!--
-One alert, four steps. Under an hour, and it helps the next person paged at 3 a.m.
+It takes under an hour, and it helps the next person paged at 3 a.m.
 -->
 
 ---
@@ -348,5 +348,5 @@ Likely questions:
 
 - "People still message me directly." Point them to the handler, kindly, every time. It takes a few weeks to stick.
 - "Who writes the playbooks?" Whoever handles the alert next, while it's fresh. Improve them after each use.
-- "Can the AI skill help?" It can draft a playbook from an alert and past incidents. AI drafts; you decide.
+- "Can the Acme AI skill help?" It can draft a playbook from an alert and past incidents. AI drafts; you decide.
 -->

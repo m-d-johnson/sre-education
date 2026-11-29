@@ -76,10 +76,10 @@ Point at "How we'll work with you" once more: when this room presents the course
 <Card title="A peer's story" icon="i-carbon-user-multiple" tone="muted">"Team X halved their pages."</Card>
 </div>
 
-<div v-click class="mt-6 text-center text-lg">Here, the last two. <b>Influence is earned with evidence and examples.</b></div>
+<div v-click class="mt-6 text-center text-lg">Here, the last two: their own data, and a peer's story.</div>
 
 <!--
-Take the vote, then reveal. In a company of autonomous teams, the first two don't work: there's no enforcement, and a mandate breeds compliance at best. Teams respond to their own data and to peers they respect, and this room has both: the data in the platform, and the respect of the teams it has helped. Influence built that way is the strongest kind.
+Take the vote, then reveal. In a company of autonomous teams, the first two don't work: there's no enforcement, and a mandate breeds compliance at best. Teams respond to their own data and to peers they respect, and this room has both: the data in the platform, and the respect of the teams it has helped.
 
 The numbers on the cards are made up.
 -->
@@ -105,7 +105,7 @@ About 10 minutes: earning influence, then planning a real conversation.
 <Card v-click title="Be useful first" icon="i-carbon-tool-kit">Remove a friction a team cares about before asking for anything.</Card>
 <Card v-click title="Show our own SLOs" icon="i-carbon-target">We don't ask teams to do what we don't do.</Card>
 <Card v-click title="Keep commitments" icon="i-carbon-partnership">And say plainly when we can't.</Card>
-<Card v-click title="Be easy to find" icon="i-carbon-chat">Office hours, a channel, a name. Help that's hard to reach isn't help.</Card>
+<Card v-click title="Be easy to find" icon="i-carbon-chat">Office hours, a channel, a name. Make help easy to reach.</Card>
 </div>
 
 <!--
@@ -126,7 +126,7 @@ Influence is a balance: every useful interaction adds to it; every unexplained "
 - **Their goal:** fewer pages at night
 - **Their data:** 23 pages last month, 19 needed no action
 - **A small ask:** one SLO, with burn-rate alerts
-- **Our offer:** an hour together, and the AI skill does the drafting
+- **Our offer:** an hour together, and the Acme AI skill drafts it
 
 </v-clicks>
 
@@ -208,7 +208,7 @@ One of you is a team lead: *"We don't want our alerts in Pulumi. The UI is faste
 </div>
 
 <!--
-The third point is the one that makes the commitment real: "change a standard that doesn't work for you, or explain why not". Sometimes the honest answer is to change it.
+The third point is where the commitment applies: "change a standard that doesn't work for you, or explain why not". Sometimes the right response is to change it.
 
 In the role-play, listen for responders who argue before asking. The best responses start with a question: "Faster for what? Prototyping, or the final alert?" Often the team's real need (fast iteration) is already met: prototype in the UI, then Pulumi.
 -->

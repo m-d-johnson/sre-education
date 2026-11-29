@@ -13,7 +13,7 @@ layout: cover
 
 # Reviewing SLOs and readiness
 
-How to review a team's SLO or service so the team leaves faster and safer, not slowed down.
+How to review a team's SLO or service so the team leaves faster and safer.
 
 <!--
 Session goal: by the end, people can review a team's SLO constructively, run a production readiness review as a conversation, give advice that protects a team's velocity, and know when "good enough" is the right answer.
@@ -81,7 +81,7 @@ Point at "How we'll work with you": a review is where those commitments are test
 <div v-click class="mt-6 text-center text-lg">B leaves the decision with the team, and teaches the question they'll ask next time.</div>
 
 <!--
-Take a show of hands, then reveal. Most rooms pick B, but invite anyone who picked A to say why: A is faster, and sometimes that matters. The point isn't politeness: B gives the team a reusable question, and keeps the decision with the people who own the service.
+Take a show of hands, then reveal. If most pick B, invite anyone who picked A to say why: A is faster, and sometimes that matters. B works better for a practical reason: it gives the team a reusable question, and keeps the decision with the people who own the service.
 -->
 
 ---
@@ -153,7 +153,7 @@ The SLO is a deliberately bad example. Real ones are subtler, but the same four 
 
 </div>
 
-<Callout v-click="5" kind="key">Say what's good, too. A first SLO that's good enough beats a perfect one next quarter.</Callout>
+<Callout v-click="5" kind="key">Say what's good, too. A good-enough first SLO lets the team start learning now.</Callout>
 
 <!--
 Questions instead of verdicts; the most important points first; and permission to ship something good enough. Each row is a real habit to practise.
@@ -228,7 +228,7 @@ The areas come from the SRE book's best practices for production services (appen
 
 <Activity minutes="2" kind="pairs" title="Turn a verdict into advice">
 
-Rewrite: *"You need a runbook before you launch."*
+Rewrite: *"You need a playbook before you launch."*
 
 Give the risk, the reason, and an offer of help.
 
@@ -310,7 +310,7 @@ part: Wrap-up
 <QrCode deck="practising-sre/session-2" />
 
 <!--
-The question at the end is the important part: it's how reviewers improve, and how teams learn that we want their feedback.
+Make sure people ask the question at the end: it's how reviewers improve, and how teams learn that we want their feedback.
 -->
 
 ---

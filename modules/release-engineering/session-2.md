@@ -73,7 +73,7 @@ Point at "How we'll work with you" briefly, then move on.
 <Card title="The partner's customers" icon="i-carbon-user-multiple" tone="muted" />
 </div>
 
-<div v-click class="mt-5 text-center text-lg">Often the customers. <b>A canary lets a few users, or a few machines, find out first.</b></div>
+<div v-click class="mt-5 text-center text-lg">Often the customers.</div>
 
 <!--
 Take a vote. The scenario is made up. A narrow failure, one partner, may not move the overall error rate enough to alert. With an all-at-once deploy, every user is exposed before anyone notices.
@@ -104,12 +104,12 @@ About 10 minutes: what a canary is, and how to design one.
 <Card v-click eyebrow="3" title="Decide" icon="i-carbon-decision-tree">Proceed, pause, or roll back.</Card>
 </div>
 
-<Callout v-click kind="key">A canary turns "everyone is affected" into "a few were, briefly".</Callout>
+<Callout v-click kind="key">A canary limits a bad release to a few users, for a short time.</Callout>
 
 <!--
 The name comes from canaries in coal mines: an early warning. Workbook chapter 16 covers it in depth.
 
-The comparison is the key: compare the canary with the old version running at the same time, not with yesterday. Traffic changes during the day; a fair comparison removes that.
+Compare the canary with the old version running at the same time, rather than with yesterday. Traffic changes during the day, and a comparison at the same time removes that difference.
 -->
 
 ---
@@ -178,7 +178,7 @@ About 10 minutes: rollback as a habit, and feature flags.
 </div>
 
 <!--
-Rolling back should be routine, not an admission of failure. If it's quick and safe, people do it without hesitating.
+Make rolling back routine. If it's quick and safe, people do it without hesitating.
 
 The callout is the usual answer to migrations that can't be undone: split them into steps that can. Add before you remove; never do both in one release.
 -->
@@ -198,7 +198,7 @@ The callout is the usual answer to migrations that can't be undone: split them i
 <!--
 Flags separate deploying code from releasing a feature. The feature can go to 1% of users, then 10%, then everyone: a canary for features.
 
-The show of hands usually gets a laugh. Old flags are hidden branches nobody tests.
+If the show of hands gets a laugh, let it. Old flags are hidden branches nobody tests.
 -->
 
 ---
@@ -305,7 +305,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="release-engineering/session-2" />
 
 <!--
-Two lines, before the release. Deciding in advance makes the decision easy under pressure.
+Ask people to write the two lines before the release. Deciding in advance makes the decision easy under pressure.
 -->
 
 ---

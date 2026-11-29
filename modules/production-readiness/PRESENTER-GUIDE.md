@@ -57,8 +57,8 @@ Session 1 uses the usual timing. Session 2 gives Part 2 more time, for the works
 - **Slide 4:** people write their prediction down. They check it in the workshop.
 - **Slide 6:** gathering material often finds the first gaps.
 - **Slide 9:** "what happens when…?" questions are the core skill.
-- **Slide 10:** ten minutes in threes. Call time at 5 minutes. Listen for curiosity, not
-  criticism. If a group stalls, ask: "what happens when your biggest dependency is down?"
+- **Slide 10:** ten minutes in threes. Call time at 5 minutes. Encourage curious
+  questions, and steer criticism back to the system. If a group stalls, ask: "what happens when your biggest dependency is down?"
 - **Slide 12:** the third card is how the platform team helps: common gaps become shared fixes.
 
 ## Questions you'll get

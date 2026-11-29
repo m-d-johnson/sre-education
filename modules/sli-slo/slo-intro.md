@@ -14,7 +14,7 @@ layout: cover
 # Reliability you can measure
 
 SLIs, SLOs and error budgets for Acme engineering: what they are,<br>
-why they're worth it, and how AI tools help you set one up for your service in an afternoon
+why they're worth it, and how AI tools help you set one up for your service
 
 <!--
 Goal for this session: by the end, everyone can explain an SLO to a colleague, believes it's worth doing, and could draft one for their own service this week.
@@ -66,7 +66,7 @@ Click to show the typical answers. Point out that every answer is a feeling or a
 <!--
 Pause on each one. Ask for a show of hands: who's had this in the last month?
 
-This is the problem slide. Everything after this is the fix. If people nod here, you've already got half the buy-in.
+These are the problems the rest of the talk addresses. If people nod here, they'll listen for the fix.
 -->
 
 ---
@@ -80,11 +80,11 @@ layout: statement
 <OurCommitments v-click />
 
 <!--
-This is the one sentence to remember. If they forget everything else, this is the point.
+Say this sentence slowly: it's the one to remember.
 
 "Agreed before anything broke" matters: arguments during an incident are emotional. A number agreed on a calm Tuesday is not.
 
-Click once more for "How we'll work with you", and say it in your own words: the point of all this is to keep teams shipping fast and remove friction. Every standard in this talk comes with its reasoning, and if one doesn't work for a team, the platform team wants to hear it and will change it or explain why not. Teams own their services.
+Click once more for "How we'll work with you", and say it in your own words: the aim of all this is to keep teams shipping fast and remove friction. Every standard in this talk comes with its reasoning, and if one doesn't work for a team, the platform team wants to hear it and will change it or explain why not. Teams own their services.
 -->
 
 ---
@@ -233,7 +233,7 @@ Test: <i>"If this number got worse, would a user notice?"</i> If not, it's not a
 </div>
 
 <!--
-This is the mindset shift. Most of our monitoring today is cause-based: CPU, memory, restarts. SLIs are symptom-based: did the user get what they came for?
+Most of our monitoring today is cause-based: CPU, memory, restarts. SLIs are symptom-based: did the user get what they came for?
 
 A server at 90% CPU serving every request quickly is fine. A server at 10% CPU returning errors is not.
 -->
@@ -313,9 +313,9 @@ These are whole journeys, each crossing many services. The aim is an SLI for eac
 </div>
 
 <!--
-The key reframe: 100% isn't a high bar, it's the wrong bar. The right target is "reliable enough that users are happy, and no more", because everything beyond that is effort we could spend on features.
+100% is the wrong target. The right target is "reliable enough that users are happy, and no more", because everything beyond that is effort we could spend on features.
 
-The 99.999% row usually gets a laugh. Nobody's on-call process can react within 26 seconds.
+If the 99.999% row gets a laugh, agree: nobody's on-call process can react within 26 seconds.
 -->
 
 ---
@@ -360,7 +360,7 @@ Analogy: a mobile data allowance. You don't aim to use zero data; you use it for
 
 Stress that failure here means anything that misses the SLI: errors, but also responses that were too slow.
 
-This is the most important reframe in the deck: the error budget is permission to fail, not a failure allowance to feel guilty about. It's what lets us deploy on a Friday, run an experiment, or do a risky migration, as long as we've got budget left.
+Spend time on this: the error budget is permission to fail, so nobody needs to feel guilty about spending it. It's what lets us deploy on a Friday, run an experiment, or do a risky migration, as long as we've got budget left.
 
 Don't go into policies yet: Part 2 shows what teams do as the budget runs low.
 -->
@@ -430,7 +430,7 @@ Then put in a real request volume for one of our services. Seeing "you can affor
 
 - The service that takes a new **claim** deserves a tighter target than the one that sends **renewal reminders**
 - The **quote** service has to answer comparison sites within their timeout, or we're simply not in the results
-- Ask: **how much does a failure here hurt the customer?** That sets the target, not how important the team feels
+- Ask: **how much does a failure here hurt the customer?** That sets the target
 
 </div>
 </div>
@@ -486,19 +486,18 @@ This is where revenue happens. Every error becomes a lost sale or **a call to cu
 <div v-click>
 
 ### <span class="i-carbon-document text-primary mr-1" />Documents and the app
-A customer at the roadside needs their policy documents **now**, not after a retry.
+A customer at the roadside needs their policy documents **now**, first time.
 
 </div>
 
 </div>
 
 <div v-click class="mt-8 text-xl text-center">
-Customers judge us on these moments, not on our CPU graphs. <b>That's what SLOs measure</b>, one
-service at a time.
+Customers judge us on these moments. <b>SLOs measure them</b>, one service at a time.
 </div>
 
 <!--
-This is the "why us" slide. Make it concrete with your own team's service and, if you can, a real number from Datadog: quote error rate last month, or an incident customers noticed.
+Use this slide to answer "why us?". Make it concrete with your own team's service and, if you can, a real number from Datadog: quote error rate last month, or an incident customers noticed.
 
 The examples are illustrative: swap in the services your audience owns.
 
@@ -531,11 +530,11 @@ Each of these moments is a critical user journey, and runs through several servi
 </div>
 
 <div v-click class="mt-8 text-lg text-center">
-The old cause-based alerts don't disappear: they become <b>dashboards for debugging</b>, not reasons to wake someone up.
+The old cause-based alerts don't disappear: they become <b>dashboards for debugging</b>, and stop paging people.
 </div>
 
 <!--
-This is usually the strongest selling point for engineers. Burn-rate alerting is covered properly in Part 3.
+This can be the strongest selling point for engineers. Burn-rate alerting is covered properly in Part 3.
 
 Reassure: we're not deleting monitoring. We're changing what's allowed to wake people up.
 -->
@@ -573,9 +572,9 @@ Notice the green card: SLOs also protect you from <b>over-investing</b> in relia
 </div>
 
 <!--
-This is the slide for engineering managers: it's the agreement you take to your product manager. The error budget isn't an SRE tool for blocking releases. Most of the time it says "go faster".
+For engineering managers, this is the agreement to take to their product manager. The error budget isn't an SRE tool for blocking releases. Most of the time it says "go faster".
 
-The decision is made by the policy, not by whoever argues loudest during an incident.
+The policy, agreed in advance, makes the decision, so nobody has to argue it out during an incident.
 -->
 
 ---
@@ -598,7 +597,7 @@ The decision is made by the policy, not by whoever argues loudest during an inci
 
 <blockquote class="text-xl mt-4">"Timeouts from the vehicle-data lookup used <b>60% of quote-api's error budget</b> this quarter. Caching the lookups is two sprints."</blockquote>
 
-<div class="mt-4 text-muted">A specific cost, a specific fix. That's a decision product can make.</div>
+<div class="mt-4 text-muted">A cost and a fix that product can weigh.</div>
 
 </div>
 </div>
@@ -615,14 +614,14 @@ This is why engineers should want SLOs, even if they're cynical about process. I
 
 <div class="text-sm mt-2">
 
-| You might be thinking | The honest answer |
+| You might be thinking | Our answer |
 |---|---|
-| <span v-click="1">"This is more work."</span> | <span v-click="1">One SLO per service to start. The Acme AI skill suggests the SLIs, checks Datadog and writes the Pulumi. An afternoon, not a project.</span> |
-| <span v-click="2">"We'll be blamed when we miss it."</span> | <span v-click="2">An SLO is not a performance review. Missing it triggers a conversation about priorities, not about people.</span> |
+| <span v-click="1">"This is more work."</span> | <span v-click="1">One SLO per service to start. The Acme AI skill suggests the SLIs, checks Datadog and writes the Pulumi. It's a first step.</span> |
+| <span v-click="2">"We'll be blamed when we miss it."</span> | <span v-click="2">An SLO is not a performance review. Missing it starts a conversation about priorities.</span> |
 | <span v-click="3">"We already have monitoring."</span> | <span v-click="3">Monitoring says <i>something changed</i>. An SLO says <i>whether it matters to users</i>.</span> |
 | <span v-click="4">"My service is internal / a batch job."</span> | <span v-click="4">Internal teams are users too. Batch jobs get freshness and completion SLIs.</span> |
 | <span v-click="5">"What if we pick the wrong number?"</span> | <span v-click="5">You will, at first. That's expected: your department's SRE can double-check it, and you review it monthly.</span> |
-| <span v-click="6">"Our service doesn't export the metrics we'd need."</span> | <span v-click="6">Common, and fixable: an AI skill can tell you what to change in the service so it emits them.</span> |
+| <span v-click="6">"Our service doesn't export the metrics we'd need."</span> | <span v-click="6">Common, and fixable: the AI skill can say what to change so the service emits them.</span> |
 | <span v-click="7">"I don't know where to start."</span> | <span v-click="7">Ask the Acme AI skill: it suggests SLIs and targets for your service. Your department's SRE checks the result.</span> |
 
 </div>
@@ -634,7 +633,7 @@ td, th { padding-top: 0.25rem !important; padding-bottom: 0.25rem !important; }
 <!--
 Ask the room for other objections before clicking through. Anything not on this list, write down and answer honestly, or follow up afterwards.
 
-The blame one is the most important. Say it explicitly, and make sure leadership in the room backs it: if SLOs become a stick, people will set them too low to be useful.
+Spend the most time on the blame row. Say it explicitly, and make sure leadership in the room backs it: if SLOs become a stick, people will set them too low to be useful.
 -->
 
 ---
@@ -646,7 +645,7 @@ part: "Part 3 · How to do it"
 ## How to set one up for your service
 
 <!--
-This is where adoption is won or lost. Say up front: you won't do this alone, and you won't write the code by hand.
+This part decides whether teams try it. Say up front: you won't do this alone, and you won't write the code by hand.
 
 Spend the time you saved on definitions here.
 -->
@@ -671,13 +670,17 @@ Spend the time you saved on definitions here.
 </div>
 
 <div class="mt-2 text-center text-muted">
-Steps 1–4 and a prototype are an afternoon. Step 7 is a conversation with your product manager. Step 8 is 15 minutes a month.
+Aim for steps 1–4 and a prototype in an afternoon. Step 7 is a talk with your product manager. Step 8 is a monthly review.
 </div>
 
 <!--
 Show the whole process first, so the tools on the next slides make sense: each one helps with some of these steps.
 
 Read the line out. The aim is an SLI for each critical user journey: the things users come to do, like getting a quote end to end. Those journeys cross several services and teams, so every team starts with one microservice, and an SLO that covers only that service's own requests: the journey's first step. Journey SLIs come next, built on the services' own SLOs. The critical-user-journey-mapper AI skill can find a product's journeys from its code and behaviour. Then each step gets its own slides. There's a worksheet at the end that walks through all eight.
+
+The afternoon is a goal, not a measured figure: say it as one.
+
+TODO (maintainers): confirm how long this takes once a pilot team has done it.
 -->
 
 ---
@@ -724,7 +727,7 @@ Advice on formulating your SLIs and SLOs, and a second opinion on the target.
 </div>
 
 <!--
-This is the slide that turns "sounds like a lot of work" into "I can do this". Name each department's SRE out loud if you can.
+This slide answers "sounds like a lot of work": each step has a tool or a person to help. Name each department's SRE out loud if you can.
 
 Before presenting: add links to the AI skill, the Backstage template and the wiki policy, or put them in the meeting chat.
 -->
@@ -763,7 +766,7 @@ The AI skill writes the Pulumi; <b>your department's SRE</b> can review it with 
 </div>
 
 <!--
-This is the most important slide for adoption. The message: you don't need to become an SRE expert to do this. The tools do the legwork; you bring knowledge of your users.
+Slow down here, and say it plainly: you don't need to become an SRE expert to do this. The tools do the legwork; you bring knowledge of your users.
 
 Stress "AI drafts, you decide": the team owns the SLO. Check the numbers the AI gives you in Datadog, and have your department's SRE review the result.
 
@@ -854,7 +857,7 @@ The closer to the user you measure, the more honest the SLI.
 | **APM traces** (`trace.*.hits` / `.errors`) | Rich, per-endpoint, already there | Misses failures before the app |
 | **Logs** | Flexible | Easy to miss events, slower |
 
-<div class="text-sm mt-2">Start with APM if you have it. <b>No suitable metric?</b> An AI skill can tell you what your service needs to emit.</div>
+<div class="text-sm mt-2">Start with APM if you have it. <b>No suitable metric?</b> The Acme AI skill can say what your service needs to emit.</div>
 <Callout kind="warn">Synthetic tests can't run from inside our Kubernetes clusters yet. The SREs are working on it.</Callout>
 
 <!--
@@ -893,7 +896,7 @@ This is where SLIs quietly go wrong. Write the definitions down in plain English
 
 The service example: two SLIs, two SLOs. Availability and latency share the same valid events but have different good events. The Pulumi slide shows the availability one.
 
-The pipeline example is for the data engineers in the room, and it's illustrative. The same method works: what does the user of the data need (prices ready by the morning, from current tariffs), and which items should count (renewals due, not cancelled policies)? The valid events are what you expected to process, so missing input shows up as bad, not as nothing.
+The pipeline example is for the data engineers in the room, and it's illustrative. The same method works: what does the user of the data need (prices ready by the morning, from current tariffs), and which items should count (renewals due, not cancelled policies)? The valid events are what you expected to process, so missing input shows up as bad events.
 
 The warning: 429s, fast errors and missing input are the three most common ways an SLI looks healthier than users feel.
 
@@ -1013,7 +1016,7 @@ Dependencies: ask the teams you depend on for their SLOs, and design for them. F
 </div>
 
 <!--
-Give the reason, not just the default: prototype as much as you like, then move the SLO and its alerts into Pulumi. That gives them code review, history and an easy way to recreate them, and because the AI skill and the generator write Pulumi anyway, it's usually less work than clicking. If a team has a good reason to do something different, hear it out: the platform team would rather improve a default than have teams work around it.
+Give the reason with the default: prototype as much as you like, then move the SLO and its alerts into Pulumi. That gives them code review, history and an easy way to recreate them, and because the AI skill and the generator write Pulumi anyway, it's usually less work than clicking. If a team has a good reason to do something different, hear it out: the platform team would rather improve a default than have teams work around it.
 
 Metric-based covers most cases. Time slice checks a condition every 1 or 5 minutes, and is the easy way to do a latency SLO when you only have a percentile metric rather than a count of fast requests. Use a 30-day window and tag it with service: and team:.
 -->
@@ -1094,7 +1097,7 @@ Both windows must be burning fast: the long one proves it's real, the short one 
 </div>
 
 <!--
-This is the payoff for on-call: two pages and a ticket per SLO, replacing a pile of cause-based alerts.
+What on-call gets: two pages and a ticket per SLO, replacing a pile of cause-based alerts.
 
 Datadog burn-rate long windows max out at 48 hours, which is why slow burns use the error budget alert instead.
 -->
@@ -1176,11 +1179,11 @@ Start from Acme's **SLO policy on the Acme wiki**, then agree your team's versio
 <AiTip v-click tool="Acme AI skill" prompt="Help me draft our team's error budget policy, based on the SLO policy on the Acme wiki." />
 
 <!--
-Without a policy, an SLO is just a dashboard. The policy is what turns the number into decisions.
+Without a policy, an SLO is a dashboard that nobody acts on. The policy says what the team does as the budget runs low.
 
 The policy is the team's own agreement with its product manager, not something imposed from outside. Nobody else enforces it: it works because the team chose it on a calm day, before it was needed. The table is an example to adapt.
 
-Keep it to one page, and agree it with your product manager, so it holds when there's a deadline.
+Keep it to one page, and agree it with your product manager, so it holds under delivery pressure.
 -->
 
 ---
@@ -1202,7 +1205,7 @@ Fifteen minutes, every month, with the team and product:
 <AiTip v-click tool="Acme AI skill" prompt="Using Datadog, summarise quote-api's SLO for last month: did we meet it, and what used the error budget?" />
 
 <!--
-The review is what keeps the SLO honest. Put it in the calendar on the day you create the SLO, otherwise it won't happen.
+The review keeps the SLO useful as the service changes. Put it in the calendar on the day you create the SLO, otherwise it won't happen.
 -->
 
 ---
@@ -1211,10 +1214,10 @@ The review is what keeps the SLO honest. Put it in the calendar on the day you c
 
 <div class="grid grid-cols-2 gap-x-10 gap-y-4 mt-6">
 
-<Card v-click title="Too many SLOs" icon="i-carbon-close" tone="danger"><span class="text-sm">20 SLOs means none of them matter. Start with one service, and one or two SLIs.</span></Card>
+<Card v-click title="Too many SLOs" icon="i-carbon-close" tone="danger"><span class="text-sm">Too many, and none gets attention. Start with one service, and one or two SLIs.</span></Card>
 <Card v-click title='Targets of 99.99% "because it sounds good"' icon="i-carbon-close" tone="danger"><span class="text-sm">Always red, so everyone learns to ignore it.</span></Card>
 <Card v-click title="Leaving hand-made SLOs in Datadog" icon="i-carbon-close" tone="danger"><span class="text-sm">Prototypes are fine. Without Pulumi, the final SLO has no review or history.</span></Card>
-<Card v-click title="No error budget policy" icon="i-carbon-close" tone="danger"><span class="text-sm">A number with no consequence is just another dashboard.</span></Card>
+<Card v-click title="No error budget policy" icon="i-carbon-close" tone="danger"><span class="text-sm">Nobody knows what to do when the budget runs low.</span></Card>
 <Card v-click title="Using it to blame people" icon="i-carbon-close" tone="danger"><span class="text-sm">Targets get set too low to be useful, and trust goes.</span></Card>
 <Card v-click title="Set and forget" icon="i-carbon-close" tone="danger"><span class="text-sm">Services change. Review monthly.</span></Card>
 
@@ -1223,7 +1226,7 @@ The review is what keeps the SLO honest. Put it in the calendar on the day you c
 <!--
 Go through these quickly: each one has already come up in the steps. Ask the room which one they think their team is most at risk of.
 
-The Pulumi one is Acme's rule: prototypes are fine, hand-made SLOs and alerts left behind in Datadog are not.
+The Pulumi one is Acme's default: prototypes are fine, hand-made SLOs and alerts left behind in Datadog are not.
 -->
 
 ---
@@ -1343,7 +1346,7 @@ Start when it suits your team: volunteer teams go first and share what they lear
 </div>
 
 <!--
-This is an invitation, not a mandate. Teams here decide how they work, and SLOs will spread because they're useful, not because they're required. Be explicit about the support on offer.
+This is an invitation, not a mandate. Teams here decide how they work, and SLOs will spread because they're useful. Be explicit about the support on offer.
 
 Ask for volunteer teams to go first, and offer them help from their department's SRE. If there's a date for the pilots, say it, but don't present it as a deadline for everyone. One success story sells it to the rest far better than this deck can.
 
@@ -1367,7 +1370,7 @@ If you don't know an answer, say so and follow up afterwards. Send SLO-design qu
 # Further reading
 
 - **Acme SLO policy** on the Acme wiki: Acme's shared guidance on SLOs and error budgets
-- [Google SRE book, ch. 4: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): the original explanation
+- [Google SRE book, chapter 4: Service Level Objectives](https://sre.google/sre-book/service-level-objectives/): the original explanation
 - [SRE Workbook: Implementing SLOs](https://sre.google/workbook/implementing-slos/): practical, with worked examples
 - [SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/): where 14.4× and 6× come from
 - [Datadog: Service Level Objectives](https://docs.datadoghq.com/service_management/service_level_objectives/)

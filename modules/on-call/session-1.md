@@ -79,9 +79,9 @@ Point at "How we'll work with you": each team runs its own on-call. Department S
 <div v-click class="mt-5 text-center text-lg">Google's SREs aim for <b>at most 2</b>. Each incident, with its follow-up, takes about 6 hours.</div>
 
 <!--
-Take a show of hands. Most people guess higher. The figure is from chapter 11 of the SRE book: Google found an incident takes about 6 hours to handle well, counting diagnosis, mitigation, the postmortem and follow-up. So 2 per 12-hour shift is the most anyone can do well.
+Take a show of hands. If most guess higher than 2, explain why the number is low. The figure is from chapter 11 of the SRE book: Google found an incident takes about 6 hours to handle well, counting diagnosis, mitigation, the postmortem and follow-up. So 2 per 12-hour shift is the most anyone can do well.
 
-It's Google's number, not Acme's policy. What matters is the reasoning: handling an incident well takes far longer than acknowledging the page.
+It's Google's number, not Acme's policy. Explain the reasoning: handling an incident well takes far longer than acknowledging the page.
 
 Then invite a volunteer to describe their first page: what they felt, and what they wish they'd had. If nobody offers, describe your own first page.
 -->
@@ -119,7 +119,7 @@ About 10 minutes: the job, and what it isn't.
 </Placeholder>
 
 <!--
-These four are the core of the job. Escalating isn't failure: it's part of the job, and the earlier the better.
+These four are the core of the job. Escalating is part of the job, and the earlier the better.
 
 The secondary covers if the primary misses a page, and is someone to call when stuck.
 
@@ -141,7 +141,7 @@ TODO (maintainers): Acme's on-call tooling and agreed response times.
 <!--
 On-call goes wrong when it becomes heroics: one person, all night, patching the same problem every week.
 
-In the activity, the third card is the most common answer: teams get used to a known problem and keep paging people for it instead of fixing it.
+In the activity, listen for the third card: a team can get used to a known problem and keep paging people for it instead of fixing it.
 -->
 
 ---
@@ -181,9 +181,9 @@ About 10 minutes: how much on-call, and how hard each shift is.
 </div>
 
 <!--
-From chapter 11 of the SRE book: at most 25% of an SRE's time on call, and at least 8 engineers for a single-site rotation (or 6 per site for two sites), so each person is on call about one week in eight.
+From chapter 11 of the SRE book: at most 25% of an SRE's time on call, and at least 8 engineers for a single-site rotation (or 6 per site for two sites), so each engineer is on call (primary or secondary) for one week every month.
 
-Many teams are smaller than this, and that's fine. The point isn't the exact numbers: it's to measure how much time on-call takes, and act if it's growing.
+Your team may be smaller than this, and that's fine. The exact numbers matter less than measuring how much time on-call takes, and acting if it grows.
 -->
 
 ---
@@ -244,7 +244,7 @@ About 10 minutes: the support that makes on-call safe, and what overload looks l
 <Card v-click title="Blameless culture" icon="i-carbon-partnership">Mistakes are for learning, not punishment.</Card>
 </div>
 
-<Callout v-click kind="key">People think clearly when they feel safe. Stress narrows thinking.</Callout>
+<Callout v-click kind="key">Stress makes people hasty. Support lets them slow down and think.</Callout>
 
 <!--
 Chapter 11 of the SRE book stresses this: under stress, people fall back on intuition and act hastily, rather than thinking things through. Support makes it safe to slow down.
@@ -265,7 +265,7 @@ Being afraid of blame makes people hide mistakes, or not ask for help. Both make
 <Activity v-click minutes="2" kind="pairs">Which sign of overload, if any, does your team show?</Activity>
 
 <!--
-Overload is the common problem, and it's fixable: most teams find a few alerts cause most pages.
+Overload is fixable. Check whether a few alerts cause most of your pages: if they do, fixing those is the quickest win.
 
 Underload is the opposite risk: if pages are rare, people forget how to respond. The fix is practice: see the Managing incidents module, session 3.
 -->
@@ -341,7 +341,7 @@ Session 1 of 2 · Sustainable on-call
 <!--
 Likely questions:
 
-- "Our team is too small for a rotation of 8." Most are. Measure the load, keep it low, and share rotations with a related team if it helps.
+- "Our team is too small for a rotation of 8." That's fine: 8 is Google's number. Measure the load, keep it low, and share rotations with a related team if it helps.
 - "Who decides if the load is too high?" The team, with its manager. Department SREs can help analyse the pages.
 - "Should developers be on call for their own services?" At Acme, teams own their services. The aim is to make that sustainable.
 -->
