@@ -26,6 +26,8 @@ changes in Datadog: the drafts are for your team to review and merge.
 - The **Datadog MCP**: monitors, alert history, SLOs and events.
 - Optionally, your paging tool's MCP, for acknowledgements and resolution times.
 - Optionally, the repository where your monitors live in Pulumi, so any fallback drafts match its style.
+- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
+  site's API), to name your domain SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

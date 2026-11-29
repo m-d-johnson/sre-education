@@ -2,14 +2,18 @@
 //   - every module's own site/ folder (each module builds it first), in site/<module>/;
 //   - an index page: the core SRE curriculum by track, then any organisation tracks, then the AI
 //     skills by stage;
-//   - a page for each AI skill, rendered from its Markdown, in site/skills/<name>/.
+//   - a page for each AI skill, rendered from its Markdown, in site/skills/<name>/;
+//   - the SRE assignments API in site/api/ (scripts/sre-api.mjs), its docs page, and a lookup tool
+//     on the index;
+//   - llms.txt, a guide to the site for language models.
 // Each module describes itself in its package.json under "sreEducation":
 //   { track, order, title, status, sessions, singleRole?, links: [{ label, path, deck? }] }
 // SRE_EDUCATION_VERSION (set by CI on main) is shown on the index and written to version.txt.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
-import { byTrackAndOrder, CORE_TRACKS, COURSE_TAGLINE, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage } from './lib.mjs'
+import { byTrackAndOrder, CORE_TRACKS, COURSE, COURSE_TAGLINE, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage } from './lib.mjs'
 import { escape, page, renderedPath, renderMarkdown } from './site-html.mjs'
+import { buildSreApi, llmsTxt } from './sre-api.mjs'
 
 process.chdir(ROOT)
 
@@ -205,6 +209,82 @@ writeFileSync(join(OUT, 'tools', 'name-wheel.html'), page({
 <script type="module" src="name-wheel.js"></script>`,
 }))
 
+// --- SRE assignments: the API, its docs and the lookup tool ------------------------------------
+
+const siteUrl = readJson(join(THEME_DIR, 'package.json')).slidev.defaults.siteUrl ?? ''
+const api = buildSreApi(OUT, {
+  siteUrl,
+  version,
+  course: COURSE,
+  organisation: ORGANISATION,
+})
+writeFileSync(join(OUT, 'api', 'index.html'), page({
+  title: `SRE assignments API · ${COURSE_TAGLINE}`,
+  heading: 'SRE assignments API',
+  intro: 'Which SRE each service and team has, as JSON, for people, scripts and AI tools. <a href="openapi.json">OpenAPI description</a> · <a href="README.md">This page as Markdown</a>',
+  root: '..',
+  body: `<div class="prose">${renderMarkdown(api.markdown.replace(/^# .+\n/m, ''), path => path)}</div>`,
+}))
+
+// Hidden until the script runs: it reads the API, so without JavaScript the docs link stands in.
+const sreFinder = `<section class="group" id="find-your-sre">
+<h2>Find your domain SRE</h2>
+<p>Each domain has an SRE who can advise your team and, when you ask, review your work with you. Type a service, a team or an SRE.
+Also as an <a href="api/">API for scripts and AI tools</a>.</p>
+<form class="finder" hidden>
+<label for="sre-query">Service, team or SRE</label>
+<input id="sre-query" list="sre-ids" autocomplete="off" spellcheck="false" placeholder="${escape(api.ids.services[0] ?? 'quote-api')}">
+<datalist id="sre-ids"></datalist>
+<button type="submit">Find</button>
+<div id="sre-result" class="result" aria-live="polite"></div>
+</form>
+</section>`
+
+const SRE_FINDER_SCRIPT = `<script type="module">
+const form = document.querySelector('.finder')
+const input = document.getElementById('sre-query')
+const result = document.getElementById('sre-result')
+const esc = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const get = path => fetch('api/sre/' + path).then(response => response.ok ? response.json() : null)
+const map = await get('map.json').catch(() => null)
+if (map) {
+  const kinds = [['services', 'service'], ['teams', 'team'], ['sres', 'SRE']]
+  document.getElementById('sre-ids').innerHTML = kinds.flatMap(([kind, label]) => Object.keys(map[kind]).map(id => '<option value="' + esc(id) + '">' + label + '</option>')).join('')
+  const people = list => list.length
+    ? list.map(sre => '<strong>' + esc(sre.name ?? sre.id) + '</strong>' + (sre.contact ? ' (' + esc(sre.contact) + ')' : '')).join(' and ')
+    : 'nobody listed yet'
+  const via = { service: 'named by the service itself', team: 'named by the team', domain: "the domain's SRE" }
+  const list = items => items.length ? esc(items.join(', ')) : 'none'
+  const show = async (query) => {
+    const id = query.trim().toLowerCase()
+    if (!id) { result.textContent = ''; return }
+    const kind = kinds.find(([key]) => id in map[key])?.[0]
+    if (!kind) {
+      result.innerHTML = Object.keys(map.sres).length
+        ? 'Nothing called <code>' + esc(id) + "</code> is listed. Check the spelling, or ask in your domain's channel."
+        : 'No SREs are listed yet.'
+      return
+    }
+    const answer = await get(kind + '/' + encodeURIComponent(id) + '.json')
+    if (!answer) { result.textContent = 'That lookup failed. Try again, or use the API.'; return }
+    if (kind === 'services')
+      result.innerHTML = '<p>The SRE for <code>' + esc(id) + '</code>: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Owned by the ' + esc(answer.team) + ' team, in the ' + esc(answer.domain) + ' domain.</p>'
+    else if (kind === 'teams')
+      result.innerHTML = '<p>The SRE for the <code>' + esc(id) + '</code> team: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Domain: ' + esc(answer.domain) + '. Services: ' + list(answer.services) + '.</p>'
+    else
+      result.innerHTML = '<p>' + people([answer.sre]) + ' is the SRE for:</p><ul><li>Domains: ' + list(answer.domains) + '</li><li>Teams: ' + list(answer.teams) + '</li><li>Services: ' + list(answer.services) + '</li></ul>'
+    const url = new URL(location.href)
+    url.searchParams.set('sre', id)
+    history.replaceState(null, '', url)
+  }
+  form.addEventListener('submit', (event) => { event.preventDefault(); show(input.value) })
+  form.hidden = false
+  const wanted = new URL(location.href).searchParams.get('sre')
+  if (wanted) { input.value = wanted; show(wanted) }
+  else if (!Object.keys(map.sres).length) result.textContent = 'No SREs are listed yet.'
+}
+</script>`
+
 const toolsSection = `<section class="group" id="tools">
 <h2>For facilitators</h2>
 <div class="cards"><h3>Tools</h3>
@@ -242,8 +322,11 @@ const ROLE_FILTER_SCRIPT = `<script>
     // Hide a track or stage heading, and a whole section, when nothing in it is left.
     for (const group of document.querySelectorAll('.cards'))
       group.hidden = ![...group.querySelectorAll('article')].some(card => !card.hidden)
-    for (const section of document.querySelectorAll('section.group'))
-      section.hidden = ![...section.querySelectorAll('article')].some(card => !card.hidden)
+    for (const section of document.querySelectorAll('section.group')) {
+      const cards = [...section.querySelectorAll('article')]
+      if (cards.length)
+        section.hidden = !cards.some(card => !card.hidden)
+    }
     const count = selector => document.querySelectorAll(selector).length
     const label = select.selectedOptions[0].textContent
     status.textContent = role
@@ -268,17 +351,27 @@ const ROLE_FILTER_SCRIPT = `<script>
 const footer = [
   version && `Version ${escape(version)}`,
   hasPdfs && '<a href="pdf/README.md">All PDF copies</a>',
+  '<a href="api/">SRE assignments API</a>',
+  '<a href="llms.txt">llms.txt</a>',
   'Reference: Google\'s <a href="https://sre.google/sre-book/table-of-contents/">SRE book</a> and <a href="https://sre.google/workbook/table-of-contents/">SRE workbook</a>',
 ].filter(Boolean).join(' · ')
 writeFileSync(join(OUT, 'index.html'), page({
   title: COURSE_TAGLINE,
   heading: 'Reliability, one session at a time',
   intro: 'Talks for every role, following Google\'s SRE methodology, and AI skills to put it into practice. Every session is 45 minutes.',
-  body: `${roleFilter}\n${notGoogle}\n${curriculum}\n${skillsSection}\n${toolsSection}\n${ROLE_FILTER_SCRIPT}`,
+  body: `${roleFilter}\n${notGoogle}\n${sreFinder}\n${curriculum}\n${skillsSection}\n${toolsSection}\n${ROLE_FILTER_SCRIPT}\n${SRE_FINDER_SCRIPT}`,
   footer,
 }))
 if (version)
   writeFileSync(join(OUT, 'version.txt'), `${version}\n`)
+writeFileSync(join(OUT, 'llms.txt'), llmsTxt({
+  course: COURSE,
+  tagline: COURSE_TAGLINE,
+  organisation: ORGANISATION,
+  modules: modules.filter(module => module.meta.track).sort(byTrackAndOrder),
+  skills,
+  api,
+}))
 console.log(`site/index.html: ${modules.length} module(s), ${ownTracks.length} organisation track(s), ${skills.length} skill(s)${version
   ? `, version ${version}`
   : ''}`)

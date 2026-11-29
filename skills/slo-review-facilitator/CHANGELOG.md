@@ -1,5 +1,11 @@
 # Changelog: slo-review-facilitator
 
+## 1.3.0
+
+2026-11-29. Names the domain SRE, from the curriculum's `sre-assignments.json`, as someone
+the team can ask to review with them: through the GitHub MCP, the curriculum site's API or
+`npm run sre`. Says so when the service isn't listed, and never guesses a name.
+
 ## 1.2.1
 
 2026-11-28. Looks for valid events that hide failures: 429, 408 or 499 excluded as if they were the

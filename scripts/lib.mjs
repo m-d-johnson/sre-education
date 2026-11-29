@@ -299,6 +299,76 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   }
 }
 
+/**
+ * The answers `npm run sre` prints and the site's API serves, from readSreAssignments():
+ *   service(id) -> { service, name, team, domain, sres: [{ id, name, contact }], from } or null
+ *   team(id)    -> { team, name, domain, sres, from, services } or null
+ *   sre(id)     -> { sre: { id, name, contact }, domains, teams, services } or null
+ *   map()       -> { services: { id: [sre ids] }, teams: { id: [sre ids] }, sres: { id: { domains, teams, services } } }
+ */
+export function sreLookups({ sres, teams, services, sreOf, responsibilities }) {
+  const person = id => ({
+    id,
+    ...sres.get(id),
+  })
+  return {
+    service(id) {
+      const service = services.get(id)
+      if (!service)
+        return null
+      const { sres: ids, from } = sreOf.service(id)
+      return {
+        service: id,
+        name: service.name ?? null,
+        team: service.team,
+        domain: teams.get(service.team)?.domain ?? null,
+        sres: ids.map(person),
+        from,
+      }
+    },
+    team(id) {
+      const team = teams.get(id)
+      if (!team)
+        return null
+      const { sres: ids, from } = sreOf.team(id)
+      return {
+        team: id,
+        name: team.name,
+        domain: team.domain,
+        sres: ids.map(person),
+        from,
+        services: [
+          ...services.values(),
+        ].filter(service => service.team === id).map(service => service.id),
+      }
+    },
+    sre(id) {
+      if (!sres.has(id))
+        return null
+      return {
+        sre: person(id),
+        ...responsibilities(id),
+      }
+    },
+    map() {
+      return {
+        services: Object.fromEntries([
+          ...services.keys(),
+        ].map(id => [id, sreOf.service(id).sres])),
+        teams: Object.fromEntries([
+          ...teams.keys(),
+        ].map(id => [id, sreOf.team(id).sres])),
+        sres: Object.fromEntries([
+          ...sres.keys(),
+        ].map(id => [
+          id,
+          responsibilities(id),
+        ])),
+      }
+    },
+  }
+}
+
 /** A skill's version, from `metadata.version` in its SKILL.md front matter (the Agent Skills format). */
 export const skillVersion = frontmatter => String(frontmatter?.metadata?.version ?? '')
 

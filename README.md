@@ -223,6 +223,16 @@ sign-in:** once it names real tools, policies and incidents, anyone who can open
 its speaker notes and open presenter mode. Point `siteUrl` (in the theme's `package.json`) at
 that internal address, so the QR codes on the slides lead there.
 
+**Finding a domain SRE.** The index page has a "Find your domain SRE" box, and the site
+publishes the same answers as a read-only API for scripts and AI tools: static JSON under
+`api/sre/` (a service's, team's or SRE's lookup, and the whole map), described by an OpenAPI 3.1
+document at `api/openapi.json` with docs at `api/`. `llms.txt` at the site's root is a short guide
+for language models. All of it comes from `sre-assignments.json` and is rebuilt with the site.
+The AI skills that suggest asking the domain SRE look them up there. The API and `llms.txt` allow
+any origin (CORS), on Vercel through CI's prebuilt config and in Docker through
+`docker/nginx.conf`. To preview it with example data:
+`SRE_ASSIGNMENTS_FILE=templates/sre-assignments.example.json npm run build:site`.
+
 For a live session, present from your laptop (`npm run dev:1` in the module's folder, or serve
 the module's built `site/` folder), so the network can't stop you.
 
@@ -289,6 +299,7 @@ scripts/
   fork-status.mjs         counts what a fork still has to customise (npm run fork:status)
   check-audiences.mjs     checks audiences.json against the sessions and skills (part of npm run check)
   sre.mjs                 looks up SRE assignments: a service's or team's SRE, or an SRE's services (npm run sre)
+  sre-api.mjs             the site's SRE assignments API, its OpenAPI description and docs, and llms.txt
   check-sre-assignments.mjs  checks sre-assignments.json's references (part of npm run check)
   package-skills.mjs      zips the skills for upload to ChatGPT or Claude.ai (npm run skills:package)
 skills/                   AI skills for SRE practice, with an index: skills/README.md

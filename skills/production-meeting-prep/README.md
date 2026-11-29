@@ -21,6 +21,8 @@ names.
 - Claude Code, with the skill installed (see [the skills index](../README.md#install)).
 - The **Datadog MCP**: SLOs, alerts and pages, and incidents.
 - The **GitHub MCP**: changes merged and planned, and postmortems and their actions.
+- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
+  site's API), to name your domain SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

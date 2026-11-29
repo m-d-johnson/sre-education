@@ -21,6 +21,8 @@ goes to Acme's SLI/SLO designer.
 - The **Datadog MCP**: SLOs, their history and budget, and incidents.
 - The **GitHub MCP**: the SLO definitions and postmortems.
 - Optionally, your ticket tracker's MCP, for user reports.
+- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
+  site's API), to name your domain SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

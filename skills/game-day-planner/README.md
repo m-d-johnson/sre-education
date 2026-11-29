@@ -25,6 +25,8 @@ Ask Claude Code, naming the service and what to test. For example:
   injecting failures.
 - Acme's rules for testing in production, if there are any: it asks, and plans outside
   production if not.
+- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
+  site's API), to name your domain SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

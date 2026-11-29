@@ -24,7 +24,8 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
 | `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
 | `scripts/check-notes.mjs` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
-| `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role |
+| `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role, and a "Find your domain SRE" tool |
+| `scripts/sre-api.mjs` | The site's SRE assignments API: static JSON in `site/api/sre/`, an OpenAPI 3.1 description (`api/openapi.json`, `.yaml`), docs generated from it (`api/`), and `llms.txt` for language models. Keep the answers' shape in step with `sreLookups()` in `lib.mjs`, the skills that read it, and the OpenAPI schemas |
 | `audiences.json` | Who each session and skill is for (the site's role filter); keep it in step with `CURRICULUM.md`'s learning paths. `npm run check` checks it |
 | `sre-assignments.json` | Which SRE each domain, team and service has. Each fact is held once (a domain's SRE, a team's domain, a service's team); `npm run sre` works out both directions. Empty until Acme's domain SREs are given: never invent them. `templates/sre-assignments.example.json` is illustrative |
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
@@ -63,6 +64,7 @@ npm run serve:site   # serve site/ at http://localhost:8770, never cached (npm r
 npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` for every module)
 npm run lint         # ESLint on the scripts, theme and components (part of check); lint:fix fixes
 npm run sre -- service <id>  # a service's SRE as JSON; also: team <id>, sre <id>, map
+SRE_ASSIGNMENTS_FILE=templates/sre-assignments.example.json npm run build:site  # preview the SRE tool and API with example data
 npm run new-module -- <name> --title "…" [--track "…"] [--sessions n] [--single-role]
 docker compose run --rm dev  # the same toolchain in a container (README: "Running in Docker")
 ```

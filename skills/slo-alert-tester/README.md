@@ -22,6 +22,8 @@ change. Nothing changes in Datadog.
 - The **Datadog MCP**: the SLO, its metrics, the burn-rate monitors and their history, and
   incidents.
 - The **GitHub MCP**: the SLO and monitors as written in Pulumi.
+- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
+  site's API), to name your domain SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

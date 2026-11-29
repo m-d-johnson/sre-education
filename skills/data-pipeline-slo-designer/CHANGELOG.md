@@ -1,5 +1,11 @@
 # Changelog: data-pipeline-slo-designer
 
+## 1.4.0
+
+2026-11-29. Names the domain SRE, from the curriculum's `sre-assignments.json`, as someone
+the team can ask to review with them: through the GitHub MCP, the curriculum site's API or
+`npm run sre`. Says so when the service isn't listed, and never guesses a name.
+
 ## 1.3.3
 
 2026-11-28. Starts from the user journeys that depend on the data, and suggests

@@ -71,6 +71,16 @@ const CSS = `
   .audience select { font: inherit; padding: .35rem .6rem; border: 1px solid var(--sre-muted); border-radius: 6px; background: var(--sre-paper); color: var(--sre-text); min-height: 2.5rem; }
   .audience select:focus-visible { outline: 3px solid var(--sre-accent); outline-offset: 2px; }
   .audience .meta { margin: 0; flex-basis: 100%; }
+  .finder { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .6rem; padding: .9rem 1.1rem; background: var(--sre-paper); border: 1px solid var(--sre-line); border-radius: var(--radius); max-width: 52rem; }
+  .finder label { font-weight: 650; color: var(--sre-ink); }
+  .finder input, .finder button { font: inherit; min-height: 2.5rem; border-radius: 6px; padding: .35rem .7rem; }
+  .finder input { flex: 1 1 14rem; border: 1px solid var(--sre-muted); background: var(--sre-paper); color: var(--sre-text); }
+  .finder button { border: 0; background: var(--sre-primary); color: var(--sre-on-cover); font-weight: 650; cursor: pointer; }
+  .finder input:focus-visible, .finder button:focus-visible { outline: 3px solid var(--sre-accent); outline-offset: 2px; }
+  .finder .result { flex-basis: 100%; }
+  .finder .result:empty { display: none; }
+  .finder .result p, .finder .result ul { margin: .3rem 0; }
+  .finder code { background: var(--sre-surface); padding: .1rem .3rem; border-radius: 4px; }
   .note { margin: 1rem 0 0; padding: .7rem 1rem; border-left: 4px solid var(--sre-primary); background: var(--sre-primary-soft); border-radius: 0 var(--radius) var(--radius) 0; max-width: 52rem; }
   [hidden] { display: none !important; }
   footer { padding: 0 1.5rem 2.5rem; color: var(--sre-muted); font-size: .85rem; }

@@ -1,5 +1,11 @@
 # Changelog: readiness-review-prep
 
+## 1.5.0
+
+2026-11-29. Names the domain SRE, from the curriculum's `sre-assignments.json`, as someone
+the team can ask to review with them: through the GitHub MCP, the curriculum site's API or
+`npm run sre`. Says so when the service isn't listed, and never guesses a name.
+
 ## 1.4.0
 
 2026-11-28. Asks whether each critical user journey through the service has an SLI, and suggests

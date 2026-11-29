@@ -29,6 +29,8 @@ const TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.yaml': 'application/yaml; charset=utf-8',
+  '.yml': 'application/yaml; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -75,6 +77,10 @@ const server = createServer((request, response) => {
   response.writeHead(200, {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': 'no-store',
+    // The SRE assignments API and llms.txt can be read from any origin, as on the hosted site.
+    ...(/^\/(?:api\/|llms\.txt$)/.test(path)
+      ? { 'Access-Control-Allow-Origin': '*' }
+      : {}),
   })
   createReadStream(file).on('error', () => response.destroy()).pipe(response)
 })

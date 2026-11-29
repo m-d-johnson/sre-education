@@ -22,6 +22,8 @@ Ask Claude Code, naming the service. For example:
 - The **Datadog MCP**: service map, APM, monitors, SLOs, dashboards and capacity metrics.
 - The **GitHub MCP**: CI and deploy configuration, infrastructure code, playbooks and README.
 - Optionally, Acme's readiness checklist, if there is one.
+- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
+  site's API), to name your domain SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

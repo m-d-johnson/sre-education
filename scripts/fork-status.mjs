@@ -80,6 +80,11 @@ const checks = [
     ['sres', 'domains'].some(kind => !(readJson('sre-assignments.json')[kind] ?? []).length),
   ],
   [
+    '4',
+    'Skills still looking up SREs at sre-education.vercel.app',
+    count(/sre-education\.vercel\.app/g, file => file.startsWith('skills/')),
+  ],
+  [
     '5',
     'Insurance examples (quote-api, renewals, comparison sites)',
     count(/\bquote-api\b|\bcomparison sites?\b|\brenewals?\b/g),
