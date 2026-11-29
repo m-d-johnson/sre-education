@@ -116,7 +116,8 @@ The slides say how things work at Acme. Every one of these must come from your o
 
 - [ ] **CI** (`.github/workflows/build.yml`): read its header comment. Then:
   - [ ] **`CI_RUNNER`:** leave unset to use GitHub's runners, or set your own runner label.
-        Remove the comment about Acme's homelab runner.
+        Every job uses it, including the Docker image job, so your runner needs Docker (an ARC
+        scale set in dind mode has it). Remove the comment about Acme's homelab runner.
   - [ ] **Hosting:** set `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` for Vercel, or
         replace the deploy step for your host. The site is static and works at any path. Host
         it internally if your facts aren't public.

@@ -19,8 +19,10 @@
 #                            is slow and the site is smaller without them. PDFs are never committed:
 #                            pdf/ is in .gitignore. Locally, `npm run pdf` writes them to pdf/.
 #   CI_RUNNER (variable)     the runner label to use; GitHub's ubuntu-latest if unset. Here it's
-#                            the homelab ARC scale set `sre-education-runners`. Pull requests from
-#                            forks always use ubuntu-latest, so outside code never runs there.
+#                            the homelab ARC scale set `sre-education-runners` (dind mode, so the
+#                            Docker job runs there too, and CI uses no GitHub-hosted minutes). Pull
+#                            requests from forks always use ubuntu-latest, so outside code never
+#                            runs there.
 #   VERCEL_TOKEN (secret),   deploy the built site to Vercel's production URL. VERCEL_ORG_ID and
 #   VERCEL_ORG_ID,           VERCEL_PROJECT_ID come from .vercel/project.json after `vercel link`.
 #   VERCEL_PROJECT_ID        Without the token, the deploy step is skipped.
@@ -126,11 +128,12 @@ jobs:
 
   docker:
     name: Build, test and publish the Docker image
-    # GitHub's own runners have Docker (amd64, as the homelab's nodes are); this job doesn't gate
-    # the release. On main it also publishes the image to ghcr.io/m-d-johnson/sre-education,
-    # tagged with the release number and latest, for the homelab to run.
+    # Runs where the build does: CI_RUNNER (the homelab scale set runs Docker in a dind sidecar,
+    # amd64 like its nodes) or GitHub's ubuntu-latest, and forks' pull requests always on GitHub's.
+    # This job doesn't gate the release. On main it also publishes the image to
+    # ghcr.io/m-d-johnson/sre-education, tagged with the release number and latest, for the homelab.
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       packages: write
@@ -138,6 +141,8 @@ jobs:
       IMAGE: ghcr.io/${{ github.repository_owner }}/sre-education
       VERSION: ${{ needs.build.outputs.version }}
     steps:
+      - name: Check Docker is available
+        run: docker version --format 'Docker {{.Server.Version}} ({{.Server.Arch}})'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build the site image
         run: |
