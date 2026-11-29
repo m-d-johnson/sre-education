@@ -4,7 +4,7 @@ The `incident-response` module of [SRE education](../../README.md), in the **Obs
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
-> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 Running an incident, troubleshooting under pressure, and practising before it is real.
@@ -50,6 +50,6 @@ Each session follows the template in `CURRICULUM.md`: a prediction to open, an a
 - [ ] **Debugging tools:** session 2, slide 13: Datadog APM, logs, deploy history and guides.
 - [ ] **Testing in production:** session 3, slide 12: Acme's rules, and who to involve.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/incident-response/*.md`.

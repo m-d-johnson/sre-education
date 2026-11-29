@@ -4,7 +4,7 @@ The `working-with-platform` module of [SRE education](../../README.md), in the *
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
-> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 What the platform and SRE teams offer, why each default exists, and how your feedback shapes it.
@@ -41,6 +41,6 @@ Each session follows the template in `CURRICULUM.md`: a prediction to open, an a
       platform, and where to send feedback (also slide 15).
 - [ ] **Acme links:** slide 17: the service catalogue, documentation and the SLO policy.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/working-with-platform/*.md`.

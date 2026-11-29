@@ -621,9 +621,9 @@ This is why engineers should want SLOs, even if they're cynical about process. I
 | <span v-click="2">"We'll be blamed when we miss it."</span> | <span v-click="2">An SLO is not a performance review. Missing it triggers a conversation about priorities, not about people.</span> |
 | <span v-click="3">"We already have monitoring."</span> | <span v-click="3">Monitoring says <i>something changed</i>. An SLO says <i>whether it matters to users</i>.</span> |
 | <span v-click="4">"My service is internal / a batch job."</span> | <span v-click="4">Internal teams are users too. Batch jobs get freshness and completion SLIs.</span> |
-| <span v-click="5">"What if we pick the wrong number?"</span> | <span v-click="5">You will, at first. That's expected: your domain SRE can double-check it, and you review it monthly.</span> |
+| <span v-click="5">"What if we pick the wrong number?"</span> | <span v-click="5">You will, at first. That's expected: your department's SRE can double-check it, and you review it monthly.</span> |
 | <span v-click="6">"Our service doesn't export the metrics we'd need."</span> | <span v-click="6">Common, and fixable: an AI skill can tell you what to change in the service so it emits them.</span> |
-| <span v-click="7">"I don't know where to start."</span> | <span v-click="7">Ask the Acme AI skill: it suggests SLIs and targets for your service. Your domain SRE checks the result.</span> |
+| <span v-click="7">"I don't know where to start."</span> | <span v-click="7">Ask the Acme AI skill: it suggests SLIs and targets for your service. Your department's SRE checks the result.</span> |
 
 </div>
 
@@ -656,14 +656,14 @@ Spend the time you saved on definitions here.
 # The whole process on one slide
 
 <div class="grid grid-cols-4 gap-4 mt-6">
-<Card eyebrow="Step 1" tone="primary"><b class="text-base">Pick a service and its users</b><div class="text-xs text-muted mt-1">AI skill · domain SRE</div></Card>
+<Card eyebrow="Step 1" tone="primary"><b class="text-base">Pick a service and its users</b><div class="text-xs text-muted mt-1">AI skill · department's SRE</div></Card>
 <Card eyebrow="Step 2" tone="primary"><b class="text-base">Choose the SLI</b><div class="text-xs text-muted mt-1">AI skill</div></Card>
 <Card eyebrow="Step 3" tone="primary"><b class="text-base">Measure today</b><div class="text-xs text-muted mt-1">AI skill, via Datadog MCP</div></Card>
-<Card eyebrow="Step 4" tone="primary"><b class="text-base">Set the target</b><div class="text-xs text-muted mt-1">AI skill · domain SRE</div></Card>
+<Card eyebrow="Step 4" tone="primary"><b class="text-base">Set the target</b><div class="text-xs text-muted mt-1">AI skill · department's SRE</div></Card>
 <Card eyebrow="Step 5" tone="primary"><b class="text-base">Prototype, then Pulumi</b><div class="text-xs text-muted mt-1">AI skill · Backstage</div></Card>
 <Card eyebrow="Step 6" tone="primary"><b class="text-base">Add burn-rate alerts</b><div class="text-xs text-muted mt-1">AI skill · Backstage</div></Card>
 <Card eyebrow="Step 7" tone="primary"><b class="text-base">Agree the policy</b><div class="text-xs text-muted mt-1">wiki policy</div></Card>
-<Card eyebrow="Step 8" tone="primary"><b class="text-base">Review monthly</b><div class="text-xs text-muted mt-1">domain SRE</div></Card>
+<Card eyebrow="Step 8" tone="primary"><b class="text-base">Review monthly</b><div class="text-xs text-muted mt-1">department's SRE</div></Card>
 </div>
 
 <div class="mt-6 text-center text-lg">
@@ -714,7 +714,7 @@ Acme's shared guidance on SLOs and error budgets. Your team's own policy builds 
 <div class="eyebrow mt-2">Step 7</div>
 </Card>
 
-<Card v-click title="Your domain SRE" icon="i-carbon-user-favorite" tone="accent">
+<Card v-click title="Your department's SRE" icon="i-carbon-user-favorite" tone="accent">
 
 Advice on formulating your SLIs and SLOs, and a second opinion on the target.
 
@@ -724,7 +724,7 @@ Advice on formulating your SLIs and SLOs, and a second opinion on the target.
 </div>
 
 <!--
-This is the slide that turns "sounds like a lot of work" into "I can do this". Name each domain's SRE out loud if you can.
+This is the slide that turns "sounds like a lot of work" into "I can do this". Name each department's SRE out loud if you can.
 
 Before presenting: add links to the AI skill, the Backstage template and the wiki policy, or put them in the meeting chat.
 -->
@@ -758,14 +758,14 @@ Great. Now generate the code.
 </div>
 
 <div v-click class="mt-4 text-center">
-The AI skill writes the Pulumi; <b>your domain SRE</b> can review it with you. <b class="text-accent">AI drafts; you decide.</b>
+The AI skill writes the Pulumi; <b>your department's SRE</b> can review it with you. <b class="text-accent">AI drafts; you decide.</b>
 <div class="text-xs text-subtle mt-1">Illustrative conversation and numbers.</div>
 </div>
 
 <!--
 This is the most important slide for adoption. The message: you don't need to become an SRE expert to do this. The tools do the legwork; you bring knowledge of your users.
 
-Stress "AI drafts, you decide": the team owns the SLO. Check the numbers the AI gives you in Datadog, and have your domain SRE review the result.
+Stress "AI drafts, you decide": the team owns the SLO. Check the numbers the AI gives you in Datadog, and have your department's SRE review the result.
 
 Better still, if you have the 90-minute slot: replace this slide with a live demo on a real service from the audience.
 -->
@@ -951,7 +951,7 @@ Never set a target without data. Teams that pick a target first almost always pi
 - Ask **what users would notice**, not what sounds impressive
 - Use a **30-day rolling window**: long enough to be stable, short enough to matter
 - **Tighten later** if it's too easy. Loosening is harder politically
-- Ask your **domain SRE** for a second opinion
+- Ask your **department's SRE** for a second opinion
 
 </v-clicks>
 
@@ -1245,7 +1245,7 @@ The Pulumi one is Acme's rule: prototypes are fine, hand-made SLOs and alerts le
 
 </div>
 
-<div class="mt-3 text-center">It uses the Datadog MCP for you. Then take the draft to <b>your domain SRE</b>. <b>AI drafts; you decide.</b></div>
+<div class="mt-3 text-center">It uses the Datadog MCP for you. Then take the draft to <b>your department's SRE</b>. <b>AI drafts; you decide.</b></div>
 
 <style>
 td, th { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
@@ -1339,13 +1339,13 @@ The fourth is the AI message. The next slide, the ask, names the tools and the p
 </div>
 
 <div v-click class="mt-8 text-muted">
-Start when it suits your team: volunteer teams go first and share what they learn. You're not on your own: the <b>AI skill</b>, the <b>Datadog MCP</b> and the <b>Backstage generator</b> do the legwork, and <b>your domain SRE</b> can help you formulate your SLIs and SLOs.
+Start when it suits your team: volunteer teams go first and share what they learn. You're not on your own: the <b>AI skill</b>, the <b>Datadog MCP</b> and the <b>Backstage generator</b> do the legwork, and <b>your department's SRE</b> can help you formulate your SLIs and SLOs.
 </div>
 
 <!--
 This is an invitation, not a mandate. Teams here decide how they work, and SLOs will spread because they're useful, not because they're required. Be explicit about the support on offer.
 
-Ask for volunteer teams to go first, and offer them their domain SRE's help. If there's a date for the pilots, say it, but don't present it as a deadline for everyone. One success story sells it to the rest far better than this deck can.
+Ask for volunteer teams to go first, and offer them help from their department's SRE. If there's a date for the pilots, say it, but don't present it as a deadline for everyone. One success story sells it to the rest far better than this deck can.
 
 This is the last slide before questions: end on the ask.
 -->
@@ -1359,7 +1359,7 @@ layout: end
 <!--
 If this version of the deck has the prompts slide, go back to it and leave it up while you take questions.
 
-If you don't know an answer, say so and follow up afterwards. Send SLO-design questions to the domain SRE.
+If you don't know an answer, say so and follow up afterwards. Send SLO-design questions to the department's SRE.
 -->
 
 ---

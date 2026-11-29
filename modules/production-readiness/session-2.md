@@ -60,7 +60,7 @@ Retrieval warm-up from session 1: "name four areas a review covers." (Architectu
 <NotGoogle compact />
 
 <!--
-Point at "How we'll work with you": the review is the team's, and a domain SRE can join if asked. Part 2 is longer than usual: it holds the workshop.
+Point at "How we'll work with you": the review is the team's, and the department's SRE can join if asked. Part 2 is longer than usual: it holds the workshop.
 -->
 
 ---
@@ -102,7 +102,7 @@ About 8 minutes: preparation and scope.
 
 <div class="grid grid-cols-3 gap-4 mt-2">
 <Card v-click title="Gather" icon="i-carbon-folder">Architecture, SLOs, dashboards, playbooks.</Card>
-<Card v-click title="Invite" icon="i-carbon-user-multiple">The owners, a domain SRE if wanted, and product.</Card>
+<Card v-click title="Invite" icon="i-carbon-user-multiple">The owners, the department's SRE if wanted, and product.</Card>
 <Card v-click title="Share the checklist" icon="i-carbon-document">In advance, so nobody is surprised.</Card>
 </div>
 
@@ -288,12 +288,12 @@ One line per role. Don't read them all: ask people to find their own row, then i
 
 # Try it this week
 
-<Callout kind="key" title="Your turn">Share today's top three findings with your team, and put the first one in your backlog. If you'd like, ask your domain SRE to join a full review.</Callout>
+<Callout kind="key" title="Your turn">Share today's top three findings with your team, and put the first one in your backlog. If you'd like, ask your department's SRE to join a full review.</Callout>
 
 <QrCode deck="production-readiness/session-2" />
 
 <!--
-The findings are already written. Putting one in the backlog is the commitment. The domain SRE offer is an offer.
+The findings are already written. Putting one in the backlog is the commitment. Asking the department's SRE to join is an offer, not a step.
 -->
 
 ---
@@ -334,6 +334,6 @@ Session 2 of 2 · Running a readiness review
 Likely questions:
 
 - "We found too much. Where do we start?" With the finding that would hurt users most. The rest can wait.
-- "Can the domain SRE run it for us?" They can join and help. The team owns the service and the findings.
+- "Can the department's SRE run it for us?" They can join and help. The team owns the service and the findings.
 - "How long should a review take?" An hour for one service, with preparation done in advance.
 -->

@@ -13,7 +13,7 @@ Ask Claude Code, naming the team or rotation. For example:
 
 - "How was the quotes team's on-call last month?"
 - "Is the platform rotation's load sustainable? Compare this quarter with last."
-- "Give me a one-line on-call summary for each team in the claims domain, for the leadership
+- "Give me a one-line on-call summary for each team in the claims department, for the leadership
   review."
 
 ## What it needs

@@ -4,7 +4,7 @@ The `reliability-for-leaders` module of [SRE education](../../README.md), in the
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
-> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 For VPs, directors and senior managers: reliability as a business decision, what the platform and SRE teams ask of teams and why (incidents, postmortems, on-call, releases and launches), and how to sponsor it without mandating it.
@@ -48,6 +48,6 @@ Each session follows the template in `CURRICULUM.md`: a prediction to open, an a
 - [ ] **On-call policy:** session 2, slide 9: response times, compensation and rest; and who
       owns the policy (session 2, slide 17 notes).
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/reliability-for-leaders/*.md`.

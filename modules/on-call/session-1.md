@@ -60,7 +60,7 @@ Read the objectives out. Come back to them in "Check yourself".
 <NotGoogle compact />
 
 <!--
-Point at "How we'll work with you": each team runs its own on-call. Domain SREs can help review alert load and rotations, if asked.
+Point at "How we'll work with you": each team runs its own on-call. Department SREs can help review alert load and rotations, if asked.
 -->
 
 ---
@@ -342,6 +342,6 @@ Session 1 of 2 · Sustainable on-call
 Likely questions:
 
 - "Our team is too small for a rotation of 8." Most are. Measure the load, keep it low, and share rotations with a related team if it helps.
-- "Who decides if the load is too high?" The team, with its manager. Domain SREs can help analyse the pages.
+- "Who decides if the load is too high?" The team, with its manager. Department SREs can help analyse the pages.
 - "Should developers be on call for their own services?" At Acme, teams own their services. The aim is to make that sustainable.
 -->

@@ -52,7 +52,7 @@ or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes
 - **Slide 7:** the 10 to 30 minutes in the notes is a suggestion, not a Google figure.
 - **Slide 9:** "expand, then contract" answers most migration worries.
 - **Slide 10:** the show of hands on old flags usually gets a laugh.
-- **Slide 12:** domain SREs can review a launch if asked. Don't promise capacity that doesn't
+- **Slide 12:** department SREs can review a launch if asked. Don't promise capacity that doesn't
   exist.
 
 ## Questions you'll get

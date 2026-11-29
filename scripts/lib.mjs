@@ -192,15 +192,19 @@ export function readAudiences() {
   }
 }
 
-/** The SRE assignments file: which SRE each domain, team and service has. */
+/** The SRE assignments file: departments, their teams and people, and which SRE each one has. */
 export const SRE_ASSIGNMENTS = 'sre-assignments.json'
 
 /**
- * Reads an SRE assignments file and works out both directions from it. Each fact is held once:
- * a domain's SRE, a team's domain, a service's team. A team's or service's own `sre` wins.
- *   sreOf.team(id), sreOf.service(id)  -> { sres: [ids], from: 'service' | 'team' | 'domain' } or null
- *   responsibilities(sreId)            -> { domains, teams, services } (ids), each where the SRE applies
- * `problems` lists broken references and duplicate ids; the lookups skip what they can't resolve.
+ * Reads an SRE assignments file and works out both directions from it. Departments contain
+ * teams, and teams contain people. Every SRE is a person in one team, the SRE team (`sreTeam`).
+ * Each fact is held once: a department's SRE, a team's department, a service's team. A team's
+ * or service's own `sre` wins over its department's.
+ *   sreOf.team(id), sreOf.service(id)  -> { sres: [person ids], from: 'service' | 'team' | 'department' } or null
+ *   responsibilities(sreId)            -> { departments, teams, services } (ids), each where the SRE applies
+ * `sres` maps each SRE's id to their entry (the SRE team's people); `people` maps every person's
+ * id to { ...entry, team }. `problems` lists broken references and duplicate ids; the lookups skip
+ * what they can't resolve.
  */
 export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   const data = readJson(path)
@@ -208,9 +212,9 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   const list = value => value === undefined
     ? []
     : [value].flat()
-  const index = (kind) => {
+  const index = (kind, entries) => {
     const byId = new Map()
-    for (const entry of data[kind] ?? []) {
+    for (const entry of entries) {
       if (!entry?.id)
         problems.push(`${kind}: an entry has no id: ${JSON.stringify(entry).slice(0, 60)}`)
       else if (byId.has(entry.id))
@@ -220,25 +224,35 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
     }
     return byId
   }
-  const sres = index('sres')
-  const domains = index('domains')
-  const teams = index('teams')
-  const services = index('services')
+  const departments = index('departments', data.departments ?? [])
+  const teams = index('teams', data.teams ?? [])
+  const services = index('services', data.services ?? [])
+  const people = index('people', (data.teams ?? []).flatMap(team => (team.people ?? []).map(person => ({
+    ...person,
+    team: team.id,
+  }))))
+
+  const sreTeam = data.sreTeam
+  if (!sreTeam && (data.teams ?? []).length)
+    problems.push('"sreTeam" should name the team the SREs are in')
+  else if (sreTeam && !teams.has(sreTeam))
+    problems.push(`"sreTeam" is "${sreTeam}", which isn't in "teams"`)
+  const sres = new Map([...people].filter(([, person]) => person.team === sreTeam))
 
   const checkSres = (where, value) => {
     for (const id of list(value)) {
-      if (!sres.has(id))
-        problems.push(`${where}: no SRE called "${id}" in "sres"`)
+      if (!sres.has(id)) {
+        problems.push(people.has(id)
+          ? `${where}: "${id}" isn't in the SRE team ("${sreTeam}")`
+          : `${where}: no person called "${id}" in the SRE team ("${sreTeam}")`)
+      }
     }
   }
-  for (const domain of domains.values()) {
-    if (!list(domain.sre).length)
-      problems.push(`domains: "${domain.id}" names no SRE`)
-    checkSres(`domains: "${domain.id}"`, domain.sre)
-  }
+  for (const department of departments.values())
+    checkSres(`departments: "${department.id}"`, department.sre)
   for (const team of teams.values()) {
-    if (!domains.has(team.domain))
-      problems.push(`teams: "${team.id}" is in domain "${team.domain}", which isn't in "domains"`)
+    if (!departments.has(team.department))
+      problems.push(`teams: "${team.id}" is in department "${team.department}", which isn't in "departments"`)
     checkSres(`teams: "${team.id}"`, team.sre)
   }
   for (const service of services.values()) {
@@ -259,8 +273,8 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
       }
     }
     return {
-      sres: known(list(domains.get(team.domain)?.sre)),
-      from: 'domain',
+      sres: known(list(departments.get(team.department)?.sre)),
+      from: 'department',
     }
   }
   const ofService = (id) => {
@@ -273,13 +287,12 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
         from: 'service',
       }
     }
-    const viaTeam = ofTeam(service.team)
-    return viaTeam ?? { sres: [], from: 'team' }
+    return ofTeam(service.team) ?? { sres: [], from: 'team' }
   }
   const responsibilities = sreId => ({
-    domains: [
-      ...domains.values(),
-    ].filter(domain => list(domain.sre).includes(sreId)).map(domain => domain.id),
+    departments: [
+      ...departments.values(),
+    ].filter(department => list(department.sre).includes(sreId)).map(department => department.id),
     teams: [
       ...teams.keys(),
     ].filter(id => ofTeam(id).sres.includes(sreId)),
@@ -289,10 +302,12 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   })
   return {
     data,
-    sres,
-    domains,
+    sreTeam,
+    departments,
     teams,
     services,
+    people,
+    sres,
     problems,
     sreOf: { team: ofTeam, service: ofService },
     responsibilities,
@@ -301,16 +316,24 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
 
 /**
  * The answers `npm run sre` prints and the site's API serves, from readSreAssignments():
- *   service(id) -> { service, name, team, domain, sres: [{ id, name, contact }], from } or null
- *   team(id)    -> { team, name, domain, sres, from, services } or null
- *   sre(id)     -> { sre: { id, name, contact }, domains, teams, services } or null
- *   map()       -> { services: { id: [sre ids] }, teams: { id: [sre ids] }, sres: { id: { domains, teams, services } } }
+ *   service(id)    -> { service, name, team, department, sres: [{ id, name, contact }], from } or null
+ *   team(id)       -> { team, name, department, sres, from, people, services } or null
+ *   department(id) -> { department, name, sres, teams } or null
+ *   sre(id)        -> { sre: { id, name, contact }, departments, teams, services } or null
+ *   map()          -> { services, teams, departments: { id: [SRE ids] }, sres: { id: { departments, teams, services } } }
  */
-export function sreLookups({ sres, teams, services, sreOf, responsibilities }) {
-  const person = id => ({
-    id,
-    ...sres.get(id),
-  })
+export function sreLookups({ departments, teams, services, sres, sreOf, responsibilities }) {
+  const list = value => value === undefined
+    ? []
+    : [value].flat()
+  const person = (id) => {
+    const { team, ...entry } = sres.get(id) ?? {}
+    return {
+      id,
+      ...entry,
+    }
+  }
+  const departmentSres = id => list(departments.get(id)?.sre).filter(sre => sres.has(sre))
   return {
     service(id) {
       const service = services.get(id)
@@ -321,7 +344,7 @@ export function sreLookups({ sres, teams, services, sreOf, responsibilities }) {
         service: id,
         name: service.name ?? null,
         team: service.team,
-        domain: teams.get(service.team)?.domain ?? null,
+        department: teams.get(service.team)?.department ?? null,
         sres: ids.map(person),
         from,
       }
@@ -334,12 +357,26 @@ export function sreLookups({ sres, teams, services, sreOf, responsibilities }) {
       return {
         team: id,
         name: team.name,
-        domain: team.domain,
+        department: team.department,
         sres: ids.map(person),
         from,
+        people: (team.people ?? []).map(member => member.id),
         services: [
           ...services.values(),
         ].filter(service => service.team === id).map(service => service.id),
+      }
+    },
+    department(id) {
+      const department = departments.get(id)
+      if (!department)
+        return null
+      return {
+        department: id,
+        name: department.name,
+        sres: departmentSres(id).map(person),
+        teams: [
+          ...teams.values(),
+        ].filter(team => team.department === id).map(team => team.id),
       }
     },
     sre(id) {
@@ -358,6 +395,12 @@ export function sreLookups({ sres, teams, services, sreOf, responsibilities }) {
         teams: Object.fromEntries([
           ...teams.keys(),
         ].map(id => [id, sreOf.team(id).sres])),
+        departments: Object.fromEntries([
+          ...departments.keys(),
+        ].map(id => [
+          id,
+          departmentSres(id),
+        ])),
         sres: Object.fromEntries([
           ...sres.keys(),
         ].map(id => [

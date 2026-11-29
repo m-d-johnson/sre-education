@@ -4,7 +4,7 @@ The `monitoring-alerting` module of [SRE education](../../README.md), in the **O
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
-> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 What to measure, and how to page people only when users are hurting.
@@ -44,6 +44,6 @@ Each session follows the template in `CURRICULUM.md`: a prediction to open, an a
 - [ ] **Page volume (optional):** session 2, slide 7: page volume and the share that needed
       action, for teams that track it.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/monitoring-alerting/*.md`.

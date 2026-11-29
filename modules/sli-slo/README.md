@@ -11,7 +11,7 @@ one 45-slide source deck, `slo-intro.md`. The talk does three things:
 2. **Sells** them: why they matter to Acme's customers, and what each role gets out of them.
 3. **Equips** teams to set up their own SLOs, leaning on the tools Acme already has: the
    Acme AI skill, the Datadog MCP, the Backstage SLO generator, the SLO policy on the Acme wiki
-   and each domain's SRE.
+   and each department's SRE.
 
 The deck is built with [Slidev](https://sli.dev): Markdown slides, Vue components, presenter
 notes on every slide.
@@ -101,7 +101,7 @@ there for questions, the follow-up email and the worksheet.
 Four messages the talk makes a point of:
 
 - **AI drafts; you decide.** The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
-  our format) can help with almost every step. The team owns the result, and their domain SRE
+  our format) can help with almost every step. The team owns the result, and their department's SRE
   can review it with them.
 - **Everything ends up in Pulumi, for good reasons.** Prototype SLOs in Datadog as much as you
   like, then manage every SLO and alert with Pulumi, for review, history and easy recreation, and

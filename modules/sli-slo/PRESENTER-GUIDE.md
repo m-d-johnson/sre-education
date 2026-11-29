@@ -21,7 +21,7 @@ You don't need to be an SRE to present it.
 2. Believe it's worth doing for their own service, and why.
 3. Know that **they won't be doing it from scratch**: the Acme AI skill (which uses the
    Datadog MCP and writes the Pulumi) can help with almost every step, alongside the Backstage
-   SLO generator, the SLO policy on the Acme wiki and their domain SRE.
+   SLO generator, the SLO policy on the Acme wiki and their department's SRE.
 4. Know the default, and why: prototype freely, then manage every SLO and alert with Pulumi, for
    review, history and easy recreation.
 5. Know the scope: start with one microservice, and an SLO that covers only its own requests.
@@ -39,7 +39,7 @@ number we agreed on before anything broke.
 
 - [ ] Find out who's coming and which services they own. Pick **one real service** from the
       audience to use as the running example and the live demo.
-- [ ] Know the **domain SRE** for each domain in the room, and name them on slide 24.
+- [ ] Know the **department's SRE** for each department in the room, and name them on slide 24.
 - [ ] Run the live AI demo (below) on that service. Save screenshots or a transcript as a
       fallback.
 - [ ] Use the Datadog MCP to pull **one real number** for slide 17 ("Why this matters at
@@ -231,7 +231,7 @@ this out alone.**
 - **Slide 23, the whole process:** show the eight steps first, so the tools on the next slide
   have something to hang on. **Read the scope line out:** one microservice, measured on its own
   requests. Journeys across several services come next: the aim is an SLI for each critical user journey.
-- **Slide 24, the toolkit:** go through all five cards. Name each domain SRE if you can. If
+- **Slide 24, the toolkit:** go through all five cards. Name each department's SRE if you can. If
   you only remember one slide in Part 3, make it this one.
 - **Slide 25, the AI conversation:** better still, **replace it with a live demo** (below).
   Stress the closing line: **AI drafts; you decide.** The team owns the SLO.
@@ -262,7 +262,7 @@ this out alone.**
 
 - **Slide 42, the ask** (session 2 only): the last slide before questions, so the ask is what people leave with.
   It's an invitation, not a mandate: ask for volunteer teams to go first, and say who to go to for
-  help (domain SRE). If there's a date for the pilots, say it, but not as a deadline for everyone.
+  help (department's SRE). If there's a date for the pilots, say it, but not as a deadline for everyone.
 - **Slide 43, questions:** if the prompts come up, paste the cheat sheet (39) into the chat.
 - **Slide 44, further reading:** an appendix. Don't present it; it goes in the follow-up email.
 
@@ -282,7 +282,7 @@ owned by someone in the room, and ask that person first.
 4. **Acme AI skill:** "Write the Pulumi for this SLO and its burn-rate alerts." Show the code,
    and point out that this, not a hand-made SLO, is what gets merged. Don't open the PR in the
    session.
-5. Close with: "That's a first draft in a few minutes. Now it goes to your domain SRE."
+5. Close with: "That's a first draft in a few minutes. Now it goes to your department's SRE."
 
 **If it goes wrong** (auth, the MCP isn't connected, slow answers): switch to your saved
 screenshots or transcript, and say it's a recording. Don't debug live.
@@ -295,10 +295,10 @@ fine to show to this audience.
 | Question | Suggested answer |
 |---|---|
 | "Can I trust the AI's numbers?" | Treat them as a draft. Check them in Datadog before they go into an SLO. AI drafts; you decide. |
-| "Won't AI-suggested SLOs all be generic?" | The suggestion is a starting point. Your knowledge of your users is what makes it right, and your domain SRE reviews it. |
+| "Won't AI-suggested SLOs all be generic?" | The suggestion is a starting point. Your knowledge of your users is what makes it right, and your department's SRE reviews it. |
 | "What data can the Datadog MCP see? Is it safe?" | Don't guess. Point them to the tool's owners and documentation (add the link: see LAUNCH-TODO). |
 | "I don't use AI tools." | Everything works without them: the worksheet, Datadog and the Backstage generator. The AI just makes the first draft faster. |
-| "Who decides if the AI and the SRE disagree?" | The team that owns the service, with advice from the domain SRE. |
+| "Who decides if the AI and the SRE disagree?" | The team that owns the service, with advice from the department's SRE. |
 
 ## Other questions you'll get
 
@@ -318,7 +318,7 @@ fine to show to this audience.
 | "How long will it take?" | An afternoon for the first draft with the tools, plus a conversation with product about the policy. |
 | "Where do the 14.4× and 6× come from?" | The Google SRE Workbook, "Alerting on SLOs" (slide 44). |
 
-If you don't know an answer, say so and follow up. Refer SLO-design questions to the domain SRE.
+If you don't know an answer, say so and follow up. Refer SLO-design questions to the department's SRE.
 
 ## Things not to say
 
@@ -334,7 +334,7 @@ If you don't know an answer, say so and follow up. Refer SLO-design questions to
 
 - [ ] Within a day: send the slides, the worksheet, the prompts cheat sheet, and links to the
       AI skill, the Backstage generator, the wiki policy and the Datadog MCP setup.
-- [ ] Send each team its domain SRE's name and channel.
+- [ ] Send each team the name and channel of its department's SRE.
 - [ ] Follow adoption: in Datadog, filter SLOs by `team:` tag. Check in with the pilot teams, and
       ask what got in their way.
 - [ ] Collect feedback, and share what to improve with the other presenters.
@@ -351,4 +351,4 @@ If you don't know an answer, say so and follow up. Refer SLO-design questions to
 | **Burn rate** | How fast the budget is being spent. 1× runs out exactly at the end of the window |
 | **SLA** | Service Level Agreement: a contract with customers, with penalties. Not this session's topic |
 | **Error budget policy** | What the team agrees to do as the budget runs low. Acme's is on the Acme wiki |
-| **Domain SRE** | The SRE who supports your domain. Ask them for help with SLIs and SLOs |
+| **Department's SRE** | The SRE who supports your department. Ask them for help with SLIs and SLOs |

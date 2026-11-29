@@ -329,6 +329,6 @@ Session 2 of 2 · Cascading failures
 Likely questions:
 
 - "Does our service mesh do this for us?" It can provide timeouts, retries and circuit breakers. Check they're set, and that retries aren't added at several layers.
-- "How do we load test safely?" In a separate environment first, and announce it. Domain SREs can help plan one.
+- "How do we load test safely?" In a separate environment first, and announce it. Department SREs can help plan one.
 - "What if the slow dependency is another Acme team's?" Talk to them, and protect yourself with timeouts and bulkheads meanwhile.
 -->

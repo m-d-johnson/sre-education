@@ -60,7 +60,7 @@ Read the objectives out. Come back to them in "Check yourself".
 <NotGoogle compact />
 
 <!--
-Point at "How we'll work with you": domain SREs can help plan a load test or review a service's limits, if asked.
+Point at "How we'll work with you": department SREs can help plan a load test or review a service's limits, if asked.
 -->
 
 ---

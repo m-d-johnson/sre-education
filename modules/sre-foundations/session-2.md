@@ -432,7 +432,7 @@ Session 2 of 2 · Embracing risk
 Seven minutes of questions. Common ones:
 
 - "Won't a lower target make us lazy?" No: the target is what users need, and the budget is spent deliberately. Teams that blow it slow down.
-- "Who decides the target?" The team and product, with advice from the domain SRE, following the SLO policy on the Acme wiki.
+- "Who decides the target?" The team and product, with advice from the department's SRE, following the SLO policy on the Acme wiki.
 - "What about outages that aren't our fault?" They still affect users, so they still spend budget. Design for them: retries, caching, fallbacks.
 
 If you don't know an answer, say so and follow up.

@@ -22,7 +22,7 @@ pace together.
 - The **GitHub MCP**: READMEs, architecture notes, playbooks and postmortems.
 - Optionally, your paging tool's MCP, for the schedule.
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

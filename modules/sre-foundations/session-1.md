@@ -334,9 +334,9 @@ Reliability is part of the job of the team that builds the service, not a separa
 
 </Card>
 
-<Card v-click title="Your domain SRE helps" icon="i-carbon-user-favorite" tone="accent">
+<Card v-click title="Your department's SRE helps" icon="i-carbon-user-favorite" tone="accent">
 
-Each domain has an SRE for advice, reviews and a second opinion on SLOs.
+Each department has an SRE for advice, reviews and a second opinion on SLOs.
 
 </Card>
 
@@ -354,20 +354,20 @@ The SLO policy on the Acme wiki sets Acme's shared guidance on SLOs and error bu
 
 </div>
 
-<Placeholder v-click label="To add: how to reach your domain SRE">
+<Placeholder v-click label="To add: how to reach your department's SRE">
 
-- TODO (maintainers): the list of domains and their SREs, and the channel to ask in
+- TODO (maintainers): the list of departments and their SREs, and the channel to ask in
 
 </Placeholder>
 
 <!--
-This is the Acme part. The message: SRE here isn't a team you hand your service to. Your team owns its service; your domain SRE helps; the tools do the heavy lifting; the policies set shared defaults, each with its reasoning.
+This is the Acme part. The message: SRE here isn't a team you hand your service to. Your team owns its service; your department's SRE helps; the tools do the heavy lifting; the policies set shared defaults, each with its reasoning.
 
-Name the domain SREs in the room if you can.
+Name the department SREs in the room if you can.
 
 The tools are the same ones the Service level objectives module uses: the Acme AI skill (which uses the Datadog MCP and writes Pulumi in Acme's format), and the Backstage SLO generator. Whatever is generated, it ends up managed in Pulumi.
 
-TODO (maintainers): replace the placeholder with how to find your domain SRE, and check that the description of the engagement model matches how Acme works.
+TODO (maintainers): replace the placeholder with how to find your department's SRE, and check that the description of the engagement model matches how Acme works.
 -->
 
 ---
@@ -417,7 +417,7 @@ If someone asks "what counts as operational work?", the answer is anything from 
 <div class="grid gap-3 mt-2">
 <Card title="1. What problem was SRE invented to solve?" icon="i-carbon-help"><div v-click class="text-muted">Operations work that grows with the service, and developers and operations pulling in opposite directions.</div></Card>
 <Card title="2. What does the 50% rule protect?" icon="i-carbon-help"><div v-click class="text-muted">Time for engineering: at least half the time goes on making the service better, not just running it.</div></Card>
-<Card title="3. Do you need an SRE job title to do SRE?" icon="i-carbon-help"><div v-click class="text-muted">No. It's a set of practices. At Acme, your team owns its service and your domain SRE helps.</div></Card>
+<Card title="3. Do you need an SRE job title to do SRE?" icon="i-carbon-help"><div v-click class="text-muted">No. It's a set of practices. At Acme, your team owns its service and your department's SRE helps.</div></Card>
 </div>
 
 <!--
@@ -443,7 +443,7 @@ Then point at the next session: "Next time: how reliable should a service be? Hi
 
 <Placeholder label="To add: Acme links">
 
-- TODO (maintainers): links to the domain SRE list and the SLO policy
+- TODO (maintainers): links to the department's SRE list and the SLO policy
 
 </Placeholder>
 
@@ -465,7 +465,7 @@ Session 1 of 2 · SRE in a nutshell
 Seven minutes of questions. Common ones:
 
 - "Is SRE just ops with a new name?" No: the 50% rule and error budgets change what the team works on and how decisions are made.
-- "Do we need SREs to do SRE?" The practices work in any team. Your domain SRE is the person who knows how Acme's production really behaves: they make it much easier, and their work is what keeps the platform every team ships on running.
+- "Do we need SREs to do SRE?" The practices work in any team. Your department's SRE is the person who knows how Acme's production really behaves: they make it much easier, and their work is what keeps the platform every team ships on running.
 - "How is this different from platform engineering?" Platform teams build shared tools; SRE is about running services reliably. They overlap, and many tools serve both.
 
 If you don't know an answer, say so and follow up.

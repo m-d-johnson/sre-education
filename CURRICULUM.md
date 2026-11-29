@@ -182,7 +182,7 @@ Two add-ons, for any role:
 1. **SREs and platform engineers first.** Their dry runs are their training, and teams shouldn't
    be sent to them for help before they're ready.
 2. **Leaders next.** Ask them to sponsor the work, not to mandate it.
-3. **Two or three volunteer pilot teams,** with help from their domain SRE. Present their results
+3. **Two or three volunteer pilot teams,** with help from their department's SRE. Present their results
    with them: a peer saying "this helped us" persuades more than any slide.
 4. **Then everyone else,** with the pilots' story and the platform's own SLOs as evidence.
 
@@ -192,14 +192,14 @@ Two add-ons, for any role:
 |---|---|
 | `placeholder` | An outline: objectives, hook, parts and slide titles, with `<Placeholder>` boxes for content |
 | `draft` | Content written and checked in a browser; not yet dry-run or reviewed |
-| `ready` | Dry-run, timed, reviewed by a domain SRE, with a presenter guide |
+| `ready` | Dry-run, timed, reviewed by an SRE, with a presenter guide |
 
 A module's status is in its `package.json` (`"sreEducation": { "status": … }`) and on the
 site's index page.
 
 ## Turning a placeholder into a module
 
-1. Agree the outline with a domain SRE: objectives, hook, parts and exercise.
+1. Agree the outline with an SRE: objectives, hook, parts and exercise.
 2. Collect the Acme facts each `TODO (maintainers)` asks for.
 3. Write the slides and speaker notes. Replace every `<Placeholder>`.
 4. Write the presenter guide. Model it on the SLO module's.

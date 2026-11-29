@@ -60,7 +60,7 @@ Retrieval warm-up from session 2: "what comes before finding the root cause?" (M
 <NotGoogle compact />
 
 <!--
-Point at "How we'll work with you" briefly. Practice sessions are offered, not imposed: domain SREs can help run the first one.
+Point at "How we'll work with you" briefly. Practice sessions are offered, not imposed: department SREs can help run the first one.
 -->
 
 ---
@@ -275,7 +275,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="incident-response/session-3" />
 
 <!--
-A date in the calendar is the commitment. Domain SREs can help facilitate the first one: offer it.
+A date in the calendar is the commitment. Department SREs can help facilitate the first one: offer it.
 -->
 
 ---
@@ -319,5 +319,5 @@ Likely questions:
 
 - "We don't have time for drills." A 20-minute tabletop takes no preparation. Start there.
 - "Isn't testing in production dangerous?" Done carelessly, yes. Start small, announce it, and have a stop button.
-- "Who runs the first one?" A domain SRE can help facilitate it.
+- "Who runs the first one?" A department's SRE can help facilitate it.
 -->

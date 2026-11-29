@@ -100,7 +100,7 @@ in plain words; you still review what it produces, as you would anyone's.
   English.
 - Pull requests run the checks and build the site; the built site is attached to the run, so
   reviewers can look at the slides without building them.
-- For changes to what a session teaches, ask a domain SRE or the module's presenter to review.
+- For changes to what a session teaches, ask an SRE or the module's presenter to review.
 - Merging to `main` publishes a release numbered `yyyymmddnn` and deploys the site.
 
 ## Things that catch people out

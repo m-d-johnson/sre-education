@@ -26,7 +26,7 @@ postmortem meeting. Ask it to save the draft to a file, or to use your team's te
 - The **GitHub MCP**, for deploys, merged pull requests and config changes around the incident.
 - Optionally, your incident notes or channel export, and your team's postmortem template.
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

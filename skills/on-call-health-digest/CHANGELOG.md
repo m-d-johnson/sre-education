@@ -1,5 +1,9 @@
 # Changelog: on-call-health-digest
 
+## 1.3.3
+
+2026-11-29. Says "department" rather than "domain" for a group of teams, as the curriculum now does.
+
 ## 1.3.2
 
 2026-11-28. After a review of the newest skills: points to `production-meeting-prep` where it fits;

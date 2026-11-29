@@ -4,7 +4,7 @@ The `toil-automation` module of [SRE education](../../README.md), in the **Found
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Both sessions are written and checked in a browser. They haven't been
-> dry-run or reviewed by a domain SRE yet, and a few slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and a few slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 Recognising toil, measuring it, and automating it away without building something worse.
@@ -45,6 +45,6 @@ The objectives, hook and exercise for each session are on its slides 2, 4 and 15
       infrastructure, or only some (the slide only claims Datadog SLOs and alerts).
 - [ ] **Acme links** on both "Further reading" slides.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/toil-automation/*.md`.

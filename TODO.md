@@ -46,9 +46,10 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 
 ### People and how SREs work with teams
 
-- [ ] The list of domains, their SREs, and the channel to ask in. Record them in
-      [`sre-assignments.json`](sre-assignments.json), with the teams in each domain and the
-      services each team owns; `npm run sre` then answers both ways. *Used in: What SRE is (S1,
+- [ ] The list of departments, their SREs, and the channel to ask in. Record them in
+      [`sre-assignments.json`](sre-assignments.json) as departments: each department's SRE and
+      teams, each team's people, the SREs in the SRE team (in Infrastructure; confirm its name),
+      and the services each team owns. `npm run sre` then answers both ways. *Used in: What SRE is (S1,
       slides 13 and 16); SLO module (slides 24 and 42); Production readiness.*
 - [ ] Acme's SRE engagement model: how SREs work with teams, from advice to reviews. *Used in:
       What SRE is (S1, slide 13); Production readiness (S1).*
@@ -179,7 +180,7 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [x] **Data examples in the SLO module:** add a batch or pipeline example to the steps on
       choosing the SLI and defining good and valid events, so data engineers see themselves.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
-      audience and time it, have a domain SRE review it, then set its status to `ready`.
+      audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
 - [ ] **Overlap between modules:** "What SRE is" (session 2) and the SLO module both cover why
       100% is the wrong target and what an error budget is. The SLO presenter guide says how to
@@ -193,7 +194,7 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 ## 3. Delivery
 
 - [ ] **Hosting:** publish the combined `site/` (`npm run build:site`) somewhere internal,
-      behind Acme sign-in. Private GitHub Pages isn't available. Ask a domain SRE which cloud
+      behind Acme sign-in. Private GitHub Pages isn't available. Ask an SRE which cloud
       Acme uses, and whether there's an internal Kubernetes ingress with sign-in (a small
       nginx container is probably the least work). Otherwise, a private bucket behind a CDN.
       Build it with Pulumi. Not TechDocs, and not a public host.

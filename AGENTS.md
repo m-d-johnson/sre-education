@@ -24,10 +24,10 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
 | `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
 | `scripts/check-notes.mjs` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
-| `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role, and a "Find your domain SRE" tool |
+| `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role, and a "Find your SRE" tool |
 | `scripts/sre-api.mjs` | The site's SRE assignments API: static JSON in `site/api/sre/`, an OpenAPI 3.1 description (`api/openapi.json`, `.yaml`), docs generated from it (`api/`), and `llms.txt` for language models. Keep the answers' shape in step with `sreLookups()` in `lib.mjs`, the skills that read it, and the OpenAPI schemas |
 | `audiences.json` | Who each session and skill is for (the site's role filter); keep it in step with `CURRICULUM.md`'s learning paths. `npm run check` checks it |
-| `sre-assignments.json` | Which SRE each domain, team and service has. Each fact is held once (a domain's SRE, a team's domain, a service's team); `npm run sre` works out both directions. Empty until Acme's domain SREs are given: never invent them. `templates/sre-assignments.example.json` is illustrative |
+| `sre-assignments.json` | Departments, their teams and each team's people, and which SRE each department, team and service has. Every SRE is a person in the SRE team (`sreTeam`). Each fact is held once (a department's SRE, a team's department, a service's team); `npm run sre` works out both directions. Holds only the Infrastructure department and the SRE team until the rest is given: never invent people, teams or assignments. `templates/sre-assignments.example.json` is illustrative |
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
@@ -83,7 +83,7 @@ gaps below. The facts listed as confirmed are the example organisation's; a fork
 and replaces any that aren't true there.
 
 The curriculum teaches Google's methodology, but it must also say how things work at Acme:
-who the domain SREs are, the on-call and incident policies, the tools, the real services. Most
+who the department SREs are, the on-call and incident policies, the tools, the real services. Most
 of that **hasn't been provided yet**. [`TODO.md`](TODO.md#1-acme-facts-processes-and-policies)
 lists every gap and where it's used.
 
@@ -102,8 +102,11 @@ lists every gap and where it's used.
 
 What the maintainers **have** confirmed, and may be used:
 
-- Teams own their services. Each domain has an SRE who advises and, when asked, reviews
+- Teams own their services. Each department has an SRE who advises and, when asked, reviews
   (names not yet given). Teams are unusually autonomous.
+- **Departments contain teams, and teams contain people.** All SREs are in one team, in the
+  **Infrastructure** department. `sre-assignments.json` records it; the SRE team's name and the
+  other departments aren't confirmed yet.
 - Tools: the **Acme AI skill** (uses the **Datadog MCP**, writes Pulumi in Acme's format), the
   **Backstage SLO generator**, and **Datadog** for monitoring. Acme also has an internal
   **Observability audit** and an **SLI/SLO designer**, which use production data and metrics
@@ -112,7 +115,7 @@ What the maintainers **have** confirmed, and may be used:
   yet given).
 - Every SLO and alert ends up managed with **Pulumi**: the expected default, for review, history and
   easy recreation. Prototypes in Datadog are fine, then deleted.
-- **AI drafts; you decide:** the team owns what the AI produces, and the domain SRE can review
+- **AI drafts; you decide:** the team owns what the AI produces, and the department's SRE can review
   it with them.
 - **The aim is an SLI for each critical user journey** (CUJ): the things users come to do, such as
   getting a quote. **Start with one microservice:** first SLOs are scoped to one service's own
@@ -139,7 +142,7 @@ credibility and trust, so it persuades:
   expected default, always with its reasons (review, history, easy recreation).
 - **Avoid mandate words** on slides and in notes: "must", "required", "the rule", "deadline",
   "enforce", "not allowed". Prefer "the default", "we suggest", "why", "you can".
-- **Help is an offer.** Domain SREs "can review it with you"; reviews are asked for, not imposed.
+- **Help is an offer.** Department SREs "can review it with you"; reviews are asked for, not imposed.
 - **Asks are invitations.** Volunteer teams go first. Error budget policies are each team's own
   agreement with its product manager, not consequences imposed from outside.
 - **Speak to every role.** Leaders want decisions and outcomes; managers, prioritisation; software

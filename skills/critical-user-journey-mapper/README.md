@@ -22,7 +22,7 @@ manager confirms the order, and the team picks where to start.
 - The **GitHub MCP**: front-end and API routes, gateway configuration and analytics events.
 - The **Datadog MCP**: RUM sessions, traces and request logs, and existing SLOs.
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

@@ -1,22 +1,61 @@
 {
   "$schema": "../sre-assignments.schema.json",
-  "$comment": "Illustrative only: invented people, domains, teams and services, to show the shape of sre-assignments.json. Try it: npm run sre -- --file templates/sre-assignments.example.json service claims-api",
-  "sres": [
-    { "id": "amara-okafor", "name": "Amara Okafor", "contact": "#sre-quotes" },
-    { "id": "kenji-sato", "name": "Kenji Sato", "contact": "#sre-claims" },
-    { "id": "lucia-fernandez", "name": "Lucía Fernández", "contact": "#sre-data" }
-  ],
-  "domains": [
+  "$comment": "Illustrative only: invented people, departments, teams and services, to show the shape of sre-assignments.json. Try it: npm run sre -- --file templates/sre-assignments.example.json service claims-api",
+  "sreTeam": "sre",
+  "departments": [
+    { "id": "infrastructure", "name": "Infrastructure", "sre": "kenji-sato" },
     { "id": "quotes", "name": "Quotes", "sre": "amara-okafor", "channel": "#sre-quotes" },
     { "id": "claims", "name": "Claims", "sre": "kenji-sato", "channel": "#sre-claims" },
-    { "id": "data", "name": "Data platform", "sre": ["lucia-fernandez", "kenji-sato"] }
+    { "id": "data", "name": "Data", "sre": ["lucia-fernandez", "kenji-sato"] }
   ],
   "teams": [
-    { "id": "pricing", "name": "Pricing", "domain": "quotes" },
-    { "id": "claims-intake", "name": "Claims intake", "domain": "claims" },
-    { "id": "analytics", "name": "Analytics engineering", "domain": "data", "sre": "lucia-fernandez" }
+    {
+      "id": "sre",
+      "name": "SRE",
+      "department": "infrastructure",
+      "people": [
+        { "id": "amara-okafor", "name": "Amara Okafor", "contact": "#sre-quotes" },
+        { "id": "kenji-sato", "name": "Kenji Sato", "contact": "#sre-claims" },
+        { "id": "lucia-fernandez", "name": "Lucía Fernández", "contact": "#sre-data" }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Platform",
+      "department": "infrastructure",
+      "people": [
+        { "id": "tomasz-nowak", "name": "Tomasz Nowak", "role": "engineering manager" }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing",
+      "department": "quotes",
+      "people": [
+        { "id": "priya-raman", "name": "Priya Raman", "role": "engineering manager" },
+        { "id": "joao-silva", "name": "João Silva" }
+      ]
+    },
+    {
+      "id": "claims-intake",
+      "name": "Claims intake",
+      "department": "claims",
+      "people": [
+        { "id": "fatima-haddad", "name": "Fatima Haddad" }
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics engineering",
+      "department": "data",
+      "sre": "lucia-fernandez",
+      "people": [
+        { "id": "sam-oduya", "name": "Sam Oduya" }
+      ]
+    }
   ],
   "services": [
+    { "id": "kubernetes-platform", "team": "platform" },
     { "id": "quote-api", "team": "pricing" },
     { "id": "price-engine", "team": "pricing" },
     { "id": "claims-api", "team": "claims-intake" },

@@ -6,7 +6,7 @@ Steps match the "Reliability you can measure" deck.
 **Help at Acme:** start with the Acme AI skill. It suggests SLIs and targets, reads your
 metrics and history through the Datadog MCP, writes the Pulumi in our format, and can tell you
 what metrics to add if your service doesn't emit them. The Backstage SLO generator is an
-alternative for the code. The SLO policy on the Acme wiki sets Acme's shared guidance, and your domain SRE can
+alternative for the code. The SLO policy on the Acme wiki sets Acme's shared guidance, and your department's SRE can
 help you formulate your SLIs and SLOs.
 
 **The scope:** one microservice, measured on its own requests. The aim is an SLI for each
@@ -19,7 +19,7 @@ AI skill or the Backstage SLO generator; the code on the slides is only illustra
 ## Prompts to get you started
 
 Ask the Acme AI skill. AI drafts; you decide: check the numbers and take the draft to your
-domain SRE.
+department's SRE.
 
 | Step | Example prompt |
 |---|---|

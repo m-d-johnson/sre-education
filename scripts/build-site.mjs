@@ -228,11 +228,11 @@ writeFileSync(join(OUT, 'api', 'index.html'), page({
 
 // Hidden until the script runs: it reads the API, so without JavaScript the docs link stands in.
 const sreFinder = `<section class="group" id="find-your-sre">
-<h2>Find your domain SRE</h2>
-<p>Each domain has an SRE who can advise your team and, when you ask, review your work with you. Type a service, a team or an SRE.
+<h2>Find your SRE</h2>
+<p>Each department has an SRE, from the SRE team, who can advise your team and, when you ask, review your work with you. Type a service, a team, a department or an SRE.
 Also as an <a href="api/">API for scripts and AI tools</a>.</p>
 <form class="finder" hidden>
-<label for="sre-query">Service, team or SRE</label>
+<label for="sre-query">Service, team, department or SRE</label>
 <input id="sre-query" list="sre-ids" autocomplete="off" spellcheck="false" placeholder="${escape(api.ids.services[0] ?? 'quote-api')}">
 <datalist id="sre-ids"></datalist>
 <button type="submit">Find</button>
@@ -248,12 +248,12 @@ const esc = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', 
 const get = path => fetch('api/sre/' + path).then(response => response.ok ? response.json() : null)
 const map = await get('map.json').catch(() => null)
 if (map) {
-  const kinds = [['services', 'service'], ['teams', 'team'], ['sres', 'SRE']]
+  const kinds = [['services', 'service'], ['teams', 'team'], ['departments', 'department'], ['sres', 'SRE']]
   document.getElementById('sre-ids').innerHTML = kinds.flatMap(([kind, label]) => Object.keys(map[kind]).map(id => '<option value="' + esc(id) + '">' + label + '</option>')).join('')
   const people = list => list.length
     ? list.map(sre => '<strong>' + esc(sre.name ?? sre.id) + '</strong>' + (sre.contact ? ' (' + esc(sre.contact) + ')' : '')).join(' and ')
     : 'nobody listed yet'
-  const via = { service: 'named by the service itself', team: 'named by the team', domain: "the domain's SRE" }
+  const via = { service: 'named by the service itself', team: 'named by the team', department: "the department's SRE" }
   const list = items => items.length ? esc(items.join(', ')) : 'none'
   const show = async (query) => {
     const id = query.trim().toLowerCase()
@@ -261,18 +261,20 @@ if (map) {
     const kind = kinds.find(([key]) => id in map[key])?.[0]
     if (!kind) {
       result.innerHTML = Object.keys(map.sres).length
-        ? 'Nothing called <code>' + esc(id) + "</code> is listed. Check the spelling, or ask in your domain's channel."
+        ? 'Nothing called <code>' + esc(id) + "</code> is listed. Check the spelling, or ask in your department's channel."
         : 'No SREs are listed yet.'
       return
     }
     const answer = await get(kind + '/' + encodeURIComponent(id) + '.json')
     if (!answer) { result.textContent = 'That lookup failed. Try again, or use the API.'; return }
     if (kind === 'services')
-      result.innerHTML = '<p>The SRE for <code>' + esc(id) + '</code>: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Owned by the ' + esc(answer.team) + ' team, in the ' + esc(answer.domain) + ' domain.</p>'
+      result.innerHTML = '<p>The SRE for <code>' + esc(id) + '</code>: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Owned by the ' + esc(answer.team) + ' team, in the ' + esc(answer.department) + ' department.</p>'
     else if (kind === 'teams')
-      result.innerHTML = '<p>The SRE for the <code>' + esc(id) + '</code> team: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Domain: ' + esc(answer.domain) + '. Services: ' + list(answer.services) + '.</p>'
+      result.innerHTML = '<p>The SRE for the <code>' + esc(id) + '</code> team: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Department: ' + esc(answer.department) + '. Services: ' + list(answer.services) + '.</p>'
+    else if (kind === 'departments')
+      result.innerHTML = '<p>The SRE for the <code>' + esc(id) + '</code> department: ' + people(answer.sres) + '.</p><p class="meta">Teams: ' + list(answer.teams) + '.</p>'
     else
-      result.innerHTML = '<p>' + people([answer.sre]) + ' is the SRE for:</p><ul><li>Domains: ' + list(answer.domains) + '</li><li>Teams: ' + list(answer.teams) + '</li><li>Services: ' + list(answer.services) + '</li></ul>'
+      result.innerHTML = '<p>' + people([answer.sre]) + ' is the SRE for:</p><ul><li>Departments: ' + list(answer.departments) + '</li><li>Teams: ' + list(answer.teams) + '</li><li>Services: ' + list(answer.services) + '</li></ul>'
     const url = new URL(location.href)
     url.searchParams.set('sre', id)
     history.replaceState(null, '', url)

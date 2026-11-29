@@ -26,7 +26,7 @@ Ask Claude Code, naming the pipeline or dataset. For example:
 - The **GitHub MCP**: the pipeline code, schedule, validation checks, and your Pulumi.
 - From you: who uses the data, and when. It asks about your data platform if it can't tell.
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

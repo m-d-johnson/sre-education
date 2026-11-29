@@ -60,7 +60,7 @@ Read the objectives out. Come back to them in "Check yourself".
 <NotGoogle compact />
 
 <!--
-Point at "How we'll work with you": postmortems are owned by the team that had the incident. Domain SREs can facilitate if asked.
+Point at "How we'll work with you": postmortems are owned by the team that had the incident. Department SREs can facilitate if asked.
 -->
 
 ---
@@ -344,5 +344,5 @@ Likely questions:
 
 - "What if someone really was careless?" Ask what made carelessness easy and costly. If the same mistake is possible tomorrow, the system hasn't been fixed.
 - "Isn't this a lot of writing?" A short postmortem for a small incident is a page. The template helps.
-- "Who writes it?" Usually the incident commander or someone involved, with the team. Domain SREs can facilitate.
+- "Who writes it?" Usually the incident commander or someone involved, with the team. Department SREs can facilitate.
 -->

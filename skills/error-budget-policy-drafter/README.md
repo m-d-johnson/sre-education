@@ -23,7 +23,7 @@ question. After the conversation, it records what you agreed.
 - The **GitHub MCP**: postmortems, release history and any existing policy.
 - The organisation's SLO policy (its link, or a wiki MCP).
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

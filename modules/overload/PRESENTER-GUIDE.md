@@ -60,7 +60,7 @@ Install once at the repository root, then from `modules/overload`: `npm run dev:
 | "Can't we just autoscale?" | It helps, but takes minutes and has limits. Shedding protects you meanwhile. |
 | "What timeout should we use?" | Shorter than your caller's, based on the dependency's real latency. |
 | "Does our service mesh do this?" | It can. Check timeouts and retries are set, and not added at several layers. |
-| "How do we load test safely?" | In a separate environment first, announced. Domain SREs can help plan it. |
+| "How do we load test safely?" | In a separate environment first, announced. Department SREs can help plan it. |
 
 ## Things not to say
 

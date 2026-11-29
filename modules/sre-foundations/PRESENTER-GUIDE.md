@@ -35,7 +35,7 @@ the rest is budget to spend.
 
 - [ ] Find out who's coming. Note anyone who has been on-call: their stories make session 1's
       hook and session 2's vote land.
-- [ ] Know the **domain SRE** for each domain in the room, and name them on session 1's
+- [ ] Know the **department's SRE** for each department in the room, and name them on session 1's
       "How SRE works at Acme" slide (13).
 - [ ] For session 2, have one real service in mind for the "Try it this week" exercise, and
       check you can find its last-30-days availability in Datadog.
@@ -78,7 +78,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
   roughly threefold, and about 70% of outages come from changes. Both are from chapter 1 of the
   SRE book.
 - **Slide 12, SRE and DevOps:** the callout is the message. These are practices, not a job title.
-- **Slide 13, SRE at Acme:** name the domain SREs. Repeat the two Acme defaults people will hear
+- **Slide 13, SRE at Acme:** name the department SREs. Repeat the two Acme defaults people will hear
   again, with their reasons: your team owns its service, and everything ends up in Pulumi (for
   review and history). They're defaults with reasoning, not rules that will be enforced.
 - **Activities:** pairs on slide 6 (does operational work grow with the service?), solo on
@@ -120,14 +120,14 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 | Question | Suggested answer |
 |---|---|
 | "Is SRE just ops with a new name?" | No. The 50% rule and error budgets change what the team works on and how decisions are made. |
-| "Do we need SREs to do SRE?" | No. The practices work in any team. Domain SREs help. |
+| "Do we need SREs to do SRE?" | No. The practices work in any team. Department SREs help. |
 | "How is SRE different from platform engineering?" | Platform teams build shared tools; SRE is about running services reliably. They overlap. |
 | "Won't a lower target make us lazy?" | The target is what users need. The budget is spent deliberately, and teams that blow it slow down. |
-| "Who decides the target?" | The team and product, with advice from the domain SRE, following the SLO policy on the Acme wiki. |
+| "Who decides the target?" | The team and product, with advice from the department's SRE, following the SLO policy on the Acme wiki. |
 | "What about outages that aren't our fault?" | Users feel them anyway, so they spend budget. Design for them: retries, caching, fallbacks. |
 | "Where do the 70% and threefold numbers come from?" | Chapter 1 of the SRE book. They're Google's experience, not Acme's. |
 
-If you don't know an answer, say so and follow up. Send SLO questions to the domain SRE.
+If you don't know an answer, say so and follow up. Send SLO questions to the department's SRE.
 
 ## Things not to say
 

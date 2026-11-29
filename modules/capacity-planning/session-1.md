@@ -60,7 +60,7 @@ Read the objectives out. Come back to them in "Check yourself".
 <NotGoogle compact />
 
 <!--
-Point at "How we'll work with you": domain SREs can help with a forecast or a load test plan, if asked.
+Point at "How we'll work with you": department SREs can help with a forecast or a load test plan, if asked.
 -->
 
 ---
@@ -358,5 +358,5 @@ Likely questions:
 
 - "We autoscale. Do we need to plan?" Yes: autoscaling has limits, takes minutes, and doesn't scale your dependencies.
 - "How far ahead should we forecast?" Far enough to act: as long as it takes to get more capacity, plus a margin.
-- "Who runs load tests?" The team. Domain SREs can help plan the first one.
+- "Who runs load tests?" The team. Department SREs can help plan the first one.
 -->

@@ -1,6 +1,6 @@
 # Error budget digest
 
-A short, regular summary of a team's or domain's SLOs: how much error budget each has left, how
+A short, regular summary of a team's or department's SLOs: how much error budget each has left, how
 fast it's burning, what spent it (matched to deploys and incidents), and what the team's own
 policy says at this level. There's an optional version for leaders with the questions worth
 asking, never a ranking.
@@ -10,11 +10,11 @@ used.
 
 ## How to use it
 
-Ask Claude Code, naming the team or domain. For example:
+Ask Claude Code, naming the team or department. For example:
 
 - "Error budget digest for the quotes team, last week."
 - "Is there enough budget on pricing to ship the database migration on Tuesday?"
-- "Monthly reliability summary for the claims domain, for the leadership meeting."
+- "Monthly reliability summary for the claims department, for the leadership meeting."
 
 ## What it needs
 

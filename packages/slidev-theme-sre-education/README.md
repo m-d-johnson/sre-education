@@ -171,7 +171,7 @@ works offline.
   running text.
 - **Same meaning, same icon** across modules: `i-carbon-target` for SLOs, `i-carbon-wallet` for
   error budgets, `i-carbon-time` for time, `i-carbon-machine-learning-model` for the AI skill,
-  `i-carbon-user-favorite` for the domain SRE, `i-carbon-warning-alt` for warnings.
+  `i-carbon-user-favorite` for the department's SRE, `i-carbon-warning-alt` for warnings.
 - Check a new icon name exists: a wrong name silently renders nothing.
 
 ## Layout rules

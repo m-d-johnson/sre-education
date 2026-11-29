@@ -60,7 +60,7 @@ Read the objectives out. Come back to them in "Check yourself".
 <NotGoogle compact />
 
 <!--
-Point at "How we'll work with you": readiness reviews are something teams ask for, not a gate. Domain SREs can review a service with you, if you ask.
+Point at "How we'll work with you": readiness reviews are something teams ask for, not a gate. Department SREs can review a service with you, if you ask.
 -->
 
 ---
@@ -125,7 +125,7 @@ Activity (2 minutes, pairs): most answers are "at design time" or "before launch
 
 <v-clicks>
 
-- **At Acme, teams own their services.** Domain SREs advise and, when asked, review
+- **At Acme, teams own their services.** Department SREs advise and, when asked, review
 - **Early is cheaper:** at design time, not the week before launch
 - **Their time is limited and valuable,** and the method is new here for everyone
 
@@ -136,7 +136,7 @@ Activity (2 minutes, pairs): most answers are "at design time" or "before launch
 
 <Placeholder label="To add: Acme's SRE engagement model">
 
-- TODO (maintainers): how domain SREs engage with teams, from advice to reviews, and who the domain SREs are
+- TODO (maintainers): how department SREs engage with teams, from advice to reviews, and who the department SREs are
 
 </Placeholder>
 
@@ -146,9 +146,9 @@ Activity (2 minutes, pairs): most answers are "at design time" or "before launch
 <!--
 Google's chapter 32 describes three ways SREs engage: a simple review before taking a service on, early engagement during design, and shared frameworks that make services ready by default. The third scales best: the paved road.
 
-At Acme, the confirmed facts are: teams own their services; each domain has an SRE who advises and reviews when asked. Be candid about what's new: the SRE methodology is new at Acme, and teams and SREs are adopting it together. Domain SREs know how Acme's production really behaves; their time is limited and valuable, so ask early rather than the week before launch.
+At Acme, the confirmed facts are: teams own their services; each department has an SRE who advises and reviews when asked. Be candid about what's new: the SRE methodology is new at Acme, and teams and SREs are adopting it together. Department SREs know how Acme's production really behaves; their time is limited and valuable, so ask early rather than the week before launch.
 
-TODO (maintainers): Acme's SRE engagement model, and the domain SREs' names.
+TODO (maintainers): Acme's SRE engagement model, and the department SREs' names.
 -->
 
 ---
@@ -333,6 +333,6 @@ Session 1 of 2 · What production-ready means
 Likely questions:
 
 - "Is a review required before launch?" At Acme, teams decide. A review is an offer, and it usually saves time later.
-- "Who does the review?" The team, with its domain SRE if it asks.
+- "Who does the review?" The team, with its department's SRE if it asks.
 - "Our service is already in production. Too late?" No: review it now. Most risks are still worth finding.
 -->

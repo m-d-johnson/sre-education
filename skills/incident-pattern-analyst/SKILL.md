@@ -2,7 +2,7 @@
 name: incident-pattern-analyst
 description: Finds patterns across many incidents and postmortems - tagging each consistently by trigger, detection, service and contributing factor from Datadog incidents and events and postmortems in GitHub, then showing what repeats, how incidents are found, which kinds of change cause them, where error budget went, and how many postmortem actions are still open (action-item-tracker follows each one up). Use when someone asks for an incident review across a quarter or year, what keeps causing outages, or which reliability work would help most. Blameless; reports on systems, never people.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Incident pattern analyst
@@ -13,7 +13,7 @@ the few improvements that would prevent the most pain.
 
 ## When to use it
 
-- A quarterly or yearly reliability review, for a team, a domain or the platform.
+- A quarterly or yearly reliability review, for a team, a department or the platform.
 - Someone asks "what keeps causing our outages?" or "where should reliability work go?".
 - To check whether postmortem actions are getting done.
 
@@ -21,7 +21,7 @@ Not for: a single incident (use `postmortem-drafter`).
 
 ## What it needs
 
-- **Required:** the scope (teams, services or a domain) and the period (default: the last
+- **Required:** the scope (teams, services or a department) and the period (default: the last
   quarter).
 - **MCP servers:** Datadog (incidents, monitors and events, deploy markers, SLOs and error budget
   history) and GitHub (postmortems kept in repositories, and issues or pull requests for their

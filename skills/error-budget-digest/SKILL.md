@@ -1,8 +1,8 @@
 ---
 name: error-budget-digest
-description: Writes a short, regular summary of a team's or domain's SLOs and error budgets from the Datadog MCP - budget left per service, how fast it's burning, the events that spent it matched to the deploys and incidents in GitHub and Datadog, and what the team's own error budget policy suggests - with an optional version for leaders that gives the questions worth asking rather than a ranking. Use when someone asks how a team's SLOs are doing, for a weekly or monthly error budget review, or how much budget is left before a risky change (release-risk-advisor reviews the change itself). Read-only.
+description: Writes a short, regular summary of a team's or department's SLOs and error budgets from the Datadog MCP - budget left per service, how fast it's burning, the events that spent it matched to the deploys and incidents in GitHub and Datadog, and what the team's own error budget policy suggests - with an optional version for leaders that gives the questions worth asking rather than a ranking. Use when someone asks how a team's SLOs are doing, for a weekly or monthly error budget review, or how much budget is left before a risky change (release-risk-advisor reviews the change itself). Read-only.
 metadata:
-  version: "1.3.3"
+  version: "1.3.4"
 ---
 
 # Error budget digest
@@ -14,7 +14,7 @@ facts.
 
 ## When to use it
 
-- A weekly or monthly review of a team's or domain's SLOs.
+- A weekly or monthly review of a team's or department's SLOs.
 - Before a risky release: is there budget for it?
 - A leader asks how reliability is going in their area (Reliability for leaders, session 1).
 
@@ -30,7 +30,7 @@ Not for: designing SLOs (use Acme's SLI/SLO designer) or alert noise (use
 
 ## What it needs
 
-- **Required:** the team, domain or services, and the period (default: the last 7 days, within
+- **Required:** the team, department or services, and the period (default: the last 7 days, within
   each SLO's own window).
 - **Helpful:** the team's error budget policy, if it's written down. Ask for it. If there isn't
   one, describe the budget without prescribing actions, and suggest the team agrees one, based

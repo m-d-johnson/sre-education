@@ -4,7 +4,7 @@ The `production-readiness` module of [SRE education](../../README.md), in the **
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
-> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 What "ready for production" means, and how to review a service against it.
@@ -39,11 +39,11 @@ Each session follows the template in `CURRICULUM.md`: a prediction to open, an a
 
 ## Before it's ready
 
-- [ ] **SRE engagement model:** session 1, slide 7: how domain SREs engage with teams, and who
+- [ ] **SRE engagement model:** session 1, slide 7: how department SREs engage with teams, and who
       they are.
 - [ ] **Readiness checklist:** session 1, slide 13: Acme's production readiness checklist, if
       there is one, and who signs it off.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/production-readiness/*.md`.

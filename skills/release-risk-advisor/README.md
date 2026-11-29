@@ -24,7 +24,7 @@ request if you ask it to.
 - The **GitHub MCP**: the diff, CI and deploy configuration.
 - The **Datadog MCP**: the service's SLOs, error budget and recent deploys.
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

@@ -1,5 +1,9 @@
 # Changelog: incident-pattern-analyst
 
+## 1.3.2
+
+2026-11-29. Says "department" rather than "domain" for a group of teams, as the curriculum now does.
+
 ## 1.3.1
 
 2026-11-28. After a review of the newest skills: suggests `sre-skills-setup` when a server it needs

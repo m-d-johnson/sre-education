@@ -295,7 +295,7 @@ One line per role. Don't read them all: ask people to find their own row, then i
 <QrCode deck="data-pipelines/session-2" />
 
 <!--
-A restore into a scratch location is safe and teaches a lot. Domain SREs can help plan it, if asked.
+A restore into a scratch location is safe and teaches a lot. Department SREs can help plan it, if asked.
 -->
 
 ---

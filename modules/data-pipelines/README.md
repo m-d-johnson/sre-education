@@ -4,7 +4,7 @@ The `data-pipelines` module of [SRE education](../../README.md), in the **For sp
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
-> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 SLIs, SLOs and operations for data engineers: freshness, completeness and correctness, and keeping data safe.
@@ -45,6 +45,6 @@ Each session follows the template in `CURRICULUM.md`: a prediction to open, an a
 - [ ] **Illustrative examples:** session 1, slides 9, 10 and 12: replace with Acme pipelines.
 - [ ] **Backup and restore policy:** session 2, slide 13: Acme's policy for data.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/data-pipelines/*.md`.

@@ -81,15 +81,16 @@ The slides say how things work at Acme. Every one of these must come from your o
   - [ ] **The Acme AI skill**, the **Backstage SLO generator**, the **Observability audit** and the
         **SLI/SLO designer**. Name your own tools, or remove the references.
   - [ ] **The SLO policy** and where it lives.
-  - [ ] **Domain SREs** who advise teams. If your SRE model differs (a central
+  - [ ] **Department SREs** who advise teams. If your SRE model differs (a central
         team, embedded SREs, none yet), the "How we'll work with you" slides and many speaker
-        notes change. Record who covers what in `sre-assignments.json`: your SREs, your domains
-        (each with its SRE), your teams (each with its domain) and your services (each with its
-        team). A team or service can name its own SRE instead. `npm run sre -- service <id>`,
-        `team <id>` and `sre <id>` look them up; `templates/sre-assignments.example.json` shows the
+        notes change. Record who covers what in `sre-assignments.json`: your departments (each with
+        its SRE), your teams (each with its department and its people), the team your SREs are in
+        (`sreTeam`; the example has them in an Infrastructure department) and your services (each
+        with its team). A team or service can name its own SRE instead.
+        `npm run sre -- service <id>`, `team <id>`, `department <id>` and `sre <id>` look them up; `templates/sre-assignments.example.json` shows the
         shape. If your fork is public, think twice before listing people's names and contacts.
         The site publishes it as an API (`api/` on the site) and on its index page, and the AI
-        skills look the domain SRE up there: they name `m-d-johnson/sre-education` and
+        skills look the team's SRE up there: they name `m-d-johnson/sre-education` and
         `https://sre-education.vercel.app`, so change both in `skills/` to your repository and
         site (`npm run fork:status` counts them).
   - [ ] **Synthetic tests can't run inside the clusters yet:** a known limit at Acme, stated in

@@ -232,7 +232,7 @@ About 10 minutes: launching something new, safely.
 </div>
 <div v-click>
 
-<Callout kind="note">Google has a team of Launch Coordination Engineers who review launches. At Acme, your domain SRE can review one with you, if you ask.</Callout>
+<Callout kind="note">Google has a team of Launch Coordination Engineers who review launches. At Acme, your department's SRE can review one with you, if you ask.</Callout>
 
 <Activity minutes="2" kind="pairs" class="mt-3">Your next launch: which of the three on the left is least ready?</Activity>
 
@@ -242,7 +242,7 @@ About 10 minutes: launching something new, safely.
 <!--
 Chapter 27 of the SRE book describes Launch Coordination Engineering at Google: experienced engineers who help teams launch, using a checklist.
 
-At Acme the reviewer is optional and offered: a domain SRE can go through a launch with the team, if they ask. Don't promise more capacity than exists.
+At Acme the reviewer is optional and offered: the department's SRE can go through a launch with the team, if they ask. Don't promise more capacity than exists.
 
 Activity (2 minutes, pairs): monitoring and the rollback plan are the usual answers.
 -->
@@ -349,5 +349,5 @@ Likely questions:
 
 - "Our traffic is too low for a canary." Canary by time instead: deploy to one instance and watch it longer, or use synthetic checks where they can run.
 - "Do we need a canary for every change?" For risky ones, yes. Small, well-tested changes can move faster.
-- "Who reviews launches?" The team owns it. A domain SRE can review it with you, if you ask.
+- "Who reviews launches?" The team owns it. A department's SRE can review it with you, if you ask.
 -->

@@ -223,12 +223,12 @@ sign-in:** once it names real tools, policies and incidents, anyone who can open
 its speaker notes and open presenter mode. Point `siteUrl` (in the theme's `package.json`) at
 that internal address, so the QR codes on the slides lead there.
 
-**Finding a domain SRE.** The index page has a "Find your domain SRE" box, and the site
+**Finding your SRE.** The index page has a "Find your SRE" box, and the site
 publishes the same answers as a read-only API for scripts and AI tools: static JSON under
-`api/sre/` (a service's, team's or SRE's lookup, and the whole map), described by an OpenAPI 3.1
+`api/sre/` (a service's, team's, department's or SRE's lookup, and the whole map), described by an OpenAPI 3.1
 document at `api/openapi.json` with docs at `api/`. `llms.txt` at the site's root is a short guide
 for language models. All of it comes from `sre-assignments.json` and is rebuilt with the site.
-The AI skills that suggest asking the domain SRE look them up there. The API and `llms.txt` allow
+The AI skills that suggest asking the team's SRE look them up there. The API and `llms.txt` allow
 any origin (CORS), on Vercel through CI's prebuilt config and in Docker through
 `docker/nginx.conf`. To preview it with example data:
 `SRE_ASSIGNMENTS_FILE=templates/sre-assignments.example.json npm run build:site`.
@@ -308,7 +308,7 @@ templates/sre-assignments.example.json  an illustrative sre-assignments.json
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
 Dockerfile, compose.yaml  the project in containers: dev, build, pdf and site targets (docker/ holds nginx's config)
 audiences.json            who each session and skill is for: the site's role filter reads it
-sre-assignments.json      which SRE each domain, team and service has (its schema: sre-assignments.schema.json)
+sre-assignments.json      departments, teams and people, and which SRE each has (its schema: sre-assignments.schema.json)
 .claude-plugin/           the Claude Code plugin marketplace, for installing the skills (Copilot reads it too)
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module

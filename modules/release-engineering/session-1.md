@@ -352,6 +352,6 @@ Session 1 of 2 · Release engineering
 Likely questions:
 
 - "Should we stop deploying on Fridays?" Make every deploy boring instead. If Friday still feels risky, ask what would make it safe.
-- "Who approves releases?" The team, with the checks automation runs. Domain SREs can review a risky change if asked.
-- "Is everything in Pulumi?" SLOs and alerts are, by default. Ask your domain SRE about other infrastructure.
+- "Who approves releases?" The team, with the checks automation runs. Department SREs can review a risky change if asked.
+- "Is everything in Pulumi?" SLOs and alerts are, by default. Ask your department's SRE about other infrastructure.
 -->

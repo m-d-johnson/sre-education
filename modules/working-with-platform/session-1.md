@@ -137,7 +137,7 @@ The worked example is the SLO path from the Service level objectives module: the
 <Card title="Datadog and the MCP" icon="i-carbon-chart-line" />
 <Card title="Backstage SLO generator" icon="i-carbon-template" />
 <Card title="Pulumi" icon="i-carbon-code" />
-<Card title="Your domain SRE" icon="i-carbon-user-favorite" tone="accent" />
+<Card title="Your department's SRE" icon="i-carbon-user-favorite" tone="accent" />
 <Card title="The SLO policy" icon="i-carbon-rule" tone="muted" />
 </div>
 
@@ -150,7 +150,7 @@ The worked example is the SLO path from the Service level objectives module: the
 <Activity v-click minutes="2" kind="pairs">Which of these have you used? Which didn't you know existed?</Activity>
 
 <!--
-The six cards are the tools and help the curriculum already mentions. Say one line about each: the Acme AI skill drafts SLOs, queries and code (AI drafts; you decide); Datadog is the monitoring, and the Datadog MCP gives the AI skill access to your metrics; the Backstage SLO generator is the paved road for SLOs and alerts; Pulumi keeps infrastructure and monitoring as reviewed code; your domain SRE gives advice and reviews when you ask; the SLO policy on the Acme wiki is the shared guidance. The placeholder is for the full list of platform services and how to reach the team: fill it before presenting.
+The six cards are the tools and help the curriculum already mentions. Say one line about each: the Acme AI skill drafts SLOs, queries and code (AI drafts; you decide); Datadog is the monitoring, and the Datadog MCP gives the AI skill access to your metrics; the Backstage SLO generator is the paved road for SLOs and alerts; Pulumi keeps infrastructure and monitoring as reviewed code; your department's SRE gives advice and reviews when you ask; the SLO policy on the Acme wiki is the shared guidance. The placeholder is for the full list of platform services and how to reach the team: fill it before presenting.
 
 The activity surfaces what people don't know exists, which is a discovery problem the platform team should hear about.
 -->

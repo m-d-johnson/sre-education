@@ -4,7 +4,7 @@ The `capacity-planning` module of [SRE education](../../README.md), in the **Bui
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
-> dry-run or reviewed by a domain SRE yet, and some slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 Forecasting demand, provisioning for it, and designing systems with real numbers.
@@ -44,6 +44,6 @@ Each session follows the template in `CURRICULUM.md`: a prediction to open, an a
 - [ ] **Design example:** session 2, slides 9 and 12: an Acme-like system, with real numbers if
       they can be shared.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/capacity-planning/*.md`.

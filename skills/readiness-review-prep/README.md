@@ -23,7 +23,7 @@ Ask Claude Code, naming the service. For example:
 - The **GitHub MCP**: CI and deploy configuration, infrastructure code, playbooks and README.
 - Optionally, Acme's readiness checklist, if there is one.
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 
@@ -40,7 +40,7 @@ the conversation.
 
 ## Limits
 
-- It prepares the review; the team and its domain SRE hold it.
+- It prepares the review; the team and its SRE hold it.
 - It never passes, fails or signs off a service.
 - Where it can't check something, it says so rather than guessing.
 

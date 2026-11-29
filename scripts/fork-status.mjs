@@ -71,13 +71,16 @@ const checks = [
   ],
   [
     '4',
-    'Domain SRE mentions (check your model)',
-    count(/\bdomain SREs?\b/gi),
+    'Department SRE mentions (check your model)',
+    count(/\bdepartment(?:'s)? SREs?\b/gi),
   ],
   [
     '4',
-    'No SREs or domains in sre-assignments.json',
-    ['sres', 'domains'].some(kind => !(readJson('sre-assignments.json')[kind] ?? []).length),
+    'No SREs in sre-assignments.json\'s SRE team',
+    (() => {
+      const { sreTeam, teams = [] } = readJson('sre-assignments.json')
+      return !teams.find(team => team.id === sreTeam)?.people?.length
+    })(),
   ],
   [
     '4',

@@ -9,7 +9,7 @@ too. Humans: start with [`README.md`](README.md).
 A [Slidev](https://sli.dev) talk that introduces SLIs, SLOs and error budgets to Acme software
 engineers and engineering managers who don't know SRE. It sells the idea, teaches it, and points
 teams to Acme's tools: the Acme AI skill, the Datadog MCP, the Backstage SLO generator, the SLO
-policy on the Acme wiki and each domain's SRE. The deck, the presenter guide, the worksheet and the
+policy on the Acme wiki and each department's SRE. The deck, the presenter guide, the worksheet and the
 launch TODO list are written to stay in step with each other.
 
 | File | What it is |
@@ -63,7 +63,7 @@ slide you changed in a browser, in the sessions that use it, with all its clicks
    the TODO list. Anything illustrative gets a TODO entry to replace it.
 4. **Keep the deck's messages intact:**
    - *AI drafts; you decide.* The Acme AI skill (which uses the Datadog MCP and writes Pulumi in
-     Acme's format) helps with almost every step; the team owns the result; the domain SRE
+     Acme's format) helps with almost every step; the team owns the result; the department's SRE
      can review it with them.
    - *Everything ends up in Pulumi, for good reasons.* Prototyping SLOs in Datadog is fine; the
      finished SLO and its alerts are managed with Pulumi and the prototype deleted. Always give

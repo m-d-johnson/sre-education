@@ -27,7 +27,7 @@ It shows you three candidate failures with the evidence for each, and recommends
 - The **GitHub MCP**, to read recent pull requests and the repository's playbooks. Without it,
   the scenario is based on Datadog alone, and says so.
 - Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your domain SRE as someone to ask.
+  site's API), to name your SRE as someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

@@ -40,7 +40,7 @@ What the deck (`slo-intro.md`), worksheet (`public/slo-worksheet.md`) and presen
   - [ ] the default window (30 days) and the monthly review on slide 37;
   - [ ] anything the policy requires that the deck doesn't mention (tags, naming, ownership,
         sign-off).
-- [ ] **Domain SREs:** a list of domains → SRE names and channels, to link from slides 24 and 42
+- [ ] **Department SREs:** a list of departments → SRE names and channels, to link from slides 24 and 42
       and include in the follow-up email.
 
 ### Acme examples (they're illustrative placeholders)
@@ -105,7 +105,7 @@ generator. These checks only keep the illustration from being misleading.
       `npm run pdf -- sli-slo` from the repository root. Off in CI for now (see the repository README).
 - [ ] **Hosting:** tracked for the whole curriculum in the repository's
       [`TODO.md`](../../TODO.md#3-delivery).
-- [ ] **Dry run** of both sessions with at least one domain SRE and one engineering manager.
+- [ ] **Dry run** of both sessions with at least one SRE and one engineering manager.
       Time each section: the timings in the presenter guide are estimates, not measured. Correct
       them afterwards, and cut rather than overrun 45 minutes.
 - [ ] **A worked Acme example:** one real service taken through all 8 steps with the tools,

@@ -14,7 +14,7 @@ in each part, "What this means for you" (slide 14), "Try it this week" (slide 15
 
 ## Before the module
 
-- [ ] Fill the placeholders: Acme's SRE engagement model and domain SREs (session 1, slide 7),
+- [ ] Fill the placeholders: Acme's SRE engagement model and department SREs (session 1, slide 7),
       and Acme's readiness checklist, if there is one (session 1, slide 13). See the README.
 - [ ] Read SRE book chapter 32 and appendix B, and workbook chapter 18 (session 1); SRE book
       chapters 32 and 27 (session 2).
@@ -47,7 +47,7 @@ Session 1 uses the usual timing. Session 2 gives Part 2 more time, for the works
 - **Slide 4:** write down the worries from people who voted "worries" or "no". You'll map them
   onto the areas on slides 9 and 10.
 - **Slide 6:** the callout matters: a review is a conversation, not an exam.
-- **Slide 7:** domain SREs know how production really behaves, and their time is limited: say
+- **Slide 7:** department SREs know how production really behaves, and their time is limited: say
   so with respect. The methodology is new here, for everyone. Don't promise review capacity.
 - **Slide 12:** each card links to a module in this curriculum.
 - **Slide 13:** the self-score starts this week's task.
@@ -66,14 +66,14 @@ Session 1 uses the usual timing. Session 2 gives Part 2 more time, for the works
 | Question | Suggested answer |
 |---|---|
 | "Is a review required before launch?" | At Acme, teams decide. A review is an offer, and usually saves time later. |
-| "Who does the review?" | The team, with its domain SRE if it asks. |
+| "Who does the review?" | The team, with its department's SRE if it asks. |
 | "Our service is already live. Too late?" | No: review it now. Most risks are still worth finding. |
 | "We found too much. Where do we start?" | With the finding that would hurt users most. |
 
 ## Things not to say
 
 - Don't describe the review as a gate or a sign-off unless Acme's process says so.
-- Don't promise that domain SREs can review every service: their time is limited, and the
+- Don't promise that department SREs can review every service: their time is limited, and the
   methodology is still new here.
 - Don't criticise a service from the room in front of others: findings are about systems.
 

@@ -4,7 +4,7 @@ The `sre-foundations` module of [SRE education](../../README.md), in the **Found
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Both sessions are written and checked in a browser. They haven't been
-> dry-run or reviewed by a domain SRE yet, and a few slides wait on Acme facts: see
+> dry-run or reviewed by an SRE yet, and a few slides wait on Acme facts: see
 > [Before it's ready](#before-its-ready).
 
 What site reliability engineering is, where it came from, and why "100% reliable" is the wrong goal.
@@ -39,14 +39,14 @@ The objectives, hook and exercise for each session are on its slides 2, 4 and 15
 
 ## Before it's ready
 
-- [ ] **Domain SREs:** session 1, slide 13: the list of domains and their SREs, and the channel
+- [ ] **Department SREs:** session 1, slide 13: the list of departments and their SREs, and the channel
       to ask in. Check the description of how SREs work with teams matches Acme's model.
 - [ ] **A real internal service** with callers that need different things: session 2, slide 10
       (the pricing example is illustrative).
-- [ ] **Acme links** on both "Further reading" slides: the domain SRE list and the SLO policy
+- [ ] **Acme links** on both "Further reading" slides: the department's SRE list and the SLO policy
       on the Acme wiki.
 - [ ] Check the illustrative Acme examples in session 2, slide 9, still match how Acme works.
 - [ ] Dry-run each session with a small audience and time it.
-- [ ] Review by a domain SRE. Then set `"status": "ready"` in `package.json`.
+- [ ] Review by an SRE. Then set `"status": "ready"` in `package.json`.
 
 Find every gap with `grep -rn "TODO (maintainers)\|<Placeholder" modules/sre-foundations/*.md`.

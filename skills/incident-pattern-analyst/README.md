@@ -11,7 +11,7 @@ The Postmortems module explains why patterns beat single fixes.
 
 Ask Claude Code, naming the scope and period. For example:
 
-- "Analyse the claims domain's incidents from last quarter. What keeps happening?"
+- "Analyse the claims department's incidents from last quarter. What keeps happening?"
 - "Which postmortem actions from this year are still open, and did any incident repeat because
   of one?"
 - "Where should the platform team's reliability work go next quarter, based on incidents?"
