@@ -59,6 +59,7 @@ jobs:
       contents: read
     outputs:
       version: ${{ steps.version.outputs.version }}
+      site_url: ${{ steps.site.outputs.url }}
     steps:
       # The stock ARC runner image is minimal; GitHub-hosted runners already have these.
       - name: Prepare the runner
@@ -73,6 +74,12 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+      # The site's address (the theme's siteUrl), for the publish job's checks, which have no checkout.
+      - name: Read the site's address
+        id: site
+        run: |
+          url=$(node -p "require('./packages/slidev-theme-sre-education/package.json').slidev.defaults.siteUrl || ''")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
           cache: npm
       - run: npm ci
 
@@ -153,6 +160,7 @@ jobs:
             --label org.opencontainers.image.version="$VERSION" .
       - name: Serve it and check it answers
         run: |
+          docker rm -f site > /dev/null 2>&1 || true
           docker run -d --name site -p 8080:8080 sre-education:ci
           for attempt in $(seq 1 20); do
             curl -fsS -o /dev/null http://localhost:8080/ && break
@@ -171,7 +179,15 @@ jobs:
         if: env.ON_MAIN == 'true' && env.VERSION != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
+          # Like the release: a re-run of an older run, or one main has moved past, mustn't tag an
+          # older build as latest.
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::notice::main has moved on to ${head::7}; not publishing an image of ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           for tag in "$VERSION" latest; do
             docker tag sre-education:ci "$IMAGE:$tag"
@@ -190,6 +206,7 @@ jobs:
     env:
       GH_REPO: ${{ github.repository }}
       HAS_VERCEL: ${{ secrets.VERCEL_TOKEN != '' }}
+      SITE_URL: ${{ needs.build.outputs.site_url }}
     steps:
       - name: Prepare the runner
         run: |
@@ -273,6 +290,7 @@ jobs:
       # and every deploy then failed with "api-upload-free".
       # Non-fatal: the release above is already published; the next deploy catches up.
       - name: Deploy to Vercel
+        id: deploy
         if: env.HAS_VERCEL == 'true' && steps.newest.outputs.current == 'true'
         continue-on-error: true
         # The CLI reads the token from the environment, so it never appears on a command line.
@@ -285,18 +303,56 @@ jobs:
           mkdir -p .vercel/output
           cp -R site .vercel/output/static
           # Prebuilt output ignores vercel.json's headers, so they go in the Build Output API's
-          # config: the SRE assignments API and llms.txt are readable from any origin, and the
-          # OpenAPI YAML is served as YAML rather than a download.
+          # config, as docker/nginx.conf.template does for the image: nosniff everywhere; the API, llms.txt
+          # and the Markdown copies readable from any origin; the API's files with their own
+          # content types; and a missing API address answered with problem details (JSON).
           cat > .vercel/output/config.json <<'JSON'
           {
             "version": 3,
             "routes": [
-              { "src": "/api/(.*)\\.yaml", "headers": { "Content-Type": "application/yaml; charset=utf-8" }, "continue": true },
-              { "src": "/(api/.*|llms\\.txt)", "headers": { "Access-Control-Allow-Origin": "*" }, "continue": true },
-              { "handle": "filesystem" }
+              { "src": "^/(.*)$", "headers": { "X-Content-Type-Options": "nosniff" }, "continue": true },
+              { "src": "^/api/(.*)\\.yaml$", "headers": { "Content-Type": "application/yaml; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.mmd$", "headers": { "Content-Type": "text/plain; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.excalidraw$", "headers": { "Content-Type": "application/json; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.vcf$", "headers": { "Content-Type": "text/vcard; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.csv$", "headers": { "Content-Type": "text/csv; charset=utf-8" }, "continue": true },
+              { "src": "^/(.*)\\.md$", "headers": { "Content-Type": "text/markdown; charset=utf-8" }, "continue": true },
+              { "src": "^/(api/.*|llms(-full)?\\.txt|.*\\.md)$", "headers": { "Access-Control-Allow-Origin": "*" }, "continue": true },
+              { "handle": "filesystem" },
+              { "handle": "miss" },
+              { "src": "^/api/(.*)$", "dest": "/api/v1/errors/not-found.json", "status": 404, "check": true,
+                "headers": { "Content-Type": "application/problem+json; charset=utf-8", "Access-Control-Allow-Origin": "*" } }
             ]
           }
           JSON
           du -sh .vercel/output/static
           npx --yes vercel@68.0.0 deploy --prebuilt --prod --archive=tgz > vercel-url.txt
           echo "Deployed: $(cat vercel-url.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # continue-on-error above keeps the release green, so say plainly when the deploy failed.
+      - name: Report a failed deploy
+        if: steps.deploy.outcome == 'failure'
+        run: echo "::warning::The Vercel deploy failed; the release is published. See the Deploy to Vercel step." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Check the routes did what they should, on the production address (Vercel can protect a
+      # deployment's own URL): CORS, a JSON 404 for a missing API address, and content types.
+      # Warnings, not failures: the release is already out.
+      - name: Check the deployed site
+        if: steps.deploy.outcome == 'success' && env.SITE_URL != ''
+        run: |
+          failed=0
+          check() {
+            if ! curl -sS -o /dev/null -D - "$SITE_URL$1" | tr -d '\r' | grep -qi "$2"; then
+              echo "::warning::Vercel: $1 should have '$2'"
+              failed=1
+            fi
+          }
+          check /api/v1/index.json 'access-control-allow-origin: \*'
+          check /api/v1/org/services/no-such-service.json '^HTTP/[0-9.]* 404'
+          check /api/v1/org/services/no-such-service.json 'content-type: application/problem+json'
+          check /api/v1/openapi.yaml 'content-type: application/yaml'
+          check /llms.txt 'access-control-allow-origin: \*'
+          check /sli-slo/session-1/index.html.md 'access-control-allow-origin: \*'
+          check / 'x-content-type-options: nosniff'
+          [ "$failed" = 0 ] && echo "The deployed site's routes behave as expected." | tee -a "$GITHUB_STEP_SUMMARY"
+          true

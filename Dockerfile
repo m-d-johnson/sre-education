@@ -41,6 +41,10 @@ CMD ["npm", "run", "pdf", "--", "--all"]
 
 # --- site: only the built site, the default target --------------------------------------------------
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS site
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+# A template, filled in from the environment when the container starts (see the file).
+# SRE_CORS_ORIGIN: who may read the API, llms.txt and the Markdown copies from another origin.
+# "*" suits the public, illustrative version; a fork with a real directory sets "" or its own origin.
+ENV SRE_CORS_ORIGIN="*"
+COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/site /usr/share/nginx/html
 EXPOSE 8080
