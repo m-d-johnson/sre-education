@@ -4,14 +4,15 @@ import { toneVars } from '../utils/tone'
 
 // A highlighted box for a tip, a warning or the key point of a slide. At most one per slide.
 //   <Callout kind="warn">Synthetic tests can't run inside the clusters yet.</Callout>
-// kind: note (default), tip, warn, key. "warn" is the danger tone (red): a callout warns about a
-// risk, while a Card's tone="warn" (yellow) means caution.
-const props = defineProps<{ kind?: 'note' | 'tip' | 'warn' | 'key', title?: string }>()
+// kind: note (default), tip, warn, danger, key. The colours mean what they mean everywhere in the
+// theme: warn is caution (yellow, as a Card's tone="warn"), danger is bad (red).
+const props = defineProps<{ kind?: 'note' | 'tip' | 'warn' | 'danger' | 'key', title?: string }>()
 
 const styles = {
   note: { tone: 'primary', icon: 'i-carbon-information', title: 'Note' },
   tip: { tone: 'ok', icon: 'i-carbon-idea', title: 'Tip' },
-  warn: { tone: 'danger', icon: 'i-carbon-warning-alt', title: 'Watch out' },
+  warn: { tone: 'warn', icon: 'i-carbon-warning-alt', title: 'Watch out' },
+  danger: { tone: 'danger', icon: 'i-carbon-warning-filled', title: 'Danger' },
   key: { tone: 'accent', icon: 'i-carbon-star', title: 'Key point' },
 } as const
 const s = computed(() => styles[props.kind ?? 'note'])

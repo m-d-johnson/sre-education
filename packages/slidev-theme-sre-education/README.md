@@ -117,7 +117,7 @@ Rules:
 | Component | Use it for |
 |---|---|
 | `<Card title="…" icon="i-carbon-…" tone="…" eyebrow="…">` | Grids of two to six related ideas. Hairline box with a coloured top stripe |
-| `<Callout kind="note\|tip\|warn\|key" title="…">` | One highlighted point per slide: the key point, a tip or a warning |
+| `<Callout kind="note\|tip\|warn\|danger\|key" title="…">` | One highlighted point per slide: the key point, a tip, a caution (`warn`, yellow) or something bad (`danger`, red) |
 | `<blockquote>` | Spoken examples and quotations. Add `class="quote-muted"` for a "before" example |
 | `<SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />` | Citing Google's SRE books, on "Further reading" slides |
 | `<Placeholder label="To add: …">` | Content not written yet, or Acme facts still to come |
