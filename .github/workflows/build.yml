@@ -74,13 +74,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
+          cache: npm
       # The site's address (the theme's siteUrl), for the publish job's checks, which have no checkout.
       - name: Read the site's address
         id: site
         run: |
           url=$(node -p "require('./packages/slidev-theme-sre-education/package.json').slidev.defaults.siteUrl || ''")
           echo "url=$url" >> "$GITHUB_OUTPUT"
-          cache: npm
       - run: npm ci
 
       - name: Check the code, decks, theme and skills
