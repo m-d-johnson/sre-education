@@ -1,16 +1,16 @@
 ---
 name: maintain-sre-education
-description: Use for any change to the SRE education curriculum in this repository - writing or editing slides, speaker notes, sessions, modules, presenter guides, handouts, the theme, or CURRICULUM.md. It keeps every change in the house style, tied to the session's objectives, within the 45-minute cap, aimed at the curriculum's five audiences, accessible, persuasive rather than mandating, and free of invented Acme facts, and it says how to verify the result.
+description: Use for any change to the SRE education curriculum in this repository: writing or editing slides, speaker notes, sessions, modules, presenter guides, handouts, the theme, or CURRICULUM.md. It keeps every change in the house style, tied to the session's objectives, within the 45-minute cap, aimed at the curriculum's six audiences, accessible, persuasive rather than mandating, and free of invented Acme facts, and it says how to verify the result.
 ---
 
 # Maintaining the SRE education curriculum
 
-This curriculum teaches Google's SRE methodology to five audiences at Acme, in 45-minute
+This curriculum teaches Google's SRE methodology to six audiences at Acme, in 45-minute
 Slidev sessions. Every change should leave a session that a presenter can deliver in 45 minutes
 and a participant can leave from knowing something useful for **their** job.
 
-The rules live in the repository; this skill is the workflow that applies them. Don't restate
-them from memory: read them.
+The rules live in the repository (`AGENTS.md` above all); this skill is the workflow that applies
+them. Section 4 recalls the rules changes break most often; read `AGENTS.md` for the full set.
 
 ## 1. Orient before you change anything
 
@@ -40,6 +40,7 @@ Then answer three questions before writing a word:
 |---|---|---|---|
 | **VPs, directors, senior leaders** | Decisions, trade-offs, what to ask, how to sponsor | Business outcomes, customer impact | Mechanics, code, steps |
 | **Engineering managers** | Prioritisation, team health, agreements with product | Backlogs, on-call load, error budget policies | Heavy implementation detail |
+| **SRE managers** | How their SREs engage with teams, where their time goes, and how to sponsor the practice | Review requests, on-call health, the SRE team's load | Anything that treats the SRE team's work as remedial |
 | **Software engineers** | Hands-on steps on their own service | Request-driven services (quote, policy, claims) | Abstract principles with no "how" |
 | **Data engineers** | The same ideas for pipelines and data | Freshness, completeness, backfills, restores | Request/response-only examples |
 | **SREs and platform engineers** | The practice itself, and how to help others | Platform services, reviews, facilitation | Anything that treats their experience as remedial |
@@ -80,6 +81,9 @@ The full rules are in `AGENTS.md`; these are the ones changes most often break:
   `TODO (maintainers): …` in the notes, and add the gap to section 1 of `TODO.md`. Illustrative
   examples are labelled "(illustrative)" and listed in `TODO.md` to replace.
 - **Google's numbers are Google's.** Cite with `<SreRef>`; check the slug on sre.google.
+- **Don't write like a machine:** no predictions of how a room will react, no made-up effort
+  figures, no slogan endings or "X, not Y" on every slide. See "Don't write like a machine" in
+  `AGENTS.md`.
 - **Code on slides is illustrative.** Teams use code from the AI skill or the SLO generator.
 - **Visual style:** theme components (`Card`, `Callout`, `Activity`, `Placeholder`, `SreRef`),
   theme colour classes, Carbon icons that exist, no emoji, one `#` title per slide on one line,
@@ -95,6 +99,10 @@ The full rules are in `AGENTS.md`; these are the ones changes most often break:
   `tokens.css` and must pass the contrast check.
 
 ## 5. Keep the documents in step
+
+Everything is available on the web, to language models and through the API, and the API comes
+first: see "Everything on the web, to language models, and through the API" in `AGENTS.md`. A
+change that adds content or a feature isn't done until all three have it.
 
 **A new module** starts from `npm run new-module` (see "Adding a module" in the README), never
 from a copy of another module. A module outside the SRE methodology gets its own `--track`.
@@ -112,6 +120,9 @@ A slide change usually touches more than the deck:
   `slo-intro.md` by number. Add new slides at the **end** of that file and give each its own
   `src:` block in the session (Slidev sorts numbers within one `src:` list). Session-only slides
   go in the `session-*-start.md`, `-activity.md` and `-end.md` files. See its `AGENTS.md`.
+
+Changing a skill: shared rules live in `skills/_shared/`; edit them there and run
+`npm run skills:sync`. Bump the skill's version and add a changelog entry that says what changed.
 
 ## 6. Verify
 

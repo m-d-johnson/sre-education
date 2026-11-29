@@ -47,9 +47,11 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 ### People and how SREs work with teams
 
 - [ ] The list of departments, their SREs, and the channel to ask in. Record them in
-      [`sre-assignments.json`](sre-assignments.json) as departments: each department's SRE and
-      teams, each team's people, the SREs in the SRE team (in Infrastructure; confirm its name),
-      and the services each team owns. `npm run sre` then answers both ways. *Used in: What SRE is (S1,
+      [`sre-assignments.json`](sre-assignments.json), **replacing its illustrative data** (Ámbar
+      Island Biopark, a fictional dinosaur park, shown on the site's "Find your SRE" box, the
+      "Who's who" page and the API): each department's SRE and teams, each team's people with
+      their emails and telephone numbers, the SREs in the SRE team (in Infrastructure; confirm its
+      name), and the services each team owns. Then remove `organisation.illustrative`. `npm run sre` then answers both ways. *Used in: What SRE is (S1,
       slides 13 and 16); SLO module (slides 24 and 42); Production readiness.*
 - [ ] Acme's SRE engagement model: how SREs work with teams, from advice to reviews. *Used in:
       What SRE is (S1, slide 13); Production readiness (S1).*
@@ -160,8 +162,16 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 
 ## 2. Module content
 
-- [x] **Write the placeholder modules.** Done: every module is now a draft. The order used, following the rollout in
-      [`CURRICULUM.md`](CURRICULUM.md#rolling-it-out):
+- [ ] **How long a first SLO takes:** the SLO and leaders' decks now say "we aim for an afternoon"
+      rather than stating it. Confirm the real time once a pilot team has done one, then update
+      `sli-slo/slo-intro.md`, `sli-slo/session-2-end.md`, `sli-slo/PRESENTER-GUIDE.md`,
+      `reliability-for-leaders/session-1.md` and its presenter guide (search for "pilot team").
+- [ ] **Find a source, or soften:** Reliability for leaders, session 2, the table cell "Late
+      declaration is the most common way a small problem becomes a big one" isn't sourced. Check
+      it against SRE book chapter 14 (Managing incidents) and the workbook's chapter 9.
+- [ ] **After the first dry runs,** add what rooms actually did to the speaker notes: they now say
+      what to do if the room answers one way, rather than predicting it.
+
   1. **Practising SRE**, because the SREs and platform engineers go through the material first,
      and **Working with the platform**, which every role takes.
   2. **Reliability for leaders**, so leaders can sponsor the pilots.
@@ -171,14 +181,6 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
   5. Releasing safely, Handling overload, Capacity planning and Production readiness, for the
      **Service owner** add-on.
-- [x] **Retrofit the teaching principles** (`CURRICULUM.md`, "How sessions teach") to the modules
-      written before them: What SRE is, Service level objectives, Toil and automation. Above all,
-      turn "What to remember" into a "Check yourself" retrieval quiz, and add an activity to each
-      part.
-- [x] **"What this means for you":** a slide before "Try it this week" in every session of every
-      module more than one role takes, with one line per role.
-- [x] **Data examples in the SLO module:** add a batch or pipeline example to the steps on
-      choosing the SLI and defining good and valid events, so data engineers see themselves.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
@@ -194,17 +196,16 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 ## 3. Delivery
 
 - [ ] **Hosting:** publish the combined `site/` (`npm run build:site`) somewhere internal,
-      behind Acme sign-in. Private GitHub Pages isn't available. Ask an SRE which cloud
-      Acme uses, and whether there's an internal Kubernetes ingress with sign-in (a small
-      nginx container is probably the least work). Otherwise, a private bucket behind a CDN.
-      Build it with Pulumi. Not TechDocs, and not a public host.
+      behind Acme sign-in, not on a public host. TODO (maintainers): where Acme hosts internal
+      sites, and what's available (an internal Kubernetes ingress with sign-in, private static
+      hosting, a private bucket behind a CDN). The Docker image (`docker/nginx.conf.template`)
+      suits a Kubernetes ingress; see FORKING.md for keeping the directory private.
 - [ ] **Branding:** decide whether the decks should carry Acme's brand. If so, change the
       theme's `styles/tokens.css` and check every module in light and dark mode.
 - [ ] **Projectors and accessibility:** check every module in light mode on a real projector,
       and check colour contrast.
-- [ ] **Language:** decide whether Italian and Spanish teams need translated sessions.
-- [x] **PDFs for people who miss a session:** with `EXPORT_PDFS` on, CI exports every deck into
-      the run's artifacts and the release. Off for now; `npm run pdf` makes them locally.
+- [ ] **Language:** decide whether any teams need the sessions translated. TODO (maintainers):
+      which languages Acme's teams work in.
 - [ ] **Recordings** of one delivery of each session.
 - [ ] **Feedback:** a feedback form linked from every session's last slide, and a way to collect
       what presenters learn.
@@ -215,10 +216,32 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 
 - [ ] **Move the repository** from the personal GitHub account to Acme's organisation, if it
       should live there.
-- [x] **Deploy from CI:** the `publish` job deploys the public version to Vercel when its token is
-      set. A fork hosting internally replaces that step with one for its own host.
-- [x] **A scaffold for new modules:** `npm run new-module` creates one from `templates/module/`.
 - [ ] **Upgrade Slidev deliberately.** `@slidev/cli` is pinned to 53.1.0 in every module. To
       upgrade, change every module together, regenerate the lockfile from clean manifests
       (see [`AGENTS.md`](AGENTS.md#tooling-gotchas)), rebuild every module and re-check the
       slides.
+
+## 5. Every channel, API-first
+
+The policy in [`AGENTS.md`](AGENTS.md#everything-on-the-web-to-language-models-and-through-the-api):
+everything on the web, to language models and through the API, with the API as the content
+model. Gaps found by the architecture review (November 2026):
+
+- [ ] **Session content in the API:** each session's slides (title, text, speaker notes), so the
+      Markdown copies, `llms-full.txt` and the MCP server are generated from it. Today the API has
+      sessions' names, addresses and roles only.
+- [ ] **Presenter guides, handouts and worksheets in the API,** and as HTML pages on the web (today
+      they're Markdown files only).
+- [ ] **Skills' content in the API:** the guide, `SKILL.md`, templates and changelog, not only
+      their addresses.
+- [ ] **Learning paths and add-ons** (`audiences.json` `addons`, the order in `CURRICULUM.md`) in
+      the API, on the web and in `llms.txt`.
+- [ ] **MCP tools to read and search the course:** reading a session or skill, and searching the
+      slides and notes (from a search index built with the site).
+- [ ] **Generate the web pages, Markdown copies and `llms.txt` from the API's resources,** so
+      session titles, skills' stage names and module lists can't differ between channels.
+- [ ] **One SRE lookup** shared by the site's finder, the MCP server and `npm run sre` (today three
+      implementations with different matching).
+- [ ] **A command line for the curriculum,** like `npm run sre` for the organisation.
+- [ ] **One table of hosting rules** generated into `docker/nginx.conf.template`, Vercel's
+      `config.json` and `scripts/serve-site.mjs`, with one check run against all three.

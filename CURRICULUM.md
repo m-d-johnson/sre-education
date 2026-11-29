@@ -69,7 +69,7 @@ where they are and presenters can plan to the minute.
 | Part 2 | 10 | 3 |
 | Part 3 | 10 | 3 |
 | **What this means for you**, Try it this week, and **Check yourself** | 4 | 3 |
-| Questions | 6 | 1, plus further reading as an appendix |
+| Questions | 6 | 1, next to a further-reading slide that isn't presented |
 | **Total** | **45** | **about 18** |
 
 Rules of thumb:
@@ -200,8 +200,8 @@ site's index page.
 ## Turning a placeholder into a module
 
 1. Agree the outline with an SRE: objectives, hook, parts and exercise.
-2. Collect the Acme facts each `TODO (maintainers)` asks for.
-3. Write the slides and speaker notes. Replace every `<Placeholder>`.
-4. Write the presenter guide. Model it on the SLO module's.
-5. Dry-run each session with a small audience and time it. Fix anything over 45 minutes.
-6. Set the status to `ready`.
+2. Write it, as "Writing a module from a placeholder" in [`AGENTS.md`](AGENTS.md#writing-a-module-from-a-placeholder)
+   describes: the sessions, the presenter guide and the README. Its status is then `draft`.
+3. Collect the Acme facts each `TODO (maintainers)` asks for.
+4. Dry-run each session with a small audience and time it. Fix anything over 45 minutes.
+5. Have an SRE review it, then set the status to `ready`.

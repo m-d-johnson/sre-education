@@ -1,9 +1,9 @@
 # SRE education
 
 A curriculum that teaches site reliability engineering (SRE) to a whole engineering
-organisation, following Google's SRE methodology. It's written for five audiences: VPs and
-senior leaders, engineering managers, software engineers, data engineers, and SREs and platform
-engineers. It has **15 modules** in four **tracks**, made of **32 sessions of 45 minutes**
+organisation, following Google's SRE methodology. It's written for six audiences: VPs and
+senior leaders, engineering managers, SRE managers, software engineers, data engineers, and SREs
+and platform engineers. It has **15 modules** in four **tracks**, made of **32 sessions of 45 minutes**
 (about 24 hours in all). Each session is a [Slidev](https://sli.dev) deck with speaker notes,
 with a presenter guide per module and handouts such as worksheets. Alongside the decks are
 **35 AI skills** that help teams put the practice to work on their own services.
@@ -223,15 +223,28 @@ sign-in:** once it names real tools, policies and incidents, anyone who can open
 its speaker notes and open presenter mode. Point `siteUrl` (in the theme's `package.json`) at
 that internal address, so the QR codes on the slides lead there.
 
-**Finding your SRE.** The index page has a "Find your SRE" box, and the site
-publishes the same answers as a read-only API for scripts and AI tools: static JSON under
-`api/sre/` (a service's, team's, department's or SRE's lookup, and the whole map), described by an OpenAPI 3.1
-document at `api/openapi.json` with docs at `api/`. `llms.txt` at the site's root is a short guide
-for language models. All of it comes from `sre-assignments.json` and is rebuilt with the site.
+**Finding your SRE.** The index page has a "Find your SRE" box, a "Who's who" page (`org/`:
+the organisation chart, a directory and who covers what), and the site
+publishes a read-only API for scripts and AI tools at `api/v1/`, with docs at `api/`. It has two
+areas: `org` (services, teams, departments, people and SREs, each as a list and by id; the
+mappings; and exports as CSV, vCard, Mermaid and Excalidraw) and `curriculum` (modules, sessions,
+skills and roles). Every answer is `{ data, meta }`, described by an OpenAPI 3.1 document at
+`api/v1/openapi.json` and validated against `schemas/api-v1.schema.json` by `npm run check`.
+For language models, the site follows the [llms.txt convention](https://llmstxt.org): `llms.txt`
+at its root lists the curriculum, skills and API, and every page has a Markdown copy at its
+address plus `.md` (a session's holds its slides' text and speaker notes). `llms-full.txt` has
+everything in one file. All of it is rebuilt with the site.
 The AI skills that suggest asking the team's SRE look them up there. The API and `llms.txt` allow
 any origin (CORS), on Vercel through CI's prebuilt config and in Docker through
-`docker/nginx.conf`. To preview it with example data:
-`SRE_ASSIGNMENTS_FILE=templates/sre-assignments.example.json npm run build:site`.
+`docker/nginx.conf.template`. For now `sre-assignments.json` holds **illustrative data**, a fictional
+dinosaur park, and the site, the API and every file say so. `npm run org` gives the same views
+from the command line:
+
+```bash
+npm run org -- mappings                              # SRE -> teams, team -> SREs, and departments and services
+npm run org -- chart --format excalidraw --out org.excalidraw   # open it at excalidraw.com
+npm run org -- directory --format vcard --out directory.vcf     # import into a contacts app
+```
 
 For a live session, present from your laptop (`npm run dev:1` in the module's folder, or serve
 the module's built `site/` folder), so the network can't stop you.
@@ -299,7 +312,14 @@ scripts/
   fork-status.mjs         counts what a fork still has to customise (npm run fork:status)
   check-audiences.mjs     checks audiences.json against the sessions and skills (part of npm run check)
   sre.mjs                 looks up SRE assignments: a service's or team's SRE, or an SRE's services (npm run sre)
-  sre-api.mjs             the site's SRE assignments API, its OpenAPI description and docs, and llms.txt
+  api/                    the site's API (api/v1/): the registry and builder, and one file per area
+  check-mcp.mjs           tests the MCP server against a scratch build of the API (part of npm run check)
+  llms.mjs                llms.txt, llms-full.txt and each page's Markdown copy, for language models
+  deck-markdown.mjs       a session deck as Markdown: its slides' text and speaker notes
+  site-links.mjs          checks every link in the generated pages and Markdown copies (the build fails on one)
+  check-fixtures.mjs      crafted inputs for the converters and data rules (part of npm run check)
+  check-api.mjs           validates every API answer against schemas/api-v1.schema.json (part of npm run check)
+  org.mjs, org-views.mjs  npm run org: SRE mappings, the directory and the organisation chart (Mermaid, Excalidraw)
   check-sre-assignments.mjs  checks sre-assignments.json's references (part of npm run check)
   package-skills.mjs      zips the skills for upload to ChatGPT or Claude.ai (npm run skills:package)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
@@ -308,7 +328,9 @@ templates/sre-assignments.example.json  an illustrative sre-assignments.json
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
 Dockerfile, compose.yaml  the project in containers: dev, build, pdf and site targets (docker/ holds nginx's config)
 audiences.json            who each session and skill is for: the site's role filter reads it
-sre-assignments.json      departments, teams and people, and which SRE each has (its schema: sre-assignments.schema.json)
+sre-assignments.json      departments, teams, people and services, and their SREs; illustrative data for now
+schemas/                  JSON Schemas for sre-assignments.json and every API answer
+mcp/                      the sre-education MCP server: the API as tools for AI assistants (comes with the plugin)
 .claude-plugin/           the Claude Code plugin marketplace, for installing the skills (Copilot reads it too)
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module

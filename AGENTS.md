@@ -7,7 +7,7 @@ Instructions for AI coding agents working on this repository. Humans: start with
 
 A curriculum for teaching site reliability engineering (SRE) across Acme's engineering
 organisation, following Google's SRE methodology. The audiences are VPs and senior leaders,
-engineering managers, software engineers, data engineers, and SREs and platform engineers (many
+engineering managers, SRE managers, software engineers, data engineers, and SREs and platform engineers (many
 of whom came from DevOps and are new to the SRE methodology themselves). Each role has a learning
 path in `CURRICULUM.md`. It's made of **modules**, grouped into
 four **tracks**, and every module is made of **45-minute sessions**: [Slidev](https://sli.dev)
@@ -19,15 +19,21 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
 | [`FORKING.md`](FORKING.md) | What another organisation customises when it forks this; `npm run fork:status` counts what's left |
 | `modules/<name>/` | One module: `session-N.md` decks, `README.md`, `PRESENTER-GUIDE.md`, its own `AGENTS.md`, `package.json` |
-| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `SreRef`, `Placeholder`, `OurCommitments`, `NotGoogle`, `QrCode`, `NameWheel` and `SreLogo` components |
+| `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `Activity`, `SreRef`, `Placeholder`, `OurCommitments`, `NotGoogle`, `QrCode`, `NameWheel` and `SreLogo` components |
 | `scripts/lib.mjs` | Shared helpers every script uses: modules, decks, slides, tokens, reporting. Read it before writing a script |
 | `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
 | `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
 | `scripts/check-notes.mjs` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
 | `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role, and a "Find your SRE" tool |
-| `scripts/sre-api.mjs` | The site's SRE assignments API: static JSON in `site/api/sre/`, an OpenAPI 3.1 description (`api/openapi.json`, `.yaml`), docs generated from it (`api/`), and `llms.txt` for language models. Keep the answers' shape in step with `sreLookups()` in `lib.mjs`, the skills that read it, and the OpenAPI schemas |
+| `scripts/org-views.mjs`, `scripts/org.mjs` | `npm run org`: the SRE mappings (SRE ↔ teams, departments and services), the directory (Markdown, CSV, JSON, vCard) and the organisation chart (Mermaid or Excalidraw). The site publishes the same views |
+| `scripts/api/` | The site's API, under `site/api/v1/`: `registry.mjs` (resources, the builder, the OpenAPI description, docs, `llms.txt` and validation), one file per area (`org.mjs`, `curriculum.mjs`), and `areas.mjs`, which lists them. See "Adding to the API" |
+| `scripts/site-links.mjs` | Checks every link in the pages the builder writes, the Markdown copies and `llms.txt`; a broken one fails `npm run build:site` |
+| `scripts/check-fixtures.mjs` | Crafted inputs for the deck converter, the data rules, the CSV export and the link rewriter: the cases that broke before (part of `npm run check`) |
+| `scripts/llms.mjs`, `scripts/deck-markdown.mjs` | The site for language models (the [llms.txt convention](https://llmstxt.org)): a Markdown copy of each page at its address plus `.md` (each session's slides and speaker notes, module overviews, Who's who, the skills, the API docs), `llms.txt`, and `llms-full.txt`. A broken link in `llms.txt` fails `npm run build:site` |
+| `mcp/` | The `sre-education` MCP server: `find_sre`, `search_people`, and tools for every API area, reading the published API. One file, no dependencies, because the plugin installs without `node_modules`. The plugin starts it (`.claude-plugin/plugin.json`); `npm run check:mcp` tests it |
+| `schemas/` | JSON Schemas: `sre-assignments.schema.json` for the data, `api-v1.schema.json` for every API answer. `npm run check` validates against both (`scripts/check-api.mjs`) |
 | `audiences.json` | Who each session and skill is for (the site's role filter); keep it in step with `CURRICULUM.md`'s learning paths. `npm run check` checks it |
-| `sre-assignments.json` | Departments, their teams and each team's people, and which SRE each department, team and service has. Every SRE is a person in the SRE team (`sreTeam`). Each fact is held once (a department's SRE, a team's department, a service's team); `npm run sre` works out both directions. Holds only the Infrastructure department and the SRE team until the rest is given: never invent people, teams or assignments. `templates/sre-assignments.example.json` is illustrative |
+| `sre-assignments.json` | The organisation's departments, teams, people and services, and their SREs: illustrative data for now. See "The SRE directory" |
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
@@ -35,13 +41,57 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 **Read the module's own `AGENTS.md` before changing a module.** This file holds the rules for
 every module; a module's file adds its own (slide numbering, its messages, its gotchas).
 
+## Everything on the web, to language models, and through the API
+
+**The policy:** everything this project provides is available in three ways, and a piece of
+content or a feature isn't finished until it is:
+
+| Channel | For | Where |
+|---|---|---|
+| **Web** | People | The site's HTML pages: decks, module pages, "Who's who", the skills, the API docs |
+| **Language models** | AI assistants and tools | `llms.txt`, a Markdown copy of every page at its address plus `.md` (`index.html.md` for a folder), `llms-full.txt`, and the `sre-education` MCP server |
+| **API** | Scripts, other systems, and the MCP server | `api/v1/`: `{ data, meta }` answers, described by an OpenAPI document and validated against `schemas/api-v1.schema.json` |
+
+Command-line tools (`npm run sre`, `npm run org`) are a fourth way in where they help
+maintainers, and they print what the API serves.
+
+**API-first.** The API is the content model, and the other channels are made from it:
+
+1. **New content or data goes into the API first:** its shape in `schemas/api-v1.schema.json`,
+   then a resource in an area under `scripts/api/` (see "Adding to the API").
+2. **The web page, the Markdown copy, the `llms.txt` line and any MCP tool are generated from that
+   resource,** not from the raw files again. Two code paths that produce the same answer drift
+   apart.
+3. **One rule, one implementation.** A lookup, a derivation (such as "a service's SRE is its
+   team's") or a format lives in one module that every channel calls. Don't re-implement it in a
+   page's script or a tool.
+4. **The MCP server stays generic.** Its `api_index`, `list_resources` and `get_resource` tools
+   reach every resource, so a new area needs no server change. Add a dedicated tool only for a
+   question people ask often (as `find_sre` is).
+
+**When you add or change something, check all three:**
+
+- [ ] The API has it: a resource with a schema, and `npm run check:api` passes.
+- [ ] The web shows it, linked from somewhere people will find it.
+- [ ] Language models can read it: a Markdown copy, a line in `llms.txt` where it matters, and
+      reachable through the MCP server. `npm run build:site` fails on a broken link in any page,
+      copy or `llms.txt`.
+- [ ] Each channel gives the same answer, from the same code.
+
+**Where we fall short today** is listed in [`TODO.md`](TODO.md#5-every-channel-api-first)
+(for example, the API has the curriculum's structure but not yet the slides' text). Close those
+gaps before adding new ones.
+
 ## AI skills for SRE practice
 
 `skills/` holds Claude Code skills that help teams practise what the curriculum teaches (a wheel
 of misfortune designer, a postmortem drafter and more), reading data through the Datadog and
 GitHub MCP servers. [`skills/README.md`](skills/README.md) is the index and the guide to writing
 one: each skill has a `SKILL.md`, a `README.md` and a `CHANGELOG.md`, and a semver version that
-must agree across them and the index. `npm run check` validates and lints them;
+must agree across them and the index. Text shared by many skills (the safety rules, the SRE
+lookup) lives once in `skills/_shared/`: edit it there and run `npm run skills:sync`, which
+rewrites the marked copies in each `SKILL.md` (every skill must stay complete on its own).
+`npm run check` validates and lints them, and fails if a copy differs from its source;
 `npm run format:skills` fixes formatting; `npm run skills:install` installs them.
 
 ## Maintaining with Claude Code
@@ -63,7 +113,10 @@ npm run build:site   # one combined site in site/, with an index page (about a m
 npm run serve:site   # serve site/ at http://localhost:8770, never cached (npm run preview builds first)
 npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` for every module)
 npm run lint         # ESLint on the scripts, theme and components (part of check); lint:fix fixes
-npm run sre -- service <id>  # a service's SRE as JSON; also: team <id>, sre <id>, map
+npm run sre -- service <id>  # the API's answer for a service; also: team, department, person, sre <id>
+npm run check:api    # build the API into a scratch folder and validate every answer against its schema
+npm run check:mcp    # start the MCP server against a scratch API and test it, bad input and HTTP included
+npm run org -- chart --format excalidraw   # also: mappings, directory; see npm run org for formats
 SRE_ASSIGNMENTS_FILE=templates/sre-assignments.example.json npm run build:site  # preview the SRE tool and API with example data
 npm run new-module -- <name> --title "…" [--track "…"] [--sessions n] [--single-role]
 docker compose run --rm dev  # the same toolchain in a container (README: "Running in Docker")
@@ -72,7 +125,9 @@ docker compose run --rm dev  # the same toolchain in a container (README: "Runni
 In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
 `npm run build:site`, `npm run check`. The SLO module also has `npm run dev:source`, for editing its source deck: see its `AGENTS.md`.
 
-There are no tests. **A change is done when `npm run check` and the affected builds succeed, and
+There are no unit tests. `npm run check` runs the automated checks (sessions, language, notes,
+contrast, audiences, the API's answers against their schema, the MCP server, and fixtures for the
+converters), and `npm run build:site` checks every link. **A change is done when `npm run check` and the affected builds succeed, and
 you've looked at every slide you changed in a browser, with all its clicks revealed.**
 
 ## Acme facts, processes and policies: still to be added
@@ -124,6 +179,20 @@ What the maintainers **have** confirmed, and may be used:
 - **Synthetic tests can't run inside Acme's Kubernetes clusters yet.** The SREs are working on
   it. Don't promise a date.
 - **Code on slides is illustrative.** Teams use code from the AI skill or the SLO generator.
+
+## The SRE directory
+
+`sre-assignments.json` (schema: `schemas/sre-assignments.schema.json`) holds the departments, their
+teams and each team's people (titles, emails, telephone numbers), the services each team owns, and
+which SRE covers each department and team. A service's SRE is its team's; every SRE is a person in
+the SRE team (`sreTeam`).
+
+- **It holds illustrative data for now:** Ámbar Island Biopark, a fictional dinosaur park, with
+  `organisation.illustrative` set, so every page, answer and file says it's fictional. Its emails
+  use the reserved `.example` domain and its numbers Ofcom's range for drama (01632 960xxx).
+- **Never mix real people into it, and never present it as Acme's.** Replacing it is in `TODO.md`;
+  keeping a real one private is in `FORKING.md`.
+- `npm run sre` and `npm run org` read it, and the site publishes it through the API.
 
 ## Audiences and tone: persuade, don't mandate
 
@@ -239,6 +308,27 @@ slides. The rules that matter most:
 - **Change the theme, not the deck,** when something is missing, and check light and dark mode
   in every module afterwards.
 
+## Adding to the API
+
+The site publishes a read-only API under `api/v1/`, built at build time from the repository's
+data (`scripts/api/`). Every JSON answer is `{ data, meta }`; references are `{ id, name, href }`
+with `href` relative to `api/v1/`; lists are at `<area>/<resource>.json` and items at
+`<area>/<resource>/<id>.json`; other formats at `<area>/exports/<file>`; a missing address answers
+404 with problem details. The OpenAPI description, the docs page, `llms.txt` and the checks are
+all generated from the same declarations, so adding an API is declaring it:
+
+1. **Describe the shapes** in `schemas/api-v1.schema.json` (`$defs`), with a `description` for
+   each field: tools and language models read them.
+2. **Write the area** in `scripts/api/<area>.mjs`, like `org.mjs`: `collection()`, `document()`
+   and `exportFile()` from `registry.mjs`, each with a title, a description and an operation id.
+   Reference other resources as `{ id, name, href }`. Mark fictional data `illustrative`.
+3. **Add it** to `scripts/api/areas.mjs`, then run `npm run check:api`, which validates every
+   answer against its schema and checks every operation has a unique id and a description.
+4. **Keep v1 additive.** Adding a field, a resource or an area is fine. Removing or renaming one,
+   or changing a field's meaning, breaks clients: that's v2, and v1 stays published alongside it.
+5. **Static first.** Build-time JSON works on every host and costs nothing to run. Move to a server
+   only for sign-in per person, live data, search, or writes, and keep the same URLs.
+
 ## Scripts
 
 Scripts are Node.js ES modules in `scripts/`, built on `scripts/lib.mjs`. Keep to its conventions:
@@ -275,6 +365,27 @@ slide.
 - British English (prioritise, colour, behaviour).
 - Sentence case for titles. Numbers as digits, units spelled out where it helps ("43 minutes").
 - One idea per slide. If a slide needs a scroll, it needs splitting.
+
+### Don't write like a machine
+
+A review in November 2026 found these in drafts written with AI help. Readers notice them, and some
+are made-up facts:
+
+- **No predictions about the room.** Sessions haven't been delivered, so notes don't say "most
+  rooms pick B" or "this gets a laugh". Say what to do: "If most pick B, …". Add what rooms really <!-- language-check: ignore -->
+  did after the dry runs.
+- **No made-up figures.** No times ("an afternoon", "15 minutes a month"), percentages or counts
+  without a source. A goal is fine if it reads as one ("aim for…"); otherwise mark the gap.
+- **Sources you've checked.** Cite a chapter only for what it says; "research shows" needs a named <!-- language-check: ignore -->
+  source. Never generalise Google's findings to "most organisations".
+- **Plain statements, not slogans.** Don't end every hook or callout with a bold aphorism, a
+  chiasmus or a "not just X, but Y". Use "X, not Y" only where the contrast carries a real
+  distinction or the policy ("an offer, not a gate").
+- **No formula sentences** repeated across notes ("The point is…", "This is the payoff", "One X,
+  one Y"). Say plainly what to do or say.
+- **Let the content set the shape.** Lists and card grids have as many items as there are things to
+  say, not always three or four.
+- **Changelogs say what changed,** not how it was reviewed or which model helped.
 
 ### Respectful, inclusive language
 
@@ -331,6 +442,8 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   each in a `<div>` and use `items-end` on the grid.
 - **Global layers draw under the slide's background** unless they set a `z-index` (the theme's
   footer does).
+- **A new theme component needs a text form** in `scripts/deck-markdown.mjs`, or its content is
+  dropped from the session's Markdown copy that language models read (`<module>/session-N/index.html.md`).
 - **`p` and `f` are not shortcuts in this Slidev version.** Presenter mode and fullscreen are
   toolbar buttons; presenter mode is also at `/#/presenter`.
 - **Decks use `routerMode: hash`.** Build with `--base ./` to serve from any path. A build still
@@ -357,10 +470,14 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   release. Nothing is committed back.
 - **Vercel's Hobby plan caps an upload at 100 MB.** The deploy step prints the site's size; if it
   nears the cap, look at what each module's build adds before adding more.
-- **Deploy to Vercel with `--archive=tgz`.** The Hobby plan also allows only 5,000 file uploads
-  a day. The site has about 3,000 files, so uploading them one by one failed from the second
-  deploy of a day ("api-upload-free"). As one archive, a deploy is a single upload. The step
-  doesn't fail CI, so check its log or the site's `version.txt` when the site looks stale.
+- **The Docker image's nginx config is a template** (`docker/nginx.conf.template`): nginx fills in
+  `SRE_CORS_ORIGIN` from the environment when the container starts (`*` by default; `""` for no
+  cross-origin reads). Vercel's headers live in the workflow's inline `config.json`, and the local
+  server's in `scripts/serve-site.mjs`: change all three together.
+- **Deploy to Vercel with `--archive=tgz`:** the Hobby plan allows 5,000 file uploads a day and
+  the site has about 3,000 files, so each deploy is one archive. A failed deploy is a warning in
+  the run, not a failure (the release is already out); the run then checks the deployed site's
+  routes.
 - **PDF export needs Chromium:** `npx playwright install chromium` once, locally. Export uses
   Slidev's default mode (not `--per-slide`, which triples the size), shows every slide with all
   its clicks revealed, and adds a PDF outline (`--with-toc`). `pdf/manifest.json` holds a hash of
@@ -379,3 +496,5 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 - [ ] The module's README, presenter guide and `AGENTS.md` updated, and slide numbers correct.
 - [ ] `CURRICULUM.md`, `TODO.md`, the root README and `"sreEducation"` agree on status and
       sessions.
+- [ ] Available on the web, to language models and through the API, from one code path (see
+      "Everything on the web, to language models, and through the API").

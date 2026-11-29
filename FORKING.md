@@ -84,15 +84,32 @@ The slides say how things work at Acme. Every one of these must come from your o
   - [ ] **Department SREs** who advise teams. If your SRE model differs (a central
         team, embedded SREs, none yet), the "How we'll work with you" slides and many speaker
         notes change. Record who covers what in `sre-assignments.json`: your departments (each with
-        its SRE), your teams (each with its department and its people), the team your SREs are in
-        (`sreTeam`; the example has them in an Infrastructure department) and your services (each
-        with its team). A team or service can name its own SRE instead.
-        `npm run sre -- service <id>`, `team <id>`, `department <id>` and `sre <id>` look them up; `templates/sre-assignments.example.json` shows the
-        shape. If your fork is public, think twice before listing people's names and contacts.
+        its SRE), your teams (each with its department and its people, with their
+        emails and telephone numbers), the team your SREs are in (`sreTeam`) and your services
+        (each with its team: a service's SRE is its team's). A team can name its own SRE instead
+        of its department's. **The file ships with illustrative data** (Ámbar Island Biopark, a
+        fictional dinosaur park): replace all of it, and remove `organisation.illustrative`.
+        `npm run sre` looks up a service, team, department, person or SRE, and `npm run org`
+        makes the mappings, directory and organisation chart.
         The site publishes it as an API (`api/` on the site) and on its index page, and the AI
         skills look the team's SRE up there: they name `m-d-johnson/sre-education` and
         `https://sre-education.vercel.app`, so change both in `skills/` to your repository and
-        site (`npm run fork:status` counts them).
+        site. The plugin's `sre-education` MCP server reads the same API: change `SRE_API_BASE`
+        in `.claude-plugin/plugin.json` (and the default in `mcp/sre-education.mjs`) to an address
+        assistants can reach without signing in (`npm run fork:status` counts them all).
+  - [ ] **Before you add real people, keep the directory private.** Names, emails and telephone
+        numbers in `sre-assignments.json` are published everywhere the site goes:
+    - **The repository:** keep your fork private. The file is in git, so a public repository
+      publishes it, whatever the site does.
+    - **Releases and the image:** every release attaches the built site, and CI pushes a Docker
+      image to GHCR. Keep the GHCR package private, and the releases stay private with a private
+      repository.
+    - **Hosting:** serve the site behind your sign-in, not on a public host such as Vercel.
+    - **Other websites:** the Docker image lets any origin read the API, `llms.txt` and the
+      Markdown copies (`SRE_CORS_ORIGIN`, default `*`). If the site is reachable without sign-in
+      (for the MCP server, say), set `SRE_CORS_ORIGIN=""`: otherwise any website an employee visits
+      could read the directory through their browser. The MCP server doesn't need it.
+    - **Search engines and AI crawlers** index what they can reach: another reason for sign-in.
   - [ ] **Synthetic tests can't run inside the clusters yet:** a known limit at Acme, stated in
         several decks. Remove it or replace it with yours.
 - [ ] **"How we'll work with you":** the commitments in
