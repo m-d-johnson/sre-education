@@ -3,7 +3,7 @@
   "roles": [
     {
       "id": "leader",
-      "label": "VP-level leader or above",
+      "label": "VPs, directors and senior leaders",
       "sessions": [
         "reliability-for-leaders/session-1",
         "reliability-for-leaders/session-2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "engineering-manager",
-      "label": "Engineering Manager",
+      "label": "Engineering managers",
       "sessions": [
         "sre-foundations/session-1",
         "sre-foundations/session-2",
@@ -58,7 +58,7 @@
     },
     {
       "id": "sre-manager",
-      "label": "SRE Manager",
+      "label": "SRE managers",
       "sessions": [
         "practising-sre/session-1",
         "practising-sre/session-2",
@@ -108,7 +108,7 @@
     },
     {
       "id": "software-engineer",
-      "label": "Software Engineer",
+      "label": "Software engineers",
       "sessions": [
         "sre-foundations/session-1",
         "sre-foundations/session-2",
@@ -156,13 +156,13 @@
     },
     {
       "id": "sre",
-      "label": "SRE",
+      "label": "SREs and platform engineers",
       "sessions": "all",
       "skills": "all"
     },
     {
       "id": "data-engineer",
-      "label": "Data Engineer",
+      "label": "Data engineers",
       "sessions": [
         "sre-foundations/session-1",
         "sre-foundations/session-2",

@@ -3,17 +3,22 @@
 //   - an index page: the core SRE curriculum by track, then any organisation tracks, then the AI
 //     skills by stage;
 //   - a page for each AI skill, rendered from its Markdown, in site/skills/<name>/;
-//   - the SRE assignments API in site/api/ (scripts/sre-api.mjs), its docs page, and a lookup tool
-//     on the index;
+//   - the API in site/api/v1/ (scripts/api/), its docs page at site/api/, the "Who's who" page
+//     (scripts/org-page.mjs), and a lookup tool on the index;
 //   - llms.txt, a guide to the site for language models.
 // Each module describes itself in its package.json under "sreEducation":
 //   { track, order, title, status, sessions, singleRole?, links: [{ label, path, deck? }] }
 // SRE_EDUCATION_VERSION (set by CI on main) is shown on the index and written to version.txt.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
-import { byTrackAndOrder, CORE_TRACKS, COURSE, COURSE_TAGLINE, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage } from './lib.mjs'
+import { apiAreas } from './api/areas.mjs'
+import { API_BASE, API_VERSION, buildApi } from './api/registry.mjs'
+import { byTrackAndOrder, componentText, CORE_TRACKS, COURSE, COURSE_TAGLINE, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage, withoutComments } from './lib.mjs'
+import { publishForLanguageModels } from './llms.mjs'
+import { orgPageBody } from './org-page.mjs'
+import { illustrativeNote } from './org-views.mjs'
 import { escape, page, renderedPath, renderMarkdown } from './site-html.mjs'
-import { buildSreApi, llmsTxt } from './sre-api.mjs'
+import { checkSiteLinks } from './site-links.mjs'
 
 process.chdir(ROOT)
 
@@ -82,7 +87,7 @@ function moduleCard({ dir, pkg, meta }) {
   ]
   const status = meta.status ?? 'placeholder'
   return `<article${rolesAttr(moduleRoles)}>
-  <header><h4>${escape(meta.title ?? dir)}</h4><span class="tag ${escape(status)}">${escape(status)}</span></header>
+  <header><h4><a href="${escape(dir)}/">${escape(meta.title ?? dir)}</a></h4><span class="tag ${escape(status)}">${escape(status)}</span></header>
   <p>${escape(pkg.description ?? '')}</p>
   <p class="meta">${meta.sessions
     ? `${meta.sessions} × 45 minutes`
@@ -131,7 +136,7 @@ function skillCard(skill) {
 
 const skillsSection = `<section class="group" id="ai-skills">
 <h2>AI skills for SRE practice</h2>
-<p>Claude Code skills that put the practices into action, with your own data from Datadog and GitHub.
+<p>AI skills (for Claude Code, GitHub Copilot, Codex and ChatGPT) that put the practices into action, with your own data from Datadog and GitHub.
 <a href="skills/">How to install and use them</a>.</p>
 ${Object.entries(SKILL_STAGES).map(([stage, heading]) => {
   const cards = skills.filter(skill => skill.stage === stage).map(skillCard)
@@ -156,7 +161,8 @@ function skillLink(from) {
 
 // Render a Markdown file from skills/ into site/. Its "# " title becomes the page's heading.
 function renderSkillPage(file, { root, intro = '' }) {
-  const text = readFileSync(file, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '')
+  // Without front matter or comments (the skills' shared-block markers would show as text).
+  const text = withoutComments(readFileSync(file, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, ''))
   const title = text.match(/^# (.+)$/m)?.[1] ?? file
   const body = renderMarkdown(text.replace(/^# .+\n/m, ''), skillLink(file))
   const out = join(OUT, renderedPath(file))
@@ -171,6 +177,7 @@ function renderSkillPage(file, { root, intro = '' }) {
 }
 
 renderSkillPage('skills/README.md', { root: '..', intro: 'Install them once, then ask Claude Code in plain words.' })
+renderSkillPage('skills/IDEAS.md', { root: '..' })
 for (const skill of skills) {
   const dir = join('skills', skill.name)
   for (const file of readdirSync(dir, { recursive: true }).filter(name => name.endsWith('.md'))) {
@@ -209,31 +216,62 @@ writeFileSync(join(OUT, 'tools', 'name-wheel.html'), page({
 <script type="module" src="name-wheel.js"></script>`,
 }))
 
-// --- SRE assignments: the API, its docs and the lookup tool ------------------------------------
+// The JSON Schemas, for anyone (or any tool) validating what the API and sre-assignments.json hold.
+cpSync('schemas', join(OUT, 'schemas'), { recursive: true })
+
+// --- The API, its docs, the "Who's who" page and the lookup tool --------------------------------
 
 const siteUrl = readJson(join(THEME_DIR, 'package.json')).slidev.defaults.siteUrl ?? ''
-const api = buildSreApi(OUT, {
+const { assignments, areas } = apiAreas({ modules })
+// Broken data (a bad id, a reference to nothing) fails the build rather than publishing gaps.
+for (const problem of assignments.problems)
+  console.error(`ERROR sre-assignments: ${problem}`)
+if (assignments.problems.length)
+  process.exitCode = 1
+const api = buildApi({
+  out: OUT,
+  areas,
+  release: version || null,
   siteUrl,
-  version,
-  course: COURSE,
-  organisation: ORGANISATION,
+  title: `${COURSE} API`,
 })
+const orgName = assignments.organisation?.name ?? ORGANISATION
+const fictional = illustrativeNote(assignments)
+const fictionalNotice = fictional
+  ? `<p class="note"><strong>Illustrative data.</strong> ${escape(fictional.replace(/^Illustrative data: /, ''))}</p>`
+  : ''
+// The docs page lives at api/ (one level above v1/), so its links point into v1/.
 writeFileSync(join(OUT, 'api', 'index.html'), page({
-  title: `SRE assignments API · ${COURSE_TAGLINE}`,
-  heading: 'SRE assignments API',
-  intro: 'Which SRE each service and team has, as JSON, for people, scripts and AI tools. <a href="openapi.json">OpenAPI description</a> · <a href="README.md">This page as Markdown</a>',
+  title: `API · ${COURSE_TAGLINE}`,
+  heading: `${COURSE} API`,
+  intro: `Who covers what, who works where, and the curriculum itself, as JSON for people, scripts and AI tools. <a href="${API_VERSION}/openapi.json">OpenAPI description</a> · <a href="${API_VERSION}/index.json">Index</a> · <a href="${API_VERSION}/README.md">This page as Markdown</a>`,
   root: '..',
-  body: `<div class="prose">${renderMarkdown(api.markdown.replace(/^# .+\n/m, ''), path => path)}</div>`,
+  body: `<div class="prose">${renderMarkdown(api.markdown.replace(/^# .+\n/m, ''), path => path.startsWith('../')
+    ? path.slice(3)
+    : `${API_VERSION}/${path}`)}</div>`,
 }))
 
-// Hidden until the script runs: it reads the API, so without JavaScript the docs link stands in.
+// The "Who's who" page: the directory by department and team, the chart, who covers what, downloads.
+mkdirSync(join(OUT, 'org'), { recursive: true })
+writeFileSync(join(OUT, 'org', 'index.html'), page({
+  title: `${orgName}: who's who · ${COURSE_TAGLINE}`,
+  heading: `${orgName}: who's who`,
+  intro: 'Everyone by department and team, with their SRE and how to reach them. Also as <a href="../api/">an API</a>, and from <code>npm run org</code>.',
+  root: '..',
+  body: orgPageBody(assignments),
+}))
+
+// Hidden until the script runs: it reads the API, so without JavaScript the links stand in.
 const sreFinder = `<section class="group" id="find-your-sre">
 <h2>Find your SRE</h2>
-<p>Each department has an SRE, from the SRE team, who can advise your team and, when you ask, review your work with you. Type a service, a team, a department or an SRE.
-Also as an <a href="api/">API for scripts and AI tools</a>.</p>
+<p>Each department has an SRE, from the SRE team, who can advise your team and, when you ask, review your work with you. Type a service, a team, a department or a person.
+See <a href="org/">who's who</a> (the organisation chart and directory), or use the <a href="api/">API for scripts and AI tools</a>.</p>
+${fictionalNotice}
 <form class="finder" hidden>
-<label for="sre-query">Service, team, department or SRE</label>
-<input id="sre-query" list="sre-ids" autocomplete="off" spellcheck="false" placeholder="${escape(api.ids.services[0] ?? 'quote-api')}">
+<label for="sre-query">Service, team, department or person</label>
+<input id="sre-query" list="sre-ids" autocomplete="off" spellcheck="false" placeholder="${escape([
+  ...assignments.services.keys(),
+].sort()[0] ?? 'a-service')}">
 <datalist id="sre-ids"></datalist>
 <button type="submit">Find</button>
 <div id="sre-result" class="result" aria-live="polite"></div>
@@ -245,36 +283,62 @@ const form = document.querySelector('.finder')
 const input = document.getElementById('sre-query')
 const result = document.getElementById('sre-result')
 const esc = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
-const get = path => fetch('api/sre/' + path).then(response => response.ok ? response.json() : null)
-const map = await get('map.json').catch(() => null)
-if (map) {
-  const kinds = [['services', 'service'], ['teams', 'team'], ['departments', 'department'], ['sres', 'SRE']]
-  document.getElementById('sre-ids').innerHTML = kinds.flatMap(([kind, label]) => Object.keys(map[kind]).map(id => '<option value="' + esc(id) + '">' + label + '</option>')).join('')
+// Every answer is { data, meta }; this returns data, or null for a 404.
+const get = path => fetch('${API_BASE}/org/' + path).then(response => response.ok ? response.json() : null).then(answer => answer && answer.data)
+const kinds = [['services', 'service'], ['teams', 'team'], ['departments', 'department'], ['people', 'person']]
+const lists = await Promise.all(kinds.map(([kind]) => get(kind + '.json'))).catch(() => null)
+if (lists && lists.every(Boolean)) {
+  const ids = Object.fromEntries(kinds.map(([kind], i) => [kind, new Set(lists[i].map(item => item.id))]))
+  const anySre = lists[3].some(person => person.isSre)
+  document.getElementById('sre-ids').innerHTML = kinds.flatMap(([kind, label], i) => lists[i].map(item => '<option value="' + esc(item.id) + '">' + label + ': ' + esc(item.name) + '</option>')).join('')
+  const contact = p => [p.email && '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>', p.phone && '<a href="tel:' + esc(p.phone.replace(/\\s/g, '')) + '">' + esc(p.phone) + '</a>'].filter(Boolean).join(' · ')
   const people = list => list.length
-    ? list.map(sre => '<strong>' + esc(sre.name ?? sre.id) + '</strong>' + (sre.contact ? ' (' + esc(sre.contact) + ')' : '')).join(' and ')
+    ? list.map(p => '<strong>' + esc(p.name) + '</strong>' + (contact(p) ? ' (' + contact(p) + ')' : '')).join(' and ')
     : 'nobody listed yet'
-  const via = { service: 'named by the service itself', team: 'named by the team', department: "the department's SRE" }
-  const list = items => items.length ? esc(items.join(', ')) : 'none'
+  const names = refs => refs.length ? esc(refs.map(ref => ref.name).join(', ')) : 'none'
+  const via = answer => answer.sreFrom === 'team' ? 'named by the team' : "the department's SRE" + (answer.sres.length > 1 ? 's' : '')
+  const s = list => list.length > 1 ? 's' : ''
+  // Find by id or by name (any case); ids are unique across kinds, so an id finds one thing.
+  const all = kinds.flatMap(([kind], i) => lists[i].map(item => ({ kind, id: item.id, name: item.name })))
+  const norm = text => String(text).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036F]/g, '').trim()
+  const resolve = (query) => {
+    const q = norm(query)
+    const exact = all.filter(item => item.id === q || norm(item.name) === q)
+    return { exact, close: exact.length ? [] : all.filter(item => norm(item.name).includes(q) || item.id.includes(q)).slice(0, 6) }
+  }
   const show = async (query) => {
-    const id = query.trim().toLowerCase()
-    if (!id) { result.textContent = ''; return }
-    const kind = kinds.find(([key]) => id in map[key])?.[0]
-    if (!kind) {
-      result.innerHTML = Object.keys(map.sres).length
-        ? 'Nothing called <code>' + esc(id) + "</code> is listed. Check the spelling, or ask in your department's channel."
-        : 'No SREs are listed yet.'
+    if (!query.trim()) { result.textContent = ''; return }
+    const { exact, close } = resolve(query)
+    if (!exact.length) {
+      result.innerHTML = !anySre
+        ? 'No SREs are listed yet.'
+        : close.length
+          ? 'Did you mean ' + close.map(item => '<button type="button" class="pick" data-id="' + esc(item.id) + '">' + esc(item.name) + '</button>').join(', ') + '?'
+          : 'Nothing called <code>' + esc(query.trim()) + "</code> is listed. Check the spelling, or ask in your department's channel."
+      for (const button of result.querySelectorAll('.pick'))
+        button.addEventListener('click', () => { input.value = button.dataset.id; show(button.dataset.id) })
       return
     }
-    const answer = await get(kind + '/' + encodeURIComponent(id) + '.json')
-    if (!answer) { result.textContent = 'That lookup failed. Try again, or use the API.'; return }
+    const { kind, id } = exact[0]
+    let a
+    try {
+      a = await get(kind + '/' + encodeURIComponent(id) + '.json')
+    }
+    catch { a = null }
+    if (!a) { result.textContent = 'That lookup failed. Try again, or use the API.'; return }
     if (kind === 'services')
-      result.innerHTML = '<p>The SRE for <code>' + esc(id) + '</code>: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Owned by the ' + esc(answer.team) + ' team, in the ' + esc(answer.department) + ' department.</p>'
+      result.innerHTML = '<p>The SRE' + s(a.sres) + ' for <code>' + esc(id) + '</code>: ' + people(a.sres) + ', ' + via(a) + '.</p><p class="meta">From its team, ' + esc(a.team.name) + ', in the ' + esc(a.department.name) + ' department.</p>'
     else if (kind === 'teams')
-      result.innerHTML = '<p>The SRE for the <code>' + esc(id) + '</code> team: ' + people(answer.sres) + ', ' + via[answer.from] + '.</p><p class="meta">Department: ' + esc(answer.department) + '. Services: ' + list(answer.services) + '.</p>'
+      result.innerHTML = '<p>The SRE' + s(a.sres) + ' for the ' + esc(a.name) + ' team: ' + people(a.sres) + ', ' + via(a) + '.</p><p class="meta">Department: ' + esc(a.department.name) + '. People: ' + names(a.people) + '. Services: ' + names(a.services) + '.</p>'
     else if (kind === 'departments')
-      result.innerHTML = '<p>The SRE for the <code>' + esc(id) + '</code> department: ' + people(answer.sres) + '.</p><p class="meta">Teams: ' + list(answer.teams) + '.</p>'
+      result.innerHTML = '<p>The SRE' + s(a.sres) + ' for the ' + esc(a.name) + ' department: ' + people(a.sres) + '.</p><p class="meta">Teams: ' + names(a.teams) + '.</p>'
+    else if (a.isSre) {
+      const sre = await get('sres/' + encodeURIComponent(id) + '.json').catch(() => null)
+      if (!sre) { result.textContent = 'That lookup failed. Try again, or use the API.'; return }
+      result.innerHTML = '<p>' + people([a]) + (a.title ? ', ' + esc(a.title) : '') + ', is the SRE for:</p><ul><li>Departments: ' + names(sre.covers.departments) + '</li><li>Teams: ' + names(sre.covers.teams) + '</li><li>Services: ' + names(sre.covers.services) + '</li></ul>'
+    }
     else
-      result.innerHTML = '<p>' + people([answer.sre]) + ' is the SRE for:</p><ul><li>Departments: ' + list(answer.departments) + '</li><li>Teams: ' + list(answer.teams) + '</li><li>Services: ' + list(answer.services) + '</li></ul>'
+      result.innerHTML = '<p>' + people([a]) + (a.title ? ', ' + esc(a.title) : '') + '.</p><p class="meta">In the ' + esc(a.team.name) + ' team, ' + esc(a.department.name) + ' department. Their SRE' + s(a.sres) + ': ' + people(a.sres) + '.</p>'
     const url = new URL(location.href)
     url.searchParams.set('sre', id)
     history.replaceState(null, '', url)
@@ -283,13 +347,18 @@ if (map) {
   form.hidden = false
   const wanted = new URL(location.href).searchParams.get('sre')
   if (wanted) { input.value = wanted; show(wanted) }
-  else if (!Object.keys(map.sres).length) result.textContent = 'No SREs are listed yet.'
+  else if (!anySre) result.textContent = 'No SREs are listed yet.'
 }
 </script>`
 
 const toolsSection = `<section class="group" id="tools">
-<h2>For facilitators</h2>
-<div class="cards"><h3>Tools</h3>
+<h2>Tools</h2>
+<div class="cards"><h3>For teams and facilitators</h3>
+<article>
+  <header><h4>Who's who</h4></header>
+  <p>The organisation chart, a directory with emails and telephone numbers, and which SRE covers each team, department and service.</p>
+  <nav aria-label="Who's who"><div class="link"><a href="org/">Open who's who</a></div></nav>
+</article>
 <article>
   <header><h4>Name wheel</h4></header>
   <p>Spin to choose who goes first among volunteers, the order of a round, or a scenario for a wheel of misfortune.</p>
@@ -310,7 +379,8 @@ ${audiences.roles.map(role => `<option value="${escape(role.id)}">${escape(role.
 <p id="role-status" class="meta" aria-live="polite"></p>
 </div>`
 
-const notGoogle = `<p class="note">${escape(ORGANISATION)} isn't Google. Our scale, our teams and our needs are different, so the numbers and the details will differ. The principles are the same, and they're what we take from Google's books.</p>`
+// The NotGoogle callout's own words, from the component, as the decks show it.
+const notGoogle = `<p class="note">${escape(componentText().notGoogle.full)}</p>`
 
 const ROLE_FILTER_SCRIPT = `<script>
 (() => {
@@ -332,7 +402,7 @@ const ROLE_FILTER_SCRIPT = `<script>
     const count = selector => document.querySelectorAll(selector).length
     const label = select.selectedOptions[0].textContent
     status.textContent = role
-      ? \`Showing \${count('#curriculum .link[data-roles]:not([hidden])')} sessions and \${count('#ai-skills article:not([hidden])')} skills for \${label}.\`
+      ? \`Showing \${count('#curriculum .link[data-roles]:not([hidden]), #beyond-the-core .link[data-roles]:not([hidden])')} sessions and \${count('#ai-skills article:not([hidden])')} skills for \${label}.\`
       : 'Showing everything.'
     const url = new URL(location.href)
     if (role) url.searchParams.set('for', role)
@@ -353,7 +423,8 @@ const ROLE_FILTER_SCRIPT = `<script>
 const footer = [
   version && `Version ${escape(version)}`,
   hasPdfs && '<a href="pdf/README.md">All PDF copies</a>',
-  '<a href="api/">SRE assignments API</a>',
+  '<a href="org/">Who\'s who</a>',
+  '<a href="api/">API</a>',
   '<a href="llms.txt">llms.txt</a>',
   'Reference: Google\'s <a href="https://sre.google/sre-book/table-of-contents/">SRE book</a> and <a href="https://sre.google/workbook/table-of-contents/">SRE workbook</a>',
 ].filter(Boolean).join(' · ')
@@ -366,14 +437,24 @@ writeFileSync(join(OUT, 'index.html'), page({
 }))
 if (version)
   writeFileSync(join(OUT, 'version.txt'), `${version}\n`)
-writeFileSync(join(OUT, 'llms.txt'), llmsTxt({
-  course: COURSE,
-  tagline: COURSE_TAGLINE,
-  organisation: ORGANISATION,
-  modules: modules.filter(module => module.meta.track).sort(byTrackAndOrder),
+// For language models: Markdown copies of the pages, llms.txt and llms-full.txt.
+publishForLanguageModels({
+  out: OUT,
+  modules,
   skills,
-  api,
-}))
+  audiences,
+  assignments,
+  apiMarkdown: api.markdown,
+  siteUrl,
+  repository,
+  tagline: COURSE_TAGLINE,
+})
+// Every link in the pages written here, the Markdown copies and llms.txt must resolve.
+const brokenLinks = checkSiteLinks(OUT, siteUrl)
+for (const { file, link } of brokenLinks)
+  console.error(`ERROR site/${file}: ${link} doesn't lead to a file the site publishes`)
+if (brokenLinks.length)
+  process.exitCode = 1
 console.log(`site/index.html: ${modules.length} module(s), ${ownTracks.length} organisation track(s), ${skills.length} skill(s)${version
   ? `, version ${version}`
   : ''}`)

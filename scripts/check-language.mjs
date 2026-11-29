@@ -40,6 +40,9 @@ const WARNINGS = [
   ['(?<!colou?r[- ])blind(ly)?|blind spot|tone-deaf|deaf to', 'Ableist metaphor? Try "can\'t see", "unaware of", "gap". ("Colour-blind" is fine.)'],
   ['dummy', '"placeholder" or "sample"'],
   ['hero(es|ic|ics)?', 'Fine when the point is that heroics are unsustainable; otherwise "expert".'],
+  // Predictions and claims nobody has observed (AGENTS.md, "Don't write like a machine").
+  ['in most rooms|most rooms (pick|split|guess|say)|usually gets a laugh|most people (guess|pick|vote|are surprised)|expect (many|most) (pairs|people)|(many|most) pairs will', 'A prediction about the room? Say what to do instead: "If most pick B, …".'],
+  ['research (shows|finds|found)|most organisations find', 'Name the source, or say only what it supports.'],
 ]
 
 const isProse = name => /\.(?:md|vue)$/.test(name)

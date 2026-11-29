@@ -31,6 +31,10 @@ const TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.yaml': 'application/yaml; charset=utf-8',
   '.yml': 'application/yaml; charset=utf-8',
+  '.csv': 'text/csv; charset=utf-8',
+  '.vcf': 'text/vcard; charset=utf-8',
+  '.mmd': 'text/plain; charset=utf-8',
+  '.excalidraw': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -71,14 +75,21 @@ const server = createServer((request, response) => {
     file = join(file, 'index.html')
   }
   if (!existsSync(file)) {
+    // The API answers a missing address with problem details, as the hosted site does.
+    const problem = join(SITE, 'api', 'v1', 'errors', 'not-found.json')
+    if (path.startsWith('/api/') && existsSync(problem)) {
+      response.writeHead(404, { 'Content-Type': 'application/problem+json; charset=utf-8', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' })
+      createReadStream(problem).pipe(response)
+      return
+    }
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found')
     return
   }
   response.writeHead(200, {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': 'no-store',
-    // The SRE assignments API and llms.txt can be read from any origin, as on the hosted site.
-    ...(/^\/(?:api\/|llms\.txt$)/.test(path)
+    // The API and llms.txt can be read from any origin, as on the hosted site.
+    ...(/^\/(?:api\/|llms(?:-full)?\.txt$)|\.md$/.test(path)
       ? { 'Access-Control-Allow-Origin': '*' }
       : {}),
   })

@@ -44,6 +44,8 @@ const CSS = `
   article { background: var(--sre-paper); border: 1px solid var(--sre-line); border-top: 3px solid var(--sre-primary); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.1rem; display: flex; flex-direction: column; }
   article header { display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
   article h4 { font-size: 1.1rem; margin: 0; color: var(--sre-ink); letter-spacing: -.01em; }
+  article h4 a { color: inherit; text-decoration: none; }
+  article h4 a:hover { text-decoration: underline; }
   p { margin: .4rem 0; }
   .meta { color: var(--sre-muted); font-size: .85rem; }
   .tag { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: .15rem .55rem; border-radius: 99px; white-space: nowrap; background: var(--sre-primary-soft); color: var(--sre-primary-strong); }
@@ -81,6 +83,8 @@ const CSS = `
   .finder .result:empty { display: none; }
   .finder .result p, .finder .result ul { margin: .3rem 0; }
   .finder code { background: var(--sre-surface); padding: .1rem .3rem; border-radius: 4px; }
+  .finder .pick { font: inherit; padding: 0; border: 0; background: none; color: var(--sre-primary); text-decoration: underline; cursor: pointer; }
+  .finder .pick:focus-visible { outline: 3px solid var(--sre-accent); outline-offset: 2px; }
   .note { margin: 1rem 0 0; padding: .7rem 1rem; border-left: 4px solid var(--sre-primary); background: var(--sre-primary-soft); border-radius: 0 var(--radius) var(--radius) 0; max-width: 52rem; }
   [hidden] { display: none !important; }
   footer { padding: 0 1.5rem 2.5rem; color: var(--sre-muted); font-size: .85rem; }

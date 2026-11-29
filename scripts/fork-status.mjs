@@ -76,16 +76,13 @@ const checks = [
   ],
   [
     '4',
-    'No SREs in sre-assignments.json\'s SRE team',
-    (() => {
-      const { sreTeam, teams = [] } = readJson('sre-assignments.json')
-      return !teams.find(team => team.id === sreTeam)?.people?.length
-    })(),
+    'sre-assignments.json still illustrative (fictional data)',
+    Boolean(readJson('sre-assignments.json').organisation?.illustrative),
   ],
   [
     '4',
-    'Skills still looking up SREs at sre-education.vercel.app',
-    count(/sre-education\.vercel\.app/g, file => file.startsWith('skills/')),
+    'Skills and MCP server still using sre-education.vercel.app',
+    count(/sre-education\.vercel\.app/g, file => file.startsWith('skills/') || file.startsWith('mcp/') || file === '.claude-plugin/plugin.json'),
   ],
   [
     '5',

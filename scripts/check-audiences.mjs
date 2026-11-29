@@ -1,7 +1,8 @@
 // Check audiences.json (npm run check): who each session and skill is for, which the site's role
 // filter reads. Every role needs an id, a label and lists that name real sessions and skills; every
 // session and every skill should be for at least one role besides SRE, which takes everything.
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
 import { readAudiences, readJson, readModules, reporter, ROOT } from './lib.mjs'
 
 process.chdir(ROOT)
@@ -13,7 +14,8 @@ const { roles, rolesOf } = readAudiences()
 const sessions = readModules().flatMap(module => (module.meta.links ?? [])
   .filter(link => link.path.startsWith('session-'))
   .map(link => `${module.dir}/${link.path.replace(/\/$/, '')}`))
-const skills = readdirSync('skills', { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name)
+// A skill is a folder with a SKILL.md (skills/_shared holds shared text, not a skill).
+const skills = readdirSync('skills', { withFileTypes: true }).filter(entry => entry.isDirectory() && existsSync(join('skills', entry.name, 'SKILL.md'))).map(entry => entry.name)
 const known = {
   sessions: new Set(sessions),
   skills: new Set(skills),
