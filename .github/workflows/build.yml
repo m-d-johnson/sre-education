@@ -286,7 +286,5 @@ jobs:
           cp -R site .vercel/output/static
           echo '{ "version": 3 }' > .vercel/output/config.json
           du -sh .vercel/output/static
-          npx --yes vercel@68.0.0 deploy --prebuilt --prod --archive=tgz > vercel-deploy.json
-          # The CLI prints a JSON result on stdout; show the deployment's URLs from it.
-          node -e 'const d = require("./vercel-deploy.json").deployment; console.log(`Deployed: ${d.url} (production: ${d.productionUrl})`)' \
-            | tee -a "$GITHUB_STEP_SUMMARY"
+          npx --yes vercel@68.0.0 deploy --prebuilt --prod --archive=tgz > vercel-url.txt
+          echo "Deployed: $(cat vercel-url.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
