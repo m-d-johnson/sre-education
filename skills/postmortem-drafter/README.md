@@ -1,6 +1,6 @@
 # Postmortem drafter
 
-Drafts a blameless postmortem from what really happened. It builds the timeline from Datadog and
+Drafts a blameless postmortem from what happened. It builds the timeline from Datadog and
 GitHub, measures the impact in user terms, and drafts contributing factors, what went well,
 where you got lucky, and action items for the team to review and own.
 
@@ -21,12 +21,13 @@ postmortem meeting. Ask it to save the draft to a file, or to use your team's te
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**, for the monitors that fired, events, metrics and the error budget.
 - The **GitHub MCP**, for deploys, merged pull requests and config changes around the incident.
 - Optionally, your incident notes or channel export, and your team's postmortem template.
-- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your SRE as someone to ask.
+- Optionally, the `sre-education` MCP server (or the curriculum site's API), to name your SRE as
+  someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

@@ -17,7 +17,8 @@ checkout of the repository, or tell it where the repository is.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The SRE education repository (this one), locally or through the GitHub MCP.
 - The **Datadog** and **GitHub MCPs**, for your own service's data.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it

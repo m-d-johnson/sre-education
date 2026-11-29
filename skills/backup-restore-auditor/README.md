@@ -1,6 +1,6 @@
 # Backup and restore auditor
 
-Audits whether a service's data could really be restored. For each datastore it compares the stated
+Audits whether a service's data could be restored. For each datastore it compares the stated
 recovery point and recovery time with what the code and backup metrics show, finds when a restore
 was last tested, and suggests the drill that would prove the riskiest gap.
 
@@ -17,7 +17,8 @@ configured or proven. The drill it suggests goes to `game-day-planner`.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **GitHub MCP**: infrastructure code, restore scripts and drill write-ups.
 - The **Datadog MCP**: backup-job metrics and datastore sizes.
 - Optionally, your cloud provider's MCP, for backup inventories.

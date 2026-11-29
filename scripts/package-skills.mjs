@@ -18,7 +18,8 @@ catch {
   usage('This needs the zip command. On Debian or Ubuntu: sudo apt-get install zip.')
 }
 
-const skills = readdirSync('skills', { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
+// A skill is a folder with a SKILL.md, so skills/_shared (the blocks they share) isn't packaged.
+const skills = readdirSync('skills', { withFileTypes: true }).filter(entry => entry.isDirectory() && existsSync(join('skills', entry.name, 'SKILL.md'))).map(entry => entry.name).sort()
 rmSync(OUT, { recursive: true, force: true })
 mkdirSync(OUT)
 function zip(archive, paths) {

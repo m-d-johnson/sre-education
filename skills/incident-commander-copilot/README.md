@@ -18,7 +18,8 @@ Start it as soon as an incident is declared, and keep pasting what people report
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: monitors firing, metrics, events, deploy markers and SLO burn.
 - The **GitHub MCP**: recent deploys, merged pull requests, config and flag changes.
 - Your incident process (severity levels, update cadence, channels), if you have one: it asks.

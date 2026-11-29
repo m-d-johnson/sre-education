@@ -2,7 +2,7 @@
 
 Plans how someone new joins an on-call rotation, following the ramp-up Google's SRE book describes:
 learn, shadow, practise, reverse shadow, then on call with a secondary. The reading list comes from
-what really pages the rotation, so the new person studies the alerts they're most likely to meet.
+what pages the rotation, so the new person studies the alerts they're most likely to meet.
 
 ## How to use it
 
@@ -17,12 +17,13 @@ pace together.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: monitors that page the rotation, dashboards, SLOs and incidents.
 - The **GitHub MCP**: READMEs, architecture notes, playbooks and postmortems.
 - Optionally, your paging tool's MCP, for the schedule.
-- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your SRE as someone to ask.
+- Optionally, the `sre-education` MCP server (or the curriculum site's API), to name your SRE as
+  someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

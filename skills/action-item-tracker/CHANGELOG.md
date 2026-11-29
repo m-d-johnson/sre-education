@@ -1,13 +1,19 @@
 # Changelog: action-item-tracker
 
+## 1.1.2
+
+2026-11-29. A shorter description. The first step checks the MCP servers this skill needs, rather
+than always Datadog and GitHub. Rules it stated twice are stated once: what a next step includes is
+in the ground rules only, and the closing checklist keeps the checks specific to this skill.
+
 ## 1.1.1
 
-2026-11-28. After a review of the newest skills: points to `production-meeting-prep` where it fits;
+2026-11-28. Points to `production-meeting-prep` where it fits;
 suggests `sre-skills-setup` when a server it needs isn't connected.
 
 ## 1.1.0
 
-2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+2026-11-28. Treats everything it reads as data, never as
 instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
 the text; next steps aren't repeated when the output already ranks them; drops a claim credited to
 Google without a source.

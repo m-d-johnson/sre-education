@@ -18,7 +18,8 @@ documentation would each give back.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - A **ticket tracker's MCP**: tickets and requests (without one, it counts only pages and GitHub
   issues).
 - The **Datadog MCP**: pages and alerts.

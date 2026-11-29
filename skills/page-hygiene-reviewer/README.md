@@ -5,8 +5,8 @@ rather than what users feel, duplicates, flapping, and pages with no playbook. I
 pain, night pages first, and specifies the fixes, including burn-rate alerts, for the Acme AI skill
 or the Backstage SLO generator to write.
 
-It complements Acme's Observability audit: that checks instrumentation; this checks the pages
-people actually receive. The Monitoring and alerting and Being on-call modules explain why it
+It complements Acme's Observability audit, which uses production data and metrics; this skill
+checks the pages people receive. The Monitoring and alerting and Being on-call modules explain why it
 matters.
 
 ## How to use it
@@ -22,12 +22,13 @@ changes in Datadog: the drafts are for your team to review and merge.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: monitors, alert history, SLOs and events.
 - Optionally, your paging tool's MCP, for acknowledgements and resolution times.
 - Optionally, the repository where your monitors live in Pulumi, so any fallback drafts match its style.
-- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your SRE as someone to ask.
+- Optionally, the `sre-education` MCP server (or the curriculum site's API), to name your SRE as
+  someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

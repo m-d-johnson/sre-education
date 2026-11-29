@@ -18,7 +18,8 @@ happen at the limit, and ranks what to add.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **GitHub MCP**: the service's code and configuration.
 - The **Datadog MCP**: traffic, latency, errors, saturation and past incidents.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it

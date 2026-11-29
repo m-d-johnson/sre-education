@@ -14,6 +14,12 @@ The easiest way: install the skills, then ask for the `sre-skills-setup` skill (
 skills for me"). It connects Datadog and GitHub read-only, blocks write tools and checks it all
 works, without ever seeing a token.
 
+The plugin also brings the **`sre-education` MCP server** ([`mcp/`](../mcp/README.md)): the
+skills use its `find_sre` tool to name the team's SRE, and you can ask it directly ("who's the SRE
+for tour-vehicle-dispatch?"). It reads the curriculum site's API and needs Node.js 18 or later.
+With `npm run skills:install` instead of the plugin, add it yourself:
+`claude mcp add sre-education -- node "$PWD/mcp/sre-education.mjs"`.
+
 | Tool | How |
 | --- | --- |
 | **Claude Code** | `/plugin marketplace add m-d-johnson/sre-education`, then `/plugin install sre-practice@sre-education`. For a team, add the marketplace with `--scope project` so teammates are offered it |
@@ -63,41 +69,43 @@ you what it read.
 
 | Skill | Version | Stage | What it does | Try saying |
 | --- | --- | --- | --- | --- |
-| [sre-skills-setup](sre-skills-setup/) | 1.2.0 | Get started | Installs the skills for your tool, connects Datadog and GitHub read-only, blocks write tools, and checks it all works | "Set up the SRE skills for me in Claude Code" |
+| [sre-skills-setup](sre-skills-setup/) | 1.2.1 | Get started | Installs the skills for your tool, connects Datadog and GitHub read-only, blocks write tools, and checks it all works | "Set up the SRE skills for me in Claude Code" |
 | [readiness-review-prep](readiness-review-prep/) | 1.5.0 | Before | Prepares a readiness review: checks the six areas against real data and writes ranked "what happens when…?" questions | "Prepare a readiness review for the new documents service" |
-| [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.3.2 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
+| [dependency-cascade-mapper](dependency-cascade-mapper/) | 1.3.3 | Before | Maps a service's dependencies and what a slow one would do to it: timeouts, retries, breakers, pools | "Map quote-api's dependencies. What happens if each one gets slow?" |
 | [release-risk-advisor](release-risk-advisor/) | 1.4.0 | Before | A second pair of eyes on a pull request or release: what's hard to undo, a rollback signal, a safer shape | "How risky is this pull request?" |
 | [capacity-campaign-planner](capacity-campaign-planner/) | 1.4.0 | Before | Plans capacity for a peak, campaign or launch: forecast, headroom with N+2, dependencies, load-test brief | "Marketing expects double the quotes for a week. Will quote-api cope?" |
 | [page-hygiene-reviewer](page-hygiene-reviewer/) | 1.4.0 | On call | Finds the noise in a team's pages, ranks it by pain, and specifies fixes such as burn-rate alerts for the generators | "Review the quotes team's pages from the last 30 days" |
 | [on-call-health-digest](on-call-health-digest/) | 1.3.3 | On call | Measures how sustainable a rotation is: pages per shift, night pages, repeat causes, trend, and the fixes that help most | "How was the quotes team's on-call last month?" |
 | [playbook-writer](playbook-writer/) | 1.4.0 | On call | Writes or reviews a one-screen playbook for a paging alert, from the monitor, its history and the code | "Write a playbook for the quote-api error rate monitor" |
-| [incident-commander-copilot](incident-commander-copilot/) | 1.3.2 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
+| [incident-commander-copilot](incident-commander-copilot/) | 1.3.3 | On call | Keeps the incident state, timeline and updates current, and answers "what changed?", so the commander can coordinate | "We have an incident on quote-api. Help me coordinate" |
 | [postmortem-drafter](postmortem-drafter/) | 1.4.0 | After | Drafts a blameless postmortem: timeline from Datadog and GitHub, impact, contributing factors and typed action items | "Draft a postmortem for yesterday's quote-api errors" |
 | [incident-pattern-analyst](incident-pattern-analyst/) | 1.3.2 | After | Tags many incidents the same way and finds what repeats, where error budget went, and which actions are still open | "What kept causing the claims department's incidents last quarter?" |
 | [wheel-of-misfortune](wheel-of-misfortune/) | 1.4.0 | Practice | Designs a realistic incident role-play for the team that owns a service, from its real deploys, dependencies, monitors and incidents | "Design a wheel of misfortune for quote-api" |
 | [game-day-planner](game-day-planner/) | 1.4.0 | Practice | Plans a safe game day or restore drill: hypothesis, smallest blast radius, stop button, what to watch | "Plan a restore drill for the policy documents database" |
 | [error-budget-digest](error-budget-digest/) | 1.3.4 | Ongoing | Summarises SLOs and error budgets: what's left, what spent it, and what the team's own policy says | "Error budget digest for the quotes team, last week" |
-| [toil-finder](toil-finder/) | 1.3.2 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
+| [toil-finder](toil-finder/) | 1.3.3 | Ongoing | Finds repeated manual work, builds a toil log ranked by hours and growth, and suggests the next step for each | "Find the quotes team's toil from the last 90 days" |
 | [data-pipeline-slo-designer](data-pipeline-slo-designer/) | 1.4.0 | Ongoing | Designs freshness, completeness and correctness SLOs for a pipeline or dataset, specified for the generators | "Design SLOs for the nightly renewal pricing pipeline" |
-| [try-it-this-week-coach](try-it-this-week-coach/) | 1.3.1 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
+| [try-it-this-week-coach](try-it-this-week-coach/) | 1.3.2 | Ongoing | Makes a session's "Try it this week" task concrete with your own data, then quizzes you a week later | "Help me with this week's task from Being on-call, session 1" |
 | [slo-alert-tester](slo-alert-tester/) | 1.2.0 | On call | Replays 90 days of an SLO's history against its burn-rate alerts: incidents caught, missed and caught late | "Would quote-api's burn-rate alerts have caught last quarter's incidents?" |
-| [handover-brief](handover-brief/) | 1.1.1 | On call | A one-screen on-call handover: what's open, what changed, what's muted and until when, what to watch | "I'm starting on-call for claims. What happened overnight?" |
-| [stakeholder-comms-drafter](stakeholder-comms-drafter/) | 1.1.1 | On call | Plain-language incident updates for customers, support, the business and leaders; never publishes | "Draft a customer update for the quote outage" |
-| [action-item-tracker](action-item-tracker/) | 1.1.1 | After | Follows postmortem actions to the change that did them: open, stale, dropped, or done but undone | "Which of the quotes team's postmortem actions are still open?" |
+| [handover-brief](handover-brief/) | 1.1.2 | On call | A one-screen on-call handover: what's open, what changed, what's muted and until when, what to watch | "I'm starting on-call for claims. What happened overnight?" |
+| [stakeholder-comms-drafter](stakeholder-comms-drafter/) | 1.1.2 | On call | Plain-language incident updates for customers, support, the business and leaders; never publishes | "Draft a customer update for the quote outage" |
+| [action-item-tracker](action-item-tracker/) | 1.1.2 | After | Follows postmortem actions to the change that did them: open, stale, dropped, or done but undone | "Which of the quotes team's postmortem actions are still open?" |
 | [slo-review-facilitator](slo-review-facilitator/) | 1.3.0 | Ongoing | Prepares a quarterly SLO review: user pain the SLO missed, budget burned without pain, and the questions to ask | "Prepare the quotes team's quarterly SLO review" |
-| [backup-restore-auditor](backup-restore-auditor/) | 1.1.1 | Before | Checks each datastore's backups and whether a restore has ever been proven, and briefs the first drill | "Could we restore the policy documents database?" |
-| [pulumi-drift-finder](pulumi-drift-finder/) | 1.1.0 | Ongoing | Finds Datadog SLOs and monitors that have drifted from their Pulumi: prototypes, hand edits, missing; scoped by team, service or type | "Which of the quotes team's monitors and SLOs aren't in Pulumi?" |
-| [overload-protection-reviewer](overload-protection-reviewer/) | 1.0.1 | Before | Reviews a service's own defences against overload: limits, shedding, bounded queues, deadlines, retry budgets, degradation | "Would quote-api cope with twice its usual Monday peak?" |
-| [troubleshooting-partner](troubleshooting-partner/) | 1.0.1 | On call | A methodical partner while debugging: hypotheses, the cheapest check for each, and a log of what was tried | "Quote errors jumped five minutes ago. Help me work out why." |
-| [on-call-onboarding-planner](on-call-onboarding-planner/) | 1.2.0 | Practice | Plans someone's ramp-up onto a rotation: learn, shadow, practise, reverse shadow, from what really pages it | "Sam joins the quotes rotation next month. Plan their onboarding." |
+| [backup-restore-auditor](backup-restore-auditor/) | 1.1.2 | Before | Checks each datastore's backups and whether a restore has ever been proven, and briefs the first drill | "Could we restore the policy documents database?" |
+| [pulumi-drift-finder](pulumi-drift-finder/) | 1.1.1 | Ongoing | Finds Datadog SLOs and monitors that have drifted from their Pulumi: prototypes, hand edits, missing; scoped by team, service or type | "Which of the quotes team's monitors and SLOs aren't in Pulumi?" |
+| [overload-protection-reviewer](overload-protection-reviewer/) | 1.0.2 | Before | Reviews a service's own defences against overload: limits, shedding, bounded queues, deadlines, retry budgets, degradation | "Would quote-api cope with twice its usual Monday peak?" |
+| [troubleshooting-partner](troubleshooting-partner/) | 1.0.2 | On call | A methodical partner while debugging: hypotheses, the cheapest check for each, and a log of what was tried | "Quote errors jumped five minutes ago. Help me work out why." |
+| [on-call-onboarding-planner](on-call-onboarding-planner/) | 1.2.0 | Practice | Plans someone's ramp-up onto a rotation: learn, shadow, practise, reverse shadow, from what pages it | "Sam joins the quotes rotation next month. Plan their onboarding." |
 | [production-meeting-prep](production-meeting-prep/) | 1.1.0 | Ongoing | Prepares the weekly production meeting: changes, SLOs, incidents, pages and actions, with a question for each | "Prepare the quotes team's production meeting for this week." |
-| [reliability-test-gap-finder](reliability-test-gap-finder/) | 1.0.1 | Before | Maps how a service can fail, and how it has failed, to the tests that would catch it, and ranks the gaps | "Would quote-api's tests catch the failures that matter?" |
+| [reliability-test-gap-finder](reliability-test-gap-finder/) | 1.0.2 | Before | Maps how a service can fail, and how it has failed, to the tests that would catch it, and ranks the gaps | "Would quote-api's tests catch the failures that matter?" |
 | [error-budget-policy-drafter](error-budget-policy-drafter/) | 1.2.0 | Ongoing | Helps a team and its product manager draft their own error budget policy, from their SLO history | "Help the quotes team draft an error budget policy with its product manager" |
-| [scheduled-job-reviewer](scheduled-job-reviewer/) | 1.1.0 | Ongoing | Checks cron and batch jobs for overlaps, repeated side effects, missed runs and no alert when they don't run | "Review the claims team's scheduled jobs" |
-| [simplicity-finder](simplicity-finder/) | 1.1.0 | Ongoing | Finds stale flags, unused endpoints and configuration, duplicate paths and unowned scripts, with evidence | "What could quote-api remove?" |
-| [interrupt-load-analyser](interrupt-load-analyser/) | 1.1.0 | Ongoing | Measures a team's interrupts by type, without names, and what a rotation or self-service would give back | "How interrupted is the platform team, and what would help most?" |
-| [automation-ladder-reviewer](automation-ladder-reviewer/) | 1.1.0 | Ongoing | Places operational tasks on the automation ladder and suggests the next rung, with its safety limits | "Where does the quotes team's operational work sit on the automation ladder?" |
+| [scheduled-job-reviewer](scheduled-job-reviewer/) | 1.1.1 | Ongoing | Checks cron and batch jobs for overlaps, repeated side effects, missed runs and no alert when they don't run | "Review the claims team's scheduled jobs" |
+| [simplicity-finder](simplicity-finder/) | 1.1.1 | Ongoing | Finds stale flags, unused endpoints and configuration, duplicate paths and unowned scripts, with evidence | "What could quote-api remove?" |
+| [interrupt-load-analyser](interrupt-load-analyser/) | 1.1.1 | Ongoing | Measures a team's interrupts by type, without names, and what a rotation or self-service would give back | "How interrupted is the platform team, and what would help most?" |
+| [automation-ladder-reviewer](automation-ladder-reviewer/) | 1.1.1 | Ongoing | Places operational tasks on the automation ladder and suggests the next rung, with its safety limits | "Where does the quotes team's operational work sit on the automation ladder?" |
 | [critical-user-journey-mapper](critical-user-journey-mapper/) | 1.1.0 | Before | Finds the critical user journeys from code and behaviour, maps each through its services, and proposes an SLI for each | "What are the critical user journeys in the quotes product, and which have an SLI?" |
+
+The services, teams and people in "Try saying" are illustrative: use your own.
 
 ```mermaid
 flowchart LR
@@ -119,7 +127,7 @@ in between; the ongoing skills run alongside all four.*
 | Set the skills up, with safe, read-only connections | `sre-skills-setup` |
 | Find your critical user journeys, and an SLI for each | `critical-user-journey-mapper` |
 | Know whether a service is ready to launch or hand over | `readiness-review-prep` |
-| Know whether your data could really be restored | `backup-restore-auditor` |
+| Know whether your data could be restored | `backup-restore-auditor` |
 | Know what a slow dependency would do to your service | `dependency-cascade-mapper` |
 | Know whether your service would cope with a surge | `overload-protection-reviewer` |
 | Know whether your tests would catch the failures that matter | `reliability-test-gap-finder` |
@@ -135,7 +143,7 @@ in between; the ongoing skills run alongside all four.*
 | Tell customers, support or leaders what's happening | `stakeholder-comms-drafter` |
 | Write a postmortem | `postmortem-drafter` |
 | Find what keeps causing incidents | `incident-pattern-analyst` |
-| Check postmortem actions really landed | `action-item-tracker` |
+| Check postmortem actions landed | `action-item-tracker` |
 | Rehearse an incident without breaking anything | `wheel-of-misfortune` |
 | Test a failure or a restore for real, safely | `game-day-planner` |
 | Bring someone new onto an on-call rotation | `on-call-onboarding-planner` |
@@ -264,11 +272,28 @@ rules**, **Steps**, **Output**, **Before you hand it over** (a quality checklist
 
 Every skill keeps the promises above. `npm run check:skills` checks that its `SKILL.md` covers
 each of these, in the right section (being blameless and advising rather than gating are for
-reviewers to check): read-only on every tool, no secrets, treating what it reads as
-data, a reachability check, reading the code, ranked
-next steps, a Mermaid diagram, other connected tools, documentation and further reading. Name
-the diagram that fits the skill (a timeline for an incident, a graph of dependencies, a bar chart
-of counts) and what in the code it should read.
+reviewers to check): read-only on every tool, no secrets, treating what it reads as data, a
+reachability check, reading the code (or saying when it doesn't), ranked next steps, a Mermaid
+diagram, other connected tools, documentation and further reading. Name the diagram that fits the
+skill (a timeline for an incident, a graph of dependencies, a bar chart of counts) and what in the
+code it should read.
+
+Most of that wording is the same in every skill, and each `SKILL.md` has to stay complete on its
+own, because each skill is installed on its own. So the shared text is written once, in
+`skills/_shared/`, one file per block, and each `SKILL.md` holds a copy between markers:
+
+```markdown
+<!-- shared:read-only -->
+- **Read-only, everywhere.** …
+  <!-- /shared:read-only -->
+```
+
+Edit the block in `_shared/`, never the copy, then run `npm run skills:sync` to rewrite every
+copy; `npm run check:skills` fails while a copy differs. A marker inside a list is indented by two
+spaces, so the list isn't split; one marker can name several blocks in a row
+(`<!-- shared:no-secrets data-not-instructions -->`). Text after the closing marker is the skill's
+own, such as what "read the code" means for it. Where a skill needs different wording for the same
+promise, leave it unmarked and write its own.
 
 Write the same way as the curriculum: British English, plain words, persuasive not mandating,
 blameless, inclusive (see the root [`AGENTS.md`](../AGENTS.md)). Name MCP *capabilities* ("the
@@ -285,8 +310,9 @@ node scripts/add-skill-to-index.mjs <name> <Get started|Before|On call|After|Pra
 Format and check before committing:
 
 ```bash
+npm run skills:sync    # copy the shared blocks in _shared/ into every SKILL.md
 npm run format:skills  # fix markdown formatting (tables, lists, spacing)
-npm run check:skills   # structure, versions, the index, the book table, emoji, that every skill
-                       # a skill names exists; then lint
+npm run check:skills   # structure, versions, the index, the book table, shared blocks, emoji,
+                       # that every skill a skill names exists; then lint
 npm run check          # everything, as CI does
 ```

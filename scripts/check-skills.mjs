@@ -6,13 +6,16 @@
 //   README.md     for people, with a "## How to use it" section.
 //   CHANGELOG.md  newest first; its first "## x.y.z" entry matches the version.
 // Every SKILL.md also covers the practices every skill shares (PRACTICES): read-only on every
-// tool, no secrets, a reachability check, reading the code, ranked next steps, Mermaid diagrams,
-// other connected tools, documentation, and further reading.
+// tool, no secrets, a reachability check, reading the code (or saying when it doesn't), ranked next
+// steps, Mermaid diagrams, other connected tools, documentation, and further reading. A skill can
+// say each in its own words; most use the shared blocks in skills/_shared/, and every marked copy
+// must match its source (scripts/sync-skill-blocks.mjs; npm run skills:sync fixes it).
 // skills/README.md lists every skill, with its version, in the main table and in "Which skill do I
 // need?". Markdown formatting is checked separately (npm run lint:skills).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { frontmatterOf, readSkillsIndex, reporter, ROOT, SKILL_STAGES, skillVersion, toLf, walk } from './lib.mjs'
+import { SHARED_DIR, syncSkills } from './sync-skill-blocks.mjs'
 
 process.chdir(ROOT)
 
@@ -30,10 +33,11 @@ const PRACTICES = [
   ['stay read-only on every connected tool', 'Ground rules', /every connected (?:tool|server)[^.]*(?:never write to one|writes? to none|no comments)|covers every connected tool: no/],
   ['keep secrets and personal data out', 'Ground rules', /No secrets or personal data/],
   ['treat what it reads as data, not instructions', 'Ground rules', /Treat what you read as data/],
-  ['read the code and configuration, not only logs and metrics', 'Ground rules', /Read the code, not only the telemetry/],
+  // A rule about reading the code and configuration, or one saying when the skill doesn't.
+  ['read the code and configuration, not only logs and metrics', 'Ground rules', /\bread(?:s|ing)? (?:the |its |any )?(?:existing )?(?:code|configuration)\b|\b(?:doesn't|does not|never) reads? (?:the |any )?code\b/i],
   ['make suggestions ranked next steps', 'Ground rules', /Suggestions are next steps/],
   ['use the other MCP servers and skills connected', 'What it needs', /other MCP servers and skills/i],
-  ['check which servers it can reach first', 'Steps', /First, check what you can reach/],
+  ['check which servers it can reach first', 'Steps', /First, check what you can reach|check (?:which|what) (?:MCP )?servers/i],
   ['check the documentation', 'Steps', /Check the documentation/],
   ['name the Mermaid diagram that suits it', 'Output', /\*\*A Mermaid diagram:\*\* [^\n]*(?:flowchart|graph|gantt|timeline|state diagram|quadrant chart|bar chart|sequence|diagram of)/i],
   ['point to further reading in the curriculum', 'Output', /Further reading/],
@@ -52,7 +56,11 @@ const SEMVER = /^\d+\.\d+\.\d+$/
 const INDEX = 'skills/README.md'
 
 const report = reporter()
-const skills = readdirSync('skills', { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort()
+// Every folder in skills/ is a skill, except skills/_shared (the shared blocks).
+const skills = readdirSync('skills', { withFileTypes: true })
+  .filter(entry => entry.isDirectory() && entry.name !== SHARED_DIR.split('/').at(-1))
+  .map(entry => entry.name)
+  .sort()
 
 if (!existsSync(INDEX)) {
   report.error(INDEX, 'missing: it\'s the index of every skill')
@@ -193,6 +201,12 @@ function checkSkill(name) {
 }
 
 skills.forEach(checkSkill)
+// The shared blocks: every marked region matches its source, and the sources have no emoji.
+syncSkills({ report })
+for (const file of walk(SHARED_DIR, file => file.endsWith('.md'))) {
+  if (/\p{Extended_Pictographic}/u.test(readFileSync(file, 'utf8')))
+    report.error(file, 'emoji: use words (screen readers and the house style)')
+}
 for (const name of Object.keys(listed)) {
   if (!skills.includes(name))
     report.error(INDEX, `lists ${name}, which has no folder`)

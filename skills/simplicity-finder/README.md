@@ -18,7 +18,8 @@ ranks what to remove.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **GitHub MCP**: code, flags, configuration, scripts and dependencies.
 - The **Datadog MCP**: traffic per endpoint.
 - Optionally, your feature flag service's MCP.

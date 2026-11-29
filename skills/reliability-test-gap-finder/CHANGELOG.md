@@ -1,8 +1,14 @@
 # Changelog: reliability-test-gap-finder
 
+## 1.0.2
+
+2026-11-29. A shorter description. The first step checks the MCP servers this skill needs, rather
+than always Datadog and GitHub. Rules it stated twice are stated once: what a next step includes is
+in the ground rules only, and the closing checklist keeps the checks specific to this skill.
+
 ## 1.0.1
 
-2026-11-28. After a review of the newest skills: suggests `sre-skills-setup` when a server it needs
+2026-11-28. Suggests `sre-skills-setup` when a server it needs
 isn't connected.
 
 ## 1.0.0

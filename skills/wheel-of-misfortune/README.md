@@ -21,13 +21,14 @@ It shows you three candidate failures with the evidence for each, and recommends
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**, to read the service's APM data, service map, monitors, SLOs, events and
   dashboards.
 - The **GitHub MCP**, to read recent pull requests and the repository's playbooks. Without it,
   the scenario is based on Datadog alone, and says so.
-- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your SRE as someone to ask.
+- Optionally, the `sre-education` MCP server (or the curriculum site's API), to name your SRE as
+  someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

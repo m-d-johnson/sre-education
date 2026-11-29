@@ -1,7 +1,7 @@
 # Critical user journey mapper
 
 Finds a product's critical user journeys (get a quote, buy a policy, make a claim) from the code and
-from what users really do, ranks them, maps each through the services it touches, and proposes one
+from what users do, ranks them, maps each through the services it touches, and proposes one
 SLI per journey, with where to measure it and how it performs today. The aim is an SLI for every
 critical user journey.
 
@@ -18,11 +18,12 @@ manager confirms the order, and the team picks where to start.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **GitHub MCP**: front-end and API routes, gateway configuration and analytics events.
 - The **Datadog MCP**: RUM sessions, traces and request logs, and existing SLOs.
-- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your SRE as someone to ask.
+- Optionally, the `sre-education` MCP server (or the curriculum site's API), to name your SRE as
+  someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

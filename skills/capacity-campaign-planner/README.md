@@ -19,12 +19,13 @@ It asks for the demand if you don't give it, and plans for the top of any range.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: traffic, latency and saturation history, and the dependencies' traffic.
 - The **GitHub MCP**: autoscaling limits, instance sizes, resource limits and rate limits.
 - From you: the event, its date, and the expected extra demand.
-- Optionally, the curriculum's `sre-assignments.json` (through the GitHub MCP or the curriculum
-  site's API), to name your SRE as someone to ask.
+- Optionally, the `sre-education` MCP server (or the curriculum site's API), to name your SRE as
+  someone to ask.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it
   checks what's there and uses what helps.
 

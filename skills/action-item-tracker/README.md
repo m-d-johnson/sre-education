@@ -17,7 +17,8 @@ to confirm, and suggests what to look at first.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **GitHub MCP**: postmortems, their action issues, and the changes that reference them.
 - The **Datadog MCP**: incidents, to see whether a failure came back.
 - Optionally, your ticket tracker's MCP, if actions live there.

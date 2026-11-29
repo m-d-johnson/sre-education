@@ -18,7 +18,8 @@ Ask Claude Code, naming the team or department. For example:
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: SLOs, error budget history, burn-rate alerts, incidents and events.
 - The **GitHub MCP**: deploys and merged pull requests, to explain what spent the budget.
 - Your team's error budget policy, if it's written down: it asks.

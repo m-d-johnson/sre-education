@@ -18,7 +18,8 @@ Ask Claude Code, naming the team or rotation. For example:
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: monitors, alert history and incidents.
 - Optionally, your paging tool's MCP, for schedules, acknowledgements and escalations.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it

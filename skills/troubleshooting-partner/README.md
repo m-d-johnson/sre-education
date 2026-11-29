@@ -17,7 +17,8 @@ evidence and hands the log to `postmortem-drafter`.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: metrics, traces, logs, events and deploy markers.
 - The **GitHub MCP**: recent changes and the code involved.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it

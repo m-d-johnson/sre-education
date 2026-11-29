@@ -18,7 +18,8 @@ Ask Claude Code, naming the team. For example:
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **GitHub MCP**: pull requests, issues and scripts in the team's repositories.
 - The **Datadog MCP**: alerts, how they were resolved, and events showing manual actions.
 - Optionally, your request queue or channel, if it has an MCP connected.

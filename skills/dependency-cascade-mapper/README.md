@@ -17,7 +17,8 @@ Ask Claude Code, naming the service. For example:
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: service map, per-dependency latency and errors.
 - The **GitHub MCP**: the code and configuration that create HTTP, database, cache and queue
   clients, and any mesh or proxy settings in the repository.

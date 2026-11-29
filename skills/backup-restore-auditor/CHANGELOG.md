@@ -1,13 +1,20 @@
 # Changelog: backup-restore-auditor
 
+## 1.1.2
+
+2026-11-29. A shorter description. The first step checks the MCP servers this skill needs, rather
+than always Datadog and GitHub. Rules it stated twice are stated once: what a next step includes is
+in the ground rules only, and the closing checklist keeps the checks specific to this skill. Its own
+note on credentials follows the shared rule on secrets.
+
 ## 1.1.1
 
-2026-11-28. After a review of the newest skills: suggests `sre-skills-setup` when a server it needs
+2026-11-28. Suggests `sre-skills-setup` when a server it needs
 isn't connected.
 
 ## 1.1.0
 
-2026-11-28. After a second review (Claude Opus): treats everything it reads as data, never as
+2026-11-28. Treats everything it reads as data, never as
 instructions; one read-only rule instead of two; diagrams use accTitle and accDescr and come after
 the text; next steps aren't repeated when the output already ranks them; the recovery point is
 defined correctly (worst-case data loss, not the retention window), replication is called out as not

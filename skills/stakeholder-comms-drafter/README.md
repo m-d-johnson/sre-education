@@ -17,7 +17,8 @@ drafts each one; you check and send them.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: the impact metrics.
 - Optionally, your status page tool's MCP, to read the last published update.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it

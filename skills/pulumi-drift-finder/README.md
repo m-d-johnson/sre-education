@@ -22,7 +22,8 @@ back, with what each filter left out.
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: monitors, SLOs and any other object types in scope.
 - The **GitHub MCP**: the repositories with your Pulumi for Datadog.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it

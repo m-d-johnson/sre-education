@@ -16,7 +16,8 @@ It lists every job it finds with its real run history, flags the risky ones, and
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **GitHub MCP**: job definitions and code.
 - The **Datadog MCP**: run history and monitors.
 - Any other MCP servers and skills you've connected (paging, tickets, chat, documentation): it

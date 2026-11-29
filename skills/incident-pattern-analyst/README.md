@@ -18,7 +18,8 @@ Ask Claude Code, naming the scope and period. For example:
 
 ## What it needs
 
-- Claude Code, with the skill installed (see [the skills index](../README.md#install)).
+- Claude Code, GitHub Copilot, Codex or ChatGPT, with the skill installed (see [the skills
+  index](../README.md#install)).
 - The **Datadog MCP**: incidents, events, deploy markers and error budget history.
 - The **GitHub MCP**: postmortems kept in repositories, and the issues for their actions. It asks
   where your postmortems are if it can't find them.
