@@ -1,10 +1,30 @@
 {
   "name": "sre-practice",
-  "description": "AI skills for site reliability engineering practice: rehearsing incidents, writing postmortems, keeping on-call sustainable, testing SLO alerts, releasing safely and more. Each reads your Datadog and GitHub data through their MCP servers and drafts something your team reviews and owns. Read-only.",
+  "description": "AI skills for site reliability engineering practice: rehearsing incidents, writing postmortems, keeping on-call sustainable, testing SLO alerts, releasing safely and more. Each reads your Datadog and GitHub data through their MCP servers and drafts something your team reviews and owns. Includes the sre-education MCP server: who the SRE is for a service, team or person, and the directory. Read-only.",
   "author": {
     "name": "SRE education maintainers"
   },
   "homepage": "https://github.com/m-d-johnson/sre-education/tree/main/skills",
   "repository": "https://github.com/m-d-johnson/sre-education",
-  "keywords": ["sre", "reliability", "incidents", "postmortems", "slo", "on-call", "datadog", "github"]
+  "keywords": [
+    "sre",
+    "reliability",
+    "incidents",
+    "postmortems",
+    "slo",
+    "on-call",
+    "datadog",
+    "github"
+  ],
+  "mcpServers": {
+    "sre-education": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/sre-education.mjs"
+      ],
+      "env": {
+        "SRE_API_BASE": "https://sre-education.vercel.app/api/v1/"
+      }
+    }
+  }
 }

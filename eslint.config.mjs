@@ -18,7 +18,7 @@ export default antfu({
   ],
 }, {
   // Scripts are command-line tools: printing and exiting are their job.
-  files: ['scripts/**', '.claude/**'],
+  files: ['scripts/**', '.claude/**', 'mcp/**'],
   rules: {
     'no-console': 'off',
     'node/prefer-global/process': 'off',
