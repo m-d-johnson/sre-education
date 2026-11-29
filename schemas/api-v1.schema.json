@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "api-v1.schema.json",
+  "title": "API v1",
+  "description": "Every shape the site's API publishes under api/v1/. The OpenAPI description is built from these definitions, and npm run check validates every published file against them. Each answer is { data, meta }: data is the resource (or a list of them), meta says which release made it and whether the data is fictional. A reference to another resource is { id, name, href }, where href is relative to the API's base (api/v1/). A reference to a person also carries their contact details.",
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Lower case, digits and hyphens."
+    },
+    "Meta": {
+      "type": "object",
+      "required": ["api", "release", "illustrative"],
+      "additionalProperties": false,
+      "properties": {
+        "api": { "type": "string", "description": "The API area and version, such as org/v1." },
+        "release": { "type": ["string", "null"], "description": "The site release that published this (yyyymmddnn), or null for a local build." },
+        "illustrative": { "type": "boolean", "description": "True when the data is fictional, for demonstration. Never present it as real." },
+        "organisation": { "type": "string", "description": "Who the data describes, when the area says." },
+        "count": { "type": "integer", "minimum": 0, "description": "For a list: how many items it has." }
+      }
+    },
+    "Ref": {
+      "type": "object",
+      "required": ["id", "name", "href"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "href": { "type": "string", "description": "The resource's address, relative to the API's base (api/v1/)." }
+      }
+    },
+    "PersonRef": {
+      "type": "object",
+      "required": ["id", "name", "href"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "href": { "type": "string" },
+        "title": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" }
+      }
+    },
+    "Problem": {
+      "type": "object",
+      "description": "An error, as RFC 9457 problem details (application/problem+json).",
+      "required": ["type", "title", "status"],
+      "properties": {
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "status": { "type": "integer" },
+        "detail": { "type": "string" }
+      }
+    },
+
+    "Service": {
+      "type": "object",
+      "required": ["id", "name", "team", "department", "sres", "sreFrom"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id", "description": "The service's name as monitoring knows it (for example, its Datadog service tag)." },
+        "name": { "type": "string" },
+        "team": { "$ref": "#/$defs/Ref", "description": "The team that owns it. The service's SRE is the team's." },
+        "department": { "$ref": "#/$defs/Ref" },
+        "sres": { "type": "array", "items": { "$ref": "#/$defs/PersonRef" }, "description": "Usually one; more when a department shares its SREs. Empty if none is listed." },
+        "sreFrom": { "$ref": "#/$defs/SreFrom" }
+      }
+    },
+    "SreFrom": {
+      "type": "string",
+      "enum": ["team", "department"],
+      "description": "Where the SRE comes from: the team names its own, or the team's department names one."
+    },
+    "Team": {
+      "type": "object",
+      "required": ["id", "name", "department", "sres", "sreFrom", "people", "services", "isSreTeam"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "department": { "$ref": "#/$defs/Ref" },
+        "sres": { "type": "array", "items": { "$ref": "#/$defs/PersonRef" } },
+        "sreFrom": { "$ref": "#/$defs/SreFrom" },
+        "people": { "type": "array", "items": { "$ref": "#/$defs/PersonRef" } },
+        "services": { "type": "array", "items": { "$ref": "#/$defs/Ref" } },
+        "isSreTeam": { "type": "boolean", "description": "Whether every SRE is in this team." }
+      }
+    },
+    "Department": {
+      "type": "object",
+      "required": ["id", "name", "sres", "teams"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "channel": { "type": "string", "description": "Where its teams ask SRE questions." },
+        "sres": { "type": "array", "items": { "$ref": "#/$defs/PersonRef" }, "description": "The department's SREs: the default for its teams, and so their services." },
+        "teams": { "type": "array", "items": { "$ref": "#/$defs/Ref" } }
+      }
+    },
+    "Person": {
+      "type": "object",
+      "required": ["id", "name", "team", "department", "isSre", "sres"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "team": { "$ref": "#/$defs/Ref" },
+        "department": { "$ref": "#/$defs/Ref" },
+        "isSre": { "type": "boolean" },
+        "sres": { "type": "array", "items": { "$ref": "#/$defs/PersonRef" }, "description": "The SREs for their team: who they can ask." }
+      }
+    },
+    "Sre": {
+      "type": "object",
+      "description": "A person in the SRE team, with what they cover.",
+      "required": ["id", "name", "team", "department", "covers"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string" },
+        "team": { "$ref": "#/$defs/Ref" },
+        "department": { "$ref": "#/$defs/Ref" },
+        "covers": {
+          "type": "object",
+          "required": ["departments", "teams", "services"],
+          "additionalProperties": false,
+          "properties": {
+            "departments": { "type": "array", "items": { "$ref": "#/$defs/Ref" }, "description": "Departments that name them." },
+            "teams": { "type": "array", "items": { "$ref": "#/$defs/Ref" }, "description": "Teams whose SRE they are, directly or through the department." },
+            "services": { "type": "array", "items": { "$ref": "#/$defs/Ref" }, "description": "Services whose SRE they are, through the team." }
+          }
+        }
+      }
+    },
+    "Mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "$ref": "#/$defs/Ref" },
+          "to": { "type": "array", "items": { "$ref": "#/$defs/Ref" } },
+          "via": { "type": "string" }
+        }
+      }
+    },
+    "Mappings": {
+      "type": "object",
+      "required": ["sreToTeams", "teamToSres", "sreToDepartments", "departmentToSres", "sreToServices", "serviceToSres"],
+      "additionalProperties": false,
+      "properties": {
+        "sreToTeams": { "$ref": "#/$defs/Mapping" },
+        "teamToSres": { "$ref": "#/$defs/Mapping" },
+        "sreToDepartments": { "$ref": "#/$defs/Mapping" },
+        "departmentToSres": { "$ref": "#/$defs/Mapping" },
+        "sreToServices": { "$ref": "#/$defs/Mapping" },
+        "serviceToSres": { "$ref": "#/$defs/Mapping" }
+      }
+    },
+    "OrgSource": {
+      "description": "sre-assignments.json as it is: see schemas/sre-assignments.schema.json.",
+      "type": "object"
+    },
+
+    "Module": {
+      "type": "object",
+      "required": ["id", "name", "track", "status", "description", "url", "sessions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "track": { "type": "string" },
+        "status": { "type": "string", "enum": ["placeholder", "draft", "ready"] },
+        "description": { "type": "string" },
+        "url": { "type": "string", "description": "The module's pages, relative to the site's root." },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "url", "roles"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "description": "module/session-n." },
+              "name": { "type": "string" },
+              "url": { "type": "string", "description": "The deck, relative to the site's root." },
+              "roles": { "type": "array", "items": { "$ref": "#/$defs/Ref" }, "description": "Who the session is for." }
+            }
+          }
+        }
+      }
+    },
+    "Skill": {
+      "type": "object",
+      "required": ["id", "name", "version", "stage", "summary", "trySaying", "url", "skillFile", "roles"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "stage": { "type": "string", "description": "When in the life of a service it helps, as the site's headings say it (such as \"Practising for incidents\")." },
+        "stageKey": { "type": "string", "description": "The stage's short name in the skills index (such as \"Practice\")." },
+        "summary": { "type": "string" },
+        "trySaying": { "type": "string" },
+        "url": { "type": "string", "description": "How to use it, relative to the site's root." },
+        "skillFile": { "type": "string", "description": "The SKILL.md itself, relative to the site's root." },
+        "roles": { "type": "array", "items": { "$ref": "#/$defs/Ref" } }
+      }
+    },
+    "Role": {
+      "type": "object",
+      "required": ["id", "name", "sessions", "skills"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "sessions": { "type": "array", "items": { "$ref": "#/$defs/SessionRef" }, "description": "Every session on this role's path, in path order." },
+        "skills": { "type": "array", "items": { "$ref": "#/$defs/Ref" } }
+      }
+    },
+
+    "SessionRef": {
+      "type": "object",
+      "description": "A session: its id (module/session-n), its name, and its module's address in the API.",
+      "required": ["id", "name", "href", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*/session-\\d+$" },
+        "name": { "type": "string" },
+        "href": { "type": "string", "description": "The session's module, relative to the API's base." },
+        "url": { "type": "string", "description": "The deck, relative to the site's root." }
+      }
+    },
+
+    "ApiIndex": {
+      "type": "object",
+      "required": ["version", "openapi", "docs", "areas"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": "v1" },
+        "openapi": { "type": "string" },
+        "docs": { "type": "string" },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "description", "resources"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/Id" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "resources": { "type": "array", "items": { "type": "object", "required": ["name", "href"], "properties": { "name": { "type": "string" }, "href": { "type": "string" } } } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

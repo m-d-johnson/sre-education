@@ -15,7 +15,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "check": "npm run lint && node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && node scripts/check-audiences.mjs && node scripts/check-sre-assignments.mjs && npm run check:skills && npm run check --workspaces --if-present",
+    "check": "npm run lint && node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && node scripts/check-audiences.mjs && node scripts/check-sre-assignments.mjs && node scripts/check-api.mjs && node scripts/check-mcp.mjs && node scripts/check-fixtures.mjs && npm run check:skills && npm run check --workspaces --if-present",
     "build:site": "npm run build:site --workspaces --if-present && node scripts/build-site.mjs",
     "serve:site": "node scripts/serve-site.mjs",
     "pdf": "node scripts/export-pdfs.mjs",
@@ -26,16 +26,23 @@
     "lint:skills": "markdownlint-cli2 \"skills/**/*.md\"",
     "check:skills": "node scripts/check-skills.mjs && npm run lint:skills",
     "skills:install": "node scripts/install-skills.mjs",
+    "skills:sync": "node scripts/sync-skill-blocks.mjs",
     "format:skills": "markdownlint-cli2 --fix \"skills/**/*.md\"",
     "fork:status": "node scripts/fork-status.mjs",
     "sre": "node scripts/sre.mjs",
+    "org": "node scripts/org.mjs",
     "new-module": "node scripts/new-module.mjs",
     "preview": "npm run build:site && npm run serve:site",
     "lockfile": "node scripts/update-lockfile.mjs",
-    "skills:package": "node scripts/package-skills.mjs"
+    "skills:package": "node scripts/package-skills.mjs",
+    "check:api": "node scripts/check-api.mjs",
+    "check:mcp": "node scripts/check-mcp.mjs",
+    "mcp": "node mcp/sre-education.mjs"
   },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
     "eslint": "10.16.0",
     "markdown-it": "15.0.3",
     "markdownlint-cli2": "0.24.2",

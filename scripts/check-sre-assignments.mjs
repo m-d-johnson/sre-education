@@ -1,12 +1,12 @@
 // Check sre-assignments.json and its example (npm run check): the SRE team exists, every reference
 // names a real department, team or person in the SRE team, no id appears twice, and every team and
 // service ends up with an SRE.
-import { readSreAssignments, reporter, ROOT, SRE_ASSIGNMENTS } from './lib.mjs'
+import { readSreAssignments, reporter, ROOT, SRE_ASSIGNMENTS, sreAssignmentsFilesToCheck } from './lib.mjs'
 
 process.chdir(ROOT)
 
 const report = reporter()
-const FILES = [SRE_ASSIGNMENTS, 'templates/sre-assignments.example.json']
+const FILES = sreAssignmentsFilesToCheck()
 const LISTS = ['departments', 'teams', 'services']
 
 let counts = ''

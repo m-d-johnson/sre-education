@@ -1,18 +1,27 @@
-// Look up SRE assignments from sre-assignments.json (npm run sre). Prints JSON, the same answers
-// the site's API serves (api/sre/ on the built site), so other tools and AI skills can read it.
+// Look up the organisation's SREs from sre-assignments.json (npm run sre). Prints exactly what
+// the site's API serves at api/v1/org/ ({ data, meta }), so scripts and AI skills can use either.
 //
-//   npm run sre -- service <id>   the service's SRE(s), its team and department, and where the SRE comes from
-//   npm run sre -- team <id>      the team's SRE(s), department, people and services
-//   npm run sre -- department <id>  the department's SRE(s) and teams
-//   npm run sre -- sre <id>       the departments, teams and services an SRE is responsible for
-//   npm run sre -- map            every service, team and department with its SREs, and every SRE with theirs
-//   --file <path>                 read another file (for example templates/sre-assignments.example.json)
+//   npm run sre -- service <id>      a service's SRE (from its team), team and department
+//   npm run sre -- team <id>         a team's SRE, department, people and services
+//   npm run sre -- department <id>   a department's SRE and teams
+//   npm run sre -- person <id>       a person's contact details, team, department and SRE
+//   npm run sre -- sre <id>          an SRE and the departments, teams and services they cover
+//   --file <path>                    read another file (for example templates/sre-assignments.example.json)
 import { resolve } from 'node:path'
-import { readSreAssignments, ROOT, SRE_ASSIGNMENTS, sreLookups, usage } from './lib.mjs'
+import { orgArea } from './api/org.mjs'
+import { API_VERSION } from './api/registry.mjs'
+import { readSreAssignments, ROOT, SRE_ASSIGNMENTS, usage } from './lib.mjs'
 
-const HELP = `Usage: npm run sre -- <service|team|department|sre> <id>
-       npm run sre -- map
-Options: --file <path>  read another assignments file (default: ${SRE_ASSIGNMENTS})`
+const KINDS = [
+  'service',
+  'team',
+  'department',
+  'person',
+  'sre',
+]
+const HELP = `Usage: npm run sre -- <${KINDS.join('|')}> <id>
+Options: --file <path>  read another assignments file (default: ${SRE_ASSIGNMENTS})
+For whole lists, mappings, the directory and charts: npm run org.`
 
 const args = process.argv.slice(2)
 let file = resolve(ROOT, SRE_ASSIGNMENTS)
@@ -23,29 +32,36 @@ if (fileAt >= 0) {
   file = resolve(process.cwd(), args[fileAt + 1])
   args.splice(fileAt, 2)
 }
-const [kind, id] = args
-if (![
-  'service',
-  'team',
-  'department',
-  'sre',
-  'map',
-].includes(kind) || (kind !== 'map' && !id)) {
+const [kind, id, ...rest] = args
+if (!KINDS.includes(kind) || !id || rest.length)
   usage(HELP)
-}
 
 const assignments = readSreAssignments(file)
 for (const problem of assignments.problems)
   console.error(`warn  ${problem}`)
 
-const lookups = sreLookups(assignments)
-const answer = kind === 'map'
-  ? lookups.map()
-  : lookups[kind](id)
-if (!answer) {
+const area = orgArea(assignments)
+const known = {
+  service: assignments.services,
+  team: assignments.teams,
+  department: assignments.departments,
+  person: assignments.people,
+  sre: assignments.sres,
+}
+if (!known[kind].has(id)) {
   console.error(`No ${kind === 'sre'
     ? 'SRE'
     : kind} called "${id}" in ${file}.`)
   process.exit(1)
 }
-console.log(JSON.stringify(answer, null, 2))
+console.log(JSON.stringify({
+  data: area.get[kind](id),
+  meta: {
+    api: `org/${API_VERSION}`,
+    release: null,
+    illustrative: assignments.illustrative,
+    ...(area.organisation
+      ? { organisation: area.organisation }
+      : {}),
+  },
+}, null, 2))

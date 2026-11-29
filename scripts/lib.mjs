@@ -7,7 +7,7 @@
 //   - Exit codes: 0 all good, 1 findings (a check failed), 2 usage error.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { parse as parseYaml } from 'yaml'
 
 export const ROOT = resolve(import.meta.dirname, '..')
@@ -175,6 +175,33 @@ export function readTokens() {
   return { light, dark, problems }
 }
 
+/**
+ * Text the theme's components show on slides, read from the components themselves, so the site's
+ * pages and the Markdown copies can't drift from the decks:
+ *   notGoogle.compact / notGoogle.full   the NotGoogle line and callout, with the organisation's name
+ *   commitments                          OurCommitments' four items
+ *   activityKinds                        Activity's labels by kind ({ pairs: 'In pairs', … })
+ */
+export function componentText() {
+  const read = name => readFileSync(join(THEME_DIR, 'components', `${name}.vue`), 'utf8')
+  const plain = text => text.replace(/<[^>]+>/g, '').replace(/\{\{\s*organisation\s*\}\}/g, ORGANISATION).replace(/\s+/g, ' ').trim()
+  const notGoogle = read('NotGoogle')
+  const compact = notGoogle.match(/<p v-if="compact"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? ''
+  const full = notGoogle.match(/<Callout v-else[^>]*>([\s\S]*?)<\/Callout>/)?.[1] ?? ''
+  return {
+    notGoogle: {
+      compact: plain(compact),
+      full: plain(full),
+    },
+    commitments: [
+      ...read('OurCommitments').matchAll(/text: '((?:[^'\\]|\\.)*)'/g),
+    ].map(match => match[1].replace(/\\'/g, '\'')),
+    activityKinds: Object.fromEntries([
+      ...read('Activity').matchAll(/(\w+): \{ icon: '[^']*', label: '([^']*)' \}/g),
+    ].map(match => [match[1], match[2]])),
+  }
+}
+
 /** Text with Windows line endings (CRLF) turned into LF, which every parser here expects. */
 export const toLf = text => text.replace(/\r\n/g, '\n')
 
@@ -192,31 +219,69 @@ export function readAudiences() {
   }
 }
 
-/** The SRE assignments file: departments, their teams and people, and which SRE each one has. */
+/** Markdown without its HTML comments (skills' shared-block markers, notes to editors). */
+export const withoutComments = text => text.replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n/gm, '')
+
+/** A value that may be one item, a list, or missing, as a list. */
+export function asList(value) {
+  return value === undefined
+    ? []
+    : [value].flat()
+}
+
+/** "1 team", "3 teams": a count with its noun. */
+export function plural(n, one, many = `${one}s`) {
+  return `${n} ${n === 1
+    ? one
+    : many}`
+}
+
+/** The SRE assignments file: the organisation's departments, teams, people and services, and their SREs. */
 export const SRE_ASSIGNMENTS = 'sre-assignments.json'
+
+/** The assignments file the build uses: SRE_ASSIGNMENTS_FILE, if set, or the repository's. */
+export const sreAssignmentsFile = () => process.env.SRE_ASSIGNMENTS_FILE || join(ROOT, SRE_ASSIGNMENTS)
+
+/** The assignments files `npm run check` checks: the repository's, the example, and the override if set. */
+export function sreAssignmentsFilesToCheck() {
+  const override = process.env.SRE_ASSIGNMENTS_FILE
+  return [
+    SRE_ASSIGNMENTS,
+    'templates/sre-assignments.example.json',
+    ...(override
+      ? [
+          relative(ROOT, resolve(override)),
+        ]
+      : []),
+  ].filter((file, i, all) => all.indexOf(file) === i)
+}
+
+/** What every id in the SRE assignments and the API looks like. */
+export const ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/
 
 /**
  * Reads an SRE assignments file and works out both directions from it. Departments contain
- * teams, and teams contain people. Every SRE is a person in one team, the SRE team (`sreTeam`).
- * Each fact is held once: a department's SRE, a team's department, a service's team. A team's
- * or service's own `sre` wins over its department's.
- *   sreOf.team(id), sreOf.service(id)  -> { sres: [person ids], from: 'service' | 'team' | 'department' } or null
+ * teams, teams contain people, and services belong to teams. Every SRE is a person in one team,
+ * the SRE team (`sreTeam`). Each fact is held once: a department names its SRE, a team its
+ * department (and its own SRE, if it differs), a service its team. A service's SRE is its team's.
+ *   sreOf.team(id), sreOf.service(id)  -> { sres: [person ids], from: 'team' | 'department' } or null
  *   responsibilities(sreId)            -> { departments, teams, services } (ids), each where the SRE applies
- * `sres` maps each SRE's id to their entry (the SRE team's people); `people` maps every person's
- * id to { ...entry, team }. `problems` lists broken references and duplicate ids; the lookups skip
- * what they can't resolve.
+ * `people` maps every person's id to { ...entry, team, department }; `sres` holds the SRE team's.
+ * `illustrative` is true when the file says its data is fictional. `problems` lists broken
+ * references and duplicate ids; the lookups skip what they can't resolve.
  */
-export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
+export function readSreAssignments(path = sreAssignmentsFile()) {
   const data = readJson(path)
   const problems = []
-  const list = value => value === undefined
-    ? []
-    : [value].flat()
+  const list = asList
   const index = (kind, entries) => {
     const byId = new Map()
     for (const entry of entries) {
       if (!entry?.id)
         problems.push(`${kind}: an entry has no id: ${JSON.stringify(entry).slice(0, 60)}`)
+      // Ids become file names and addresses: anything else could escape the API's folder.
+      else if (!ID_PATTERN.test(entry.id))
+        problems.push(`${kind}: "${entry.id}" isn't a valid id (lower case, digits and hyphens, starting with a letter or digit)`)
       else if (byId.has(entry.id))
         problems.push(`${kind}: "${entry.id}" appears twice`)
       else
@@ -230,7 +295,25 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   const people = index('people', (data.teams ?? []).flatMap(team => (team.people ?? []).map(person => ({
     ...person,
     team: team.id,
+    department: team.department,
   }))))
+
+  // One id, one thing: lookups by id (the site's finder, find_sre) can't tell a team from a
+  // service with the same id.
+  const owners = new Map()
+  for (const [kind, map] of [
+    ['departments', departments],
+    ['teams', teams],
+    ['services', services],
+    ['people', people],
+  ]) {
+    for (const id of map.keys()) {
+      if (owners.has(id))
+        problems.push(`${kind}: "${id}" is also used by ${owners.get(id)}; give each department, team, service and person its own id`)
+      else
+        owners.set(id, kind)
+    }
+  }
 
   const sreTeam = data.sreTeam
   if (!sreTeam && (data.teams ?? []).length)
@@ -258,7 +341,8 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   for (const service of services.values()) {
     if (!teams.has(service.team))
       problems.push(`services: "${service.id}" belongs to team "${service.team}", which isn't in "teams"`)
-    checkSres(`services: "${service.id}"`, service.sre)
+    if (service.sre !== undefined)
+      problems.push(`services: "${service.id}" names an SRE; a service's SRE comes from its team, so set it on the team`)
   }
 
   const known = ids => ids.filter(id => sres.has(id))
@@ -281,12 +365,6 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
     const service = services.get(id)
     if (!service)
       return null
-    if (list(service.sre).length) {
-      return {
-        sres: known(list(service.sre)),
-        from: 'service',
-      }
-    }
     return ofTeam(service.team) ?? { sres: [], from: 'team' }
   }
   const responsibilities = sreId => ({
@@ -302,6 +380,8 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   })
   return {
     data,
+    organisation: data.organisation ?? null,
+    illustrative: Boolean(data.organisation?.illustrative),
     sreTeam,
     departments,
     teams,
@@ -314,101 +394,12 @@ export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
   }
 }
 
-/**
- * The answers `npm run sre` prints and the site's API serves, from readSreAssignments():
- *   service(id)    -> { service, name, team, department, sres: [{ id, name, contact }], from } or null
- *   team(id)       -> { team, name, department, sres, from, people, services } or null
- *   department(id) -> { department, name, sres, teams } or null
- *   sre(id)        -> { sre: { id, name, contact }, departments, teams, services } or null
- *   map()          -> { services, teams, departments: { id: [SRE ids] }, sres: { id: { departments, teams, services } } }
- */
-export function sreLookups({ departments, teams, services, sres, sreOf, responsibilities }) {
-  const list = value => value === undefined
-    ? []
-    : [value].flat()
-  const person = (id) => {
-    const { team, ...entry } = sres.get(id) ?? {}
-    return {
-      id,
-      ...entry,
-    }
-  }
-  const departmentSres = id => list(departments.get(id)?.sre).filter(sre => sres.has(sre))
+/** A person's public entry: their id and what the file says about them, without the derived fields. */
+export function personEntry(people, id) {
+  const { team, department, ...entry } = people.get(id) ?? {}
   return {
-    service(id) {
-      const service = services.get(id)
-      if (!service)
-        return null
-      const { sres: ids, from } = sreOf.service(id)
-      return {
-        service: id,
-        name: service.name ?? null,
-        team: service.team,
-        department: teams.get(service.team)?.department ?? null,
-        sres: ids.map(person),
-        from,
-      }
-    },
-    team(id) {
-      const team = teams.get(id)
-      if (!team)
-        return null
-      const { sres: ids, from } = sreOf.team(id)
-      return {
-        team: id,
-        name: team.name,
-        department: team.department,
-        sres: ids.map(person),
-        from,
-        people: (team.people ?? []).map(member => member.id),
-        services: [
-          ...services.values(),
-        ].filter(service => service.team === id).map(service => service.id),
-      }
-    },
-    department(id) {
-      const department = departments.get(id)
-      if (!department)
-        return null
-      return {
-        department: id,
-        name: department.name,
-        sres: departmentSres(id).map(person),
-        teams: [
-          ...teams.values(),
-        ].filter(team => team.department === id).map(team => team.id),
-      }
-    },
-    sre(id) {
-      if (!sres.has(id))
-        return null
-      return {
-        sre: person(id),
-        ...responsibilities(id),
-      }
-    },
-    map() {
-      return {
-        services: Object.fromEntries([
-          ...services.keys(),
-        ].map(id => [id, sreOf.service(id).sres])),
-        teams: Object.fromEntries([
-          ...teams.keys(),
-        ].map(id => [id, sreOf.team(id).sres])),
-        departments: Object.fromEntries([
-          ...departments.keys(),
-        ].map(id => [
-          id,
-          departmentSres(id),
-        ])),
-        sres: Object.fromEntries([
-          ...sres.keys(),
-        ].map(id => [
-          id,
-          responsibilities(id),
-        ])),
-      }
-    },
+    id,
+    ...entry,
   }
 }
 
