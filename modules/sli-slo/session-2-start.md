@@ -25,9 +25,9 @@ This slide is only in session 2 of the 45-minute version. Read the objectives ou
 | Segment | Minutes |
 |---|---|
 | Recall, then predict | 3 |
-| Steps 1–2 · From service to SLI | 12 |
+| Steps 1–2 · From service to SLI | 10 |
 | Your turn: draft an SLI | 5 |
-| Steps 3–7 · Target, Pulumi, alerts, policy | 11 |
+| Steps 3–7 · Target, Pulumi, alerts, policy | 13 |
 | What this means for you, try it this week, check yourself, and the invitation | 6 |
 | Questions | 6 |
 

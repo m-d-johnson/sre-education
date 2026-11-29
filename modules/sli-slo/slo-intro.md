@@ -748,7 +748,7 @@ How are we doing on those today?
 </div>
 
 <div v-click class="self-start max-w-2xl px-4 py-2 rounded-xl rounded-bl-sm border border-[var(--sre-line)] bg-surface">
-<span class="eyebrow"><span class="i-carbon-machine-learning-model mr-1" />Acme AI skill, using the Datadog MCP</span><br> Over the last 90 days, about <b>99.96%</b> of quote requests were non-5xx. The worst days line up with timeouts from the vehicle-data lookup. A <b>99.9%</b> target over 30 days leaves you a 43-minute budget.
+<span class="eyebrow"><span class="i-carbon-machine-learning-model mr-1" />Acme AI skill, using the Datadog MCP</span><br> Over the last 90 days, about <b>99.96%</b> of valid quote requests were good (no 5xx, 429 or timeout). The worst days line up with timeouts from the vehicle-data lookup. A <b>99.9%</b> target over 30 days leaves you a 43-minute budget.
 </div>
 
 <div v-click class="self-end max-w-xl px-4 py-2 rounded-xl rounded-br-sm bg-[var(--sre-primary)] text-[var(--sre-on-primary)]">
@@ -1022,19 +1022,16 @@ Metric-based covers most cases. Time slice checks a condition every 1 or 5 minut
 
 # Step 5 · The final version, in Pulumi <span class="text-sm text-subtle">(illustrative)</span>
 
-```python {3-6|8-11|16|17-20|21|22|all}{lines:false}
+```python {2-5|7-9|13|14-17|18|19|all}{lines:false}
 import pulumi_datadog as datadog
-
 # Requests to quote-api's quote endpoint, counted by HTTP status
 m = "sum:trace.http.request.hits.by_http_status"
 scope = "service:quote-api,resource_name:post_/quote"
 def count(status): return f"{m}{{{scope},{status}}}.as_count()"
 
 good = f"{count('http.status_class:2xx')} + {count('http.status_class:3xx')}"
-# Bad: our errors, plus requests we turned away (429) or that timed out or were given up on
-bad = " + ".join(count(s) for s in ["http.status_class:5xx", "http.status_code:429",
-                                     "http.status_code:408", "http.status_code:499"])
-
+bad_codes = ["status_class:5xx", "status_code:429", "status_code:408", "status_code:499"]
+bad = " + ".join(count(f"http.{c}") for c in bad_codes)  # errors, refused, timeouts, gave up
 quote_slo = datadog.ServiceLevelObjective(
     "quote-availability",
     name="Quote availability",
@@ -1048,7 +1045,7 @@ quote_slo = datadog.ServiceLevelObjective(
 )
 ```
 
-<div class="text-sm text-muted"><b>Illustrative: never copy code from a slide.</b> Your code comes from <b>the AI skill</b> or the <b>Backstage SLO generator</b>, in our format. Here, good = 2xx and 3xx; bad = 5xx, 429, 408 and 499; other 4xx are the caller's mistake and don't count.</div>
+<div class="text-sm text-muted"><b>Illustrative: never copy code from a slide.</b> Yours comes from <b>the AI skill</b> or the <b>Backstage SLO generator</b>.</div>
 
 <!--
 Say first: this code is illustrative. Nobody copies code from a slide: the AI skill or the Backstage SLO generator writes it, in Acme's format. The slide just shows what's in it.

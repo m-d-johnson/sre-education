@@ -123,21 +123,22 @@ target" (15) and "Reliability work gets funded" (20). If you have time to spare,
 calculator after the burn-down. Say in one line, on the features-versus-reliability slide (19), that the
 budget is also the evidence that gets reliability work funded.
 
-### Session 2: how to set one up (22 slides)
+### Session 2: how to set one up (23 slides)
 
 | Session slides | Source slides | Content | Minutes |
 |---|---|---|---|
 | 1–3 | 1, `session-2-start.md` | Cover, objectives, plan and "How we'll work with you" | 2 |
 | 4 | `session-2-start.md` | Recall, then predict: explain an error budget; which SLI first? | 3 |
-| 5–10 | 22–25, 27, 29 | Steps 1–2: the process and scope, the toolkit, AI drafts, choosing and defining the SLI | 12 |
+| 5–10 | 22–25, 27, 29 | Steps 1–2: the process and scope, the toolkit, AI drafts, choosing and defining the SLI | 10 |
 | 11 | `session-2-activity.md` | Your turn: draft an SLI for your own service, in pairs | 5 |
-| 12–16 | 30–32, 34, 36 | Steps 3–7: measure, target, prototype then Pulumi, burn-rate alerts, policy | 11 |
-| 17–20 | `session-2-end.md`, 42 | What this means for you, Try it this week, Check yourself, then the invitation | 6 |
-| 21 | 43 | Questions | 6 |
-| 22 | 44 | Further reading (appendix) | |
+| 12–17 | 30–34, 36 | Steps 3–7: measure, target, prototype then Pulumi, the final Pulumi (illustrative), burn-rate alerts, policy | 13 |
+| 18–21 | `session-2-end.md`, 42 | What this means for you, Try it this week, Check yourself, then the invitation | 6 |
+| 22 | 43 | Questions | 6 |
+| 23 | 44 | Further reading (appendix) | |
 
-That's 45 minutes, the cap: if anything runs long, shorten the toolkit (24). Left out to fit: step 1's own slide (26: its questions open the activity),
-"Where to measure it" (28), the Pulumi code (33 and 35), the monthly review (37), common mistakes
+That's 45 minutes, the cap. Keep the toolkit (24) to a minute: point at the cards, and say the AI
+skill is where to start; that's what makes room for the Pulumi code (33). Left out to fit: step 1's own slide (26: its questions open the activity),
+"Where to measure it" (28), the alerts' Pulumi code (35), the monthly review (37), common mistakes
 (38), the prompts (39), the one-page summary (40) and "Four things to remember" (41). The
 worksheet covers all of them: point people to it during the activity and in the follow-up email.
 
@@ -251,7 +252,7 @@ this out alone.**
   Datadog through the AI skill is encouraged; the finished SLO and alerts go into Pulumi for
   review, history and easy recreation, and the
   prototype is deleted afterwards.
-- **Slides 33 and 35, Pulumi code** (not in the sessions; for questions): it's **illustrative**: nobody copies code from a slide.
+- **Slides 33 and 35, Pulumi code** (33 is in session 2; 35 isn't, so keep it for questions): it's **illustrative**: nobody copies code from a slide.
   Teams always use the code the AI skill or the Backstage SLO generator writes, in Acme's
   format, and it's reviewed like any other change. Don't read the code line by line.
 - **Slide 39, prompts cheat sheet** (not in the sessions): paste it into the chat, and send it in

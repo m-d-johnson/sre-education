@@ -28,7 +28,7 @@ src: ./session-2-activity.md
 ---
 
 ---
-src: ./slo-intro.md#30-32,34,36
+src: ./slo-intro.md#30-34,36
 ---
 
 ---
