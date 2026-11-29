@@ -154,6 +154,10 @@ docker compose run --rm --build pdf                   # PDFs of every deck, into
   as you edit.
 - **`pdf`** adds Chromium for `npm run pdf`.
 
+CI publishes the `site` image on every push to `main`, as
+`ghcr.io/m-d-johnson/sre-education:<release number>` and `:latest` (amd64). It answers
+`/health` for Kubernetes' probes.
+
 Ports listen on your machine only. Inside a container, previews and `npm run serve:site` listen on
 every interface (`SRE_EDUCATION_IN_CONTAINER` and `HOST`), so the published ports reach them.
 

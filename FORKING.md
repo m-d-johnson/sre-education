@@ -121,6 +121,9 @@ The slides say how things work at Acme. Every one of these must come from your o
         replace the deploy step for your host. The site is static and works at any path. Host
         it internally if your facts aren't public.
   - [ ] **PDFs:** set `EXPORT_PDFS` to `true` if you want PDF copies in each release.
+- [ ] **The Docker image** is published to `ghcr.io/<owner>/sre-education` from CI (the `docker`
+      job): your repository's owner is used automatically. Make the package public, or give
+      whatever runs it a pull secret.
 - [ ] **Releases** are numbered `yyyymmddnn` automatically on every push to `main`. Nothing to
       change unless you want another scheme (`scripts/next-version.mjs`).
 - [ ] **Branch protection:** require the "Check and build the site" job before merging.

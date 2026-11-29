@@ -125,15 +125,27 @@ jobs:
           retention-days: 30
 
   docker:
-    name: Build and test the Docker image
-    # GitHub's own runners have Docker; this job doesn't gate the release.
+    name: Build, test and publish the Docker image
+    # GitHub's own runners have Docker (amd64, as the homelab's nodes are); this job doesn't gate
+    # the release. On main it also publishes the image to ghcr.io/m-d-johnson/sre-education,
+    # tagged with the release number and latest, for the homelab to run.
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/sre-education
+      VERSION: ${{ needs.build.outputs.version }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build the site image
-        run: docker build --target site -t sre-education:ci .
+        run: |
+          docker build --target site -t sre-education:ci \
+            --build-arg SRE_EDUCATION_VERSION="$VERSION" \
+            --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.version="$VERSION" .
       - name: Serve it and check it answers
         run: |
           docker run -d --name site -p 8080:8080 sre-education:ci
@@ -145,10 +157,22 @@ jobs:
           curl -fsS -o /dev/null http://localhost:8080/sli-slo/session-1/
           curl -fsS -o /dev/null http://localhost:8080/skills/
           curl -fsSI http://localhost:8080/ | grep -qi "cache-control: no-store"
-          echo "The site image serves the index, a deck and the skills page." | tee -a "$GITHUB_STEP_SUMMARY"
+          curl -fsS http://localhost:8080/health | grep -q ok
+          echo "The site image serves the index, a deck, the skills page and /health." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Show the container's log if it failed
         if: failure()
         run: docker logs site || true
+      - name: Publish the image
+        if: env.ON_MAIN == 'true' && env.VERSION != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for tag in "$VERSION" latest; do
+            docker tag sre-education:ci "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
+          echo "Published $IMAGE:$VERSION (and latest)." | tee -a "$GITHUB_STEP_SUMMARY"
 
   publish:
     name: Publish the release
