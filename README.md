@@ -288,12 +288,16 @@ scripts/
   export-pdfs.mjs         exports PDFs of the modules whose inputs changed (npm run pdf)
   fork-status.mjs         counts what a fork still has to customise (npm run fork:status)
   check-audiences.mjs     checks audiences.json against the sessions and skills (part of npm run check)
+  sre.mjs                 looks up SRE assignments: a service's or team's SRE, or an SRE's services (npm run sre)
+  check-sre-assignments.mjs  checks sre-assignments.json's references (part of npm run check)
   package-skills.mjs      zips the skills for upload to ChatGPT or Claude.ai (npm run skills:package)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
 templates/module/         the starting point for a new module
+templates/sre-assignments.example.json  an illustrative sre-assignments.json
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
 Dockerfile, compose.yaml  the project in containers: dev, build, pdf and site targets (docker/ holds nginx's config)
 audiences.json            who each session and skill is for: the site's role filter reads it
+sre-assignments.json      which SRE each domain, team and service has (its schema: sre-assignments.schema.json)
 .claude-plugin/           the Claude Code plugin marketplace, for installing the skills (Copilot reads it too)
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module

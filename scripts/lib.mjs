@@ -192,6 +192,113 @@ export function readAudiences() {
   }
 }
 
+/** The SRE assignments file: which SRE each domain, team and service has. */
+export const SRE_ASSIGNMENTS = 'sre-assignments.json'
+
+/**
+ * Reads an SRE assignments file and works out both directions from it. Each fact is held once:
+ * a domain's SRE, a team's domain, a service's team. A team's or service's own `sre` wins.
+ *   sreOf.team(id), sreOf.service(id)  -> { sres: [ids], from: 'service' | 'team' | 'domain' } or null
+ *   responsibilities(sreId)            -> { domains, teams, services } (ids), each where the SRE applies
+ * `problems` lists broken references and duplicate ids; the lookups skip what they can't resolve.
+ */
+export function readSreAssignments(path = join(ROOT, SRE_ASSIGNMENTS)) {
+  const data = readJson(path)
+  const problems = []
+  const list = value => value === undefined
+    ? []
+    : [value].flat()
+  const index = (kind) => {
+    const byId = new Map()
+    for (const entry of data[kind] ?? []) {
+      if (!entry?.id)
+        problems.push(`${kind}: an entry has no id: ${JSON.stringify(entry).slice(0, 60)}`)
+      else if (byId.has(entry.id))
+        problems.push(`${kind}: "${entry.id}" appears twice`)
+      else
+        byId.set(entry.id, entry)
+    }
+    return byId
+  }
+  const sres = index('sres')
+  const domains = index('domains')
+  const teams = index('teams')
+  const services = index('services')
+
+  const checkSres = (where, value) => {
+    for (const id of list(value)) {
+      if (!sres.has(id))
+        problems.push(`${where}: no SRE called "${id}" in "sres"`)
+    }
+  }
+  for (const domain of domains.values()) {
+    if (!list(domain.sre).length)
+      problems.push(`domains: "${domain.id}" names no SRE`)
+    checkSres(`domains: "${domain.id}"`, domain.sre)
+  }
+  for (const team of teams.values()) {
+    if (!domains.has(team.domain))
+      problems.push(`teams: "${team.id}" is in domain "${team.domain}", which isn't in "domains"`)
+    checkSres(`teams: "${team.id}"`, team.sre)
+  }
+  for (const service of services.values()) {
+    if (!teams.has(service.team))
+      problems.push(`services: "${service.id}" belongs to team "${service.team}", which isn't in "teams"`)
+    checkSres(`services: "${service.id}"`, service.sre)
+  }
+
+  const known = ids => ids.filter(id => sres.has(id))
+  const ofTeam = (id) => {
+    const team = teams.get(id)
+    if (!team)
+      return null
+    if (list(team.sre).length) {
+      return {
+        sres: known(list(team.sre)),
+        from: 'team',
+      }
+    }
+    return {
+      sres: known(list(domains.get(team.domain)?.sre)),
+      from: 'domain',
+    }
+  }
+  const ofService = (id) => {
+    const service = services.get(id)
+    if (!service)
+      return null
+    if (list(service.sre).length) {
+      return {
+        sres: known(list(service.sre)),
+        from: 'service',
+      }
+    }
+    const viaTeam = ofTeam(service.team)
+    return viaTeam ?? { sres: [], from: 'team' }
+  }
+  const responsibilities = sreId => ({
+    domains: [
+      ...domains.values(),
+    ].filter(domain => list(domain.sre).includes(sreId)).map(domain => domain.id),
+    teams: [
+      ...teams.keys(),
+    ].filter(id => ofTeam(id).sres.includes(sreId)),
+    services: [
+      ...services.keys(),
+    ].filter(id => ofService(id).sres.includes(sreId)),
+  })
+  return {
+    data,
+    sres,
+    domains,
+    teams,
+    services,
+    problems,
+    sreOf: { team: ofTeam, service: ofService },
+    responsibilities,
+  }
+}
+
 /** A skill's version, from `metadata.version` in its SKILL.md front matter (the Agent Skills format). */
 export const skillVersion = frontmatter => String(frontmatter?.metadata?.version ?? '')
 

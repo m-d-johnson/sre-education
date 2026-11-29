@@ -75,6 +75,11 @@ const checks = [
     count(/\bdomain SREs?\b/gi),
   ],
   [
+    '4',
+    'No SREs or domains in sre-assignments.json',
+    ['sres', 'domains'].some(kind => !(readJson('sre-assignments.json')[kind] ?? []).length),
+  ],
+  [
     '5',
     'Insurance examples (quote-api, renewals, comparison sites)',
     count(/\bquote-api\b|\bcomparison sites?\b|\brenewals?\b/g),

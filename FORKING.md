@@ -83,7 +83,11 @@ The slides say how things work at Acme. Every one of these must come from your o
   - [ ] **The SLO policy** and where it lives.
   - [ ] **Domain SREs** who advise teams. If your SRE model differs (a central
         team, embedded SREs, none yet), the "How we'll work with you" slides and many speaker
-        notes change.
+        notes change. Record who covers what in `sre-assignments.json`: your SREs, your domains
+        (each with its SRE), your teams (each with its domain) and your services (each with its
+        team). A team or service can name its own SRE instead. `npm run sre -- service <id>`,
+        `team <id>` and `sre <id>` look them up; `templates/sre-assignments.example.json` shows the
+        shape. If your fork is public, think twice before listing people's names and contacts.
   - [ ] **Synthetic tests can't run inside the clusters yet:** a known limit at Acme, stated in
         several decks. Remove it or replace it with yours.
 - [ ] **"How we'll work with you":** the commitments in

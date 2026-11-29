@@ -1,0 +1,8 @@
+{
+  "$schema": "./sre-assignments.schema.json",
+  "$comment": "Which SRE each domain, team and service has. Each fact is held once: a domain names its SRE, a team names its domain, a service names its team. A team or service can name its own SRE instead (\"sre\"), which wins over its domain's. npm run sre answers both ways (a service or team's SRE; an SRE's domains, teams and services), and npm run check keeps the references valid. Empty here: Acme's domain SREs haven't been given (TODO.md, section 1). templates/sre-assignments.example.json shows the shape with illustrative entries.",
+  "sres": [],
+  "domains": [],
+  "teams": [],
+  "services": []
+}

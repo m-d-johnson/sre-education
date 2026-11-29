@@ -46,7 +46,9 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 
 ### People and how SREs work with teams
 
-- [ ] The list of domains, their SREs, and the channel to ask in. *Used in: What SRE is (S1,
+- [ ] The list of domains, their SREs, and the channel to ask in. Record them in
+      [`sre-assignments.json`](sre-assignments.json), with the teams in each domain and the
+      services each team owns; `npm run sre` then answers both ways. *Used in: What SRE is (S1,
       slides 13 and 16); SLO module (slides 24 and 42); Production readiness.*
 - [ ] Acme's SRE engagement model: how SREs work with teams, from advice to reviews. *Used in:
       What SRE is (S1, slide 13); Production readiness (S1).*

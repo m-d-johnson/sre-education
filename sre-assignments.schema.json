@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sre-assignments.schema.json",
+  "title": "SRE assignments",
+  "description": "Which SRE each domain, team and service has. A service's SRE is its own \"sre\" if set, else its team's, else its team's domain's. npm run check validates the references; this schema helps editors.",
+  "type": "object",
+  "required": ["sres", "domains", "teams", "services"],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Lower case, digits and hyphens: how other entries refer to this one."
+    },
+    "sreRef": {
+      "description": "The id of one SRE, or a list of ids when more than one shares the work.",
+      "oneOf": [
+        { "$ref": "#/$defs/id" },
+        { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true }
+      ]
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "$comment": { "type": "string" },
+    "sres": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "contact": { "type": "string", "description": "How to reach them: a chat handle or channel, or an email address." },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "sre"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "sre": { "$ref": "#/$defs/sreRef" },
+          "channel": { "type": "string", "description": "Where the domain's teams ask SRE questions." },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "teams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "domain"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "name": { "type": "string", "minLength": 1 },
+          "domain": { "$ref": "#/$defs/id" },
+          "sre": { "$ref": "#/$defs/sreRef", "description": "Only when it differs from the domain's SRE." },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "team"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id", "description": "The service's name as monitoring knows it (for example, its Datadog service tag)." },
+          "name": { "type": "string" },
+          "team": { "$ref": "#/$defs/id", "description": "The team that owns it." },
+          "sre": { "$ref": "#/$defs/sreRef", "description": "Only when it differs from the team's SRE." },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
