@@ -133,7 +133,7 @@ shows what, and stopping it frees the port.
 ## Running in Docker
 
 Everything runs in containers too, with nothing installed but Docker (or OrbStack, Podman or
-another engine with Compose). The [`Dockerfile`](Dockerfile) has four targets, and
+another engine with Compose). The [`Dockerfile`](Dockerfile) has four main targets, and
 [`compose.yaml`](compose.yaml) runs them:
 
 ```bash
@@ -147,6 +147,8 @@ docker compose run --rm --build pdf                   # PDFs of every deck, into
 - **`site`** builds every module and the index, then serves only the result with nginx, as a
   non-root user, never cached. The image is all a host needs:
   `docker build -t sre-education .` then `docker run -p 8770:8080 sre-education`.
+  (**`site-prebuilt`** serves a site already built with `npm run build:site` instead:
+  `docker build --target site-prebuilt --build-context prebuilt=site .`. CI uses it.)
 - **`dev`** has the full toolchain (Node.js, git, zip). In Compose it works on this folder, so
   edits show straight away; its `node_modules` lives in a Docker volume, so Linux packages never
   mix with your machine's. After a dependency changes: `docker compose run --rm dev npm ci`.
@@ -326,7 +328,7 @@ skills/                   AI skills for SRE practice, with an index: skills/READ
 templates/module/         the starting point for a new module
 templates/sre-assignments.example.json  an illustrative sre-assignments.json
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
-Dockerfile, compose.yaml  the project in containers: dev, build, pdf and site targets (docker/ holds nginx's config)
+Dockerfile, compose.yaml  the project in containers: dev, build, pdf, site and site-prebuilt targets (docker/ holds nginx's config)
 audiences.json            who each session and skill is for: the site's role filter reads it
 sre-assignments.json      departments, teams, people and services, and their SREs; illustrative data for now
 schemas/                  JSON Schemas for sre-assignments.json and every API answer

@@ -1,0 +1,54 @@
+# The whole Dockerfile, built from source: the dev toolchain, every deck and the site, then served
+# and checked. build.yml's image job skips that (it puts the site its build job made into nginx),
+# so this keeps the from-source build working: on changes to what it depends on, and weekly, for
+# changes in the base images and packages it pulls.
+name: Docker image from source
+
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .dockerignore, docker/**, package.json, package-lock.json, "**/package.json", .github/workflows/docker-full.yml]
+  pull_request:
+    paths: [Dockerfile, .dockerignore, docker/**, package.json, package-lock.json, "**/package.json", .github/workflows/docker-full.yml]
+  schedule:
+    - cron: "17 5 * * 1"   # Mondays 05:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: docker-full-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the image from source and check it
+    # As in build.yml: forks' pull requests on GitHub's runners, everything else on CI_RUNNER.
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the site image from source
+        # --network host: on the homelab runners, Docker's own bridge has an MTU of 1500 inside a
+        # pod network of 1450, so large downloads in RUN steps (apt, npm) can stall. The pod's
+        # network has the right MTU. On GitHub's runners it makes no difference.
+        run: docker build --network host --target site -t sre-education:full .
+      - name: Serve it and check it answers
+        run: |
+          docker rm -f site-full > /dev/null 2>&1 || true
+          docker run -d --name site-full -p 8081:8080 sre-education:full
+          for _ in $(seq 1 20); do
+            curl -fsS -o /dev/null http://localhost:8081/ && break
+            sleep 1
+          done
+          curl -fsS http://localhost:8081/ | grep -q "AI skills for SRE practice"
+          curl -fsS -o /dev/null http://localhost:8081/sli-slo/session-1/
+          curl -fsS http://localhost:8081/health | grep -q ok
+          echo "The image built from source serves the index, a deck and /health." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Show the container's log if it failed
+        if: failure()
+        run: docker logs site-full || true
+      - name: Remove the container
+        if: always()
+        run: docker rm -f site-full > /dev/null 2>&1 || true

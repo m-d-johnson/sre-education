@@ -52,6 +52,9 @@ env:
 jobs:
   build:
     name: Check and build the site
+    # A normal run takes a few minutes (longer with EXPORT_PDFS). Without a limit, a hung step
+    # holds the runner for GitHub's default of 6 hours, and the homelab scale set has one runner.
+    timeout-minutes: 30
     # Pull requests from forks run on GitHub's runners, never on a self-hosted one: their code is
     # untrusted, and CI_RUNNER may sit on a private network.
     runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
@@ -64,10 +67,12 @@ jobs:
       # The stock ARC runner image is minimal; GitHub-hosted runners already have these.
       - name: Prepare the runner
         run: |
-          missing=""
-          for tool in git zip; do command -v "$tool" > /dev/null || missing="$missing $tool"; done
-          if [ -n "$missing" ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq $missing
+          # A timeout and retries: a connection the mirror drops otherwise leaves apt waiting forever.
+          apt=(-o Acquire::http::Timeout=30 -o Acquire::Retries=3)
+          missing=()
+          for tool in git zip; do command -v "$tool" > /dev/null || missing+=("$tool"); done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get "${apt[@]}" update -qq && sudo apt-get "${apt[@]}" install -y -qq "${missing[@]}"
           fi
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -82,6 +87,10 @@ jobs:
           url=$(node -p "require('./packages/slidev-theme-sre-education/package.json').slidev.defaults.siteUrl || ''")
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - run: npm ci
+        env:
+          # playwright-chromium downloads Chromium on install. Only the PDF export uses it, and it
+          # installs Chromium with its system packages itself (below).
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
 
       - name: Check the code, decks, theme and skills
         run: npm run check
@@ -135,10 +144,14 @@ jobs:
 
   docker:
     name: Build, test and publish the Docker image
+    timeout-minutes: 15
     # Runs where the build does: CI_RUNNER (the homelab scale set runs Docker in a dind sidecar,
     # amd64 like its nodes) or GitHub's ubuntu-latest, and forks' pull requests always on GitHub's.
     # This job doesn't gate the release. On main it also publishes the image to
     # ghcr.io/m-d-johnson/sre-education, tagged with the release number and latest, for the homelab.
+    # The image is the site the build job built (its artifact) in nginx: the Dockerfile's
+    # site-prebuilt target, so this job doesn't install the toolchain and build every deck again.
+    # docker-full.yml builds the whole Dockerfile from source when it changes, and weekly.
     needs: build
     runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
@@ -151,10 +164,13 @@ jobs:
       - name: Check Docker is available
         run: docker version --format 'Docker {{.Server.Version}} ({{.Server.Arch}})'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+          path: site
       - name: Build the site image
         run: |
-          docker build --target site -t sre-education:ci \
-            --build-arg SRE_EDUCATION_VERSION="$VERSION" \
+          docker build --target site-prebuilt --build-context prebuilt=site -t sre-education:ci \
             --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
             --label org.opencontainers.image.revision="$GITHUB_SHA" \
             --label org.opencontainers.image.version="$VERSION" .
@@ -162,7 +178,7 @@ jobs:
         run: |
           docker rm -f site > /dev/null 2>&1 || true
           docker run -d --name site -p 8080:8080 sre-education:ci
-          for attempt in $(seq 1 20); do
+          for _ in $(seq 1 20); do
             curl -fsS -o /dev/null http://localhost:8080/ && break
             sleep 1
           done
@@ -197,6 +213,7 @@ jobs:
 
   publish:
     name: Publish the release
+    timeout-minutes: 15
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
@@ -210,13 +227,14 @@ jobs:
     steps:
       - name: Prepare the runner
         run: |
-          command -v zip > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq zip; }
+          apt=(-o Acquire::http::Timeout=30 -o Acquire::Retries=3)
+          command -v zip > /dev/null || { sudo apt-get "${apt[@]}" update -qq && sudo apt-get "${apt[@]}" install -y -qq zip; }
           if ! command -v gh > /dev/null; then
             curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
               | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg status=none
             echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
               | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
-            sudo apt-get update -qq && sudo apt-get install -y -qq gh
+            sudo apt-get "${apt[@]}" update -qq && sudo apt-get "${apt[@]}" install -y -qq gh
           fi
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4

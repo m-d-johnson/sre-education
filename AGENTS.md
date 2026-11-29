@@ -37,6 +37,7 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
+| `.github/workflows/docker-full.yml` | Builds the whole `Dockerfile` from source and checks it serves the site: on changes to it and weekly |
 
 **Read the module's own `AGENTS.md` before changing a module.** This file holds the rules for
 every module; a module's file adds its own (slide numbering, its messages, its gotchas).
@@ -462,14 +463,22 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   builds the site, uploading it as an artifact. On `main` it also publishes a GitHub Release
   numbered `yyyymmddnn` (the UTC date, then a zero-padded count of that day's releases from `01`;
   `scripts/next-version.mjs` works it out) with the site bundle and, if `VERCEL_TOKEN` is set, deploys the site to Vercel as
-  prebuilt static output. A change that breaks any module fails it. A separate job builds the Docker
-  image (`Dockerfile`, target `site`) and checks the container serves the site, so a change
-  that breaks running in Docker fails too. The workflow's header comment lists its settings.
+  prebuilt static output. A change that breaks any module fails it. A separate job puts the site the
+  build job made into the image (`Dockerfile`, target `site-prebuilt`), checks the container
+  serves it and, on `main`, publishes it. `docker-full.yml` builds the whole `Dockerfile` from
+  source (target `site`) when it or a `package.json` changes, and weekly, so a change that breaks
+  running in Docker fails too. Every job has a `timeout-minutes`: the homelab scale set has one
+  runner, and a hung step would otherwise hold it for six hours. The workflow's header comment
+  lists its settings.
 - **PDFs are off for now:** with the repository variable `EXPORT_PDFS` set to `true`, CI exports
   a PDF of every deck, links them from the site, and adds them to the run's artifacts and the
   release. Nothing is committed back.
 - **Vercel's Hobby plan caps an upload at 100 MB.** The deploy step prints the site's size; if it
   nears the cap, look at what each module's build adds before adding more.
+- **Lint the workflow after editing it:** `npm run lint:workflows` runs
+  [actionlint](https://github.com/rhysd/actionlint) (`brew install actionlint`). A workflow can be
+  valid YAML and still broken: a step inserted in the middle of another's `with:` block once put
+  `cache: npm` inside a script.
 - **The Docker image's nginx config is a template** (`docker/nginx.conf.template`): nginx fills in
   `SRE_CORS_ORIGIN` from the environment when the container starts (`*` by default; `""` for no
   cross-origin reads). Vercel's headers live in the workflow's inline `config.json`, and the local

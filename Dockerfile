@@ -5,14 +5,18 @@
 #   build  dev, with the whole site built into /app/site
 #   pdf    dev, with Chromium, for exporting PDFs (npm run pdf)
 #   site   only the built site, served by nginx as a non-root user on port 8080 (the default)
+#   site-prebuilt  the same, from a site already built outside Docker:
+#          docker build --target site-prebuilt --build-context prebuilt=site .
+#          (CI uses it with the site its build job made, so it doesn't build every deck twice)
 # See "Running in Docker" in README.md.
 
 ARG NODE_VERSION=22
 
 # --- dev: everything needed to check, build and preview -------------------------------------------
 FROM node:${NODE_VERSION}-bookworm-slim AS dev
-RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates git zip \
+# A timeout and retries: a connection the mirror drops otherwise leaves apt waiting forever.
+RUN apt-get -o Acquire::http::Timeout=30 -o Acquire::Retries=3 update \
+ && apt-get -o Acquire::http::Timeout=30 -o Acquire::Retries=3 install -y --no-install-recommends ca-certificates git zip \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 # A folder mounted from the host belongs to another user; let git read it (the PDF export and
@@ -22,8 +26,9 @@ RUN git config --system --add safe.directory /app
 # published ports reach them (scripts/module.mjs and scripts/serve-site.mjs read these).
 ENV SRE_EDUCATION_IN_CONTAINER=1 HOST=0.0.0.0
 COPY . .
-# Exactly what package-lock.json says, with Linux's own optional packages.
-RUN npm ci --no-audit --no-fund
+# Exactly what package-lock.json says, with Linux's own optional packages. Without the Chromium
+# that playwright-chromium downloads on install: only the pdf target uses it, and installs it there.
+RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund
 EXPOSE 3030 8770
 CMD ["npm", "run", "check"]
 
@@ -39,12 +44,19 @@ FROM dev AS pdf
 RUN npx playwright install --with-deps chromium
 CMD ["npm", "run", "pdf", "--", "--all"]
 
-# --- site: only the built site, the default target --------------------------------------------------
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS site
+# --- serve: nginx and its configuration, for the two site targets ------------------------------------
+FROM nginxinc/nginx-unprivileged:1.27-alpine AS serve
 # A template, filled in from the environment when the container starts (see the file).
 # SRE_CORS_ORIGIN: who may read the API, llms.txt and the Markdown copies from another origin.
 # "*" suits the public, illustrative version; a fork with a real directory sets "" or its own origin.
 ENV SRE_CORS_ORIGIN="*"
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=build /app/site /usr/share/nginx/html
 EXPOSE 8080
+
+# --- site-prebuilt: a site built outside Docker, passed in as the `prebuilt` build context -----------
+FROM serve AS site-prebuilt
+COPY --from=prebuilt . /usr/share/nginx/html
+
+# --- site: only the built site, the default target (last, so a plain `docker build` makes it) -------
+FROM serve AS site
+COPY --from=build /app/site /usr/share/nginx/html
