@@ -24,15 +24,15 @@ permissions:
 jobs:
   build:
     name: Build the image from source and check it
-    # As in build.yml: forks' pull requests on GitHub's runners, everything else on CI_RUNNER.
-    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    # On GitHub's runners, as in build.yml: the self-hosted runner has no Docker.
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build the site image from source
-        # --network host: on the homelab runners, Docker's own bridge has an MTU of 1500 inside a
-        # pod network of 1450, so large downloads in RUN steps (apt, npm) can stall. The pod's
-        # network has the right MTU. On GitHub's runners it makes no difference.
+        # --network host: this was added for the homelab runners, where Docker's own bridge had an
+        # MTU of 1500 inside a pod network of 1450 and large downloads in RUN steps could stall.
+        # This job no longer runs there, and on GitHub's runners it makes no difference.
         run: docker build --network host --target site -t sre-education:full .
       - name: Serve it and check it answers
         run: |

@@ -122,6 +122,8 @@ npm run audit          # advisories in package-lock.json
 - **`npm audit` reports and doesn't block** until the repository variable
   `SECURITY_AUDIT_BLOCKING` is `true`, because a few advisories in build tools have no fix we can
   take yet. A bump that fixes one is a normal change: run the checks and the site build.
+  Dependabot waits 7 days before proposing a new version (security updates don't), and keeps at
+  most two pull requests open per ecosystem.
 - **Code scanning needs a public repository,** or GitHub Code Security on a private one with the
   variable `CODE_SCANNING` set to `true`; otherwise CodeQL and dependency review are skipped and
   Semgrep still runs and blocks. A fork that stays private sets it, or leaves those two out.
@@ -501,7 +503,9 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   build job made into the image (`Dockerfile`, target `site-prebuilt`), checks the container
   serves it and, on `main`, publishes it. `docker-full.yml` builds the whole `Dockerfile` from
   source (target `site`) when it or a `package.json` changes, and weekly, so a change that breaks
-  running in Docker fails too. Every job has a `timeout-minutes`: the homelab scale set has one
+  running in Docker fails too. The Docker jobs, and pull requests from forks and Dependabot, always run on
+  GitHub's runners: the self-hosted runner (`CI_RUNNER`) then needs no Docker, so nothing
+  privileged runs next to code from npm packages. Every job has a `timeout-minutes`: the homelab scale set has one
   runner, and a hung step would otherwise hold it for six hours. The workflow's header comment
   lists its settings.
 - **PDFs are off for now:** with the repository variable `EXPORT_PDFS` set to `true`, CI exports
