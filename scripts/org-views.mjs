@@ -77,7 +77,8 @@ export const MAPPING_TITLES = {
   serviceToSres: ['Service', 'SREs'],
 }
 
-const cell = text => String(text ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')
+/** A value as a Markdown table cell: backslash first, so an escaped pipe can't be rebuilt from it. */
+export const cell = text => String(text ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\n/g, ' ')
 function names(items) {
   return items.length
     ? items.map(item => item.name).join(', ')

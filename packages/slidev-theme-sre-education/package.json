@@ -1,6 +1,7 @@
 {
   "name": "slidev-theme-sre-education",
   "version": "0.1.0",
+  "type": "module",
   "description": "The shared Slidev theme for SRE education decks",
   "private": true,
   "keywords": [

@@ -44,6 +44,13 @@
     "mcp": "node mcp/sre-education.mjs",
     "lint:workflows": "command -v actionlint > /dev/null && actionlint || echo \"actionlint isn't installed: brew install actionlint (or see github.com/rhysd/actionlint), then npm run lint:workflows\""
   },
+  "overrides": {
+    "dompurify": "^3.4.17",
+    "image-size": "^2.0.3",
+    "micromark-extension-math": {
+      "katex": "^0.19.1"
+    }
+  },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",
     "ajv": "8.20.0",

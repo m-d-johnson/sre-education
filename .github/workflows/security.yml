@@ -82,6 +82,18 @@ jobs:
             --config p/javascript --config p/typescript --config p/nodejs \
             --config p/github-actions --config p/dockerfile \
             --config p/secrets --config p/owasp-top-ten
+      # A finding suppressed in the source (a nosemgrep comment with its reason) is in the SARIF
+      # marked as suppressed, but code scanning ignores that mark and opens an alert for it. Leave
+      # those out of the upload, so an alert means something nobody has looked at.
+      - name: Leave out findings suppressed in the source
+        run: |
+          python3 - <<'PY'
+          import json
+          sarif = json.load(open("semgrep.sarif"))
+          for run in sarif["runs"]:
+              run["results"] = [r for r in run["results"] if not r.get("suppressions")]
+          json.dump(sarif, open("semgrep.sarif", "w"))
+          PY
       - name: Upload the results to code scanning
         if: always() && env.CAN_UPLOAD == 'true' && hashFiles('semgrep.sarif') != ''
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4

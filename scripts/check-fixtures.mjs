@@ -3,10 +3,11 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { randomIndex } from '../packages/slidev-theme-sre-education/utils/random-index.js'
 import { slideMarkdown } from './deck-markdown.mjs'
-import { readSreAssignments, reporter, ROOT } from './lib.mjs'
+import { readSreAssignments, removeAll, reporter, ROOT, visibleText } from './lib.mjs'
 import { rewriteLinks } from './llms.mjs'
-import { directoryCsv } from './org-views.mjs'
+import { cell, directoryCsv } from './org-views.mjs'
 
 process.chdir(ROOT)
 const report = reporter()
@@ -16,6 +17,37 @@ function expect(ok, what) {
   if (!ok)
     report.error('fixtures', what)
 }
+
+// --- Tags and comments that reappear when one is removed ---------------------------------------------
+
+expect(!slideMarkdown('# T\n<<foo>script>alert(1)<</foo>/script>').includes('<script'), 'deck-markdown: removing a tag must not leave a new one behind (<<foo>script>)')
+expect(!slideMarkdown('# T\n<script>x()</script >text').includes('x()'), 'deck-markdown: a script element is dropped even when its closing tag has a space')
+expect(slideMarkdown('# T\n<STYLE>p{}</STYLE>kept').includes('kept') && !slideMarkdown('# T\n<STYLE>p{}</STYLE>kept').includes('p{}'), 'deck-markdown: style elements are dropped whatever their case')
+expect(visibleText({ body: 'a<!<!-- x -->-- y -->b' }) === 'ab', 'lib: visibleText removes comments that a removed comment would have rebuilt')
+expect(visibleText({ body: 'a<!-- x --!>b' }) === 'ab', 'lib: visibleText removes a comment closed with --!>')
+expect(removeAll('<<a>b>c', /<[a-z]+>/g) === 'c', 'lib: removeAll repeats until nothing is left to remove')
+
+expect(cell('a\\|b') === 'a\\\\\\|b' && cell('x|y\nz') === 'x\\|y z', `org-views: a backslash is escaped before a pipe, so a cell can't be broken open, got ${JSON.stringify(cell('a\\|b'))}`)
+
+// --- A fair random choice ------------------------------------------------------------------------------
+
+// n = 3 doesn't divide 2^32, so 2^32 - 1 is the one value that would favour index 0: it's redrawn.
+const draws = [4294967295, 7]
+let drawn = 0
+const index = randomIndex(3, {
+  getRandomValues(buffer) { buffer[0] = draws[drawn++] },
+})
+expect(index === 1 && drawn === 2, `random-index: a value from the uneven top of the range is redrawn, got index ${index} after ${drawn} draw(s)`)
+const spread = [0, 0, 0]
+for (let value = 0; value < 3 * 1000; value++) {
+  spread[randomIndex(3, {
+    getRandomValues(buffer) { buffer[0] = value },
+  })]++
+}
+expect(spread.every(count => count === 1000), `random-index: equal inputs give equal counts, got ${spread}`)
+expect(randomIndex(1, {
+  getRandomValues(buffer) { buffer[0] = 4294967295 },
+}) === 0, 'random-index: one choice is always index 0')
 
 // --- Deck to Markdown -----------------------------------------------------------------------------
 

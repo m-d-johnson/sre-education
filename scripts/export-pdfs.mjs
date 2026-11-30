@@ -47,9 +47,14 @@ function hashOf(files, extra) {
 const pdfOf = (module, session) => join(OUT, module, session.replace(/\.md$/, '.pdf'))
 const slidevVersion = readJson('node_modules/@slidev/cli/package.json').version
 const shared = hashOf(trackedFiles(THEME_DIR), `${slidevVersion} ${EXPORT_ARGS.join(' ')}`)
-const manifest = existsSync(MANIFEST)
-  ? readJson(MANIFEST)
-  : { modules: {} }
+let manifest = { modules: {} }
+try {
+  manifest = readJson(MANIFEST)
+}
+catch (error) {
+  if (error.code !== 'ENOENT')
+    throw error
+}
 mkdirSync(OUT, { recursive: true })
 
 const modules = readModules()

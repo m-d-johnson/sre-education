@@ -494,7 +494,9 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   the other platforms' optional packages (such as `@rolldown/binding-linux-x64-gnu`), and CI's
   `npm ci` fails on Linux. Use `npm run lockfile` (`scripts/update-lockfile.mjs`): it resolves the lockfile in a clean
   copy of the manifests, checks it lists every platform's `@rolldown/binding-*` package, copies it
-  back and runs `npm ci`.
+  back and runs `npm ci`. After adding an `overrides` entry, check `npm ls <package>`: the script
+  can leave a nested copy at its old version, and `npm update <package> --package-lock-only`
+  (in the same clean copy, before copying the lockfile back) re-resolves it.
 - **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks and
   builds the site, uploading it as an artifact. On `main` it also publishes a GitHub Release
   numbered `yyyymmddnn` (the UTC date, then a zero-padded count of that day's releases from `01`;
