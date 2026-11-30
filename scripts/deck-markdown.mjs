@@ -24,14 +24,15 @@ const oneLine = text => text.replace(/\s*\n\s*/g, ' ').trim()
 
 /**
  * Inline and block HTML as Markdown. Run until the text stops changing: dropping one tag can leave
- * another behind (`<<b>script>`), and a tag that survives would reach the published Markdown.
+ * another behind (`<<b>script>`). Then, whatever still starts like a tag (an unclosed `<y`, or
+ * nesting deeper than the passes allow) is shown as text, so no tag can reach the published Markdown.
  */
 function htmlToMarkdown(text) {
   for (let pass = 0, previous = null; previous !== text && pass < 8; pass++) {
     previous = text
     text = htmlToMarkdownOnce(text)
   }
-  return text
+  return text.replace(/<(?=[a-z/!?])/gi, '&lt;')
 }
 
 function htmlToMarkdownOnce(text) {
