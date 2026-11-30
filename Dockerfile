@@ -47,7 +47,7 @@ RUN npx playwright install --with-deps chromium
 CMD ["npm", "run", "pdf", "--", "--all"]
 
 # --- serve: nginx and its configuration, for the two site targets ------------------------------------
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS serve
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS serve
 # A template, filled in from the environment when the container starts (see the file).
 # SRE_CORS_ORIGIN: who may read the API, llms.txt and the Markdown copies from another origin.
 # "*" suits the public, illustrative version; a fork with a real directory sets "" or its own origin.
