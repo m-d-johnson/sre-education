@@ -1,0 +1,7 @@
+# Not scanned by Semgrep: dependencies, build output, and the rules' own test files.
+node_modules/
+dist/
+dist-*/
+site/
+pdf/
+.semgrep/

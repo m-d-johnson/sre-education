@@ -14,6 +14,8 @@ export default antfu({
     '**/dist-*/**',
     '**/.slidev/**',
     'pdf/**',
+    // Examples of insecure code, for testing the Semgrep rules: they are meant to break the lint rules.
+    '.semgrep/**',
     '**/*.md',
   ],
 }, {

@@ -30,6 +30,7 @@ COPY . .
 # that playwright-chromium downloads on install: only the pdf target uses it, and installs it there.
 RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund
 EXPOSE 3030 8770
+# nosemgrep: dockerfile.security.missing-user.missing-user (a development toolchain for people's own machines, not a service; the site targets below run as non-root)
 CMD ["npm", "run", "check"]
 
 # --- build: the whole site -------------------------------------------------------------------------
@@ -42,6 +43,7 @@ RUN npm run build:site
 # --- pdf: Chromium, for npm run pdf -----------------------------------------------------------------
 FROM dev AS pdf
 RUN npx playwright install --with-deps chromium
+# nosemgrep: dockerfile.security.missing-user.missing-user (the same development toolchain: it installs Chromium with its system packages)
 CMD ["npm", "run", "pdf", "--", "--all"]
 
 # --- serve: nginx and its configuration, for the two site targets ------------------------------------

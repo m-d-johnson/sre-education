@@ -1,0 +1,39 @@
+# Dependabot opens pull requests for new versions and security fixes. Each one runs the usual
+# checks (npm run check and the site build), so a bump that breaks a deck fails visibly.
+#
+# A lockfile regenerated on macOS can lose the other platforms' optional packages (AGENTS.md has
+# the details). Dependabot works on Linux, but if CI's `npm ci` fails on one of its pull
+# requests for that reason, run `npm run lockfile` on the branch.
+version: 2
+updates:
+  - package-ecosystem: npm
+    # One entry covers the root and every workspace (packages/* and modules/*).
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Slidev is pinned: AGENTS.md says to upgrade every module together, on purpose.
+      slidev:
+        patterns: ["@slidev/*", "slidev-*"]
+      lint:
+        patterns: ["eslint", "eslint-*", "@eslint/*", "@antfu/*", "markdownlint*"]
+      # Everything that isn't a major version, in one pull request.
+      minor-and-patch:
+        update-types: [minor, patch]
+    labels: [dependencies]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: [dependencies, ci]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies, docker]

@@ -37,6 +37,10 @@
     "skills:package": "node scripts/package-skills.mjs",
     "check:api": "node scripts/check-api.mjs",
     "check:mcp": "node scripts/check-mcp.mjs",
+    "semgrep": "docker run --rm -v \"$PWD:/src:ro\" -w /src semgrep/semgrep@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1 semgrep scan --metrics=off --config .semgrep/rules.yml --config p/javascript --config p/typescript --config p/nodejs --config p/github-actions --config p/dockerfile --config p/secrets --config p/owasp-top-ten",
+    "semgrep:test": "docker run --rm -v \"$PWD/.semgrep:/src\" -w /src semgrep/semgrep@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1 semgrep --test --metrics=off .",
+    "gitleaks": "docker run --rm -v \"$PWD:/repo\" -w /repo -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --no-banner",
+    "audit": "npm audit --package-lock-only --audit-level=high",
     "mcp": "node mcp/sre-education.mjs",
     "lint:workflows": "command -v actionlint > /dev/null && actionlint || echo \"actionlint isn't installed: brew install actionlint (or see github.com/rhysd/actionlint), then npm run lint:workflows\""
   },

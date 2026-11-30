@@ -31,6 +31,7 @@ const caption = computed(() => props.label ?? 'Open this slide on your phone')
 
 <template>
   <div v-if="url" class="sre-qr">
+    <!-- nosemgrep: sre-education.v-html (the SVG is drawn by uqr from our own site address, never from deck text) -->
     <div class="sre-qr-code" role="img" :aria-label="`QR code: ${caption}`" v-html="svg" />
     <a :href="url" class="sre-qr-caption">{{ caption }}</a>
   </div>

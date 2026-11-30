@@ -1,0 +1,10 @@
+# Gitleaks' settings (run by .github/workflows/security.yml, and locally:
+# docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks git --redact).
+title = "sre-education"
+
+[extend]
+# Gitleaks' own rules: cloud keys, tokens, private keys and many more.
+useDefault = true
+
+# To allow a value that only looks like a secret, add an [[allowlists]] entry here with a reason.
+# A real secret found in the history is revoked, not allowed.
