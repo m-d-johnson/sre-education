@@ -23,7 +23,7 @@
 #
 # These jobs run on CI_RUNNER (build.yml's homelab scale set, docker-in-docker on a dedicated CI
 # node) with build.yml's expression: pull requests from forks use GitHub's runners. The homelab
-# runner image has no node, so the dependencies job sets it up.
+# runner image has no node, so the CodeQL and dependencies jobs set it up.
 #
 # Tool versions: Semgrep and Gitleaks are pinned to image digests, and Dependabot's `docker`
 # ecosystem doesn't read workflows, so update the digests here by hand when you bump them.
@@ -141,6 +141,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # CodeQL's TypeScript extractor needs node on the PATH: GitHub's runners have it, the homelab
+      # runner image doesn't.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           languages: ${{ matrix.language }}
