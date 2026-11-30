@@ -35,8 +35,11 @@ function htmlToMarkdown(text) {
   return text.replace(/<(?=[a-z/!?])/gi, '&lt;')
 }
 
+// Any element's opening or closing tag, with attributes.
+const ANY_TAG = /<\/?[a-z][\w-]*(?:\s(?:[^>"']|"[^"]*"|'[^']*')*)?\/?>/g
+
 function htmlToMarkdownOnce(text) {
-  return text
+  const formatted = text
     .replace(/<(b|strong)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, __, inner) => `**${oneLine(inner)}**`)
     .replace(/<(i|em)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, __, inner) => `*${oneLine(inner)}*`)
     .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/g, '`$1`')
@@ -44,7 +47,8 @@ function htmlToMarkdownOnce(text) {
     .replace(/<br\s*\/?>/g, '\n')
     .replace(/<\/?(div|p|section|ul|ol|table|tr|h\d)\b[^>]*>/g, '\n')
     .replace(/<li\b[^>]*>/g, '\n- ')
-    .replace(/<\/?[a-z][\w-]*(?:\s(?:[^>"']|"[^"]*"|'[^']*')*)?\/?>/g, '')
+  // The tags nothing above turned into Markdown go, repeatedly: see removeAll.
+  return removeAll(formatted, ANY_TAG)
     .replace(/\{\{[^}]*\}\}/g, '')
     .replace(/&nbsp;/g, ' ')
 }
