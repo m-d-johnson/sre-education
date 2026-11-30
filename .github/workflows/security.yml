@@ -1,0 +1,201 @@
+# Security scanning: static analysis (Semgrep and CodeQL), secrets (Gitleaks) and dependencies
+# (npm audit and, where GitHub offers it, dependency review).
+#
+# Every pull request and push to main, and weekly on main (new rules and new advisories arrive
+# without a change here). This workflow only reads the repository: it never deploys or publishes.
+#
+# What blocks a pull request, and what only reports:
+#   Semgrep      blocks on an unsuppressed finding of ERROR severity; warnings are reported.
+#   CodeQL       reports to the Security tab; make it a required check there to block.
+#   Gitleaks     blocks on any secret in the commits a pull request adds (all history, on main).
+#   npm audit    reports in the run's summary. It blocks on high or critical advisories only when
+#                SECURITY_AUDIT_BLOCKING is "true": today a few have no fix we can take.
+#
+# Settings, all optional, under Settings → Secrets and variables → Actions:
+#
+#   CODE_SCANNING (variable)           "true" when code scanning is available, so Semgrep's and
+#                                      CodeQL's results appear on the Security tab and on pull
+#                                      requests. It is free for public repositories and needs
+#                                      GitHub Code Security for private ones. Public repositories
+#                                      don't need the variable. Without it, Semgrep still runs and
+#                                      blocks, and CodeQL and dependency review are skipped.
+#   SECURITY_AUDIT_BLOCKING (variable) "true" to fail on high or critical npm advisories.
+#
+# These jobs always run on GitHub's own runners, never on CI_RUNNER (build.yml's self-hosted
+# scale set, which may sit on a private network): they download third-party rule sets and tools.
+#
+# Tool versions: Semgrep and Gitleaks are pinned to image digests, and Dependabot's `docker`
+# ecosystem doesn't read workflows, so update the digests here by hand when you bump them.
+# Semgrep downloads its registry rule packs when it runs: they change as Semgrep's do.
+#
+# Why Semgrep and CodeQL both: Semgrep is quick, and its rules in .semgrep/ say what matters in
+# this repository. CodeQL follows data from where it comes in to where it's used.
+#
+# Lint after editing: npm run lint:workflows.
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  # A pull request from a fork gets a read-only token, so it can't upload results to code scanning.
+  # Dependabot's pull requests get the same read-only token.
+  CAN_UPLOAD: ${{ (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && (github.event.repository.private == false || vars.CODE_SCANNING == 'true') }}
+
+jobs:
+  semgrep:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    container:
+      image: semgrep/semgrep@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1 # 1.186.0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Let git read the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      # Our own rules first: a rule that no longer matches its examples would let a mistake through.
+      - name: Test our rules
+        run: cd .semgrep && semgrep --test --metrics=off .
+      # --config .semgrep/rules.yml is this repository's own rules (tested by npm run semgrep:test);
+      # the packs are Semgrep's. .semgrepignore leaves out dependencies, build output and the rules' tests.
+      - name: Scan
+        run: |
+          semgrep scan --metrics=off --text --sarif-output=semgrep.sarif \
+            --config .semgrep/rules.yml \
+            --config p/javascript --config p/typescript --config p/nodejs \
+            --config p/github-actions --config p/dockerfile \
+            --config p/secrets --config p/owasp-top-ten
+      - name: Upload the results to code scanning
+        if: always() && env.CAN_UPLOAD == 'true' && hashFiles('semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+      # Semgrep reports every finding and exits 0, so the blocking rule is here: an ERROR that
+      # nobody has suppressed in the source (with a nosemgrep comment that says why).
+      - name: Fail on errors
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          run = json.load(open("semgrep.sarif"))["runs"][0]
+          levels = {rule["id"]: rule.get("defaultConfiguration", {}).get("level", "warning")
+                    for rule in run["tool"]["driver"].get("rules", [])}
+          errors = [r for r in run["results"]
+                    if not r.get("suppressions") and levels.get(r["ruleId"]) == "error"]
+          for r in errors:
+              where = r["locations"][0]["physicalLocation"]
+              print(f"::error file={where['artifactLocation']['uri']},line={where['region']['startLine']}::"
+                    f"{r['ruleId']}: {r['message']['text'][:200]}")
+          unsuppressed = sum(1 for r in run["results"] if not r.get("suppressions"))
+          print(f"{unsuppressed} finding(s), {len(errors)} of them errors.")
+          sys.exit(1 if errors else 0)
+          PY
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    # Skipped where code scanning isn't available (the header says when), and on pull requests
+    # from forks and Dependabot, which can't upload.
+    if: (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && (github.event.repository.private == false || vars.CODE_SCANNING == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # `actions` reads the workflows, for the injection and permission mistakes zizmor-style
+        # tools look for.
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          category: codeql-${{ matrix.language }}
+
+  secrets:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f # 8.30.1
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # The whole history: a secret deleted in a later commit is still in it.
+          fetch-depth: 0
+          persist-credentials: false
+      # A pull request: the commits it adds. Otherwise: every commit. --redact keeps a found secret
+      # out of the log. .gitleaks.toml adds this repository's rules to Gitleaks' own.
+      - name: Scan for secrets
+        run: |
+          log_opts=()
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            log_opts=(--log-opts "$BASE_SHA..$HEAD_SHA")
+          fi
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            "$GITLEAKS_IMAGE" git --redact --no-banner --verbose "${log_opts[@]}"
+
+  dependencies:
+    name: Dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # Reads package-lock.json: nothing is installed. Most of what it finds is in build tools,
+      # not in the published site, which is static files.
+      - name: Check the lockfile against known advisories
+        env:
+          BLOCKING: ${{ vars.SECURITY_AUDIT_BLOCKING }}
+        run: |
+          npm audit --package-lock-only --audit-level=high > audit.txt 2>&1 && status=0 || status=$?
+          cat audit.txt
+          {
+            echo "### npm audit"
+            echo '```'
+            tail -n 40 audit.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ] && [ "$BLOCKING" = true ]; then
+            echo "::error::npm audit found high or critical advisories."
+            exit 1
+          fi
+          [ "$status" -eq 0 ] || echo "::warning::npm audit found high or critical advisories (set SECURITY_AUDIT_BLOCKING to true to fail on them)."
+      # What a pull request adds: a dependency with a known advisory, or a licence we can't use.
+      - name: Review the dependencies a pull request adds
+        if: github.event_name == 'pull_request' && github.event.repository.private == false
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5
+        with:
+          fail-on-severity: high

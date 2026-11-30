@@ -153,7 +153,20 @@ The slides say how things work at Acme. Every one of these must come from your o
       whatever runs it a pull secret.
 - [ ] **Releases** are numbered `yyyymmddnn` automatically on every push to `main`. Nothing to
       change unless you want another scheme (`scripts/next-version.mjs`).
-- [ ] **Branch protection:** require the "Check and build the site" job before merging.
+- [ ] **Branch protection:** require the "Check and build the site" job before merging, and the
+      "Semgrep" and "Gitleaks" jobs of `security.yml`.
+- [ ] **Security scanning** (`.github/workflows/security.yml`, read its header comment):
+  - [ ] Turn on secret scanning with push protection, Dependabot alerts and private vulnerability
+        reporting (Settings → Code security), so `SECURITY.md`'s way of reporting works.
+  - [ ] A private repository needs GitHub Code Security for CodeQL and the Security tab: if you
+        have it, set the variable `CODE_SCANNING` to `true`. Without it, CodeQL is skipped and
+        Semgrep and Gitleaks still run.
+  - [ ] If your Semgrep organisation uses the Semgrep AppSec Platform, add `SEMGREP_APP_TOKEN` and
+        run `semgrep ci` in place of `semgrep scan`, so findings show there too.
+  - [ ] Replace `SECURITY.md`'s way of reporting if you have your own security contact.
+  - [ ] When you replace the illustrative `sre-assignments.json` with real people, keep it
+        private (see section 4), and remove `organisation.illustrative` so the `.example` check
+        stops applying.
 
 - [ ] **Your own modules,** outside the SRE methodology (secure coding, your platform, your
       tooling): `npm run new-module -- <name> --title "…" --track "<your track>"`. They appear on

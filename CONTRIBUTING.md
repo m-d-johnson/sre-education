@@ -85,7 +85,9 @@ With only Docker installed: `docker compose run --rm --build dev` runs the check
       handouts still match the decks.
 - [ ] If a module's status or sessions changed: its `package.json`, `CURRICULUM.md`, `TODO.md`
       and the root `README.md` agree.
-- [ ] No build output (`site/`, `dist/`, PDFs) or `node_modules/` committed.
+- [ ] No build output (`site/`, `dist/`, PDFs) or `node_modules/` committed, and no secret or real
+      personal detail. CI runs Semgrep, CodeQL and Gitleaks on every pull request: `npm run semgrep`
+      and `npm run gitleaks` run them first (they need Docker). See [`SECURITY.md`](SECURITY.md).
 
 ## Working with Claude Code
 

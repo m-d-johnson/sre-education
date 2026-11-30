@@ -37,6 +37,7 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
+| `.github/workflows/security.yml`, `.semgrep/`, `.gitleaks.toml`, `.github/dependabot.yml`, [`SECURITY.md`](SECURITY.md) | Security scanning: Semgrep (with our own rules in `.semgrep/rules.yml`, each tested), CodeQL, Gitleaks and `npm audit`, and Dependabot's update pull requests. See "Security scanning" |
 | `.github/workflows/docker-full.yml` | Builds the whole `Dockerfile` from source and checks it serves the site: on changes to it and weekly |
 
 **Read the module's own `AGENTS.md` before changing a module.** This file holds the rules for
@@ -94,6 +95,39 @@ lookup) lives once in `skills/_shared/`: edit it there and run `npm run skills:s
 rewrites the marked copies in each `SKILL.md` (every skill must stay complete on its own).
 `npm run check` validates and lints them, and fails if a copy differs from its source;
 `npm run format:skills` fixes formatting; `npm run skills:install` installs them.
+
+## Security scanning
+
+`.github/workflows/security.yml` runs on every pull request, every push to `main` and weekly
+(its header comment lists the settings): **Semgrep** (Semgrep's packs plus our rules), **CodeQL**,
+**Gitleaks** over the whole history, and **`npm audit`** on the lockfile. Dependabot opens update
+pull requests (`.github/dependabot.yml`). [`SECURITY.md`](SECURITY.md) is the reporting policy.
+
+```bash
+npm run semgrep        # the same scan as CI (Docker); `npm run semgrep:test` tests our rules
+npm run gitleaks       # every commit, secrets redacted
+npm run audit          # advisories in package-lock.json
+```
+
+- **A Semgrep ERROR blocks a pull request;** warnings are reported. Fix the code if the finding is
+  right. If it's a false alarm, put `nosemgrep: <rule id>` in a comment on the line (or the line
+  before) **with the reason in the same comment** (see `QrCode.vue` and the `Dockerfile`). Never
+  disable a rule or add a path to `.semgrepignore` to make a finding go away.
+- **Our rules are in `.semgrep/rules.yml`,** each with an example that must be reported and one
+  that must not, in `rules.mjs` and `rules.vue`. Add a rule when a mistake could repeat here
+  (HTML built from data, a shell command built from a value, a path from the command line), and
+  run `npm run semgrep:test`. Don't add one for what Semgrep's packs already cover.
+- **A secret that reached a commit is revoked, not just deleted:** it's in the history. Only a
+  value that merely looks like a secret goes in `.gitleaks.toml`'s allowlist, with a reason.
+- **`npm audit` reports and doesn't block** until the repository variable
+  `SECURITY_AUDIT_BLOCKING` is `true`, because a few advisories in build tools have no fix we can
+  take yet. A bump that fixes one is a normal change: run the checks and the site build.
+- **Code scanning needs a public repository,** or GitHub Code Security on a private one with the
+  variable `CODE_SCANNING` set to `true`; otherwise CodeQL and dependency review are skipped and
+  Semgrep still runs and blocks. A fork that stays private sets it, or leaves those two out.
+- **The illustrative directory stays fictional:** `npm run check` fails if a person in
+  `sre-assignments.json` has an email off the `.example` domain or a number outside Ofcom's drama
+  range, while `organisation.illustrative` is set.
 
 ## Maintaining with Claude Code
 
@@ -505,5 +539,8 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 - [ ] The module's README, presenter guide and `AGENTS.md` updated, and slide numbers correct.
 - [ ] `CURRICULUM.md`, `TODO.md`, the root README and `"sreEducation"` agree on status and
       sessions.
+- [ ] Nothing a security scan would flag: no secret or real personal detail, no HTML or shell command
+      built from a value, a dependency bump that passed the checks. Semgrep ERRORs block (see
+      "Security scanning").
 - [ ] Available on the web, to language models and through the API, from one code path (see
       "Everything on the web, to language models, and through the API").
