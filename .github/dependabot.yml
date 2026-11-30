@@ -3,9 +3,10 @@
 #
 # New versions wait 7 days before they are proposed (`cooldown`): a hijacked release is usually
 # found and pulled within days, and nothing here needs to be that fresh. Security updates ignore
-# the cooldown. At most two pull requests are open per ecosystem, so a burst of them can't queue
-# up on the one self-hosted runner. Dependabot's pull requests run on GitHub's own runners
-# (build.yml), because they run the install scripts of versions nobody has reviewed.
+# the cooldown. At most two pull requests are open per ecosystem. Dependabot's pull requests run
+# on the homelab runners like everything else (build.yml's CI_RUNNER), which confine what an
+# unreviewed package's install script can reach: a dedicated node, public-internet-only network,
+# no Kubernetes token, a fresh pod per job.
 #
 # A lockfile regenerated on macOS can lose the other platforms' optional packages (AGENTS.md has
 # the details). Dependabot works on Linux, but if CI's `npm ci` fails on one of its pull

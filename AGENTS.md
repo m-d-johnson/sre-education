@@ -505,11 +505,11 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   build job made into the image (`Dockerfile`, target `site-prebuilt`), checks the container
   serves it and, on `main`, publishes it. `docker-full.yml` builds the whole `Dockerfile` from
   source (target `site`) when it or a `package.json` changes, and weekly, so a change that breaks
-  running in Docker fails too. The Docker jobs, and pull requests from forks and Dependabot, always run on
-  GitHub's runners: the self-hosted runner (`CI_RUNNER`) then needs no Docker, so nothing
-  privileged runs next to code from npm packages. Every job has a `timeout-minutes`: the homelab scale set has one
-  runner, and a hung step would otherwise hold it for six hours. The workflow's header comment
-  lists its settings.
+  running in Docker fails too. Every job (build.yml, docker-full.yml, security.yml) runs on the
+  self-hosted runner (`CI_RUNNER`, the homelab scale set: docker-in-docker on a dedicated CI node,
+  up to eight jobs at once), except pull requests from forks, which always run on GitHub's
+  runners. Every job has a `timeout-minutes`: a hung step would otherwise hold a runner for six
+  hours. The workflow's header comment lists its settings.
 - **PDFs are off for now:** with the repository variable `EXPORT_PDFS` set to `true`, CI exports
   a PDF of every deck, links them from the site, and adds them to the run's artifacts and the
   release. Nothing is committed back.

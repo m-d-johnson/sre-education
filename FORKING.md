@@ -142,10 +142,11 @@ The slides say how things work at Acme. Every one of these must come from your o
 
 - [ ] **CI** (`.github/workflows/build.yml`): read its header comment. Then:
   - [ ] **`CI_RUNNER`:** leave unset to use GitHub's runners, or set your own runner label for
-        the build and publish jobs. Your runner needs no Docker: the Docker jobs always run on
-        GitHub's runners, as do pull requests from forks and from Dependabot. Remove the
-        comment about Acme's homelab runner. If you run self-hosted runners in Kubernetes, give
-        them a NetworkPolicy that blocks your private ranges, and keep them off control-plane nodes.
+        every job (build.yml, docker-full.yml, security.yml). Your runner needs Docker (the
+        Docker image jobs, Gitleaks and Semgrep's container); pull requests from forks always
+        run on GitHub's runners. Remove the comment about Acme's homelab runner. If you run
+        self-hosted runners in Kubernetes, give them a NetworkPolicy that blocks your private
+        ranges, no service-account token, and a dedicated node: docker-in-docker is privileged.
   - [ ] **Hosting:** set `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` for Vercel, or
         replace the deploy step for your host. The site is static and works at any path. Host
         it internally if your facts aren't public.

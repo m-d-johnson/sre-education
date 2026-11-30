@@ -21,8 +21,9 @@
 #                                      blocks, and CodeQL and dependency review are skipped.
 #   SECURITY_AUDIT_BLOCKING (variable) "true" to fail on high or critical npm advisories.
 #
-# These jobs always run on GitHub's own runners, never on CI_RUNNER (build.yml's self-hosted
-# scale set, which may sit on a private network): they download third-party rule sets and tools.
+# These jobs run on CI_RUNNER (build.yml's homelab scale set, docker-in-docker on a dedicated CI
+# node) with build.yml's expression: pull requests from forks use GitHub's runners. The homelab
+# runner image has no node, so the CodeQL and dependencies jobs set it up.
 #
 # Tool versions: Semgrep and Gitleaks are pinned to image digests, and Dependabot's `docker`
 # ecosystem doesn't read workflows, so update the digests here by hand when you bump them.
@@ -57,7 +58,7 @@ env:
 jobs:
   semgrep:
     name: Semgrep
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     permissions:
       contents: read
@@ -125,7 +126,7 @@ jobs:
     # Skipped where code scanning isn't available (the header says when), and on pull requests
     # from forks and Dependabot, which can't upload.
     if: (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')) && (github.event.repository.private == false || vars.CODE_SCANNING == 'true')
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -140,6 +141,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # CodeQL's TypeScript extractor needs node on the PATH: GitHub's runners have it, the homelab
+      # runner image doesn't.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
       - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           languages: ${{ matrix.language }}
@@ -151,7 +157,7 @@ jobs:
 
   secrets:
     name: Gitleaks
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     env:
       GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f # 8.30.1
@@ -177,7 +183,7 @@ jobs:
 
   dependencies:
     name: Dependencies
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -186,6 +192,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # For npm: GitHub's runners have it, the homelab runner image doesn't.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
       # Reads package-lock.json: nothing is installed. Most of what it finds is in build tools,
       # not in the published site, which is static files.
       - name: Check the lockfile against known advisories
