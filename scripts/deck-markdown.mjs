@@ -131,7 +131,7 @@ export function slideMarkdown(body) {
       code.push(dedent(block))
       return `\u0000${code.length - 1}\u0000`
     })
-  text = removeAll(removeAll(text, /<style\b[\s\S]*?<\/style\s*>/gi), /<script\b[\s\S]*?<\/script\s*>/gi)
+  text = removeAll(removeAll(text, /<style\b[\s\S]*?<\/style\b[^>]*>/gi), /<script\b[\s\S]*?<\/script\b[^>]*>/gi)
     .replace(/^::\w+::$/gm, '')
   // Self-closing theme components.
   text = text.replace(SELF_CLOSING, (_, name, attrs) => selfClosing(name, {

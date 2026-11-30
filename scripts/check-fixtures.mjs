@@ -22,6 +22,7 @@ function expect(ok, what) {
 
 expect(!slideMarkdown('# T\n<<foo>script>alert(1)<</foo>/script>').includes('<script'), 'deck-markdown: removing a tag must not leave a new one behind (<<foo>script>)')
 expect(!slideMarkdown('# T\n<script>x()</script >text').includes('x()'), 'deck-markdown: a script element is dropped even when its closing tag has a space')
+expect(!slideMarkdown('# T\n<script>x()</script foo="1">text').includes('x()'), 'deck-markdown: a script element is dropped even when its closing tag has attributes')
 expect(slideMarkdown('# T\n<STYLE>p{}</STYLE>kept').includes('kept') && !slideMarkdown('# T\n<STYLE>p{}</STYLE>kept').includes('p{}'), 'deck-markdown: style elements are dropped whatever their case')
 expect(visibleText({ body: 'a<!<!-- x -->-- y -->b' }) === 'ab', 'lib: visibleText removes comments that a removed comment would have rebuilt')
 expect(visibleText({ body: 'a<!-- x --!>b' }) === 'ab', 'lib: visibleText removes a comment closed with --!>')
