@@ -198,7 +198,8 @@ for (const skill of skills) {
 
 // The name wheel, as a page of its own: the same custom element the theme's NameWheel uses.
 mkdirSync(join(OUT, 'tools'), { recursive: true })
-cpSync(join(THEME_DIR, 'utils', 'name-wheel.js'), join(OUT, 'tools', 'name-wheel.js'))
+for (const file of ['name-wheel.js', 'random-index.js'])
+  cpSync(join(THEME_DIR, 'utils', file), join(OUT, 'tools', file))
 writeFileSync(join(OUT, 'tools', 'name-wheel.html'), page({
   title: `Name wheel · ${COURSE_TAGLINE}`,
   heading: 'Name wheel',

@@ -7,6 +7,7 @@
 // stored or sent anywhere: the names live only in the page.
 //
 //   <name-wheel entries="Scenario A|Scenario B" size="340"></name-wheel>
+import { randomIndex } from './random-index.js'
 
 const SVG = 'http://www.w3.org/2000/svg'
 // Segment fills, in turn. They only tell neighbours apart; the label carries the meaning.
@@ -60,12 +61,6 @@ function shorten(text) {
     : text
 }
 const easeOut = t => 1 - (1 - t) ** 3
-
-/** A random whole number from 0 to n - 1 (any bias is far too small to matter here). */
-function randomIndex(n) {
-  const [value] = crypto.getRandomValues(new Uint32Array(1))
-  return value % n
-}
 
 function el(tag, attributes = {}, text = '') {
   const node = tag === 'svg' || ['path', 'text', 'g', 'circle'].includes(tag)

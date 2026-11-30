@@ -4,7 +4,7 @@
 // and Slidev's layout markup (divs, v-click, slots, line highlights) is dropped. build-site.mjs
 // publishes the result beside each deck as session-N/index.html.md (the llms.txt convention).
 import { readFileSync } from 'node:fs'
-import { componentText, deckSlides, frontmatterOf, notesText, visibleText } from './lib.mjs'
+import { componentText, deckSlides, frontmatterOf, notesText, removeAll, visibleText } from './lib.mjs'
 
 // The components' own text (OurCommitments, NotGoogle, Activity's labels), so the Markdown can't
 // differ from the slides.
@@ -22,8 +22,19 @@ const CALLOUT_TITLES = {
 
 const oneLine = text => text.replace(/\s*\n\s*/g, ' ').trim()
 
-/** Inline and block HTML as Markdown. */
+/**
+ * Inline and block HTML as Markdown. Run until the text stops changing: dropping one tag can leave
+ * another behind (`<<b>script>`), and a tag that survives would reach the published Markdown.
+ */
 function htmlToMarkdown(text) {
+  for (let pass = 0, previous = null; previous !== text && pass < 8; pass++) {
+    previous = text
+    text = htmlToMarkdownOnce(text)
+  }
+  return text
+}
+
+function htmlToMarkdownOnce(text) {
   return text
     .replace(/<(b|strong)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, __, inner) => `**${oneLine(inner)}**`)
     .replace(/<(i|em)\b[^>]*>([\s\S]*?)<\/\1>/g, (_, __, inner) => `*${oneLine(inner)}*`)
@@ -120,8 +131,7 @@ export function slideMarkdown(body) {
       code.push(dedent(block))
       return `\u0000${code.length - 1}\u0000`
     })
-    .replace(/<style[\s\S]*?<\/style>/g, '')
-    .replace(/<script[\s\S]*?<\/script>/g, '')
+  text = removeAll(removeAll(text, /<style\b[\s\S]*?<\/style\b[^>]*>/gi), /<script\b[\s\S]*?<\/script\b[^>]*>/gi)
     .replace(/^::\w+::$/gm, '')
   // Self-closing theme components.
   text = text.replace(SELF_CLOSING, (_, name, attrs) => selfClosing(name, {
@@ -140,8 +150,7 @@ export function slideMarkdown(body) {
 
 /** A slide's speaker notes, without presenter-mode [click] markers. */
 function notesMarkdown(slide) {
-  return notesText(slide)
-    .replace(/<!--|-->/g, '')
+  return removeAll(notesText(slide), /<!--|--!?>/g)
     .replace(/\[click(?::\d+)?\]\s*/g, '')
     .split('\n')
     .map(line => line.trimEnd())

@@ -184,7 +184,7 @@ export function readTokens() {
  */
 export function componentText() {
   const read = name => readFileSync(join(THEME_DIR, 'components', `${name}.vue`), 'utf8')
-  const plain = text => text.replace(/<[^>]+>/g, '').replace(/\{\{\s*organisation\s*\}\}/g, ORGANISATION).replace(/\s+/g, ' ').trim()
+  const plain = text => removeAll(text, /<[^>]+>/g).replace(/\{\{\s*organisation\s*\}\}/g, ORGANISATION).replace(/\s+/g, ' ').trim()
   const notGoogle = read('NotGoogle')
   const compact = notGoogle.match(/<p v-if="compact"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? ''
   const full = notGoogle.match(/<Callout v-else[^>]*>([\s\S]*?)<\/Callout>/)?.[1] ?? ''
@@ -548,8 +548,20 @@ export function deckSlides(file, seen = new Set()) {
   return slides
 }
 
+/**
+ * `text` with every match of `pattern` removed, repeated until nothing matches. One pass isn't
+ * enough: removing the inner tag of `<<b>script>` leaves a new `<script>` behind.
+ */
+export function removeAll(text, pattern) {
+  for (let previous = null; previous !== text;) {
+    previous = text
+    text = text.replace(pattern, '')
+  }
+  return text
+}
+
 /** A slide without its HTML comments (speaker notes and checker markers). */
-export const visibleText = slide => slide.body.replace(/<!--[\s\S]*?-->/g, '')
+export const visibleText = slide => removeAll(slide.body, /<!--[\s\S]*?--!?>/g)
 
 /** A slide's `# ` titles, outside code fences and speaker notes. */
 export function slideTitles(slide) {

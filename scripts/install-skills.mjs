@@ -117,9 +117,14 @@ function excludeFromGit(name) {
   }
   const path = resolve(ROOT, exclude)
   const line = `.claude/skills/${name}`
-  const current = existsSync(path)
-    ? readFileSync(path, 'utf8')
-    : ''
+  let current = ''
+  try {
+    current = readFileSync(path, 'utf8')
+  }
+  catch (error) {
+    if (error.code !== 'ENOENT')
+      throw error
+  }
   if (!current.split('\n').includes(line)) {
     mkdirSync(join(path, '..'), { recursive: true })
     appendFileSync(path, `${current && !current.endsWith('\n')
