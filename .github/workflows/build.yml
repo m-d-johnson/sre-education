@@ -18,13 +18,13 @@
 #                            them to the run's artifacts and the release. Off by default: exporting
 #                            is slow and the site is smaller without them. PDFs are never committed:
 #                            pdf/ is in .gitignore. Locally, `npm run pdf` writes them to pdf/.
-#   CI_RUNNER (variable)     the runner label for the build and publish jobs; GitHub's ubuntu-latest
-#                            if unset. Here it's the homelab ARC scale set `sre-education-runners`.
-#                            Pull requests from forks and from Dependabot always use ubuntu-latest,
-#                            so code from outside the repository, and from packages nobody has
-#                            reviewed yet, never runs there. The Docker jobs always use
-#                            ubuntu-latest too, so the self-hosted runner needs no Docker and no
-#                            privileged container.
+#   CI_RUNNER (variable)     the runner label for every job here and in docker-full.yml and
+#                            security.yml; GitHub's ubuntu-latest if unset. Here it's the homelab
+#                            ARC scale set `sre-education-runners`: up to eight runners at once, on
+#                            a dedicated, tainted CI node, with docker-in-docker for the Docker
+#                            jobs, a network policy that allows only the public internet, and no
+#                            Kubernetes token in the pod. Pull requests from forks always use
+#                            ubuntu-latest, so code from outside the repository never runs there.
 #   VERCEL_TOKEN (secret),   deploy the built site to Vercel's production URL. VERCEL_ORG_ID and
 #   VERCEL_ORG_ID,           VERCEL_PROJECT_ID come from .vercel/project.json after `vercel link`.
 #   VERCEL_PROJECT_ID        Without the token, the deploy step is skipped.
@@ -55,12 +55,13 @@ jobs:
   build:
     name: Check and build the site
     # A normal run takes a few minutes (longer with EXPORT_PDFS). Without a limit, a hung step
-    # holds the runner for GitHub's default of 6 hours, and the homelab scale set has one runner.
+    # holds a runner for GitHub's default of 6 hours.
     timeout-minutes: 30
     # Pull requests from forks run on GitHub's runners, never on a self-hosted one: their code is
-    # untrusted, and CI_RUNNER may sit on a private network. So do Dependabot's: they run the
-    # install scripts of package versions nobody has looked at yet.
-    runs-on: ${{ (github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.user.login == 'dependabot[bot]')) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    # untrusted, and CI_RUNNER is on the homelab. Every other run, Dependabot's included, uses
+    # CI_RUNNER (Dependabot's new versions wait 7 days first: .github/dependabot.yml). Every job in
+    # build.yml, docker-full.yml and security.yml picks its runner with this same expression.
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
     outputs:
@@ -148,15 +149,14 @@ jobs:
   docker:
     name: Build, test and publish the Docker image
     timeout-minutes: 15
-    # Always on GitHub's runners (amd64, like the homelab's nodes): the self-hosted runner then
-    # needs no Docker, and so no privileged docker-in-docker container next to code from
-    # npm packages. This job doesn't gate the release. On main it also publishes the image to
+    # On CI_RUNNER, like the build job (forks on GitHub's runners); the homelab scale set has
+    # docker-in-docker for it. This job doesn't gate the release. On main it also publishes the image to
     # ghcr.io/m-d-johnson/sre-education, tagged with the release number and latest, for the homelab.
     # The image is the site the build job built (its artifact) in nginx: the Dockerfile's
     # site-prebuilt target, so this job doesn't install the toolchain and build every deck again.
     # docker-full.yml builds the whole Dockerfile from source when it changes, and weekly.
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       packages: write
