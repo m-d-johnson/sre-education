@@ -1,6 +1,12 @@
 # Dependabot opens pull requests for new versions and security fixes. Each one runs the usual
 # checks (npm run check and the site build), so a bump that breaks a deck fails visibly.
 #
+# New versions wait 7 days before they are proposed (`cooldown`): a hijacked release is usually
+# found and pulled within days, and nothing here needs to be that fresh. Security updates ignore
+# the cooldown. At most two pull requests are open per ecosystem, so a burst of them can't queue
+# up on the one self-hosted runner. Dependabot's pull requests run on GitHub's own runners
+# (build.yml), because they run the install scripts of versions nobody has reviewed.
+#
 # A lockfile regenerated on macOS can lose the other platforms' optional packages (AGENTS.md has
 # the details). Dependabot works on Linux, but if CI's `npm ci` fails on one of its pull
 # requests for that reason, run `npm run lockfile` on the branch.
@@ -11,7 +17,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 7
     groups:
       # Slidev is pinned: AGENTS.md says to upgrade every module together, on purpose.
       slidev:
@@ -27,6 +35,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -36,4 +47,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 7
     labels: [dependencies, docker]
