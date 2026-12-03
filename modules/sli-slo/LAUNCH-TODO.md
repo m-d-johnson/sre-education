@@ -40,8 +40,8 @@ What the deck (`slo-intro.md`), worksheet (`public/slo-worksheet.md`) and presen
   - [ ] the default window (30 days) and the monthly review on slide 37;
   - [ ] anything the policy requires that the deck doesn't mention (tags, naming, ownership,
         sign-off).
-- [ ] **Department SREs:** a list of departments → SRE names and channels, to link from slides 24 and 42
-      and include in the follow-up email.
+- [ ] **Department SREs:** a list of departments → SRE names and channels, to link from slides 24
+  and 42 and include in the follow-up email.
 
 ### Acme examples (they're illustrative placeholders)
 

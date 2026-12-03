@@ -45,7 +45,7 @@ Each session is built on a few well-evidenced findings from education and cognit
 They are why the template looks the way it does, and every written session should use them.
 
 | Principle | The evidence, in short | What it looks like on the slides |
-|---|---|---|
+| --- | --- | --- |
 | **Retrieval practice** | Recalling something strengthens memory far more than re-reading it (the "testing effect": Roediger and Karpicke, 2006). | A **"Check yourself"** slide near the end: three questions, answers revealed on click. Sessions after the first open by asking the room to recall the last one. |
 | **Prediction and generation** | Guessing before you're told, even wrongly, makes the answer stick better (the generation effect; pretesting). | Hooks ask the room to **vote or predict** before anything is explained. `<Activity kind="predict">`. |
 | **Worked examples** | Novices learn faster from studying a worked solution than from solving problems unaided (Sweller's worked-example effect). | Each idea comes with **one concrete, worked example**, then the room applies it to their own service. |
@@ -62,7 +62,7 @@ Every session is a standalone Slidev deck built on the same template, so audienc
 where they are and presenters can plan to the minute.
 
 | Segment | Minutes | Slides |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, and the plan with "How we'll work with you" | 1 | 3 |
 | Hook: a question, prediction or story that gets the room talking | 4 | 1 |
 | Part 1 | 10 | 3: a section slide and two content slides, one with an activity |
@@ -93,37 +93,40 @@ Rules of thumb:
 What SRE is, and the ideas everything else builds on: risk, SLOs and toil.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | [What SRE is](modules/sre-foundations/) | 1. SRE in a nutshell<br>2. Embracing risk | 90 min | SRE book 1, Workbook 1, SRE book 3, SRE book A | draft |
 | [Service level objectives](modules/sli-slo/) | 1. What they are, and why<br>2. How to set one up | 90 min | SRE book 4, Workbook 2, Workbook 5 | draft |
 | [Toil and automation](modules/toil-automation/) | 1. Recognising toil<br>2. Automating it away | 90 min | SRE book 5, Workbook 6, SRE book 7, SRE book 9, Workbook 7 | draft |
 | [Working with the platform](modules/working-with-platform/) | 1. Paved roads | 45 min | SRE book 32, Workbook 18 | draft |
+
 ### Observe and respond
 
 Knowing when users are hurting, and what to do about it: monitoring, on-call, incidents and postmortems.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | [Monitoring and alerting](modules/monitoring-alerting/) | 1. What to monitor<br>2. Alerts that matter | 90 min | SRE book 6, Workbook 4, SRE book 10, Workbook 5 | draft |
 | [Being on-call](modules/on-call/) | 1. Sustainable on-call<br>2. Interrupts, playbooks and handovers | 90 min | SRE book 11, Workbook 8, SRE book 29, SRE book 28 | draft |
 | [Managing incidents](modules/incident-response/) | 1. Running an incident<br>2. Troubleshooting under pressure<br>3. Practising for incidents | 135 min | SRE book 14, SRE book C, Workbook 9, SRE book 12, SRE book 13, SRE book 28, SRE book 17 | draft |
 | [Postmortems](modules/postmortems/) | 1. Blameless postmortems<br>2. From postmortem to change | 90 min | SRE book 15, SRE book D, Workbook 10, SRE book 16, Workbook C | draft |
+
 ### Build and run reliably
 
 Changing and growing services without hurting users: releases, overload, capacity and production readiness.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | [Releasing safely](modules/release-engineering/) | 1. Release engineering<br>2. Canaries and progressive rollouts | 90 min | SRE book 8, Workbook 14, Workbook 16, SRE book 27, SRE book E | draft |
 | [Handling overload](modules/overload/) | 1. Graceful degradation<br>2. Cascading failures | 90 min | SRE book 21, Workbook 11, SRE book 22, Workbook 17 | draft |
 | [Capacity planning](modules/capacity-planning/) | 1. Planning for demand<br>2. Designing for scale | 90 min | SRE book 1, Workbook 11, Workbook 12 | draft |
 | [Production readiness](modules/production-readiness/) | 1. What production-ready means<br>2. Running a readiness review | 90 min | SRE book 32, SRE book B, Workbook 18, SRE book 27 | draft |
+
 ### For specific roles
 
 Sessions for leaders, data engineers, and the SREs and platform engineers who support everyone else.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision<br>2. What we ask of teams, and why | 90 min | SRE book 3, SRE book 4, Workbook 21, SRE book 1, SRE book 14, SRE book 15, SRE book 11, SRE book 8 | draft |
 | [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | draft |
 | [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | draft |
@@ -143,7 +146,7 @@ The site's "Show what's for" menu filters to a path, from [`audiences.json`](aud
 which lists each role's sessions and AI skills; keep the two in step.
 
 | Role | Path | Sessions |
-|---|---|---|
+| --- | --- | --- |
 | **VPs, directors and senior leaders** | Reliability for leaders (both sessions) · What SRE is (session 2, Embracing risk) · Working with the platform | 4 |
 | **Engineering managers** | What SRE is · Service level objectives · Working with the platform · Reliability for leaders · Being on-call (session 1) · Toil and automation (session 1) · Postmortems (session 2) · Production readiness (session 1) | 11 |
 | **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 10 |
@@ -158,7 +161,7 @@ reason and the role's part in it, from Reliability for leaders session 2. "Add-o
 On-call or Service owner add-on below covers it for those who need it.
 
 | Topic | Leaders | Managers | Software engineers | Data engineers | SREs |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | SLOs and error budgets | Yes | Yes | Yes | Yes, for data | Yes |
 | Monitoring and alerting | Overview | Overview | Yes | Yes, for data | Yes |
 | Managing incidents | Overview | Overview | Yes | Yes | Yes |
@@ -173,7 +176,7 @@ On-call or Service owner add-on below covers it for those who need it.
 Two add-ons, for any role:
 
 | Add-on | For | Modules | Sessions |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) | 4 |
 | **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Handling overload · Capacity planning · Production readiness | 10 |
 
@@ -189,7 +192,7 @@ Two add-ons, for any role:
 ## Module status
 
 | Status | Meaning |
-|---|---|
+| --- | --- |
 | `placeholder` | An outline: objectives, hook, parts and slide titles, with `<Placeholder>` boxes for content |
 | `draft` | Content written and checked in a browser; not yet dry-run or reviewed |
 | `ready` | Dry-run, timed, reviewed by an SRE, with a presenter guide |

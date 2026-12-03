@@ -11,9 +11,9 @@ Audience: software and data engineers and their managers. It's on the software e
 after the Service level objectives module, but stands alone: session 2 explains burn rate from
 scratch.
 
-Every session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach):
-a prediction to open, an activity in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check
-yourself" (slide 16).
+Every session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a
+prediction to open, an activity in each part, "What this means for you" (slide 14), "Try it this
+week" (slide 15) and "Check yourself" (slide 16).
 
 ## Before the module
 
@@ -32,7 +32,7 @@ and `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for note
 ## Timing (both sessions)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -68,7 +68,7 @@ and `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for note
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Should we delete our CPU alerts?" | Not straight away. Move them to dashboards once burn-rate alerts are trusted. |
 | "Won't we miss things if we delete alerts?" | Not if burn-rate alerts cover what users feel. The causes stay on dashboards. |
 | "What if we don't have an SLO yet?" | Start one (the SLO module). Until then, page only on clear user-facing symptoms. |

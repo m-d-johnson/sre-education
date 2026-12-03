@@ -7,7 +7,7 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 ## Where things stand
 
 | Module | Track | Sessions | Status | Next |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | [What SRE is](modules/sre-foundations/) | Foundations | 2 | draft | Acme facts, dry run, review |
 | [Service level objectives](modules/sli-slo/) | Foundations | 2 | draft | Acme facts ([launch TODO](modules/sli-slo/LAUNCH-TODO.md)), dry run, review |
 | [Toil and automation](modules/toil-automation/) | Foundations | 2 | draft | Acme facts, dry run, review |
@@ -47,12 +47,12 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 ### People and how SREs work with teams
 
 - [ ] The list of departments, their SREs, and the channel to ask in. Record them in
-      [`sre-assignments.json`](sre-assignments.json), **replacing its illustrative data** (Ámbar
-      Island Biopark, a fictional dinosaur park, shown on the site's "Find your SRE" box, the
-      "Who's who" page and the API): each department's SRE and teams, each team's people with
-      their emails and telephone numbers, the SREs in the SRE team (in Infrastructure; confirm its
-      name), and the services each team owns. Then remove `organisation.illustrative`. `npm run sre` then answers both ways. *Used in: What SRE is (S1,
-      slides 13 and 16); SLO module (slides 24 and 42); Production readiness.*
+  [`sre-assignments.json`](sre-assignments.json), **replacing its illustrative data** (Ámbar Island
+  Biopark, a fictional dinosaur park, shown on the site's "Find your SRE" box, the "Who's who" page
+  and the API): each department's SRE and teams, each team's people with their emails and telephone
+  numbers, the SREs in the SRE team (in Infrastructure; confirm its name), and the services each
+  team owns. Then remove `organisation.illustrative`. `npm run sre` then answers both ways. *Used
+  in: What SRE is (S1, slides 13 and 16); SLO module (slides 24 and 42); Production readiness.*
 - [ ] Acme's SRE engagement model: how SREs work with teams, from advice to reviews. *Used in:
       What SRE is (S1, slide 13); Production readiness (S1).*
 - [ ] A support channel for questions after a session. *Used in: every module's follow-up; SLO
@@ -184,12 +184,12 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
-- [ ] **Overlap between modules:** "What SRE is" (session 2) and the SLO module both cover why
-      100% is the wrong target and what an error budget is. The SLO presenter guide says how to
-      recap instead of repeating. Check for similar overlap as each new module is written. Known so far: Postmortems and
-      Practising SRE (session 3) both cover postmortems, the first for writing them, the second for
-      facilitating; Releasing safely (session 2) and Production readiness (session 1) both use a
-      launch or readiness checklist; Handling overload and Capacity planning both cover load tests.
+- [ ] **Overlap between modules:** "What SRE is" (session 2) and the SLO module both cover why 100%
+  is the wrong target and what an error budget is. The SLO presenter guide says how to recap instead
+  of repeating. Check for similar overlap as each new module is written. Known so far: Postmortems
+  and Practising SRE (session 3) both cover postmortems, the first for writing them, the second for
+  facilitating; Releasing safely (session 2) and Production readiness (session 1) both use a launch
+  or readiness checklist; Handling overload and Capacity planning both cover load tests.
 - [ ] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services.
 

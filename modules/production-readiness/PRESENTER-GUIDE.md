@@ -8,9 +8,10 @@ apart:
 2. **Running a readiness review:** a workshop. People prepare, run and follow up a review on a
    service from the room.
 
-Both suit software engineers, engineering managers and SREs. Every session follows the template
-in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity
-in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
+Both suit software engineers, engineering managers and SREs. Every session follows the template in
+[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in each
+part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
+(slide 16).
 
 ## Before the module
 
@@ -33,7 +34,7 @@ or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes
 Session 1 uses the usual timing. Session 2 gives Part 2 more time, for the workshop.
 
 | Segment | Slides | Session 1 | Session 2 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 | 1 |
 | Hook: a prediction | 4 | 4 | 4 |
 | Part 1 | 5–7 | 10 | 8 |
@@ -57,14 +58,15 @@ Session 1 uses the usual timing. Session 2 gives Part 2 more time, for the works
 - **Slide 4:** people write their prediction down. They check it in the workshop.
 - **Slide 6:** gathering material often finds the first gaps.
 - **Slide 9:** "what happens when…?" questions are the core skill.
-- **Slide 10:** ten minutes in threes. Call time at 5 minutes. Encourage curious
-  questions, and steer criticism back to the system. If a group stalls, ask: "what happens when your biggest dependency is down?"
+- **Slide 10:** ten minutes in threes. Call time at 5 minutes. Encourage curious questions, and
+  steer criticism back to the system. If a group stalls, ask: "what happens when your biggest
+  dependency is down?"
 - **Slide 12:** the third card is how the platform team helps: common gaps become shared fixes.
 
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Is a review required before launch?" | At Acme, teams decide. A review is an offer, and usually saves time later. |
 | "Who does the review?" | The team, with its department's SRE if it asks. |
 | "Our service is already live. Too late?" | No: review it now. Most risks are still worth finding. |

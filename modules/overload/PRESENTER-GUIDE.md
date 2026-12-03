@@ -6,9 +6,10 @@ For whoever delivers "Handling overload". It has two 45-minute sessions, best ru
    and deadlines.
 2. **Cascading failures:** how cascades start, design defences, testing, and responding.
 
-Both are for software engineers who build and run services. Every session follows the template
-in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity
-in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
+Both are for software engineers who build and run services. Every session follows the template in
+[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in each
+part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
+(slide 16).
 
 ## Before the module
 
@@ -26,7 +27,7 @@ Install once at the repository root, then from `modules/overload`: `npm run dev:
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -56,7 +57,7 @@ Install once at the repository root, then from `modules/overload`: `npm run dev:
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Can't we just autoscale?" | It helps, but takes minutes and has limits. Shedding protects you meanwhile. |
 | "What timeout should we use?" | Shorter than your caller's, based on the dependency's real latency. |
 | "Does our service mesh do this?" | It can. Check timeouts and retries are set, and not added at several layers. |

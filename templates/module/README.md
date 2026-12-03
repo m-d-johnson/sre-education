@@ -10,7 +10,7 @@ The `{{SLUG}}` module of [SRE education](../../README.md), in the **{{TRACK}}** 
 ## Sessions
 
 | # | Session | Length | By the end, people can |
-|---|---|---|---|
+| --- | --- | --- | --- |
 {{SESSION_ROWS}}
 
 ## Commands

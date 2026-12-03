@@ -38,7 +38,7 @@ All colours live in [`styles/tokens.css`](styles/tokens.css), with a light and a
 rebrand (for example to Acme's brand colours), change that file only.
 
 | Role | Token | Light | Use it for | Don't use it for |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Ink | `--sre-ink` | `#0f1b2d` | Titles; cover and end backgrounds | |
 | Text | `--sre-text` | `#243042` | Body text | |
 | Muted | `--sre-muted` | `#5a6578` | Secondary text, captions, labels | Anything people must read to follow |
@@ -62,7 +62,7 @@ Inter for text and JetBrains Mono for code, both bundled (`@fontsource`), so dec
 same offline.
 
 | Element | Size and weight | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Cover title | 3.75rem, 750 | One or two lines |
 | Section title (`##` on a section slide) | 3.75rem, 750 | Above it, `# Part N` becomes a small uppercase label |
 | Slide title (`#`) | 2.25rem, 700, tight tracking | **One per slide, sentence case, one line** |
@@ -78,7 +78,7 @@ sentences.
 ## Layouts
 
 | Layout | Use it for |
-|---|---|
+| --- | --- |
 | `cover` | The title slide. See [Title pages](#title-pages) |
 | `section` | Part dividers: teal gradient, `# Part 1` (small label) and `## Title` (large) |
 | `statement` | One sentence, large, with an amber rule under it |
@@ -94,7 +94,7 @@ a progress bar in amber. A slide with `part: Name` in its front matter starts a 
 Every session opens with a `cover` slide that places it in the course, from the top down:
 
 | Level | Where it comes from | Example |
-|---|---|---|
+| --- | --- | --- |
 | **Course** | Fixed in the theme (`course` and `courseTagline` in headmatter override it) | SRE EDUCATION · A course in site reliability engineering |
 | **Module** | `module` in the headmatter, after a small amber "Module" label | Service level objectives |
 | **Session title** | The slide's `#` heading | Reliability you can measure |
@@ -115,7 +115,7 @@ Rules:
 ## Components
 
 | Component | Use it for |
-|---|---|
+| --- | --- |
 | `<Card title="…" icon="i-carbon-…" tone="…" eyebrow="…">` | Grids of two to six related ideas. Hairline box with a coloured top stripe |
 | `<Callout kind="note\|tip\|warn\|danger\|key" title="…">` | One highlighted point per slide: the key point, a tip, a caution (`warn`, yellow) or something bad (`danger`, red) |
 | `<blockquote>` | Spoken examples and quotations. Add `class="quote-muted"` for a "before" example |

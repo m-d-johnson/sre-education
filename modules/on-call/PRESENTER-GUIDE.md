@@ -7,10 +7,10 @@ For whoever delivers "Being on-call". It has two 45-minute sessions, best run a 
 2. **Interrupts, playbooks and handovers:** kinds of interrupt, one person taking them,
    playbooks that help at 3 a.m., and good handovers.
 
-Both are part of the on-call add-on path, for anyone who is or will be on call, and their
-managers. Every session follows the template in
-[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in
-each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
+Both are part of the on-call add-on path, for anyone who is or will be on call, and their managers.
+Every session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a
+prediction to open, an activity in each part, "What this means for you" (slide 14), "Try it this
+week" (slide 15) and "Check yourself" (slide 16).
 
 ## Before the module
 
@@ -29,7 +29,7 @@ Install once at the repository root, then from `modules/on-call`: `npm run dev:1
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -40,8 +40,8 @@ Install once at the repository root, then from `modules/on-call`: `npm run dev:1
 
 ## Session 1: Sustainable on-call
 
-- **Slide 4:** if people guess higher than 2, explain the 6 hours per incident. Then invite a volunteer to talk about
-  their first page.
+- **Slide 4:** if people guess higher than 2, explain the 6 hours per incident. Then invite a
+  volunteer to talk about their first page.
 - **Slide 6:** escalating is part of the job, not a failure.
 - **Slide 9:** these are Google's numbers. Your team may be smaller: measure the load, and act
   if it grows.
@@ -63,7 +63,7 @@ Install once at the repository root, then from `modules/on-call`: `npm run dev:1
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Our team is too small for a rotation of 8." | That's fine: 8 is Google's number. Measure the load, keep it low, and consider sharing a rotation with a related team. |
 | "Should developers be on call for their own services?" | At Acme, teams own their services. The aim is to make that sustainable. |
 | "People still message me directly." | Point them to the handler, kindly, every time. It takes a few weeks to stick. |

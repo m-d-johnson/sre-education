@@ -12,7 +12,7 @@ Recognising toil, measuring it, and automating it away without building somethin
 ## Sessions
 
 | # | Session | Length | By the end, people can |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | [Recognising toil](session-1.md) | 45 minutes | Define toil, and tell it apart from other operational work<br>Measure how much toil a team does<br>Explain why too much toil hurts teams and services<br>Choose which toil to tackle first |
 | 2 | [Automating it away](session-2.md) | 45 minutes | Explain what automation is worth beyond saving time<br>Place a task on the scale from manual to autonomous<br>Recognise when automation is a bad idea<br>Keep systems simple as they are automated |
 
@@ -31,9 +31,17 @@ Presenting? Read [`PRESENTER-GUIDE.md`](PRESENTER-GUIDE.md).
 
 ## What's in each session
 
-**Session 1** (18 slides): 1. Recognising toil · 2. What you'll be able to do · 3. The next 45 minutes · 4. Groundhog day · 5. Part 1 · 6. The definition · 7. What isn't toil · 8. Part 2 · 9. Finding it · 10. Sizing it · 11. Part 3 · 12. The cost of toil · 13. Keeping it in check · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
+**Session 1** (18 slides): 1. Recognising toil · 2. What you'll be able to do · 3. The next 45
+minutes · 4. Groundhog day · 5. Part 1 · 6. The definition · 7. What isn't toil · 8. Part 2 · 9.
+Finding it · 10. Sizing it · 11. Part 3 · 12. The cost of toil · 13. Keeping it in check · 14. What
+this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18.
+Questions?
 
-**Session 2** (18 slides): 1. Automating it away · 2. What you'll be able to do · 3. The next 45 minutes · 4. The script that ran everything · 5. Part 1 · 6. What automation buys · 7. What automation costs · 8. Part 2 · 9. From manual to autonomous · 10. Where Acme stands · 11. Part 3 · 12. Boring is good · 13. Simplicity as a habit · 14. What this means for you · 15. Try it this week · 16. Check yourself · 17. Further reading · 18. Questions?
+**Session 2** (18 slides): 1. Automating it away · 2. What you'll be able to do · 3. The next 45
+minutes · 4. The script that ran everything · 5. Part 1 · 6. What automation buys · 7. What
+automation costs · 8. Part 2 · 9. From manual to autonomous · 10. Where Acme stands · 11. Part 3
+· 12. Boring is good · 13. Simplicity as a habit · 14. What this means for you · 15. Try it this week
+· 16. Check yourself · 17. Further reading · 18. Questions?
 
 The objectives, hook and exercise for each session are on its slides 2, 4 and 15.
 

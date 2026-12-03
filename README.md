@@ -44,7 +44,7 @@ and the decks and AI skills are published together as one site with each release
 ## Modules
 
 | Track | Modules |
-|---|---|
+| --- | --- |
 | Foundations | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Toil and automation](modules/toil-automation/) · [Working with the platform](modules/working-with-platform/) |
 | Observe and respond | [Monitoring and alerting](modules/monitoring-alerting/) · [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Postmortems](modules/postmortems/) |
 | Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
@@ -215,10 +215,10 @@ with `docker compose down --volumes` so the next run starts fresh.
 
 ## Hosting
 
-`npm run build:site` writes a single static site to `site/`: an index page that lists every
-module by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so
-on). All links are relative, so you can upload `site/` to any static host, at any path, without rebuilding. No
-server configuration is needed.
+`npm run build:site` writes a single static site to `site/`: an index page that lists every module
+by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so on). All
+links are relative, so you can upload `site/` to any static host, at any path, without rebuilding.
+No server configuration is needed.
 
 **This generic version is public** (it names no real organisation's tools or policies), so it's
 hosted openly on Vercel. **An organisation's own copy should be hosted internally, behind its
@@ -286,7 +286,7 @@ modules that changed since your last export) or `npm run pdf -- --all`.
 
 ## Repository layout
 
-```
+```text
 CURRICULUM.md             the framework: tracks, modules, sessions, learning paths
 TODO.md                   what's left: Acme facts and policies, modules to write, delivery
 modules/
@@ -367,9 +367,9 @@ module only one role takes (it has no "What this means for you" slide).
 
 ### Modules beyond the SRE core
 
-The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles)
-teach Google's SRE methodology. An organisation can add its own modules alongside them: secure coding, a cloud platform, its
-incident tooling. Give such a module its own track name:
+The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles) teach
+Google's SRE methodology. An organisation can add its own modules alongside them: secure coding, a
+cloud platform, its incident tooling. Give such a module its own track name:
 
 ```bash
 npm run new-module -- our-deploy-pipeline --title "Our deploy pipeline" --track "Our organisation"

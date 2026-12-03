@@ -5,16 +5,16 @@ Instructions for AI coding agents working on this repository. Humans: start with
 
 ## What this is
 
-A curriculum for teaching site reliability engineering (SRE) across Acme's engineering
-organisation, following Google's SRE methodology. The audiences are VPs and senior leaders,
-engineering managers, SRE managers, software engineers, data engineers, and SREs and platform engineers (many
-of whom came from DevOps and are new to the SRE methodology themselves). Each role has a learning
-path in `CURRICULUM.md`. It's made of **modules**, grouped into
-four **tracks**, and every module is made of **45-minute sessions**: [Slidev](https://sli.dev)
-decks with speaker notes, a presenter guide, and handouts. All decks share one theme.
+A curriculum for teaching site reliability engineering (SRE) across Acme's engineering organisation,
+following Google's SRE methodology. The audiences are VPs and senior leaders, engineering managers,
+SRE managers, software engineers, data engineers, and SREs and platform engineers (many of whom came
+from DevOps and are new to the SRE methodology themselves). Each role has a learning path in
+`CURRICULUM.md`. It's made of **modules**, grouped into four **tracks**, and every module is made of
+**45-minute sessions**: [Slidev](https://sli.dev) decks with speaker notes, a presenter guide, and
+handouts. All decks share one theme.
 
 | File or folder | What it is |
-|---|---|
+| --- | --- |
 | [`CURRICULUM.md`](CURRICULUM.md) | The framework: tracks, modules, the 45-minute session template, learning paths, statuses |
 | [`TODO.md`](TODO.md) | What's left: above all, the **Acme facts, processes and policies** still to add |
 | [`FORKING.md`](FORKING.md) | What another organisation customises when it forks this; `npm run fork:status` counts what's left |
@@ -23,7 +23,7 @@ decks with speaker notes, a presenter guide, and handouts. All decks share one t
 | `scripts/lib.mjs` | Shared helpers every script uses: modules, decks, slides, tokens, reporting. Read it before writing a script |
 | `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
 | `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
-| `scripts/check-notes.mjs` | Checks a deck has one `# ` heading and one speaker-notes comment per slide |
+| `scripts/check-notes.mjs` | Checks a deck has one `# Title` heading and one speaker-notes comment per slide |
 | `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role, and a "Find your SRE" tool |
 | `scripts/org-views.mjs`, `scripts/org.mjs` | `npm run org`: the SRE mappings (SRE ↔ teams, departments and services), the directory (Markdown, CSV, JSON, vCard) and the organisation chart (Mermaid or Excalidraw). The site publishes the same views |
 | `scripts/api/` | The site's API, under `site/api/v1/`: `registry.mjs` (resources, the builder, the OpenAPI description, docs, `llms.txt` and validation), one file per area (`org.mjs`, `curriculum.mjs`), and `areas.mjs`, which lists them. See "Adding to the API" |
@@ -49,7 +49,7 @@ every module; a module's file adds its own (slide numbering, its messages, its g
 content or a feature isn't finished until it is:
 
 | Channel | For | Where |
-|---|---|---|
+| --- | --- | --- |
 | **Web** | People | The site's HTML pages: decks, module pages, "Who's who", the skills, the API docs |
 | **Language models** | AI assistants and tools | `llms.txt`, a Markdown copy of every page at its address plus `.md` (`index.html.md` for a folder), `llms-full.txt`, and the `sre-education` MCP server |
 | **API** | Scripts, other systems, and the MCP server | `api/v1/`: `{ data, meta }` answers, described by an OpenAPI document and validated against `schemas/api-v1.schema.json` |
@@ -160,12 +160,14 @@ docker compose run --rm dev  # the same toolchain in a container (README: "Runni
 ```
 
 In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
-`npm run build:site`, `npm run check`. The SLO module also has `npm run dev:source`, for editing its source deck: see its `AGENTS.md`.
+`npm run build:site`, `npm run check`. The SLO module also has `npm run dev:source`, for editing its
+source deck: see its `AGENTS.md`.
 
 There are no unit tests. `npm run check` runs the automated checks (sessions, language, notes,
 contrast, audiences, the API's answers against their schema, the MCP server, and fixtures for the
-converters), and `npm run build:site` checks every link. **A change is done when `npm run check` and the affected builds succeed, and
-you've looked at every slide you changed in a browser, with all its clicks revealed.**
+converters), and `npm run build:site` checks every link. **A change is done when `npm run check` and
+the affected builds succeed, and you've looked at every slide you changed in a browser, with all its
+clicks revealed.**
 
 ## Acme facts, processes and policies: still to be added
 
@@ -286,12 +288,13 @@ When writing one:
 1. **Google's SRE books are the reference.** Cite chapters with `<SreRef>`; the slug is the last
    part of the chapter's URL on sre.google, and the table of contents is the place to check it.
    Attribute Google's numbers to Google ("Google's SREs report…"), never present them as Acme's.
-2. **Sessions are 45 minutes,** on the template in [`CURRICULUM.md`](CURRICULUM.md#the-45-minute-session):
-   cover, objectives, plan (with `<OurCommitments compact />`), hook, three parts (a `section` slide with `part:` and about two
-   content slides each), what this means for you, try it this week, check yourself, further
-   reading, questions. About 18 slides.
+2. **Sessions are 45 minutes,** on the template in
+   [`CURRICULUM.md`](CURRICULUM.md#the-45-minute-session): cover, objectives, plan (with
+   `<OurCommitments compact />`), hook, three parts (a `section` slide with `part:` and about two
+   content slides each), what this means for you, try it this week, check yourself, further reading,
+   questions. About 18 slides.
 3. **Every slide keeps speaker notes** (the `<!-- … -->` comment at the end of the slide) and
-   exactly one `# ` heading. `scripts/check-notes.mjs` relies on both. Notes say what to do and
+   exactly one `# Title` heading. `scripts/check-notes.mjs` relies on both. Notes say what to do and
    say, not just what's on the slide.
 4. **Code on slides is illustrative.** Label it so. Where Acme has a tool that generates the
    code, say teams use that tool, never code copied from a slide.
@@ -409,11 +412,11 @@ A review in November 2026 found these in drafts written with AI help. Readers no
 are made-up facts:
 
 - **No predictions about the room.** Sessions haven't been delivered, so notes don't say "most
-  rooms pick B" or "this gets a laugh". Say what to do: "If most pick B, …". Add what rooms really <!-- language-check: ignore -->
+  rooms pick B" or "this gets a laugh". Say what to do: "If most pick B, …". Add what rooms really <!-- language-check: ignore --> <!-- markdownlint-disable-line MD013 -->
   did after the dry runs.
 - **No made-up figures.** No times ("an afternoon", "15 minutes a month"), percentages or counts
   without a source. A goal is fine if it reads as one ("aim for…"); otherwise mark the gap.
-- **Sources you've checked.** Cite a chapter only for what it says; "research shows" needs a named <!-- language-check: ignore -->
+- **Sources you've checked.** Cite a chapter only for what it says; "research shows" needs a named <!-- language-check: ignore --> <!-- markdownlint-disable-line MD013 -->
   source. Never generalise Google's findings to "most organisations".
 - **Plain statements, not slogans.** Don't end every hook or callout with a bold aphorism, a
   chiasmus or a "not just X, but Y". Use "X, not Y" only where the contrast carries a real
@@ -429,13 +432,13 @@ are made-up facts:
 `npm run check` runs `scripts/check-language.mjs`, which fails on the clearest cases and warns
 on the rest. The checker can't judge context, so these rules are yours to keep:
 
-- **Gender-neutral.** "They" for anyone unnamed or hypothetical, never generic "he" or "she". <!-- language-check: ignore -->
+- **Gender-neutral.** "They" for anyone unnamed or hypothetical, never generic "he" or "she". <!-- language-check: ignore --> <!-- markdownlint-disable-line MD013 -->
   Address groups as "everyone" or "the room". Job titles without gender ("chair", "staff",
   "person-hours").
 - **Examples reflect the people in the room.** Spread example names across cultures and
   genders, and keep them neutral: a named person in an example never makes the mistake (that's
   "the deploy", "a config change").
-- **No ableist metaphors.** "Check" or "double-check", not "sanity check"; "surprising", not <!-- language-check: ignore -->
+- **No ableist metaphors.** "Check" or "double-check", not "sanity check"; "surprising", not <!-- language-check: ignore --> <!-- markdownlint-disable-line MD013 -->
   "crazy"; "can't see", not "blind to". <!-- language-check: ignore -->
 - **Neutral technical terms.** "Allowlist" and "denylist"; "primary" and "replica"; "facilitator"
   rather than "game master". <!-- language-check: ignore -->
@@ -490,26 +493,26 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 
 - **Slidev is pinned** (`@slidev/cli` 53.1.0 in every module). Upgrade all modules together, on
   purpose, and re-check the slides.
-- **Never regenerate `package-lock.json` on macOS with `node_modules` present.** npm then drops
-  the other platforms' optional packages (such as `@rolldown/binding-linux-x64-gnu`), and CI's
-  `npm ci` fails on Linux. Use `npm run lockfile` (`scripts/update-lockfile.mjs`): it resolves the lockfile in a clean
-  copy of the manifests, checks it lists every platform's `@rolldown/binding-*` package, copies it
-  back and runs `npm ci`. After adding an `overrides` entry, check `npm ls <package>`: the script
-  can leave a nested copy at its old version, and `npm update <package> --package-lock-only`
+- **Never regenerate `package-lock.json` on macOS with `node_modules` present.** npm then drops the
+  other platforms' optional packages (such as `@rolldown/binding-linux-x64-gnu`), and CI's `npm ci`
+  fails on Linux. Use `npm run lockfile` (`scripts/update-lockfile.mjs`): it resolves the lockfile
+  in a clean copy of the manifests, checks it lists every platform's `@rolldown/binding-*` package,
+  copies it back and runs `npm ci`. After adding an `overrides` entry, check `npm ls <package>`: the
+  script can leave a nested copy at its old version, and `npm update <package> --package-lock-only`
   (in the same clean copy, before copying the lockfile back) re-resolves it.
-- **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks and
-  builds the site, uploading it as an artifact. On `main` it also publishes a GitHub Release
-  numbered `yyyymmddnn` (the UTC date, then a zero-padded count of that day's releases from `01`;
-  `scripts/next-version.mjs` works it out) with the site bundle and, if `VERCEL_TOKEN` is set, deploys the site to Vercel as
-  prebuilt static output. A change that breaks any module fails it. A separate job puts the site the
-  build job made into the image (`Dockerfile`, target `site-prebuilt`), checks the container
-  serves it and, on `main`, publishes it. `docker-full.yml` builds the whole `Dockerfile` from
-  source (target `site`) when it or a `package.json` changes, and weekly, so a change that breaks
-  running in Docker fails too. Every job (build.yml, docker-full.yml, security.yml) runs on the
-  self-hosted runner (`CI_RUNNER`, the homelab scale set: docker-in-docker on a dedicated CI node,
-  up to eight jobs at once), except pull requests from forks, which always run on GitHub's
-  runners. Every job has a `timeout-minutes`: a hung step would otherwise hold a runner for six
-  hours. The workflow's header comment lists its settings.
+- **CI/CD** (`.github/workflows/build.yml`): every push and pull request runs the checks and builds
+  the site, uploading it as an artifact. On `main` it also publishes a GitHub Release numbered
+  `yyyymmddnn` (the UTC date, then a zero-padded count of that day's releases from `01`;
+  `scripts/next-version.mjs` works it out) with the site bundle and, if `VERCEL_TOKEN` is set,
+  deploys the site to Vercel as prebuilt static output. A change that breaks any module fails it. A
+  separate job puts the site the build job made into the image (`Dockerfile`, target
+  `site-prebuilt`), checks the container serves it and, on `main`, publishes it. `docker-full.yml`
+  builds the whole `Dockerfile` from source (target `site`) when it or a `package.json` changes, and
+  weekly, so a change that breaks running in Docker fails too. Every job (build.yml,
+  docker-full.yml, security.yml) runs on the self-hosted runner (`CI_RUNNER`, the homelab scale set:
+  docker-in-docker on a dedicated CI node, up to eight jobs at once), except pull requests from
+  forks, which always run on GitHub's runners. Every job has a `timeout-minutes`: a hung step would
+  otherwise hold a runner for six hours. The workflow's header comment lists its settings.
 - **PDFs are off for now:** with the repository variable `EXPORT_PDFS` set to `true`, CI exports
   a PDF of every deck, links them from the site, and adds them to the run's artifacts and the
   release. Nothing is committed back.

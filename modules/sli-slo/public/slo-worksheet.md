@@ -3,18 +3,19 @@
 Fill one in for each SLO. Most services need one or two to start.
 Steps match the "Reliability you can measure" deck.
 
-**Help at Acme:** start with the Acme AI skill. It suggests SLIs and targets, reads your
-metrics and history through the Datadog MCP, writes the Pulumi in our format, and can tell you
-what metrics to add if your service doesn't emit them. The Backstage SLO generator is an
-alternative for the code. The SLO policy on the Acme wiki sets Acme's shared guidance, and your department's SRE can
-help you formulate your SLIs and SLOs.
+**Help at Acme:** start with the Acme AI skill. It suggests SLIs and targets, reads your metrics and
+history through the Datadog MCP, writes the Pulumi in our format, and can tell you what metrics to
+add if your service doesn't emit them. The Backstage SLO generator is an alternative for the code.
+The SLO policy on the Acme wiki sets Acme's shared guidance, and your department's SRE can help you
+formulate your SLIs and SLOs.
 
 **The scope:** one microservice, measured on its own requests. The aim is an SLI for each
 critical user journey; SLOs for journeys that cross several services come next, built on this one.
 
-**The default:** prototype in Datadog as much as you like, then manage the SLO and its alerts
-with Pulumi, so they get review and history. Delete the prototype once the Pulumi version is merged. Get the code from the
-AI skill or the Backstage SLO generator; the code on the slides is only illustrative.
+**The default:** prototype in Datadog as much as you like, then manage the SLO and its alerts with
+Pulumi, so they get review and history. Delete the prototype once the Pulumi version is merged. Get
+the code from the AI skill or the Backstage SLO generator; the code on the slides is only
+illustrative.
 
 ## Prompts to get you started
 
@@ -22,7 +23,7 @@ Ask the Acme AI skill. AI drafts; you decide: check the numbers and take the dra
 department's SRE.
 
 | Step | Example prompt |
-|---|---|
+| --- | --- |
 | 1 | "Who calls my service, and which of its requests matter most to them?" |
 | 2 | "Suggest SLIs for my service, with good and valid event definitions." |
 | 2 | "Which metrics does my service send for this? If none, what should we add?" |
@@ -42,14 +43,18 @@ department's SRE.
 
 ## 2. The SLI
 
-- **Type:** availability / latency / quality (services); freshness / correctness / coverage (data and pipelines); completion (scheduled jobs); durability (storage)
-- **Good events, in plain English:** (e.g. availability: "quote requests answered without an error, 2xx or 3xx"; latency: "answered in under 2 s")
-- **Valid events, in plain English:** (e.g. "requests to the quote endpoint, minus load tests and 4xx that are the caller's mistake, such as 400 and 404"; count 429, 408 and 499 as bad)
+- **Type:** availability / latency / quality (services); freshness / correctness / coverage (data
+  and pipelines); completion (scheduled jobs); durability (storage)
+- **Good events, in plain English:** (e.g. availability: "quote requests answered without an error,
+  2xx or 3xx"; latency: "answered in under 2 s")
+- **Valid events, in plain English:** (e.g. "requests to the quote endpoint, minus load tests and
+  4xx that are the caller's mistake, such as 400 and 404"; count 429, 408 and 499 as bad)
 - **For a pipeline or a scheduled job,** count items, not requests. For example (freshness):
   good: "renewals priced by 06:00 with today's tariffs"; valid: "every renewal due that night,
   minus cancelled policies". Count what you *expected* to process, so missing input shows up as
   bad.
-- **Measured from:** APM / load balancer / logs (synthetic tests can't run from inside our Kubernetes clusters yet)
+- **Measured from:** APM / load balancer / logs (synthetic tests can't run from inside our
+  Kubernetes clusters yet)
 - **Metric missing?** What the AI skill says the service needs to emit:
 - **Datadog query, good:**
 - **Datadog query, valid:**
@@ -79,7 +84,7 @@ department's SRE.
 ## 6. Alerts
 
 | Monitor | Condition | Notifies |
-|---|---|---|
+| --- | --- | --- |
 | Fast burn | burn rate > 14.4×, 1 h long / 5 min short window | page: |
 | Slow burn | burn rate > 6×, 6 h long / 30 min short window | page: |
 | Budget | error budget > 75% used | ticket: |
@@ -87,7 +92,7 @@ department's SRE.
 ## 7. Error budget policy
 
 | Budget used | We will… |
-|---|---|
+| --- | --- |
 | (start from the SLO policy on the Acme wiki) | |
 | < 50% | Ship as normal |
 | 50–75% | |
@@ -101,4 +106,5 @@ department's SRE.
 ## 8. Review
 
 - **Monthly review booked for:**
-- Questions each month: Did we meet it? What used the budget? Did users complain while it was green? Were we paged while users were fine? Too easy or too hard?
+- Questions each month: Did we meet it? What used the budget? Did users complain while it was green?
+  Were we paged while users were fine? Too easy or too hard?

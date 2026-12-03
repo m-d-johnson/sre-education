@@ -7,9 +7,9 @@ For whoever delivers "Postmortems". It has two 45-minute sessions, best run a we
 2. **From postmortem to change:** action items that get done, sharing the learning, and patterns
    across incidents. On the engineering managers' path.
 
-Every session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach):
-a prediction to open, an activity in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check
-yourself" (slide 16).
+Every session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a
+prediction to open, an activity in each part, "What this means for you" (slide 14), "Try it this
+week" (slide 15) and "Check yourself" (slide 16).
 
 The Practising SRE module (session 3) covers *facilitating* a postmortem meeting, for SREs. This
 module is about writing and using postmortems, for everyone.
@@ -31,7 +31,7 @@ Install once at the repository root, then from `modules/postmortems`: `npm run d
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -61,7 +61,7 @@ Install once at the repository root, then from `modules/postmortems`: `npm run d
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "What if someone really was careless?" | Ask what made carelessness easy and costly. If the same mistake is possible tomorrow, the system hasn't been fixed. |
 | "Isn't this a lot of writing?" | A small incident's postmortem is a page. The template helps. |
 | "We have too many actions to do them all." | Rank them, do the top ones, and consciously drop the rest. |
