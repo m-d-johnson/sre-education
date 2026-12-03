@@ -84,7 +84,8 @@ const values = {
     ? '---\npart: Wrap-up\n---\n'
     : `${template('what-this-means.md')}---\n`,
   WHAT_THIS_MEANS_STEP: options.singleRole ? '' : 'what this means for you, ',
-  OWN_TRACK_NOTE: ownTrack ? ' An organisation track, outside the core SRE methodology: it appears on the site under "Beyond the SRE core".' : '',
+  // Wrapped to stay within the 100-character lines npm run lint:md expects.
+  OWN_TRACK_NOTE: ownTrack ? ' An organisation track, outside the core SRE methodology: it\n  appears on the site under "Beyond the SRE core".' : '',
 }
 
 mkdirSync(dir)
