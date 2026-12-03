@@ -1,6 +1,7 @@
 {
   "name": "sre-education",
   "description": "SRE education modules: talks, presenter guides and worksheets",
+  "license": "MIT",
   "private": true,
   "repository": {
     "type": "git",

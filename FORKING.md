@@ -11,9 +11,10 @@ it. Work top to bottom: the early items affect everything after them.
 
 - [ ] **Decide who maintains your fork,** and who can confirm facts about your organisation
       (policies, tools, teams). Nothing in section 4 may be guessed.
-- [ ] **Add a licence** that suits your organisation, if you'll share the fork. The material
-      cites Google's SRE books (free to read at [sre.google](https://sre.google/books/)) and
-      paraphrases them; keep the citations.
+- [ ] **Check the licence.** This repository is under the MIT licence ([`LICENSE`](LICENSE)):
+      keep its copyright notice in your fork, and add your own terms for your changes if you'll
+      share it. The material cites Google's SRE books (free to read at
+      [sre.google](https://sre.google/books/)) and paraphrases them; keep the citations.
 - [ ] **Read [`AGENTS.md`](AGENTS.md):** its rules apply to your changes too, and the
       `maintain-sre-education` skill helps if you use Claude Code.
 

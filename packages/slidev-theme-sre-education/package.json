@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "The shared Slidev theme for SRE education decks",
+  "license": "MIT",
   "private": true,
   "keywords": [
     "slidev-theme",
