@@ -109,7 +109,7 @@ from a copy of another module. A module outside the SRE methodology gets its own
 
 A slide change usually touches more than the deck:
 
-- The module's `README.md` slide list (regenerate it from the deck's `#` headings) and
+- The module's `README.md` slide list (regenerate it from the deck's `# Title` headings) and
   "Before it's ready" list.
 - `PRESENTER-GUIDE.md`: slide numbers, the timing table, notes on changed slides.
 - `package.json` (`"sreEducation"`), `CURRICULUM.md` (module table, learning paths, coverage),
