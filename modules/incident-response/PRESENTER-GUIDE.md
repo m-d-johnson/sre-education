@@ -10,8 +10,9 @@ apart:
    recovery tests.
 
 Sessions 2 and 3 are part of the on-call add-on. Every session follows the template in
-[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in
-each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
+[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in each
+part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
+(slide 16).
 
 ## Before the module
 
@@ -31,7 +32,7 @@ Install once at the repository root, then from `modules/incident-response`: `npm
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -74,7 +75,7 @@ Install once at the repository root, then from `modules/incident-response`: `npm
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Isn't this overkill for small incidents?" | One person can hold several roles. |
 | "Who decides severity?" | The incident commander, using Acme's levels. |
 | "What if rolling back is risky?" | Use another mitigation: a feature flag, failover or load shedding. Plan for irreversible changes before deploying. |

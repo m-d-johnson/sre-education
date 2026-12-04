@@ -44,7 +44,7 @@ and the decks and AI skills are published together as one site with each release
 ## Modules
 
 | Track | Modules |
-|---|---|
+| --- | --- |
 | Foundations | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Toil and automation](modules/toil-automation/) · [Working with the platform](modules/working-with-platform/) |
 | Observe and respond | [Monitoring and alerting](modules/monitoring-alerting/) · [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Postmortems](modules/postmortems/) |
 | Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
@@ -93,7 +93,14 @@ Codex with `npm run skills:install -- --tool codex`, and in ChatGPT by uploading
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 22.22 or later.
+You need [Node.js](https://nodejs.org) 22.22 or later (CI uses Node.js 22). Everything else is
+optional:
+
+- **Docker** (or OrbStack, Podman or another engine with Compose), to run it all in containers
+  instead: see [Running in Docker](#running-in-docker).
+- **Chromium for Playwright** (`npx playwright install chromium`), only for `npm run pdf`.
+- **`zip`**, only for `npm run skills:package`.
+- **[actionlint](https://github.com/rhysd/actionlint)**, only for `npm run lint:workflows`.
 
 ```bash
 npm ci                     # once, at the repository root: installs every module
@@ -104,7 +111,8 @@ npm run dev:1              # session 1, live preview with hot reload
 Each module's README lists its own commands. From the repository root:
 
 ```bash
-npm run check              # lint, contrast, sessions and timing, language, skills, speaker notes
+npm run check              # lint (code and Markdown), contrast, sessions and timing, language,
+                           # SRE data, API, MCP server, fixtures, skills, speaker notes
 npm run build              # every module's decks
 npm run build:site         # one site with every module and the skills, in site/
 npm run serve:site         # serve site/ at http://localhost:8770 (npm run preview builds first)
@@ -215,10 +223,10 @@ with `docker compose down --volumes` so the next run starts fresh.
 
 ## Hosting
 
-`npm run build:site` writes a single static site to `site/`: an index page that lists every
-module by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so
-on). All links are relative, so you can upload `site/` to any static host, at any path, without rebuilding. No
-server configuration is needed.
+`npm run build:site` writes a single static site to `site/`: an index page that lists every module
+by track and the AI skills, with each module in its own folder (`site/sli-slo/`, and so on). All
+links are relative, so you can upload `site/` to any static host, at any path, without rebuilding.
+No server configuration is needed.
 
 **This generic version is public** (it names no real organisation's tools or policies), so it's
 hosted openly on Vercel. **An organisation's own copy should be hosted internally, behind its
@@ -284,9 +292,94 @@ the module's built `site/` folder), so the network can't stop you.
 To make PDFs locally: `npx playwright install chromium` once, then `npm run pdf` (only the
 modules that changed since your last export) or `npm run pdf -- --all`.
 
+## Development
+
+### Checks and linting
+
+`npm run check` is the gate for every change, and CI runs it on every pull request and every push
+to `main` (`.github/workflows/build.yml`). Its parts can be run on their own:
+
+```bash
+npm run lint               # ESLint (eslint.config.mjs, @antfu/eslint-config): scripts, theme, components
+npm run lint:fix           # ESLint, fixing what it can
+npm run lint:md            # markdownlint-cli2 (.markdownlint-cli2.jsonc): the documentation and skills
+npm run format:md          # markdownlint, fixing what it can (table style, spacing)
+npm run lint:skills        # markdownlint on skills/ only (npm run format:skills fixes it)
+npm run check:sessions     # every session's template, 45-minute plan and house style
+npm run check:language     # gendered, ableist and non-inclusive language
+npm run check:api          # every API answer against schemas/api-v1.schema.json
+npm run check:mcp          # the MCP server, against a scratch build of the API
+npm run lint:workflows     # actionlint on the GitHub Actions workflows, if it's installed
+```
+
+Slide decks (a module's lower-case `.md` files) are Slidev rather than plain Markdown, so
+markdownlint skips them; `npm run check` checks them instead. There are no unit tests: the checks
+above, `check-fixtures.mjs`'s crafted inputs and the site build's link check
+(`scripts/site-links.mjs`) are the tests.
+
+### Security checks
+
+`.github/workflows/security.yml` runs these on every pull request, every push to `main` and
+weekly. Locally (all but `npm run audit` need Docker):
+
+```bash
+npm run semgrep            # Semgrep with the repository's rules (.semgrep/) and the standard rule sets
+npm run semgrep:test       # tests the repository's own Semgrep rules
+npm run gitleaks           # Gitleaks over the git history (.gitleaks.toml)
+npm run audit              # npm audit, high and critical advisories
+```
+
+See [`SECURITY.md`](SECURITY.md) for how to report a vulnerability.
+
+### Other commands
+
+```bash
+npm run sre -- service kubernetes-platform   # a service's SRE (also team, department, person or sre)
+npm run org -- mappings                      # every SRE mapping (see "Hosting" for charts and exports)
+npm run mcp                                  # the sre-education MCP server, over stdio (mcp/README.md)
+npm run skills:install -- --tool codex       # install the AI skills for Codex (skills/README.md)
+npm run skills:sync                          # keep the text every skill shares in step
+npm run skills:package                       # zip the skills into dist-skills/, for upload
+npm run fork:status                          # what a fork still has to customise (FORKING.md)
+npm run lockfile                             # regenerate package-lock.json for every platform
+```
+
+Change dependencies with `npm run lockfile` rather than a plain `npm install`, which on macOS
+drops other platforms' packages from the lockfile and breaks CI's `npm ci` on Linux.
+
+### Configuration
+
+Most settings live in files, not the environment:
+
+| File | What it sets |
+| --- | --- |
+| `packages/slidev-theme-sre-education/package.json` (`slidev.defaults`) | The organisation's name, course name and tagline, `siteUrl` (where QR codes lead), `qrCodes`, fonts |
+| `sre-assignments.json` | Departments, teams, people, services and their SREs (illustrative data for now) |
+| `audiences.json` | Which sessions and skills each role sees on the site |
+| Each module's `package.json` (`sreEducation`) | The module's track, order, title, status and sessions |
+| `vercel.json` | Turns off Vercel's own Git builds, since CI deploys a prebuilt site |
+
+Environment variables, all optional:
+
+| Variable | Used by | What it does |
+| --- | --- | --- |
+| `PORT` | `npm run serve:site`; previews in a container | The port (default 8770 for the site, 3030 for a preview) |
+| `HOST` | `npm run serve:site` | The interface to listen on (default `127.0.0.1`; the Docker image uses `0.0.0.0`) |
+| `SITE_DIR` | `npm run serve:site` | Serve another built site, such as an unzipped release |
+| `SRE_ASSIGNMENTS_FILE` | The build, `npm run check` | Read another assignments file instead of `sre-assignments.json` |
+| `SRE_EDUCATION_VERSION` | `npm run build:site` | The release number shown on the index and written to `version.txt` (CI sets it) |
+| `SRE_EDUCATION_IN_CONTAINER` | Module previews | Set in the Docker image, so previews listen on every interface |
+| `SRE_API_BASE`, `SRE_API_TIMEOUT_MS` | The MCP server | Where the API is, and how long to wait: see [`mcp/README.md`](mcp/README.md#settings) |
+| `SRE_CORS_ORIGIN` | The Docker image's nginx | The `Access-Control-Allow-Origin` for the API and `llms.txt` (default `*`) |
+| `MCP_SERVER` | `npm run check:mcp` | Test another copy of the MCP server |
+
+CI's settings (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `EXPORT_PDFS`, `CI_RUNNER`,
+`CODE_SCANNING`, `SECURITY_AUDIT_BLOCKING`) are described in the header comments of
+`.github/workflows/build.yml` and `security.yml`.
+
 ## Repository layout
 
-```
+```text
 CURRICULUM.md             the framework: tracks, modules, sessions, learning paths
 TODO.md                   what's left: Acme facts and policies, modules to write, delivery
 modules/
@@ -323,12 +416,17 @@ scripts/
   check-fixtures.mjs      crafted inputs for the converters and data rules (part of npm run check)
   check-api.mjs           validates every API answer against schemas/api-v1.schema.json (part of npm run check)
   org.mjs, org-views.mjs  npm run org: SRE mappings, the directory and the organisation chart (Mermaid, Excalidraw)
+  org-page.mjs            the site's "Who's who" page
+  sync-skill-blocks.mjs   keeps the text the skills share in step with skills/_shared/ (npm run skills:sync)
   check-sre-assignments.mjs  checks sre-assignments.json's references (part of npm run check)
   package-skills.mjs      zips the skills for upload to ChatGPT or Claude.ai (npm run skills:package)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
 templates/module/         the starting point for a new module
 templates/sre-assignments.example.json  an illustrative sre-assignments.json
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
+.markdownlint-cli2.jsonc  Markdown lint rules for the documentation and skills (npm run lint:md)
+.semgrep/, .gitleaks.toml security scanning rules (npm run semgrep, npm run gitleaks)
+vercel.json               turns off Vercel's own builds: CI deploys the prebuilt site
 Dockerfile, compose.yaml  the project in containers: dev, build, pdf, site and site-prebuilt targets (docker/ holds nginx's config)
 audiences.json            who each session and skill is for: the site's role filter reads it
 sre-assignments.json      departments, teams, people and services, and their SREs; illustrative data for now
@@ -338,6 +436,8 @@ mcp/                      the sre-education MCP server: the API as tools for AI 
 .github/workflows/        CI/CD: checks, the site, numbered releases, Vercel, optional PDFs
 package.json              npm workspaces: one install for every module
 CONTRIBUTING.md           how to change or add material, and what a change needs
+SECURITY.md               how to report a vulnerability
+LICENSE                   the MIT licence
 FORKING.md                what an organisation customises when it adopts the curriculum
 AGENTS.md                 instructions for AI coding agents working on this repository
 .claude/skills/           the maintainer skill that Claude Code uses for changes here
@@ -367,9 +467,9 @@ module only one role takes (it has no "What this means for you" slide).
 
 ### Modules beyond the SRE core
 
-The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles)
-teach Google's SRE methodology. An organisation can add its own modules alongside them: secure coding, a cloud platform, its
-incident tooling. Give such a module its own track name:
+The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles) teach
+Google's SRE methodology. An organisation can add its own modules alongside them: secure coding, a
+cloud platform, its incident tooling. Give such a module its own track name:
 
 ```bash
 npm run new-module -- our-deploy-pipeline --title "Our deploy pipeline" --track "Our organisation"
@@ -395,3 +495,9 @@ callouts, quotes, citations of the Google SRE books, placeholders). Dark cover a
 teal section dividers, and a footer with progress tie every session together.
 
 Don't restyle a deck: follow the style guide, and change the theme if something is missing.
+
+## Licence
+
+[MIT](LICENSE), copyright (c) 2026 Mike Johnson. The material cites and paraphrases Google's
+SRE books, which are free to read at [sre.google](https://sre.google/books/); the citations
+stay with it.

@@ -1,12 +1,15 @@
 // Check the converters and the data rules against small crafted inputs (npm run check): the cases
 // that broke before, so they can't quietly break again. Each case says what it guards.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { lint } from 'markdownlint-cli2/markdownlint/promise'
+import jsoncParse from 'markdownlint-cli2/parsers/jsonc'
 import { randomIndex } from '../packages/slidev-theme-sre-education/utils/random-index.js'
 import { slideMarkdown } from './deck-markdown.mjs'
 import { readSreAssignments, removeAll, reporter, ROOT, visibleText } from './lib.mjs'
 import { rewriteLinks } from './llms.mjs'
+import { moduleFiles, wrapMarkdown } from './module-template.mjs'
 import { cell, directoryCsv } from './org-views.mjs'
 
 process.chdir(ROOT)
@@ -65,6 +68,42 @@ const unknown = md('# T\n<Unknown foo="a > b" />\n<Other x="1">inner text</Other
 expect(!/<\/?[A-Z]/.test(unknown) && unknown.includes('inner text') && !unknown.includes('b" />'), `deck-markdown: unknown components drop their tags and keep their text, got ${JSON.stringify(unknown)}`)
 expect(md('# T\n<Card eyebrow="1" title="Respond" />').includes('**1 · Respond**'), 'deck-markdown: a self-closing Card keeps its title')
 expect(md('# T\n<Activity minutes="2" kind="pairs">Talk</Activity>').includes('Activity (in pairs, 2 minutes)'), 'deck-markdown: an Activity says how and how long')
+
+// --- A new module's documentation ---------------------------------------------------------------
+
+// npm run lint:md checks modules/*/[A-Z]*.md, so a module from npm run new-module must pass it
+// whatever the title, track and description: they're wrapped to 100 characters.
+const { config: markdownConfig } = jsoncParse(readFileSync('.markdownlint-cli2.jsonc', 'utf8'))
+const docs = ['README.md', 'PRESENTER-GUIDE.md', 'AGENTS.md']
+async function lintModule(what, options) {
+  const files = moduleFiles({
+    name: 'fixture-module',
+    title: 'Fixture',
+    track: 'Foundations',
+    sessions: 1,
+    ...options,
+  })
+  const strings = Object.fromEntries(docs.map(file => [file, files[file]]))
+  const results = await lint({ strings, config: markdownConfig })
+  const problems = docs.flatMap(file => results[file].map(r => `${file}:${r.lineNumber} ${r.ruleNames[0]}`))
+  expect(problems.length === 0, `new-module: ${what} passes npm run lint:md, got ${problems.join(', ')}`)
+}
+await lintModule('the default module')
+await lintModule('a module with a long title, track and description', {
+  title: 'A deliberately long module title that is about seventy-four characters',
+  track: 'Secure coding and cloud platform engineering for every product team',
+  description: `${'A one-sentence description that runs well past the line length the documentation lint allows, '.repeat(3)}- with a dash, #1 and 2. in it.`,
+  sessions: 3,
+})
+await lintModule('a single-role module in an organisation track', { track: 'Our organisation', singleRole: true })
+const prose = 'Words '.repeat(40).trim()
+expect(wrapMarkdown(`- ${prose}`).split('\n').slice(1).every(line => line.startsWith('  Words')), 'new-module: a wrapped list item keeps its indentation')
+expect(wrapMarkdown(`> ${prose}`).split('\n').every(line => line.startsWith('> ')), 'new-module: a wrapped quote keeps its marker on every line')
+const markers = wrapMarkdown(`${'x '.repeat(49)}- # > 1. | <b> \`\`\` ${prose}`)
+expect(markers.split('\n').slice(1).every(line => /^[a-z]/i.test(line)), `new-module: wrapping never starts a line with a Markdown marker, got ${JSON.stringify(markers)}`)
+expect(markers.replaceAll('\n', ' ') === `${'x '.repeat(49)}- # > 1. | <b> \`\`\` ${prose}`, 'new-module: wrapping only turns spaces into line breaks')
+const fenced = `\`\`\`text\n${'y '.repeat(60)}\n\`\`\`\n| ${'z '.repeat(60)}|`
+expect(wrapMarkdown(fenced) === fenced, 'new-module: code blocks and tables aren\'t wrapped')
 
 // --- SRE assignments --------------------------------------------------------------------------------
 

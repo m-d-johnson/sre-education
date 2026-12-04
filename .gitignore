@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-*/
 site/
+sre-education-*.zip
 *.pdf
 # PDF exports (npm run pdf): off for now, and never committed
 pdf/
@@ -15,10 +16,25 @@ pdf/
 
 # Editors and OS
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
 *.swp
 
-# Local environment
+# Local environment and secrets
 .env
 .env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+
+# Logs and caches
+*.log
+npm-debug.log*
+.eslintcache
+
+# Local Claude Code settings and worktrees (the maintainer skill in .claude/skills/ is tracked)
+.claude/settings.local.json
+.claude/launch.json
+.claude/worktrees/

@@ -6,9 +6,10 @@ For whoever delivers "Releasing safely". It has two 45-minute sessions, best run
    as code.
 2. **Canaries and progressive rollouts:** canaries, rolling back, feature flags, and launches.
 
-Both are for software engineers and anyone who ships changes. Every session follows the
-template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an
-activity in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
+Both are for software engineers and anyone who ships changes. Every session follows the template in
+[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in each
+part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
+(slide 16).
 
 ## Before the module
 
@@ -27,7 +28,7 @@ or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -58,7 +59,7 @@ or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Should we stop deploying on Fridays?" | Make every deploy boring instead. Ask what would make Friday safe. |
 | "Our traffic is too low for a canary." | Canary by time: one instance, watched longer. |
 | "Do we need a canary for every change?" | For risky ones. Small, well-tested changes can move faster. |

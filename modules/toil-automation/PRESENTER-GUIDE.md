@@ -55,7 +55,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 ## Session 1: Recognising toil
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan | 1–3 | 1 |
 | Hook: Groundhog day | 4 | 4 |
 | Part 1: What toil is | 5–7 | 10 |
@@ -83,7 +83,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 ## Session 2: Automating it away
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan | 1–3 | 1 |
 | Hook: The script that ran everything | 4 | 4 |
 | Part 1: Why automate | 5–7 | 10 |
@@ -111,7 +111,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Isn't on-call toil?" | The repetitive parts are. Investigating a new kind of failure isn't. |
 | "Is writing a script toil?" | No: it removes future work. Running it by hand every week is. |
 | "We don't have time to reduce toil." | Use the toil log: hours a week and the growth trend. Toil that grows takes more time next year. |

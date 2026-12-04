@@ -9,11 +9,11 @@ too. Humans: start with [`README.md`](README.md).
 A [Slidev](https://sli.dev) talk that introduces SLIs, SLOs and error budgets to Acme software
 engineers and engineering managers who don't know SRE. It sells the idea, teaches it, and points
 teams to Acme's tools: the Acme AI skill, the Datadog MCP, the Backstage SLO generator, the SLO
-policy on the Acme wiki and each department's SRE. The deck, the presenter guide, the worksheet and the
-launch TODO list are written to stay in step with each other.
+policy on the Acme wiki and each department's SRE. The deck, the presenter guide, the worksheet and
+the launch TODO list are written to stay in step with each other.
 
 | File | What it is |
-|---|---|
+| --- | --- |
 | `slo-intro.md` | The source deck: every slide and its speaker notes. Not presented on its own |
 | `components/*.vue` | `BudgetCalculator`, `BurnDown`, `AiTip`; usable on any slide without importing |
 | `session-1.md`, `session-2.md` | The two 45-minute sessions: no content, only `src:` lists of slides from `slo-intro.md` and the files below |
@@ -44,9 +44,11 @@ slide you changed in a browser, in the sessions that use it, with all its clicks
 1. **Keep slide numbers in sync.** `PRESENTER-GUIDE.md` and `LAUNCH-TODO.md` refer to slides by
    number. If you add, remove or reorder slides, update every reference in both files, and the
    slide count in `README.md` and `LAUNCH-TODO.md`. List the slides in order with:
+
    ```bash
    awk '/^```/{c=!c} !c && /^# /{n++; print n, substr($0,3)}' slo-intro.md
    ```
+
    Slide numbers in the documents are always the source deck's. **Add new slides at the end of
    `slo-intro.md`** (like "Kinds of SLI", slide 45) so existing numbers don't change, and place
    them in a session with their own `src:` block: Slidev sorts the numbers inside one `src:`

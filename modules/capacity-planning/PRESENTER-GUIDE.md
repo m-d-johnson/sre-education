@@ -7,10 +7,11 @@ For whoever delivers "Capacity planning". It has two 45-minute sessions, best ru
 2. **Designing for scale:** non-abstract large system design (NALSD), useful numbers, a worked
    example, and a short group exercise.
 
-Session 1 suits software engineers and engineering managers; session 2 suits engineers and SREs
-who design services. Every session follows the template in
-[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in
-each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
+Session 1 suits software engineers and engineering managers; session 2 suits engineers and SREs who
+design services. Every session follows the template in
+[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in each
+part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
+(slide 16).
 
 ## Before the module
 
@@ -30,7 +31,7 @@ Install once at the repository root, then from `modules/capacity-planning`: `npm
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -59,7 +60,7 @@ Install once at the repository root, then from `modules/capacity-planning`: `npm
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "We autoscale. Do we need to plan?" | Yes: autoscaling has limits, takes minutes, and doesn't scale dependencies. |
 | "How far ahead should we forecast?" | As long as it takes to get more capacity, plus a margin. |
 | "Isn't NALSD overkill for a small service?" | The maths takes ten minutes, and catches designs that can't work. |

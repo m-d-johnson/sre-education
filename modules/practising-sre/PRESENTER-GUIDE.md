@@ -54,7 +54,7 @@ Install once at the repository root, then from `modules/practising-sre`: `npm ru
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction or vote | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -115,7 +115,7 @@ presenting per part: keep to it.
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Are we expected to become Google-style SREs?" | No. We adopt the practices that help here, starting with SLOs, toil and postmortems. |
 | "Who owns a service's SLO?" | The team. We advise and, when asked, review. |
 | "What if a team ignores our review?" | That's their call. Note the risk, offer help, follow up later. |

@@ -37,7 +37,7 @@ Then answer three questions before writing a word:
 ## 2. Write for the audiences
 
 | Audience | They need | Use examples from | Avoid |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **VPs, directors, senior leaders** | Decisions, trade-offs, what to ask, how to sponsor | Business outcomes, customer impact | Mechanics, code, steps |
 | **Engineering managers** | Prioritisation, team health, agreements with product | Backlogs, on-call load, error budget policies | Heavy implementation detail |
 | **SRE managers** | How their SREs engage with teams, where their time goes, and how to sponsor the practice | Review requests, on-call health, the SRE team's load | Anything that treats the SRE team's work as remedial |
@@ -89,7 +89,7 @@ The full rules are in `AGENTS.md`; these are the ones changes most often break:
   theme colour classes, Carbon icons that exist, no emoji, one `#` title per slide on one line,
   sentence case, British English.
 - **Respectful, inclusive language:** "they" for anyone unnamed; examples with a range of names,
-  and a named person never makes the mistake; no ableist metaphors ("sanity check", "crazy"); <!-- language-check: ignore -->
+  and a named person never makes the mistake; no ableist metaphors ("sanity check", "crazy"); <!-- language-check: ignore --> <!-- markdownlint-disable-line MD013 -->
   neutral technical terms ("allowlist", "primary/replica"); about systems, never people; plain
   English for readers of English as a second language. `AGENTS.md` has the list.
 - **Accessible (WCAG 2.2 AA) and colour-blind friendly:** never colour alone for meaning (an ok,
@@ -109,7 +109,7 @@ from a copy of another module. A module outside the SRE methodology gets its own
 
 A slide change usually touches more than the deck:
 
-- The module's `README.md` slide list (regenerate it from the deck's `# ` headings) and
+- The module's `README.md` slide list (regenerate it from the deck's `# Title` headings) and
   "Before it's ready" list.
 - `PRESENTER-GUIDE.md`: slide numbers, the timing table, notes on changed slides.
 - `package.json` (`"sreEducation"`), `CURRICULUM.md` (module table, learning paths, coverage),
@@ -126,9 +126,9 @@ Changing a skill: shared rules live in `skills/_shared/`; edit them there and ru
 
 ## 6. Verify
 
-1. `npm run check` from the repository root: colour contrast and colour blindness, session
-   structure and timing, inclusive language, and speaker notes. Fix every **error**. Read every **warning**: mandate words may be fine in a
-   quotation; a long activity may be a planned workshop.
+1. `npm run check` from the repository root: colour contrast and colour blindness, session structure
+   and timing, inclusive language, and speaker notes. Fix every **error**. Read every **warning**:
+   mandate words may be fine in a quotation; a long activity may be a planned workshop.
 2. Build: the module's `npm run build:site`, or `npm run build:site` at the root for theme
    changes.
 3. **Look at every changed slide in a browser, with all clicks revealed.** Serve with

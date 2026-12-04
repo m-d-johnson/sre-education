@@ -8,9 +8,9 @@ Ideally someone from the platform team presents it, with an engineer from a prod
 co-presenting the "you said, we did" examples on slide 12. A peer's story persuades more than
 anything the platform team says about itself.
 
-The session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach):
-a vote to open, an activity in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
-(slide 16).
+The session follows the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a
+vote to open, an activity in each part, "What this means for you" (slide 14), "Try it this week"
+(slide 15) and "Check yourself" (slide 16).
 
 ## Before the session
 
@@ -30,7 +30,7 @@ Open presenter mode from the toolbar (bottom-left) for notes and the timer.
 ## Timing
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: The last time you needed something | 4 | 4 |
 | Part 1: What the platform offers | 5–7 | 10 |
@@ -57,7 +57,7 @@ Open presenter mode from the toolbar (bottom-left) for notes and the timer.
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Is the paved road mandatory?" | No. It's the easiest route, with reasons. You can leave it, knowing what you then own. |
 | "What if the platform is what slows us down?" | Tell us, with an example. That's exactly what we want to hear. |
 | "Who decides the defaults?" | The platform team, with your feedback. Each comes with its reasons, and can change. |

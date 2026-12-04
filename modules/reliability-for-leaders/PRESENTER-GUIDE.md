@@ -14,9 +14,10 @@ decide, how to read the numbers, the ways leaders accidentally break them, and h
 spread without mandating them. In the rollout, session 1 comes **second**: after the SREs
 are ready, and before the volunteer pilot teams start, so leaders can sponsor them.
 
-Both sessions follow the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach).
-For this audience, lean into discussion: senior people learn most from naming decisions and
-temptations out loud, so protect the activities (session 1: slides 7, 10 and 13; session 2: slides 7, 10 and 12).
+Both sessions follow the template in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach). For
+this audience, lean into discussion: senior people learn most from naming decisions and temptations
+out loud, so protect the activities (session 1: slides 7, 10 and 13; session 2: slides 7, 10 and
+12).
 
 ## Before the session
 
@@ -31,13 +32,13 @@ temptations out loud, so protect the activities (session 1: slides 7, 10 and 13;
 
 ## Running the deck
 
-Install once at the repository root, then from `modules/reliability-for-leaders`:
-`npm run dev:1` or `npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes and the timer.
+Install once at the repository root, then from `modules/reliability-for-leaders`: `npm run dev:1` or
+`npm run dev:2`. Open presenter mode from the toolbar (bottom-left) for notes and the timer.
 
 ## Timing (both sessions)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -51,8 +52,8 @@ Install once at the repository root, then from `modules/reliability-for-leaders`
 - **Slide 4:** make people write their answer before you reveal the three cards. Writing first is
   what makes the comparison land.
 - **Slide 6:** the line to land is "agreed before anything broke".
-- **Slide 7, reading an SLO report:** the worked example. Payments (budget spent) is the right first pick.
-  Draw out Documents: 99% of its budget unspent is speed the team isn't using.
+- **Slide 7, reading an SLO report:** the worked example. Payments (budget spent) is the right first
+  pick. Draw out Documents: 99% of its budget unspent is speed the team isn't using.
 - **Slide 9:** the second card matters most here. SLOs are mainly permission to go faster.
 - **Slide 10, what not to do:** it can be the most valuable discussion of the session. Let it run.
 - **Slide 12:** the four questions are the practical takeaway. Suggest leaders copy them.
@@ -60,8 +61,8 @@ Install once at the repository root, then from `modules/reliability-for-leaders`
 
 ## Session 2: What we ask of teams, and why
 
-- **Slide 4:** if most guess lower than 70%, say so. The figure is Google's (SRE book chapter 1). It frames
-  the session: changing safely, and recovering fast.
+- **Slide 4:** if most guess lower than 70%, say so. The figure is Google's (SRE book chapter 1). It
+  frames the session: changing safely, and recovering fast.
 - **Slide 6:** the third column is for leaders. The most helpful thing a senior person does in
   an incident is support the process: read the updates, and ask the commander what they need.
 - **Slide 7:** the activity is reflective. Keep it about what was said, and don't name anyone.
@@ -75,7 +76,7 @@ Install once at the repository root, then from `modules/reliability-for-leaders`
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "How do I compare reliability across teams?" | Compare whether each team has an SLO it trusts and acts on, not the numbers. |
 | "Should I set a target for my area?" | No. Help teams set their own, and ask how they chose them. |
 | "What will this cost?" | We aim for an afternoon per team for a first SLO, plus a conversation about the policy. The tools draft most of it. TODO (maintainers): confirm how long this takes once a pilot team has done it. |

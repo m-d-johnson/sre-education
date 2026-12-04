@@ -24,8 +24,9 @@ You don't need to be an SRE to present it.
    SLO generator, the SLO policy on the Acme wiki and their department's SRE.
 4. Know the default, and why: prototype freely, then manage every SLO and alert with Pulumi, for
    review, history and easy recreation.
-5. Know the scope: start with one microservice, and an SLO that covers only its own requests.
-   The aim is an SLI for each critical user journey; journey SLIs come next, built on the services' own SLOs.
+5. Know the scope: start with one microservice, and an SLO that covers only its own requests. The
+   aim is an SLI for each critical user journey; journey SLIs come next, built on the services' own
+   SLOs.
 6. Leave with a clear ask: one SLO for one of their services.
 
 **The one sentence to land:** SLOs turn "is it reliable enough?" from an opinion into a
@@ -35,7 +36,7 @@ number we agreed on before anything broke.
 
 ## Before the session
 
-**A week before**
+### A week before
 
 - [ ] Find out who's coming and which services they own. Pick **one real service** from the
       audience to use as the running example and the live demo.
@@ -49,7 +50,7 @@ number we agreed on before anything broke.
 - [ ] Tell the engineering managers that slides 19 and 36 are theirs: the error budget policy
       is what they'll agree with their product manager afterwards.
 
-**On the day**
+### On the day
 
 - [ ] Build and serve the deck (see "Running the deck"). Open presenter mode on your screen.
 - [ ] Click through slide 13 (the burn-down), slide 14 (the calculator) and slide 25 (the AI
@@ -69,10 +70,10 @@ npm run build      # both sessions, into dist/session-1 and dist/session-2
 ```
 
 To serve a built session, run `python3 -m http.server -d dist/session-1 8767` and open
-http://localhost:8767.
+<http://localhost:8767>.
 
 | Key | What it does |
-|---|---|
+| --- | --- |
 | `→` / `space` | Next click or slide |
 | `←` | Back |
 | `o` | Overview of every slide (jump around in Q&A) |
@@ -109,7 +110,7 @@ and adjust. Both sessions leave a minute or two spare.
 ### Session 1: what they are, and why (26 slides)
 
 | Session slides | Source slides | Content | Minutes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1–3 | 1, `session-1-start.md` | Cover, objectives, plan | 2 |
 | 4–6 | 2–4 | A quick question, pain points, the one sentence, "How we'll work with you" | 5 |
 | 7–16 | 5–9, 45, 10–13 | Part 1 · What they are: terms, kinds of SLI, Netflix, 100%, the budget, burn-down | 16 |
@@ -119,14 +120,14 @@ and adjust. Both sessions leave a minute or two spare.
 | 26 | 44 | Further reading (appendix) | |
 
 That's 43 minutes. Left out to fit: the budget calculator (14), "Not everything needs the same
-target" (15) and "Reliability work gets funded" (20). If you have time to spare, show the
-calculator after the burn-down. Say in one line, on the features-versus-reliability slide (19), that the
-budget is also the evidence that gets reliability work funded.
+target" (15) and "Reliability work gets funded" (20). If you have time to spare, show the calculator
+after the burn-down. Say in one line, on the features-versus-reliability slide (19), that the budget
+is also the evidence that gets reliability work funded.
 
 ### Session 2: how to set one up (23 slides)
 
 | Session slides | Source slides | Content | Minutes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1–3 | 1, `session-2-start.md` | Cover, objectives, plan and "How we'll work with you" | 2 |
 | 4 | `session-2-start.md` | Recall, then predict: explain an error budget; which SLI first? | 3 |
 | 5–10 | 22–25, 27, 29 | Steps 1–2: the process and scope, the toolkit, AI drafts, choosing and defining the SLI | 10 |
@@ -137,17 +138,18 @@ budget is also the evidence that gets reliability work funded.
 | 23 | 44 | Further reading (appendix) | |
 
 That's 45 minutes, the cap. Keep the toolkit (24) to a minute: point at the cards, and say the AI
-skill is where to start; that's what makes room for the Pulumi code (33). Left out to fit: step 1's own slide (26: its questions open the activity),
-"Where to measure it" (28), the alerts' Pulumi code (35), the monthly review (37), common mistakes
-(38), the prompts (39), the one-page summary (40) and "Four things to remember" (41). The
-worksheet covers all of them: point people to it during the activity and in the follow-up email.
+skill is where to start; that's what makes room for the Pulumi code (33). Left out to fit: step 1's
+own slide (26: its questions open the activity), "Where to measure it" (28), the alerts' Pulumi code
+(35), the monthly review (37), common mistakes (38), the prompts (39), the one-page summary (40) and
+"Four things to remember" (41). The worksheet covers all of them: point people to it during the
+activity and in the follow-up email.
 
 ### Running both
 
-- **Each session opens with objectives and a plan, and ends with "What this means for you"**
-  (one line per role: ask people to find theirs, and ask one or two what they'll do first)
-  **and "Check yourself":** three questions on screen. Ask, wait for answers, then reveal. These slides live in the
-  `session-*-start.md`, `session-*-end.md` and `session-2-activity.md` files, because they
+- **Each session opens with objectives and a plan, and ends with "What this means for you"** (one
+  line per role: ask people to find theirs, and ask one or two what they'll do first) **and "Check
+  yourself":** three questions on screen. Ask, wait for answers, then reveal. These slides live in
+  the `session-*-start.md`, `session-*-end.md` and `session-2-activity.md` files, because they
   aren't in the source deck.
 - **Session 1 ends before the ask.** Its "Try it this week" asks people to pick the service
   they'd start with, and check its success rate: they bring it to session 2.
@@ -164,7 +166,7 @@ twice. Use the time saved (about five minutes) on the kinds of SLI (45), the bur
 the calculator (14) if you want to add it back.
 
 | Slide | Already covered in "What SRE is" | What to do |
-|---|---|---|
+| --- | --- | --- |
 | 8, an SLI is a ratio | Measuring availability by requests (its slide 7) | Say "you've seen this as availability by requests", then focus on what counts as **valid** |
 | 11, why not aim for 100%? | The same argument and the same downtime table (its slide 6) | Don't re-argue it. Ask the room for the reason, confirm it, and move on in under a minute |
 | 12, the error budget | What an error budget is (its slides 12–13) | Recap in one sentence, then spend the time on the three cards: requests, time and refills |
@@ -173,8 +175,8 @@ the calculator (14) if you want to add it back.
 
 ### Hook (1–4)
 
-- **Slide 2:** really ask the question, and wait. Invite two or three volunteers to answer about the *same*
-  service. The answers will differ: there's no shared definition of "reliable".
+- **Slide 2:** really ask the question, and wait. Invite two or three volunteers to answer about the
+  *same* service. The answers will differ: there's no shared definition of "reliable".
 - **Slide 3:** ask for a show of hands on each pain point. If people nod, they'll listen for the fix.
 - **Slide 4:** say the one sentence, then pause. Then click for "How we'll work with you" and say it
   in your own words: we want to keep you shipping fast and remove friction; every default in this
@@ -252,17 +254,19 @@ this out alone.**
   Datadog through the AI skill is encouraged; the finished SLO and alerts go into Pulumi for
   review, history and easy recreation, and the
   prototype is deleted afterwards.
-- **Slides 33 and 35, Pulumi code** (33 is in session 2; 35 isn't, so keep it for questions): it's **illustrative**: nobody copies code from a slide.
-  Teams always use the code the AI skill or the Backstage SLO generator writes, in Acme's
-  format, and it's reviewed like any other change. Don't read the code line by line.
+- **Slides 33 and 35, Pulumi code** (33 is in session 2; 35 isn't, so keep it for questions): it's
+  **illustrative**: nobody copies code from a slide. Teams always use the code the AI skill or the
+  Backstage SLO generator writes, in Acme's format, and it's reviewed like any other change. Don't
+  read the code line by line.
 - **Slide 39, prompts cheat sheet** (not in the sessions): paste it into the chat, and send it in
   the follow-up email.
 
 ### Close (42–44)
 
-- **Slide 42, the ask** (session 2 only): the last slide before questions, so the ask is what people leave with.
-  It's an invitation, not a mandate: ask for volunteer teams to go first, and say who to go to for
-  help (department's SRE). If there's a date for the pilots, say it, but not as a deadline for everyone.
+- **Slide 42, the ask** (session 2 only): the last slide before questions, so the ask is what people
+  leave with. It's an invitation, not a mandate: ask for volunteer teams to go first, and say who to
+  go to for help (department's SRE). If there's a date for the pilots, say it, but not as a deadline
+  for everyone.
 - **Slide 43, questions:** if the prompts come up, paste the cheat sheet (39) into the chat.
 - **Slide 44, further reading:** an appendix. Don't present it; it goes in the follow-up email.
 
@@ -293,7 +297,7 @@ fine to show to this audience.
 ## AI questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Can I trust the AI's numbers?" | Treat them as a draft. Check them in Datadog before they go into an SLO. AI drafts; you decide. |
 | "Won't AI-suggested SLOs all be generic?" | The suggestion is a starting point. Your knowledge of your users is what makes it right, and your department's SRE reviews it. |
 | "What data can the Datadog MCP see? Is it safe?" | Don't guess. Point them to the tool's owners and documentation (add the link: see LAUNCH-TODO). |
@@ -303,7 +307,7 @@ fine to show to this audience.
 ## Other questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Can I copy the Pulumi from the slides?" | No: it's illustrative. Use the code the AI skill or the Backstage SLO generator writes for your service. |
 | "Is this mandatory?" | No. It's an invitation. We think SLOs will help, we'll explain the reasoning behind every default, and volunteer teams go first. If something doesn't work for your team, tell us. |
 | "Can I just create the SLO in the Datadog UI?" | To prototype, yes: the AI skill can create one through the MCP. The finished SLO and its alerts go into Pulumi, so they get review and history, and the generators make that the easy path. Then delete the prototype. If Pulumi doesn't work for your team, tell us why. |
@@ -344,7 +348,7 @@ If you don't know an answer, say so and follow up. Refer SLO-design questions to
 ## Glossary
 
 | Term | Meaning |
-|---|---|
+| --- | --- |
 | **SLI** | Service Level Indicator: good events ÷ valid events, as a percentage |
 | **SLO** | Service Level Objective: an SLI, a target and a window, e.g. 99.9% over 30 days |
 | **Error budget** | 100% − SLO: how much failure you can afford in the window |

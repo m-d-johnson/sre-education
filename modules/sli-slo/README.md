@@ -67,7 +67,7 @@ npm run pdf -- sli-slo            # writes pdf/sli-slo/
 ### Presenting keys
 
 | Key | Action |
-|---|---|
+| --- | --- |
 | `→` / `space` | Next click or slide |
 | `←` | Back |
 | `o` | Overview of all slides |
@@ -86,7 +86,7 @@ service), "Check yourself" and the invitation. The presenter guide maps every se
 the source deck. The source deck's parts:
 
 | Part | Slides | What it covers |
-|---|---|---|
+| --- | --- | --- |
 | Hook | 1–4 | "Is your service reliable?" and the pain everyone recognises |
 | 1 · What they are | 5–15, 45 | SLI = good ÷ valid events; the kinds of SLI, for services, data, jobs and storage (45); Netflix examples; why not 100%; the error budget; a burn-down; a live calculator; why different services need different targets |
 | 2 · Why it's worth it | 16–21 | Why it matters at Acme; fewer and better pages; ending the features-versus-reliability argument; getting reliability work funded; objections answered |
@@ -94,9 +94,9 @@ the source deck. The source deck's parts:
 | Close | 41–44 | Four things to remember, the ask of each team, Q&A, then further reading as an appendix |
 
 Slide numbers here and in the other documents are the source deck's. "Kinds of SLI" is slide 45
-because it was added after the rest: session 1 shows it just before the Netflix example. A few source slides (the
-Pulumi code, common mistakes, the prompts, the one-page summary) aren't in either session: they're
-there for questions, the follow-up email and the worksheet.
+because it was added after the rest: session 1 shows it just before the Netflix example. A few
+source slides (the Pulumi code, common mistakes, the prompts, the one-page summary) aren't in either
+session: they're there for questions, the follow-up email and the worksheet.
 
 Four messages the talk makes a point of:
 
@@ -116,7 +116,7 @@ Four messages the talk makes a point of:
 
 ## Module layout
 
-```
+```text
 slo-intro.md            the source deck: every slide and its speaker notes (not presented on its own)
 session-1.md            session 1 (what SLOs are, and why): a list of slides to take
 session-2.md            session 2 (how to set one up): a list of slides to take

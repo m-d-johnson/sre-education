@@ -7,9 +7,10 @@ week apart:
    correctness and coverage; targets for batch and streaming.
 2. **Running pipelines reliably:** alerting on data, bad data and backfills, and data integrity.
 
-Both are for data engineers, and anyone who runs a pipeline. Every session follows the template
-in [`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity
-in each part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself" (slide 16).
+Both are for data engineers, and anyone who runs a pipeline. Every session follows the template in
+[`CURRICULUM.md`](../../CURRICULUM.md#how-sessions-teach): a prediction to open, an activity in each
+part, "What this means for you" (slide 14), "Try it this week" (slide 15) and "Check yourself"
+(slide 16).
 
 ## Before the module
 
@@ -29,7 +30,7 @@ Install once at the repository root, then from `modules/data-pipelines`: `npm ru
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -57,7 +58,7 @@ Install once at the repository root, then from `modules/data-pipelines`: `npm ru
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Our data is used by dozens of teams." | Start with the consumer that complains most, or matters most. |
 | "Correctness is too expensive to check fully." | Check what's cheap every run, and sample the rest. |
 | "Our jobs append rows. How do we make them idempotent?" | Write each run to its own partition and overwrite it, or deduplicate on a key. |

@@ -15,7 +15,7 @@ for each session). Open presenter mode from the toolbar (bottom-left) for notes 
 ## Timing (every session)
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan and commitments | 1–3 | 1 |
 | Hook: a prediction | 4 | 4 |
 | Part 1 | 5–7 | 10 |
@@ -27,7 +27,7 @@ for each session). Open presenter mode from the toolbar (bottom-left) for notes 
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | | |
 
 ## After each session

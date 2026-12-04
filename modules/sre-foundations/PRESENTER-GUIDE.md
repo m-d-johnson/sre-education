@@ -57,7 +57,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 ## Session 1: SRE in a nutshell
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan | 1–3 | 1 |
 | Hook: Who keeps production running? | 4 | 4 |
 | Part 1: Where SRE came from | 5–7 | 10 |
@@ -90,7 +90,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 ## Session 2: Embracing risk
 
 | Segment | Slides | Minutes |
-|---|---|---|
+| --- | --- | --- |
 | Cover, objectives, plan | 1–3 | 1 |
 | Hook: How reliable should our quote service be? | 4 | 4 |
 | Part 1: The cost of reliability | 5–7 | 10 |
@@ -119,7 +119,7 @@ Open presenter mode from the toolbar (bottom-left) for notes, the next slide and
 ## Questions you'll get
 
 | Question | Suggested answer |
-|---|---|
+| --- | --- |
 | "Is SRE just ops with a new name?" | No. The 50% rule and error budgets change what the team works on and how decisions are made. |
 | "Do we need SREs to do SRE?" | No. The practices work in any team. Department SREs help. |
 | "How is SRE different from platform engineering?" | Platform teams build shared tools; SRE is about running services reliably. They overlap. |

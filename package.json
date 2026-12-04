@@ -1,6 +1,7 @@
 {
   "name": "sre-education",
   "description": "SRE education modules: talks, presenter guides and worksheets",
+  "license": "MIT",
   "private": true,
   "repository": {
     "type": "git",
@@ -15,7 +16,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "check": "npm run lint && node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && node scripts/check-audiences.mjs && node scripts/check-sre-assignments.mjs && node scripts/check-api.mjs && node scripts/check-mcp.mjs && node scripts/check-fixtures.mjs && npm run check:skills && npm run check --workspaces --if-present",
+    "check": "npm run lint && npm run lint:md && node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && node scripts/check-audiences.mjs && node scripts/check-sre-assignments.mjs && node scripts/check-api.mjs && node scripts/check-mcp.mjs && node scripts/check-fixtures.mjs && npm run check:skills && npm run check --workspaces --if-present",
     "build:site": "npm run build:site --workspaces --if-present && node scripts/build-site.mjs",
     "serve:site": "node scripts/serve-site.mjs",
     "pdf": "node scripts/export-pdfs.mjs",
@@ -23,11 +24,13 @@
     "check:language": "node scripts/check-language.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:skills": "markdownlint-cli2 \"skills/**/*.md\"",
+    "lint:md": "markdownlint-cli2",
+    "lint:skills": "markdownlint-cli2 --no-globs \"skills/**/*.md\"",
     "check:skills": "node scripts/check-skills.mjs && npm run lint:skills",
     "skills:install": "node scripts/install-skills.mjs",
     "skills:sync": "node scripts/sync-skill-blocks.mjs",
-    "format:skills": "markdownlint-cli2 --fix \"skills/**/*.md\"",
+    "format:md": "markdownlint-cli2 --fix",
+    "format:skills": "markdownlint-cli2 --no-globs --fix \"skills/**/*.md\"",
     "fork:status": "node scripts/fork-status.mjs",
     "sre": "node scripts/sre.mjs",
     "org": "node scripts/org.mjs",
