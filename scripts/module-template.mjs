@@ -18,9 +18,9 @@ const BLOCK_START = /^(?:[-+*]|\d{1,9}[.)]|#{1,6}|=+|-+|\*+|_+|[>|<].*|`{3}.*|~{
 
 /** Split one over-long line at spaces, keeping a list item's or a quote's indentation. */
 function wrapLine(line, width) {
-  const quote = /^\s*(?:>\s?)+/.exec(line)
-  const item = /^\s*(?:[-+*]|\d{1,9}[.)])\s+/.exec(line)
-  const lead = quote?.[0] ?? item?.[0] ?? /^\s*/.exec(line)[0]
+  const quote = line.match(/^\s*(?:>\s?)+/)
+  const item = line.match(/^\s*(?:[-+*]|\d{1,9}[.)])\s+/)
+  const lead = quote?.[0] ?? item?.[0] ?? line.match(/^\s*/)[0]
   const next = quote
     ? quote[0]
     : item
@@ -54,7 +54,7 @@ function wrapLine(line, width) {
 export function wrapMarkdown(text, width = LINE_LENGTH) {
   let fence = null
   return text.split('\n').map((line) => {
-    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1]
+    const marker = line.match(/^\s*(`{3,}|~{3,})/)?.[1]
     if (fence) {
       if (marker && marker[0] === fence[0] && marker.length >= fence.length)
         fence = null
