@@ -296,8 +296,8 @@ modules that changed since your last export) or `npm run pdf -- --all`.
 
 ### Checks and linting
 
-`npm run check` is the gate for every change, and CI runs it on every push and pull request
-(`.github/workflows/build.yml`). Its parts can be run on their own:
+`npm run check` is the gate for every change, and CI runs it on every pull request and every push
+to `main` (`.github/workflows/build.yml`). Its parts can be run on their own:
 
 ```bash
 npm run lint               # ESLint (eslint.config.mjs, @antfu/eslint-config): scripts, theme, components
@@ -320,7 +320,7 @@ above, `check-fixtures.mjs`'s crafted inputs and the site build's link check
 ### Security checks
 
 `.github/workflows/security.yml` runs these on every pull request, every push to `main` and
-weekly. Locally (the first two need Docker):
+weekly. Locally (all but `npm run audit` need Docker):
 
 ```bash
 npm run semgrep            # Semgrep with the repository's rules (.semgrep/) and the standard rule sets
