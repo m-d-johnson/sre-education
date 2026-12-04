@@ -13,13 +13,13 @@
 // The new module has status "placeholder": outlines on the session template that pass every
 // check, for you to write. Then add it to CURRICULUM.md, and run npm run lockfile to link it
 // (it regenerates package-lock.json safely, then installs).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { CORE_TRACKS, readModules, ROOT, usage } from './lib.mjs'
+import { moduleFiles } from './module-template.mjs'
 
 process.chdir(ROOT)
 
-const TEMPLATE = 'templates/module'
 const HELP = 'Usage: npm run new-module -- <name> --title "Module title" [--track "Track"] [--sessions 2] [--description "…"] [--single-role]'
 
 function parseArgs(argv) {
@@ -69,34 +69,9 @@ if (existsSync(dir))
 const ownTrack = !CORE_TRACKS.includes(options.track)
 const sameTrack = readModules().filter(module => module.meta.track === options.track)
 const order = Math.max(0, ...sameTrack.map(module => module.meta.order ?? 0)) + 1
-const template = file => readFileSync(join(TEMPLATE, file), 'utf8')
-const fill = (text, values) => text.replace(/\{\{([A-Z_]+)\}\}/g, (match, key) => values[key] ?? match)
-const yamlString = text => text.replaceAll('\\', '\\\\').replaceAll('"', '\\"')
-const values = {
-  SLUG: options.name,
-  TITLE: options.title,
-  TITLE_YAML: yamlString(options.title),
-  TRACK: options.track,
-  SESSIONS: String(sessions),
-  DESCRIPTION: options.description || 'One paragraph: what this module is for, and who it\'s for.',
-  SESSION_ROWS: Array.from({ length: sessions }, (_, i) => `| ${i + 1} | [Session ${i + 1} title](session-${i + 1}.md) | 45 minutes | To write |`).join('\n'),
-  WRAP_UP: options.singleRole
-    ? '---\npart: Wrap-up\n---\n'
-    : `${template('what-this-means.md')}---\n`,
-  WHAT_THIS_MEANS_STEP: options.singleRole ? '' : 'what this means for you, ',
-  // Wrapped to stay within the 100-character lines npm run lint:md expects.
-  OWN_TRACK_NOTE: ownTrack ? ' An organisation track, outside the core SRE methodology: it\n  appears on the site under "Beyond the SRE core".' : '',
-}
-
 mkdirSync(dir)
-for (let n = 1; n <= sessions; n++) {
-  writeFileSync(join(dir, `session-${n}.md`), fill(template('session.md'), {
-    ...values,
-    N: String(n),
-  }))
-}
-for (const file of ['README.md', 'PRESENTER-GUIDE.md', 'AGENTS.md'])
-  writeFileSync(join(dir, file), fill(template(file), values))
+for (const [file, text] of Object.entries(moduleFiles({ ...options, sessions })))
+  writeFileSync(join(dir, file), text)
 
 // Engines and dependencies, copied from an existing module so every module pins the same versions.
 const reference = readModules().find(module => module.pkg.dependencies?.['@slidev/cli'])?.pkg
