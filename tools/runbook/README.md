@@ -1,10 +1,20 @@
 # Runbook
 
+Part of [SRE education](../../README.md): the curriculum's [Incident response](../../modules/incident-response/) and [Being on-call](../../modules/on-call/) modules teach what a runbook is for, and the [`playbook-writer`](../../skills/playbook-writer/) skill drafts one for a single alert. This package is the long-form template.
+
 A toolkit for assembling operational incident response runbooks. It provides a structured markdown template with example content already filled in, so you can adapt it to your own services rather than starting from a blank page.
 
 Each generated runbook contains **core sections** that every runbook should have (access, escalation, troubleshooting, rollback, resolution, post-incident actions, contacts) and **optional sections** that you include or remove depending on the service (regulatory requirements, disaster recovery, communication templates, and so on).
 
 ## Installation
+
+From the root of a checkout of this repository:
+
+```
+pip install ./tools/runbook
+```
+
+Or, from `tools/runbook/`:
 
 ```
 pip install .
@@ -19,7 +29,7 @@ poetry install
 To include the optional Datadog integration:
 
 ```
-pip install ".[datadog]"
+pip install "./tools/runbook[datadog]"
 # or
 poetry install -E datadog
 ```

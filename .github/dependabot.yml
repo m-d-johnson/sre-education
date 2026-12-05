@@ -32,6 +32,19 @@ updates:
         update-types: [minor, patch]
     labels: [dependencies]
 
+  # tools/runbook/, the Python runbook generator (Poetry's pyproject.toml and poetry.lock).
+  - package-ecosystem: pip
+    directory: /tools/runbook
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns: ["*"]
+    labels: [dependencies]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

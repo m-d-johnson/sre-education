@@ -37,6 +37,7 @@ and the decks and AI skills are published together as one site with each release
 | See what's taught, to whom, and in what order | [`CURRICULUM.md`](CURRICULUM.md): tracks, the session template and a learning path for each role. On the site, "Show what's for" filters to your role |
 | Present a session | The module's `README.md` and `PRESENTER-GUIDE.md` |
 | Use the AI skills | [`skills/README.md`](skills/README.md) |
+| Start an incident-response runbook from a template | [`tools/runbook/README.md`](tools/runbook/README.md): a Python command that assembles one from core and optional sections |
 | Change or add material | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | Adopt it at your organisation | [`FORKING.md`](FORKING.md) |
 | Know what's left to do | [`TODO.md`](TODO.md), above all the organisation's facts and policies still to add |
@@ -422,6 +423,7 @@ scripts/
   package-skills.mjs      zips the skills for upload to ChatGPT or Claude.ai (npm run skills:package)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
 templates/module/         the starting point for a new module
+tools/runbook/            a Python command that assembles incident-response runbooks from a template (its README)
 templates/sre-assignments.example.json  an illustrative sre-assignments.json
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
 .markdownlint-cli2.jsonc  Markdown lint rules for the documentation and skills (npm run lint:md)
