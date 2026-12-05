@@ -236,6 +236,9 @@ model. Gaps found by the architecture review (November 2026):
       their addresses.
 - [ ] **Learning paths and add-ons** (`audiences.json` `addons`, the order in `CURRICULUM.md`) in
       the API, on the web and in `llms.txt`.
+- [ ] **The runbook template** (`tools/runbook/`) on the web, in the API and in `llms.txt`: its
+      core and optional sections, so people and the `playbook-writer` skill can use it
+      without installing the Python command.
 - [ ] **MCP tools to read and search the course:** reading a session or skill, and searching the
       slides and notes (from a search index built with the site).
 - [ ] **Generate the web pages, Markdown copies and `llms.txt` from the API's resources,** so

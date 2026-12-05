@@ -35,6 +35,7 @@ handouts. All decks share one theme.
 | `audiences.json` | Who each session and skill is for (the site's role filter); keep it in step with `CURRICULUM.md`'s learning paths. `npm run check` checks it |
 | `sre-assignments.json` | The organisation's departments, teams, people and services, and their SREs: illustrative data for now. See "The SRE directory" |
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
+| `tools/runbook/` | A Python package (`runbook-maker`, `runbook-builder`) that assembles incident-response runbooks from a Markdown template of core and optional sections. Self-contained: its own `pyproject.toml`, tests and docs; `.github/workflows/runbook.yml` tests it. The only Python here, and not yet on the web, to language models or in the API (`TODO.md` section 5) |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
 | `.github/workflows/security.yml`, `.semgrep/`, `.gitleaks.toml`, `.github/dependabot.yml`, [`SECURITY.md`](SECURITY.md) | Security scanning: Semgrep (with our own rules in `.semgrep/rules.yml`, each tested), CodeQL, Gitleaks and `npm audit`, and Dependabot's update pull requests. See "Security scanning" |

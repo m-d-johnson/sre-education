@@ -13,6 +13,8 @@ pdf
 .claude/*
 !.claude/skills
 .vercel
+# The runbook generator is a separate Python tool; the image builds and serves the site only.
+tools
 .env
 .env.*
 **/.DS_Store
