@@ -113,7 +113,8 @@ Each module's README lists its own commands. From the repository root:
 
 ```bash
 npm run check              # lint (code and Markdown), contrast, sessions and timing, language,
-                           # SRE data, API, MCP server, fixtures, skills, speaker notes
+                           # SRE data, API, MCP server, fixtures, unit tests, skills, speaker notes
+npm test                   # the scripts' and theme's unit tests (tests/), with coverage
 npm run build              # every module's decks
 npm run build:site         # one site with every module and the skills, in site/
 npm run serve:site         # serve site/ at http://localhost:8770 (npm run preview builds first)
@@ -310,13 +311,18 @@ npm run check:sessions     # every session's template, 45-minute plan and house 
 npm run check:language     # gendered, ableist and non-inclusive language
 npm run check:api          # every API answer against schemas/api-v1.schema.json
 npm run check:mcp          # the MCP server, against a scratch build of the API
+npm test                   # unit tests (tests/*.test.mjs, Node's test runner), with coverage limits
+npm run test:quick         # the same tests without coverage
 npm run lint:workflows     # actionlint on the GitHub Actions workflows, if it's installed
 ```
 
 Slide decks (a module's lower-case `.md` files) are Slidev rather than plain Markdown, so
-markdownlint skips them; `npm run check` checks them instead. There are no unit tests: the checks
-above, `check-fixtures.mjs`'s crafted inputs and the site build's link check
-(`scripts/site-links.mjs`) are the tests.
+markdownlint skips them; `npm run check` checks them instead. The unit tests in `tests/` use
+Node's own test runner (`node:test`, no extra dependencies) and run offline: synthetic people and
+teams, temporary folders, and a local server on a free port. Scripts that write into the
+repository run in a sandbox copy of the files they need. Alongside them, the checks above,
+`check-fixtures.mjs`'s crafted inputs and the site build's link check (`scripts/site-links.mjs`)
+test the real content. `tools/runbook/` has its own Python tests: `cd tools/runbook && uv run pytest`.
 
 ### Security checks
 
@@ -423,6 +429,7 @@ scripts/
   package-skills.mjs      zips the skills for upload to ChatGPT or Claude.ai (npm run skills:package)
 skills/                   AI skills for SRE practice, with an index: skills/README.md
 templates/module/         the starting point for a new module
+tests/                    unit tests for the scripts and the theme's helpers (npm test)
 tools/runbook/            a Python command that assembles incident-response runbooks from a template (its README)
 templates/sre-assignments.example.json  an illustrative sre-assignments.json
 eslint.config.mjs         lint rules for the scripts, theme and components (npm run lint)
