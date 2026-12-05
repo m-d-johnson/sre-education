@@ -164,11 +164,18 @@ In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`
 `npm run build:site`, `npm run check`. The SLO module also has `npm run dev:source`, for editing its
 source deck: see its `AGENTS.md`.
 
-There are no unit tests. `npm run check` runs the automated checks (sessions, language, notes,
-contrast, audiences, the API's answers against their schema, the MCP server, and fixtures for the
-converters), and `npm run build:site` checks every link. **A change is done when `npm run check` and
-the affected builds succeed, and you've looked at every slide you changed in a browser, with all its
-clicks revealed.**
+The decks, theme and scripts have no unit tests. `npm run check` runs the automated checks
+(sessions, language, notes, contrast, audiences, the API's answers against their schema, the MCP
+server, and fixtures for the converters), and `npm run build:site` checks every link. The only unit
+tests are `tools/runbook/`'s pytest suite, which `.github/workflows/runbook.yml` runs on Python 3.10
+and 3.13:
+
+```bash
+cd tools/runbook && python -m pip install . pytest && python -m pytest -q
+```
+
+**A change is done when `npm run check` and the affected builds succeed, and you've looked at every
+slide you changed in a browser, with all its clicks revealed.**
 
 ## Acme facts, processes and policies: still to be added
 
@@ -535,6 +542,36 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   Slidev's default mode (not `--per-slide`, which triples the size), shows every slide with all
   its clicks revealed, and adds a PDF outline (`--with-toc`). `pdf/manifest.json` holds a hash of
   each module's inputs, which is how unchanged modules are skipped.
+
+## Working rules
+
+- **Change things on a branch and open a pull request; don't push to `main`.** `main` is
+  protected: "Check and build the site", "Semgrep" and "Gitleaks" must pass, and every push to
+  `main` publishes (see "What merging to `main` does" below).
+- **Never commit secrets, tokens, `.env` files, kubeconfigs or private keys.** `.gitignore` covers
+  `.env*`, `.vercel/`, `*.pem` and `*.key`; Gitleaks scans every commit.
+- **Commit messages** are short, imperative and sentence case, often prefixed with the area
+  (`new-module: wrap the title…`, `README: correct when CI runs…`); Dependabot's are
+  `Bump <package> from x to y`.
+- **In Claude Code cloud sessions** use `gh api` (REST) rather than `gh pr` / `gh issue`: the
+  GitHub proxy there blocks GraphQL.
+
+### What merging to `main` does
+
+A push to `main` runs `build.yml`, which publishes a GitHub Release numbered `yyyymmddnn` with
+the site and skills bundles, pushes the Docker image `ghcr.io/m-d-johnson/sre-education` (the
+release number and `latest`), and deploys the site to Vercel's production URL when `VERCEL_TOKEN`
+is set. `security.yml` runs too; `runbook.yml` and `docker-full.yml` only when their paths change.
+
+## Environment
+
+**Cloud-ready.** Editing, checks, builds and tests need nothing on a private network: Node.js
+(22.22 or later), npm's registry, Python for `tools/runbook/`, and Docker for `npm run semgrep`,
+`npm run gitleaks` and `docker compose run --rm dev`. No hook is needed. A few things need extra
+downloads that a restricted network may block: `npx playwright install chromium` for
+`npm run pdf`, the Semgrep and Gitleaks images from Docker Hub and ghcr.io, and `actionlint` for
+`npm run lint:workflows` (not installed by default). Publishing (Releases, the image, Vercel)
+happens only in CI on `main`; never run a deploy by hand.
 
 ## Before you finish a change
 
