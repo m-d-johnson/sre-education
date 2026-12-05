@@ -32,8 +32,8 @@ updates:
         update-types: [minor, patch]
     labels: [dependencies]
 
-  # tools/runbook/, the Python runbook generator (Poetry's pyproject.toml and poetry.lock).
-  - package-ecosystem: pip
+  # tools/runbook/, the Python runbook generator (uv: pyproject.toml and uv.lock).
+  - package-ecosystem: uv
     directory: /tools/runbook
     schedule:
       interval: weekly

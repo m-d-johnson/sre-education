@@ -23,7 +23,7 @@ If you are unsure whether something counts as proprietary, it probably does. Lea
 
 ## Code
 
-- Dependencies are managed with Poetry. `maker.py` has no dependencies beyond the Python standard library. `builder.py` depends on `InquirerPy` for its interactive terminal UI. The `--datadog` flag requires `requests`, which is an optional extra.
+- Dependencies are managed with uv (`pyproject.toml` and `uv.lock`; run `uv lock` after changing them). `maker.py` has no dependencies beyond the Python standard library. `builder.py` depends on `InquirerPy` for its interactive terminal UI. The `--datadog` flag requires `requests`, which is an optional extra.
 - Do not add dependencies unless there is a strong reason.
 - Generated output should be valid markdown that renders correctly on GitHub.
 - If you change the assembly logic, verify that the output still matches expectations by generating a runbook and inspecting it.
