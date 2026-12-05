@@ -75,9 +75,14 @@ class TestGetCurrentUser:
 
     def test_fallback_to_env(self, monkeypatch):
         """When pwd lookup fails, should fall back to environment variables."""
-        import runbook.maker as maker_mod
-        monkeypatch.setattr(maker_mod, "get_current_user", lambda: "testuser")
-        assert maker_mod.get_current_user() == "testuser"
+        import pwd
+
+        def missing(uid):
+            raise KeyError(uid)
+
+        monkeypatch.setattr(pwd, "getpwuid", missing)
+        monkeypatch.setenv("USER", "testuser")
+        assert get_current_user() == "testuser"
 
 
 # ---------------------------------------------------------------------------
