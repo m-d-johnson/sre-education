@@ -33,7 +33,7 @@
     "check": "node ../../scripts/module.mjs check"
   },
   "dependencies": {
-    "@slidev/cli": "^53.1.0",
+    "@slidev/cli": "^53.2.0",
     "slidev-theme-sre-education": "*"
   }
 }
