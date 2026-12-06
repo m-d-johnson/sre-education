@@ -19,10 +19,21 @@ export default antfu({
     '**/*.md',
   ],
 }, {
-  // Scripts are command-line tools: printing and exiting are their job.
-  files: ['scripts/**', '.claude/**', 'mcp/**'],
+  // Scripts are command-line tools: printing and exiting are their job. Their tests run under Node too.
+  files: [
+    'scripts/**',
+    '.claude/**',
+    'mcp/**',
+    'tests/**',
+  ],
   rules: {
     'no-console': 'off',
     'node/prefer-global/process': 'off',
+  },
+}, {
+  // The unit tests use Node's own runner (npm test): there's no Vitest here.
+  files: ['tests/**'],
+  rules: {
+    'test/no-import-node-test': 'off',
   },
 })

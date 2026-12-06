@@ -8,6 +8,7 @@
 //
 //   <name-wheel entries="Scenario A|Scenario B" size="340"></name-wheel>
 import { randomIndex } from './random-index.js'
+import { mod, parseEntries, shorten, spinTarget } from './wheel-geometry.js'
 
 const SVG = 'http://www.w3.org/2000/svg'
 // Segment fills, in turn. They only tell neighbours apart; the label carries the meaning.
@@ -19,7 +20,6 @@ const FILLS = [
 ]
 const SPIN_MS = 5000
 const MIN_TURNS = 5
-const MAX_LABEL = 18
 
 const STYLE = `
 .nw { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; font: inherit; color: var(--sre-text); }
@@ -54,12 +54,6 @@ function injectStyle() {
   document.head.append(style)
 }
 
-const parseEntries = text => text.split(/\n|\|/).map(entry => entry.trim()).filter(Boolean)
-function shorten(text) {
-  return text.length > MAX_LABEL
-    ? `${text.slice(0, MAX_LABEL - 1)}…`
-    : text
-}
 const easeOut = t => 1 - (1 - t) ** 3
 
 function el(tag, attributes = {}, text = '') {
@@ -218,15 +212,11 @@ class NameWheel extends HTMLElement {
     const chosen = randomIndex(n)
     const step = 360 / n
     // The pointer is at 0 degrees (the right-hand side). Land somewhere inside the chosen
-    // segment, not on its edge, after several whole turns.
+    // segment, not on its edge, after several whole turns, spinning clockwise (see spinTarget).
     const within = (0.15 + 0.7 * Math.random()) * step
-    // A point at angle a on the wheel shows at a + rotation, so the chosen point reaches the
-    // pointer when the rotation is -a (mod 360). Spin clockwise to there.
-    const mod = angle => ((angle % 360) + 360) % 360
-    const target = mod(-(chosen * step + within))
     const from = this.rotation
     const turns = MIN_TURNS + randomIndex(3)
-    const to = from + 360 * turns + mod(target - mod(from))
+    const { target, to } = spinTarget({ chosen, n, within, from, turns })
     // With reduced motion, no spin at all: the wheel moves straight to the result.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.rotation = target

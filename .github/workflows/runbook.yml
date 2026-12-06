@@ -1,6 +1,7 @@
 # Tests for tools/runbook/, the Python package that assembles incident-response runbooks (its
 # README). It runs only when the package or this workflow changes: the rest of the repository is
-# Node, checked by build.yml. The oldest Python the package supports and the newest.
+# Node, checked by build.yml. The oldest Python the package supports and the newest; uv installs
+# both, and the dependencies pinned in tools/runbook/uv.lock.
 #
 # Runner: build.yml's expression, so pull requests from forks use GitHub's runners and everything
 # else uses CI_RUNNER.
@@ -33,10 +34,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: ${{ matrix.python }}
-      - name: Install the package and pytest
-        run: python -m pip install --quiet . pytest
+      - name: Install the package and its dev tools from uv.lock
+        run: uv sync --locked
       - name: Run the tests
-        run: python -m pytest -q
+        run: uv run pytest -q --cov --cov-report=term-missing

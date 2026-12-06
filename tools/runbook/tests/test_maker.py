@@ -75,9 +75,14 @@ class TestGetCurrentUser:
 
     def test_fallback_to_env(self, monkeypatch):
         """When pwd lookup fails, should fall back to environment variables."""
-        import runbook.maker as maker_mod
-        monkeypatch.setattr(maker_mod, "get_current_user", lambda: "testuser")
-        assert maker_mod.get_current_user() == "testuser"
+        import pwd
+
+        def missing(uid):
+            raise KeyError(uid)
+
+        monkeypatch.setattr(pwd, "getpwuid", missing)
+        monkeypatch.setenv("USER", "testuser")
+        assert get_current_user() == "testuser"
 
 
 # ---------------------------------------------------------------------------
@@ -191,8 +196,13 @@ class TestSplitTemplateIntoCells:
         content = "---\nt: x\n---\n## First\nAAA\n\n## Second\nBBB"
         cells = split_template_into_cells(content)
         texts = [c["attributes"]["definition"]["text"] for c in cells]
-        assert any("First" in t for t in texts)
-        assert any("Second" in t for t in texts)
+        assert texts == ["## First\nAAA", "## Second\nBBB"]
+
+    def test_splits_on_rules_then_headings(self):
+        """Text before the first heading stays its own cell; --- and ## both start new cells."""
+        content = "---\nt: x\n---\n# Title\nIntro\n## A\nFoo\n\n---\n\n## B\nBar\n### Sub\nBaz"
+        texts = [c["attributes"]["definition"]["text"] for c in split_template_into_cells(content)]
+        assert texts == ["# Title\nIntro", "## A\nFoo", "## B\nBar\n### Sub\nBaz"]
 
     def test_minimal_frontmatter_only(self):
         """Frontmatter that doesn't match the strip pattern is treated as content."""

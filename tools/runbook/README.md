@@ -20,10 +20,11 @@ Or, from `tools/runbook/`:
 pip install .
 ```
 
-Or with Poetry:
+Or, for development, with [uv](https://docs.astral.sh/uv/) (installs the locked dependencies
+and the dev tools into `.venv`):
 
 ```
-poetry install
+uv sync
 ```
 
 To include the optional Datadog integration:
@@ -31,10 +32,10 @@ To include the optional Datadog integration:
 ```
 pip install "./tools/runbook[datadog]"
 # or
-poetry install -E datadog
+uv sync --extra datadog
 ```
 
-After installation, two CLI commands are available: `runbook-maker` and `runbook-builder`. If you installed with Poetry, prefix commands with `poetry run` or activate the virtualenv first with `poetry shell`.
+After installation, two CLI commands are available: `runbook-maker` and `runbook-builder`. If you installed with uv, prefix commands with `uv run` or activate the virtualenv first with `source .venv/bin/activate`.
 
 ## CLI usage
 
@@ -43,7 +44,7 @@ After installation, two CLI commands are available: `runbook-maker` and `runbook
 Non-interactive generator. Assembles a runbook with all optional sections included.
 
 ```
-poetry run runbook-maker -t "Payment Service Outage" -f runbook-payment-outage.md
+uv run runbook-maker -t "Payment Service Outage" -f runbook-payment-outage.md
 ```
 
 ```
@@ -62,7 +63,7 @@ The `--datadog` flag creates the runbook as a Datadog notebook in addition to th
 Interactive terminal UI. Prompts for a title and filename, then presents a checklist of optional sections where you can select which ones to include. Validates the output before writing.
 
 ```
-poetry run runbook-builder
+uv run runbook-builder
 ```
 
 ```
@@ -143,7 +144,7 @@ Numeric prefixes control the order sections appear in the assembled output. Gaps
 ## Testing
 
 ```
-poetry run pytest
+uv run pytest
 ```
 
 See [TESTING.md](TESTING.md) for details on what's covered and how to add tests.
@@ -152,6 +153,7 @@ See [TESTING.md](TESTING.md) for details on what's covered and how to add tests.
 
 ```
 pyproject.toml                — Project and dependency configuration
+uv.lock                       — Locked dependency versions (uv lock)
 runbook/
   __init__.py                 — Public API
   maker.py                    — Non-interactive runbook generator

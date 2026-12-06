@@ -35,7 +35,8 @@ handouts. All decks share one theme.
 | `audiences.json` | Who each session and skill is for (the site's role filter); keep it in step with `CURRICULUM.md`'s learning paths. `npm run check` checks it |
 | `sre-assignments.json` | The organisation's departments, teams, people and services, and their SREs: illustrative data for now. See "The SRE directory" |
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
-| `tools/runbook/` | A Python package (`runbook-maker`, `runbook-builder`) that assembles incident-response runbooks from a Markdown template of core and optional sections. Self-contained: its own `pyproject.toml`, tests and docs; `.github/workflows/runbook.yml` tests it. The only Python here, and not yet on the web, to language models or in the API (`TODO.md` section 5) |
+| `tests/` | Unit tests for the scripts and the theme's helpers (`*.test.mjs`, Node's `node:test`); `helpers.mjs` has the shared fixtures, including `sandbox()`. `npm test` runs them |
+| `tools/runbook/` | A Python package (`runbook-maker`, `runbook-builder`) that assembles incident-response runbooks from a Markdown template of core and optional sections. Self-contained, managed with uv: its own `pyproject.toml` (hatchling build), `uv.lock`, tests (`tests/`, pytest) and docs; `.github/workflows/runbook.yml` tests it on Python 3.10 and 3.13. The only Python here, and not yet on the web, to language models or in the API (`TODO.md` section 5) |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
 | `.github/workflows/security.yml`, `.semgrep/`, `.gitleaks.toml`, `.github/dependabot.yml`, [`SECURITY.md`](SECURITY.md) | Security scanning: Semgrep (with our own rules in `.semgrep/rules.yml`, each tested), CodeQL, Gitleaks and `npm audit`, and Dependabot's update pull requests. See "Security scanning" |
@@ -151,6 +152,8 @@ npm run build:site   # one combined site in site/, with an index page (about a m
 npm run serve:site   # serve site/ at http://localhost:8770, never cached (npm run preview builds first)
 npm run pdf          # PDFs of the modules that changed, into pdf/ (`-- --all` for every module)
 npm run lint         # ESLint on the scripts, theme and components (part of check); lint:fix fixes
+npm test             # unit tests (tests/*.test.mjs) with coverage limits: lines 84, branches 85, functions 88 (part of check)
+npm run test:quick   # the same tests without coverage
 npm run sre -- service <id>  # the API's answer for a service; also: team, department, person, sre <id>
 npm run check:api    # build the API into a scratch folder and validate every answer against its schema
 npm run check:mcp    # start the MCP server against a scratch API and test it, bad input and HTTP included
@@ -160,22 +163,31 @@ npm run new-module -- <name> --title "…" [--track "…"] [--sessions n] [--sin
 docker compose run --rm dev  # the same toolchain in a container (README: "Running in Docker")
 ```
 
+The Python runbook tool in `tools/runbook/` uses [uv](https://docs.astral.sh/uv/) (the same
+commands CI's `runbook.yml` runs, on Python 3.10 and 3.13):
+
+```bash
+cd tools/runbook
+uv sync --locked              # .venv from uv.lock, with the dev tools; add --extra datadog for requests
+uv run pytest                 # the tests
+uv run pytest --cov --cov-report=term-missing   # with coverage; fails under 95%
+uv run --python 3.10 pytest   # on the oldest supported Python
+uv run runbook-maker -t "Title" -f file.md      # or: uv run runbook-builder
+uv lock                       # after changing dependencies in pyproject.toml; uv lock --check verifies
+```
+
 In a module's folder: `npm run dev:1` (session 1, live preview), `npm run build`,
 `npm run build:site`, `npm run check`. The SLO module also has `npm run dev:source`, for editing its
 source deck: see its `AGENTS.md`.
 
-The decks, theme and scripts have no unit tests. `npm run check` runs the automated checks
-(sessions, language, notes, contrast, audiences, the API's answers against their schema, the MCP
-server, and fixtures for the converters), and `npm run build:site` checks every link. The only unit
-tests are `tools/runbook/`'s pytest suite, which `.github/workflows/runbook.yml` runs on Python 3.10
-and 3.13:
-
-```bash
-cd tools/runbook && python -m pip install . pytest && python -m pytest -q
-```
-
-**A change is done when `npm run check` and the affected builds succeed, and you've looked at every
-slide you changed in a browser, with all its clicks revealed.**
+`npm test` runs the unit tests in `tests/` (Node's test runner, no extra dependencies). They run
+offline: scripts that write into the repository are tested in a sandbox copy (`sandbox()` in
+`tests/helpers.mjs`), and tests that touch `HOME` replace it with a temporary folder.
+`npm run check` runs them along with the automated checks (sessions, language, notes, contrast,
+audiences, the API's answers against their schema, the MCP server, and fixtures for the
+converters), and `npm run build:site` checks every link. **A change is done when `npm run check` and
+the affected builds succeed, and you've looked at every slide you changed in a browser, with all its
+clicks revealed.**
 
 ## Acme facts, processes and policies: still to be added
 
@@ -566,16 +578,19 @@ is set. `security.yml` runs too; `runbook.yml` and `docker-full.yml` only when t
 ## Environment
 
 **Cloud-ready.** Editing, checks, builds and tests need nothing on a private network: Node.js
-(22.22 or later), npm's registry, Python for `tools/runbook/`, and Docker for `npm run semgrep`,
-`npm run gitleaks` and `docker compose run --rm dev`. No hook is needed. A few things need extra
-downloads that a restricted network may block: `npx playwright install chromium` for
-`npm run pdf`, the Semgrep and Gitleaks images from Docker Hub and ghcr.io, and `actionlint` for
-`npm run lint:workflows` (not installed by default). Publishing (Releases, the image, Vercel)
-happens only in CI on `main`; never run a deploy by hand.
+(22.22 or later), npm's registry, uv and PyPI for `tools/runbook/`, and Docker for
+`npm run semgrep`, `npm run gitleaks` and `docker compose run --rm dev`. uv isn't on the Claude
+Code cloud VM, so in cloud sessions `.claude/hooks/cloud-setup.sh` (a SessionStart hook) installs
+a pinned, checksum-verified uv into `~/.local/bin`; that needs GitHub release downloads. A few
+other things need extra downloads that a restricted network may block:
+`npx playwright install chromium` for `npm run pdf`, the Semgrep and Gitleaks images from Docker
+Hub and ghcr.io, and `actionlint` for `npm run lint:workflows` (not installed by default).
+Publishing (Releases, the image, Vercel) happens only in CI on `main`; never run a deploy by hand.
 
 ## Before you finish a change
 
 - [ ] `npm run check` and the affected builds succeed (`npm run build:site` for theme changes).
+- [ ] For `tools/runbook/` changes: `uv run pytest --cov --cov-report=term-missing` passes there.
 - [ ] Every changed slide checked in a browser with all clicks revealed: nothing cut off.
 - [ ] The visual style followed: theme components, no raw colours, no emoji, icons that render.
 - [ ] Accessible: meaning never by colour alone, readable text sizes, table headers, charts
