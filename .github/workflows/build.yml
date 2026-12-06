@@ -29,6 +29,10 @@
 #   VERCEL_ORG_ID,           VERCEL_PROJECT_ID come from .vercel/project.json after `vercel link`.
 #   VERCEL_PROJECT_ID        Without the token, the deploy step is skipped.
 #     (variables)
+#   VERCEL_ANALYTICS         "true" to add Vercel Web Analytics to the pages uploaded to Vercel (the
+#     (variable)             project must have Web Analytics switched on). Only that copy gets the
+#                            script: site/, the release's zip and the Docker image never do, so
+#                            clones and forks stay free of it. Off by default.
 #
 # Hosting somewhere else: add a deploy step to the publish job that uploads the downloaded site/
 # folder. It works at any path.
@@ -320,10 +324,15 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_ANALYTICS: ${{ vars.VERCEL_ANALYTICS }}
         run: |
           rm -rf .vercel/output
           mkdir -p .vercel/output
           cp -R site .vercel/output/static
+          # Web Analytics goes into this copy only, never into site/ (see the header comment).
+          if [ "$VERCEL_ANALYTICS" = "true" ]; then
+            node scripts/inject-vercel-analytics.mjs .vercel/output/static
+          fi
           # Prebuilt output ignores vercel.json's headers, so they go in the Build Output API's
           # config, as docker/nginx.conf.template does for the image: nosniff everywhere; the API, llms.txt
           # and the Markdown copies readable from any origin; the API's files with their own
