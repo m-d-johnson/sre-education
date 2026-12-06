@@ -274,6 +274,10 @@ the module's built `site/` folder), so the network can't stop you.
 - **Vercel:** if the `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
   variables are set, every push to `main` deploys the site to the Vercel project's production
   URL. The workflow's header comment says how to set them up.
+  **Web analytics** are opt-in: with the variable `VERCEL_ANALYTICS` set to `true`, CI adds
+  [Vercel Web Analytics](https://vercel.com/docs/analytics) to the pages it uploads to Vercel
+  (turn it on in the project's Analytics tab too). Only that upload gets the script: the built
+  `site/`, the release's zip, the Docker image and your own copy of the repository don't.
   CI deploys the site it built (`vercel deploy --prebuilt`), so [`vercel.json`](vercel.json) turns
   off Vercel's own Git builds: without it, Vercel would also try to build every push itself,
   fail (it can't build the decks), and use up the plan's quota.
@@ -403,6 +407,7 @@ scripts/
   site-html.mjs           the landing page's HTML, styles and Markdown rendering
   serve-site.mjs          serves the built site locally, never cached (npm run serve:site, npm run preview)
   next-version.mjs        works out the next release number, yyyymmddnn
+  inject-vercel-analytics.mjs  adds Vercel Web Analytics to the copy CI deploys to Vercel (opt-in)
   check-contrast.mjs      checks the theme's colours meet WCAG AA contrast and colour-blind distinctness
   check-sessions.mjs      checks every session's template, 45-minute plan and house style
   check-language.mjs      checks for gendered, ableist and non-inclusive language
