@@ -511,7 +511,7 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 
 ## Tooling gotchas
 
-- **Slidev is pinned** (`@slidev/cli` 53.1.0 in every module). Upgrade all modules together, on
+- **Slidev is pinned** (`@slidev/cli` 53.2.1 in every module). Upgrade all modules together, on
   purpose, and re-check the slides.
 - **Never regenerate `package-lock.json` on macOS with `node_modules` present.** npm then drops the
   other platforms' optional packages (such as `@rolldown/binding-linux-x64-gnu`), and CI's `npm ci`
