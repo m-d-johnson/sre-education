@@ -555,7 +555,10 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 - **The Docker image's nginx config is a template** (`docker/nginx.conf.template`): nginx fills in
   `SRE_CORS_ORIGIN` from the environment when the container starts (`*` by default; `""` for no
   cross-origin reads). Vercel's headers live in the workflow's inline `config.json`, and the local
-  server's in `scripts/serve-site.mjs`: change all three together.
+  server's in `scripts/serve-site.mjs`: change all three together. One exception is deliberate:
+  the year-long `immutable` cache on the decks' hashed `assets/` files is only in the Vercel
+  `config.json` (the hosted copy), so the image and the local server, which is never cached, stay
+  as they are. The deploy's post-check confirms it, and that HTML is not cached.
 - **Deploy to Vercel with `--archive=tgz`:** the Hobby plan allows 5,000 file uploads a day and
   the site has about 3,000 files, so each deploy is one archive. A failed deploy is a warning in
   the run, not a failure (the release is already out); the run then checks the deployed site's
