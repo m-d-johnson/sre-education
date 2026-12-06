@@ -346,12 +346,15 @@ jobs:
           # Prebuilt output ignores vercel.json's headers, so they go in the Build Output API's
           # config, as docker/nginx.conf.template does for the image: nosniff everywhere; the API, llms.txt
           # and the Markdown copies readable from any origin; the API's files with their own
-          # content types; and a missing API address answered with problem details (JSON).
+          # content types; and a missing API address answered with problem details (JSON);
+          # and the decks' hashed assets (a name that changes with the content) cached for a year.
+          # Only this Vercel deploy gets that last one: the image and the local server don't.
           cat > .vercel/output/config.json <<'JSON'
           {
             "version": 3,
             "routes": [
               { "src": "^/(.*)$", "headers": { "X-Content-Type-Options": "nosniff" }, "continue": true },
+              { "src": "^/(.+/)?assets/([^/]+/)*[^/]+-[A-Za-z0-9_-]{8}\\.[A-Za-z0-9]+$", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "continue": true },
               { "src": "^/api/(.*)\\.yaml$", "headers": { "Content-Type": "application/yaml; charset=utf-8" }, "continue": true },
               { "src": "^/api/(.*)\\.mmd$", "headers": { "Content-Type": "text/plain; charset=utf-8" }, "continue": true },
               { "src": "^/api/(.*)\\.excalidraw$", "headers": { "Content-Type": "application/json; charset=utf-8" }, "continue": true },
@@ -395,5 +398,8 @@ jobs:
           check /llms.txt 'access-control-allow-origin: \*'
           check /sli-slo/session-1/index.html.md 'access-control-allow-origin: \*'
           check / 'x-content-type-options: nosniff'
+          asset=$(curl -sS "$SITE_URL/sli-slo/session-1/" | grep -o 'assets/[^"]*\.js' | head -1)
+          check "/sli-slo/session-1/${asset:-assets/missing.js}" 'cache-control: public, max-age=31536000, immutable'
+          check /sli-slo/session-1/ 'cache-control: public, max-age=0, must-revalidate'
           [ "$failed" = 0 ] && echo "The deployed site's routes behave as expected." | tee -a "$GITHUB_STEP_SUMMARY"
           true
