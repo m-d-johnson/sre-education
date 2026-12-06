@@ -543,8 +543,9 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   nowhere else. The publish job has no checkout, only downloaded artifacts, so it sparse-checks-out
   just that file into `ci-src/`: keep the script free of imports from the repository. Never add
   the script, `@vercel/analytics` or any tracking to the decks, the theme, `scripts/build-site.mjs`
-  or `site/`: clones, forks, the release zip and the Docker image must stay free of it. The project's Analytics tab uses the "Other" framework option, since the script is
-  injected at deploy time.
+  or `site/`: clones, forks, the release zip and the Docker image must stay free of it. The
+  project's Analytics tab uses the "Other" framework option, since the script is injected at deploy
+  time.
 - **Vercel's Hobby plan caps an upload at 100 MB.** The deploy step prints the site's size; if it
   nears the cap, look at what each module's build adds before adding more.
 - **Lint the workflow after editing it:** `npm run lint:workflows` runs
