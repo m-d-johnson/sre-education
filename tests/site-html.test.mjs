@@ -54,8 +54,11 @@ describe('renderMarkdown', () => {
   })
 
   it('shows raw HTML as text and turns mermaid blocks into diagrams', () => {
-    const html = renderMarkdown('<script>x()</script>\n\n```mermaid\nA --> B\n```\n\n```js\nlet a = 1\n```', () => null)
-    assert.doesNotMatch(html, /<script>/)
+    const html = renderMarkdown('<script>x()</script>\n\n<SCRIPT>y()</SCRIPT>\n\n```mermaid\nA --> B\n```\n\n```js\nlet a = 1\n```', () => null)
+    // Every "<" outside the tags the renderer writes itself is escaped, whatever the case.
+    assert.match(html, /<p>&lt;script&gt;x\(\)&lt;\/script&gt;<\/p>/)
+    assert.match(html, /<p>&lt;SCRIPT&gt;y\(\)&lt;\/SCRIPT&gt;<\/p>/)
+    assert.doesNotMatch(html, /<script/i)
     assert.match(html, /<pre class="mermaid">A --&gt; B\n<\/pre>/)
     assert.match(html, /<code class="language-js">/)
   })
