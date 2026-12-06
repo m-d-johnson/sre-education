@@ -168,7 +168,7 @@ commands CI's `runbook.yml` runs, on Python 3.10 and 3.13):
 
 ```bash
 cd tools/runbook
-uv sync                       # .venv from uv.lock, with the dev tools; add --extra datadog for requests
+uv sync --locked              # .venv from uv.lock, with the dev tools; add --extra datadog for requests
 uv run pytest                 # the tests
 uv run pytest --cov --cov-report=term-missing   # with coverage; fails under 95%
 uv run --python 3.10 pytest   # on the oldest supported Python
