@@ -278,6 +278,8 @@ the module's built `site/` folder), so the network can't stop you.
   [Vercel Web Analytics](https://vercel.com/docs/analytics) to the pages it uploads to Vercel
   (turn it on in the project's Analytics tab too). Only that upload gets the script: the built
   `site/`, the release's zip, the Docker image and your own copy of the repository don't.
+  The same goes for [Speed Insights](https://vercel.com/docs/speed-insights) (real-user load
+  times), with `VERCEL_SPEED_INSIGHTS`.
   CI deploys the site it built (`vercel deploy --prebuilt`), so [`vercel.json`](vercel.json) turns
   off Vercel's own Git builds: without it, Vercel would also try to build every push itself,
   fail (it can't build the decks), and use up the plan's quota.
@@ -407,7 +409,7 @@ scripts/
   site-html.mjs           the landing page's HTML, styles and Markdown rendering
   serve-site.mjs          serves the built site locally, never cached (npm run serve:site, npm run preview)
   next-version.mjs        works out the next release number, yyyymmddnn
-  inject-vercel-analytics.mjs  adds Vercel Web Analytics to the copy CI deploys to Vercel (opt-in)
+  inject-vercel-analytics.mjs  adds Vercel Web Analytics and Speed Insights to the copy CI deploys (opt-in)
   check-contrast.mjs      checks the theme's colours meet WCAG AA contrast and colour-blind distinctness
   check-sessions.mjs      checks every session's template, 45-minute plan and house style
   check-language.mjs      checks for gendered, ableist and non-inclusive language

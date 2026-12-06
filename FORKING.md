@@ -150,8 +150,8 @@ The slides say how things work at Acme. Every one of these must come from your o
         ranges, no service-account token, and a dedicated node: docker-in-docker is privileged.
   - [ ] **Hosting:** set `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` for Vercel, or
         replace the deploy step for your host. The site is static and works at any path. Host
-        it internally if your facts aren't public. Leave `VERCEL_ANALYTICS` unset unless you want
-        Vercel Web Analytics on your own deployment.
+        it internally if your facts aren't public. Leave `VERCEL_ANALYTICS` and
+        `VERCEL_SPEED_INSIGHTS` unset unless you want Vercel's analytics on your own deployment.
   - [ ] **PDFs:** set `EXPORT_PDFS` to `true` if you want PDF copies in each release.
 - [ ] **The Docker image** is published to `ghcr.io/<owner>/sre-education` from CI (the `docker`
       job): your repository's owner is used automatically. Make the package public, or give

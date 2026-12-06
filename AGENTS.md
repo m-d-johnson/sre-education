@@ -37,7 +37,7 @@ handouts. All decks share one theme.
 | `.claude-plugin/` | The repository is a Claude Code plugin marketplace and the plugin (`sre-practice`), so the skills install in Claude Code and Copilot |
 | `tests/` | Unit tests for the scripts and the theme's helpers (`*.test.mjs`, Node's `node:test`); `helpers.mjs` has the shared fixtures, including `sandbox()`. `npm test` runs them |
 | `tools/runbook/` | A Python package (`runbook-maker`, `runbook-builder`) that assembles incident-response runbooks from a Markdown template of core and optional sections. Self-contained, managed with uv: its own `pyproject.toml` (hatchling build), `uv.lock`, tests (`tests/`, pytest) and docs; `.github/workflows/runbook.yml` tests it on Python 3.10 and 3.13. The only Python here, and not yet on the web, to language models or in the API (`TODO.md` section 5) |
-| `scripts/inject-vercel-analytics.mjs` | Adds Vercel Web Analytics to the copy of the site CI uploads to Vercel, when the variable `VERCEL_ANALYTICS` is `true`. The built `site/`, the zip, the Docker image and forks never get it |
+| `scripts/inject-vercel-analytics.mjs` | Adds Vercel Web Analytics and Speed Insights to the copy of the site CI uploads to Vercel, when the variables `VERCEL_ANALYTICS` and `VERCEL_SPEED_INSIGHTS` are `true`. The built `site/`, the zip, the Docker image and forks never get it |
 | `scripts/next-version.mjs` | Works out the next release number, `yyyymmddnn` (CI runs it on `main`) |
 | `.github/workflows/build.yml` | CI: `npm ci`, `npm run check`, `npm run build:site` |
 | `.github/workflows/security.yml`, `.semgrep/`, `.gitleaks.toml`, `.github/dependabot.yml`, [`SECURITY.md`](SECURITY.md) | Security scanning: Semgrep (with our own rules in `.semgrep/rules.yml`, each tested), CodeQL, Gitleaks and `npm audit`, and Dependabot's update pull requests. See "Security scanning" |
@@ -537,8 +537,9 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 - **PDFs are off for now:** with the repository variable `EXPORT_PDFS` set to `true`, CI exports
   a PDF of every deck, links them from the site, and adds them to the run's artifacts and the
   release. Nothing is committed back.
-- **Vercel Web Analytics is for the maintainer's hosted copy only, so the repository stays
-  vendor-neutral.** With the repository variable `VERCEL_ANALYTICS` set to `true`, the deploy step
+- **Vercel Web Analytics and Speed Insights are for the maintainer's hosted copy only, so the
+  repository stays vendor-neutral.** With the repository variable `VERCEL_ANALYTICS` (or
+  `VERCEL_SPEED_INSIGHTS`) set to `true`, the deploy step
   runs `scripts/inject-vercel-analytics.mjs` on `.vercel/output/static`, the copy it uploads, and
   nowhere else. The publish job has no checkout, only downloaded artifacts, so it sparse-checks-out
   just that file into `ci-src/`: keep the script free of imports from the repository. Never add
