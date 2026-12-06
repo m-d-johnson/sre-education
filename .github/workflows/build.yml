@@ -309,6 +309,16 @@ jobs:
         with:
           node-version: 22
 
+      # This job has only the downloaded artifacts, not the repository. Fetch the one script the
+      # deploy step needs, into its own folder so the downloaded site/ is left alone.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_VERCEL == 'true' && vars.VERCEL_ANALYTICS == 'true' && steps.newest.outputs.current == 'true'
+        with:
+          path: ci-src
+          sparse-checkout: scripts/inject-vercel-analytics.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       # Vercel serves the site exactly as built here: it's uploaded as prebuilt static output
       # (Build Output API v3), so Vercel runs no build of its own.
       # --archive=tgz uploads the site as one archive. Uploaded file by file (about 3,000 files, most
@@ -331,7 +341,7 @@ jobs:
           cp -R site .vercel/output/static
           # Web Analytics goes into this copy only, never into site/ (see the header comment).
           if [ "$VERCEL_ANALYTICS" = "true" ]; then
-            node scripts/inject-vercel-analytics.mjs .vercel/output/static
+            node ci-src/scripts/inject-vercel-analytics.mjs .vercel/output/static
           fi
           # Prebuilt output ignores vercel.json's headers, so they go in the Build Output API's
           # config, as docker/nginx.conf.template does for the image: nosniff everywhere; the API, llms.txt

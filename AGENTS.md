@@ -540,7 +540,8 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 - **Vercel Web Analytics is for the maintainer's hosted copy only, so the repository stays
   vendor-neutral.** With the repository variable `VERCEL_ANALYTICS` set to `true`, the deploy step
   runs `scripts/inject-vercel-analytics.mjs` on `.vercel/output/static`, the copy it uploads, and
-  nowhere else. Never add the script, `@vercel/analytics` or any tracking to the decks, the theme,
+  nowhere else. The publish job has no checkout, only downloaded artifacts, so it sparse-checks-out
+  just that file into `ci-src/`: keep the script free of imports from the repository. Never add the script, `@vercel/analytics` or any tracking to the decks, the theme,
   `scripts/build-site.mjs` or `site/`: clones, forks, the release zip and the Docker image must stay
   free of it. The project's Analytics tab uses the "Other" framework option, since the script is
   injected at deploy time.
