@@ -212,7 +212,9 @@
         "on-call/session-1",
         "on-call/session-2",
         "incident-response/session-2",
-        "incident-response/session-3"
+        "incident-response/session-3",
+        "debugging-traces/session-1",
+        "debugging-traces/session-2"
       ]
     },
     {

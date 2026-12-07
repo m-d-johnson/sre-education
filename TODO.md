@@ -16,6 +16,7 @@ in [`WISHLIST.md`](WISHLIST.md).
 | [Postmortems](modules/postmortems/) | Fundamentals | 2 | draft | Acme facts, dry run, review |
 | [Being on-call](modules/on-call/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Managing incidents](modules/incident-response/) | Observe and respond | 3 | draft | Acme facts, dry run, review |
+| [Debugging with traces](modules/debugging-traces/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Releasing safely](modules/release-engineering/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Production readiness](modules/production-readiness/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Reliable code changes](modules/code-changes/) | Change safely | 2 | draft | Acme facts, dry run, review |
@@ -69,6 +70,9 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] The security and privacy incident process: who owns it, and who approves external wording
       when an incident may involve personal data. *Used in: the `stakeholder-comms-drafter`
       skill.*
+- [ ] What may be recorded in logs and traces (above all personal data), who can read them, and
+      how long they're kept. *Used in: Debugging with traces (S1, slide 12; S2, slides 13 and
+      18).*
 
 - [ ] The SLO policy on the Acme wiki: its link, and a check that the decks agree with it (error
       budget thresholds, alert thresholds, the 30-day window, monthly review, tags and naming).
@@ -123,6 +127,13 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] Monitoring standards: what every service is expected to have in Datadog. *Used in:
       Monitoring and alerting (S1).*
 - [ ] Debugging tools: Datadog APM, logs, and any others. *Used in: Managing incidents (S2).*
+- [ ] How services are instrumented for tracing (OpenTelemetry, a vendor's agent, or both), which
+      tool teams open to see traces (Datadog APM, if that's it), and how a team finds its
+      service's traces. *Used in: Debugging with traces (S1, slides 9, 15 and 18; S2, slide 18).*
+- [ ] Trace sampling and retention: what share of traces is kept, whether errors and slow traces
+      are always kept, and for how long. *Used in: Debugging with traces (S1, slide 13).*
+- [ ] Whether SLO alerts and dashboards link to example traces, and how teams get from one to the
+      other. *Used in: Debugging with traces (S2, slide 9).*
 - [ ] On-call tooling. *Used in: Being on-call (S1).*
 - [ ] Tools for injecting faults, if any. *Used in: Disaster recovery and resilience testing
       (S2, slide 9).*
@@ -236,7 +247,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   3. Monitoring and alerting, then Managing incidents (session 1), Postmortems (session 1) and
      Reliable code changes, which complete the software engineers' path. Then **Reliability for
      data pipelines** for data engineers.
-  4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
+  4. Being on-call, the rest of Managing incidents, and Debugging with traces, for the **On-call**
+     add-on.
   5. Releasing safely, Reliable code changes, Handling overload, Capacity planning, Dependencies
      and journey SLOs, Disaster recovery and resilience testing, Security and reliability as one
      discipline, and Production readiness, for the **Service owner** add-on.
@@ -257,7 +269,9 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   leaving failure domains to Handling overload and recovery to Disaster recovery and resilience
   testing; Reliable code changes stops at the merge and leaves builds, rollouts and rollback to
   Releasing safely, and its review slide covers what review gives the team, leaving writing for the
-  reader to Security and reliability as one discipline (session 2).
+  reader to Security and reliability as one discipline (session 2); Managing incidents (session 2,
+  slide 13) introduces traces, metrics and logs, and Debugging with traces goes deeper, leaving
+  mitigation and incident roles to Managing incidents.
 - [x] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services: the Dependencies and journey SLOs module, session 2.
 

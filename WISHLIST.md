@@ -12,10 +12,10 @@ Decks draw on four of Google's books:
 - *Site Reliability Engineering* (the SRE book) and *The Site Reliability Workbook*, already cited
   throughout.
 - *Building Secure and Reliable Systems* (BSRS). Dependencies and journey SLOs, Disaster recovery
-  and resilience testing, Security and reliability as one discipline, and Reliable code changes
-  cite it.
-- *Software Engineering at Google* (SWE at Google). The same four modules cite it; Reliable code
-  changes draws mainly on it.
+  and resilience testing, Security and reliability as one discipline, Reliable code changes and
+  Debugging with traces cite it.
+- *Software Engineering at Google* (SWE at Google). All of those except Debugging with traces cite
+  it; Reliable code changes draws mainly on it.
 
 `<SreRef>` cites all four (`book="bsrs"` and `book="swe-book"`, by chapter number).
 
@@ -27,7 +27,6 @@ haven't been checked, so the chapter numbers below are the first edition's.
 
 | Rank | Topic | The gap it fills | Sources |
 | --- | --- | --- | --- |
-| 4 | Debugging with traces | Distributed tracing, OpenTelemetry, investigating with high-cardinality data. Monitoring and alerting stops at what to monitor and when to page | SRE book 6 and 12; Workbook 4; BSRS 15 |
 | 5 | Reliability of AI-powered features | SLIs for outputs that aren't deterministic, model and provider dependencies, AI in incident work | SRE book, second edition (chapters not yet checked) |
 | 6 | Configuration as a change | Config design, rolling out config safely, feature flag hygiene. Releasing safely cites Workbook 14 but only touches it | Workbook 14 and 15; SRE book 8 |
 | 7 | Systems-theoretic hazard analysis (STAMP and STPA) | Google SRE's current approach to finding hazards before incidents. One advanced session for SREs | Falzone and Treynor Sloss, ["The Evolution of SRE at Google"](https://www.usenix.org/publications/loginonline/evolution-sre-google) (;login:, 2024); [STPA on sre.google](https://sre.google/resources/practices-and-processes/stpa/); SRE book 33 |
@@ -50,6 +49,8 @@ Topics taken from the table above, now modules. Ranks of the others are unchange
   cover *Software Engineering at Google*): now [`modules/code-changes/`](modules/code-changes/),
   "Reliable code changes", in the Change safely track, from *Software Engineering at Google* 9, 11
   to 14, 22 and 23, SRE book 17 and BSRS 13.
+- **Debugging with traces** (was rank 4): now [`modules/debugging-traces/`](modules/debugging-traces/),
+  in the Observe and respond track, with OpenTelemetry's documentation added to its sources.
 
 ## Left out, and why
 

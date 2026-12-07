@@ -3,8 +3,8 @@
 A framework for teaching site reliability engineering (SRE) across Acme's engineering organisation:
 VPs and senior leaders, engineering managers, software engineers, data engineers, and the SREs and
 platform engineers who support them. It is organised into **tracks** (the SRE fundamentals first,
-then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 19
-modules and 40 sessions: about 30 hours in all.
+then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 20
+modules and 42 sessions: about 31 and a half hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -118,12 +118,13 @@ and error budgets, SLOs, monitoring and alerting, toil, and learning from failur
 
 ### Observe and respond
 
-Being ready when users are hurting: on-call and managing incidents.
+Being ready when users are hurting: on-call, managing incidents, and debugging with traces.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
 | [Being on-call](modules/on-call/) | 1. Sustainable on-call<br>2. Interrupts, playbooks and handovers | 90 min | SRE book 11, Workbook 8, SRE book 29, SRE book 28 | draft |
 | [Managing incidents](modules/incident-response/) | 1. Running an incident<br>2. Troubleshooting under pressure<br>3. Practising for incidents | 135 min | SRE book 14, SRE book C, Workbook 9, SRE book 12, SRE book 13, SRE book 28, SRE book 17 | draft |
+| [Debugging with traces](modules/debugging-traces/) | 1. Following a request<br>2. From alert to root cause | 90 min | SRE book 12, SRE book 6, Workbook 4, BSRS 15; OpenTelemetry documentation | draft |
 
 ### Change safely
 
@@ -190,7 +191,7 @@ which lists each role's sessions and AI skills; keep the two in step.
 | **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) · Reliable code changes | 12 |
 | **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 9 |
 | **SRE managers** | Practising SRE · Reliability for leaders · What SRE is · Service level objectives · Being on-call · Toil and automation · Postmortems · Production readiness · Capacity planning (session 1) · Working with the platform | 20 |
-| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 40 |
+| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 42 |
 
 ### What each path covers
 
@@ -203,6 +204,7 @@ On-call or Service owner add-on below covers it for those who need it.
 | SLOs and error budgets | Yes | Yes | Yes | Yes, for data | Yes |
 | Monitoring and alerting | Overview | Overview | Yes | Yes, for data | Yes |
 | Managing incidents | Overview | Overview | Yes | Yes | Yes |
+| Debugging with traces | | | Add-on | Add-on | Yes |
 | Postmortems | Overview | Yes | Yes | Yes | Yes |
 | Being on-call | Overview | Yes | Add-on | Add-on | Yes |
 | Releasing safely | Overview | Overview | Yes | Yes | Yes |
@@ -219,7 +221,7 @@ Two add-ons, for any role:
 
 | Add-on | For | Modules | Sessions |
 | --- | --- | --- | --- |
-| **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) | 4 |
+| **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) · Debugging with traces | 6 |
 | **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Reliable code changes · Handling overload · Capacity planning · Dependencies and journey SLOs · Disaster recovery and resilience testing · Security and reliability as one discipline · Production readiness | 18 |
 
 ### Rolling it out
