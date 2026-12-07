@@ -3,8 +3,8 @@
 A framework for teaching site reliability engineering (SRE) across Acme's engineering organisation:
 VPs and senior leaders, engineering managers, software engineers, data engineers, and the SREs and
 platform engineers who support them. It is organised into **tracks** (the SRE fundamentals first,
-then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 17
-modules and 36 sessions: about 27 hours in all.
+then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 18
+modules and 38 sessions: about 28 and a half hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -136,9 +136,9 @@ Shipping changes without hurting users: releases, rollouts and production readin
 
 ### Design for resilience
 
-Systems that degrade gracefully, grow with demand and recover: overload, cascading failures,
-capacity, availability across dependencies and user journeys, and disaster recovery and resilience
-testing.
+Systems that degrade gracefully, grow with demand, recover and resist attack: overload, cascading
+failures, capacity, availability across dependencies and user journeys, disaster recovery and
+resilience testing, and security and reliability as one discipline.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
@@ -146,6 +146,7 @@ testing.
 | [Capacity planning](modules/capacity-planning/) | 1. Planning for demand<br>2. Designing for scale | 90 min | SRE book 1, Workbook 11, Workbook 12 | draft |
 | [Dependencies and journey SLOs](modules/dependencies-journeys/) | 1. Availability across dependencies<br>2. SLOs for critical user journeys | 90 min | SRE book 3, Workbook 2, Workbook 3, BSRS 8, SWE at Google 21, SRE book 22; Treynor et al., "The Calculus of Service Availability" (2017) | draft |
 | [Disaster recovery and resilience testing](modules/disaster-recovery/) | 1. Designing for recovery<br>2. Testing resilience | 90 min | BSRS 9, BSRS 18, SRE book 26, BSRS 16, BSRS 8, SRE book 17, SWE at Google 14, BSRS 17; EU Regulation 2022/2554 (DORA) | draft |
+| [Security and reliability as one discipline](modules/security-reliability/) | 1. Least privilege and blast radius<br>2. Understandable systems, shared culture | 90 min | BSRS 1, BSRS 4, BSRS 5, BSRS 8, BSRS 6, BSRS 20, BSRS 21, SWE at Google 8, SWE at Google 9 | draft |
 
 ### Reliability by kind of system
 
@@ -187,7 +188,7 @@ which lists each role's sessions and AI skills; keep the two in step.
 | **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 10 |
 | **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 9 |
 | **SRE managers** | Practising SRE · Reliability for leaders · What SRE is · Service level objectives · Being on-call · Toil and automation · Postmortems · Production readiness · Capacity planning (session 1) · Working with the platform | 20 |
-| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 36 |
+| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 38 |
 
 ### What each path covers
 
@@ -208,6 +209,7 @@ On-call or Service owner add-on below covers it for those who need it.
 | Dependencies and journey SLOs | | Add-on | Add-on | Add-on | Yes |
 | Production readiness | Overview | Yes | Add-on | Add-on | Yes |
 | Disaster recovery and resilience testing | | | Add-on | Add-on | Yes |
+| Security and reliability | | | Add-on | Add-on | Yes |
 | Data integrity | | | | Yes | Yes |
 
 Two add-ons, for any role:
@@ -215,7 +217,7 @@ Two add-ons, for any role:
 | Add-on | For | Modules | Sessions |
 | --- | --- | --- | --- |
 | **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) | 4 |
-| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Handling overload · Capacity planning · Dependencies and journey SLOs · Disaster recovery and resilience testing · Production readiness | 14 |
+| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Handling overload · Capacity planning · Dependencies and journey SLOs · Disaster recovery and resilience testing · Security and reliability as one discipline · Production readiness | 16 |
 
 ### Rolling it out
 
