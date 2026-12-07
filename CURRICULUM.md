@@ -3,8 +3,8 @@
 A framework for teaching site reliability engineering (SRE) across Acme's engineering organisation:
 VPs and senior leaders, engineering managers, software engineers, data engineers, and the SREs and
 platform engineers who support them. It is organised into **tracks** (the SRE fundamentals first,
-then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 15
-modules and 32 sessions: about 24 hours in all.
+then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 16
+modules and 34 sessions: about 25 hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -136,12 +136,14 @@ Shipping changes without hurting users: releases, rollouts and production readin
 
 ### Design for resilience
 
-Systems that degrade gracefully and grow with demand: overload, cascading failures and capacity.
+Systems that degrade gracefully and grow with demand: overload, cascading failures, capacity, and
+availability across dependencies and user journeys.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
 | [Handling overload](modules/overload/) | 1. Graceful degradation<br>2. Cascading failures | 90 min | SRE book 21, Workbook 11, SRE book 22, Workbook 17 | draft |
 | [Capacity planning](modules/capacity-planning/) | 1. Planning for demand<br>2. Designing for scale | 90 min | SRE book 1, Workbook 11, Workbook 12 | draft |
+| [Dependencies and journey SLOs](modules/dependencies-journeys/) | 1. Availability across dependencies<br>2. SLOs for critical user journeys | 90 min | SRE book 3, Workbook 2, Workbook 3, BSRS 8, SWE at Google 21, SRE book 22; Treynor et al., "The Calculus of Service Availability" (2017) | draft |
 
 ### Reliability by kind of system
 
@@ -183,7 +185,7 @@ which lists each role's sessions and AI skills; keep the two in step.
 | **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 10 |
 | **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 9 |
 | **SRE managers** | Practising SRE · Reliability for leaders · What SRE is · Service level objectives · Being on-call · Toil and automation · Postmortems · Production readiness · Capacity planning (session 1) · Working with the platform | 20 |
-| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 32 |
+| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 34 |
 
 ### What each path covers
 
@@ -201,6 +203,7 @@ On-call or Service owner add-on below covers it for those who need it.
 | Releasing safely | Overview | Overview | Yes | Yes | Yes |
 | Toil and automation | Overview | Yes | Add-on | Add-on | Yes |
 | Overload and capacity | Overview | Overview | Add-on | Add-on | Yes |
+| Dependencies and journey SLOs | | Add-on | Add-on | Add-on | Yes |
 | Production readiness | Overview | Yes | Add-on | Add-on | Yes |
 | Data integrity | | | | Yes | Yes |
 
@@ -209,7 +212,7 @@ Two add-ons, for any role:
 | Add-on | For | Modules | Sessions |
 | --- | --- | --- | --- |
 | **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) | 4 |
-| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Handling overload · Capacity planning · Production readiness | 10 |
+| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Handling overload · Capacity planning · Dependencies and journey SLOs · Production readiness | 12 |
 
 ### Rolling it out
 

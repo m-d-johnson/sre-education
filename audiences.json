@@ -225,6 +225,8 @@
         "overload/session-2",
         "capacity-planning/session-1",
         "capacity-planning/session-2",
+        "dependencies-journeys/session-1",
+        "dependencies-journeys/session-2",
         "production-readiness/session-1",
         "production-readiness/session-2"
       ]

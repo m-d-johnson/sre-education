@@ -117,7 +117,7 @@ generator. These checks only keep the illustration from being misleading.
 
 ## Nice to have
 
-- [ ] A follow-up session on SLIs and SLOs for critical user journeys that cross several
+- [x] A follow-up session on SLIs and SLOs for critical user journeys that cross several
       services (the aim: one SLI per journey), once teams have SLOs on their own microservices.
 
 - [ ] Calculator (slide 14): presets for real Acme traffic volumes.
