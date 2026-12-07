@@ -527,7 +527,7 @@ const TOOLS = [
       type: 'object',
       properties: {
         area: { type: 'string', description: 'The area, such as org or curriculum (api_index lists them).' },
-        resource: { type: 'string', description: 'The resource, such as services, teams, people, sres, modules, skills, roles or exports.' },
+        resource: { type: 'string', description: 'The resource, such as services, teams, people, sres, modules, tracks, skills, roles or exports.' },
       },
       required: ['area', 'resource'],
       additionalProperties: false,
@@ -612,7 +612,7 @@ function invalidArguments(schema, args) {
 
 // --- MCP over stdio -----------------------------------------------------------------------------------
 
-const INSTRUCTIONS = `Read-only answers from the SRE education site's API (${describeBase}): which SRE covers a service, team or department, who works where and how to reach them, and the curriculum's modules, skills and roles. Use find_sre for "who is the SRE for…", search_people for the directory, and api_index for everything else. If something isn't listed, say so: never guess a person, team or contact detail. When the answers say the data is illustrative, say it's fictional.`
+const INSTRUCTIONS = `Read-only answers from the SRE education site's API (${describeBase}): which SRE covers a service, team or department, who works where and how to reach them, and the curriculum's tracks, modules, skills and roles (the "Fundamentals" track is where everyone starts). Use find_sre for "who is the SRE for…", search_people for the directory, and api_index for everything else. If something isn't listed, say so: never guess a person, team or contact detail. When the answers say the data is illustrative, say it's fictional.`
 
 process.stdout.on('error', (error) => {
   // The client has gone (EPIPE): nobody is left to answer.

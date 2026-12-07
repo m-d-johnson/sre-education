@@ -14,7 +14,7 @@ import { dirname, join, posix } from 'node:path'
 import { BOOKS } from '../packages/slidev-theme-sre-education/utils/books.js'
 import { apiAreas } from './api/areas.mjs'
 import { API_BASE, API_VERSION, buildApi } from './api/registry.mjs'
-import { byTrackAndOrder, componentText, CORE_TRACKS, COURSE, COURSE_TAGLINE, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage, withoutComments } from './lib.mjs'
+import { byTrackAndOrder, componentText, CORE_TRACKS, COURSE, COURSE_TAGLINE, isFundamental, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, trackInfo, usage, withoutComments } from './lib.mjs'
 import { publishForLanguageModels } from './llms.mjs'
 import { orgPageBody } from './org-page.mjs'
 import { illustrativeNote } from './org-views.mjs'
@@ -87,8 +87,11 @@ function moduleCard({ dir, pkg, meta }) {
       .flatMap(link => audiences.rolesOf('sessions', `${dir}/${link.path.replace(/\/$/, '')}`))),
   ]
   const status = meta.status ?? 'placeholder'
+  const startHere = isFundamental({ meta })
+    ? '<span class="tag start-here">Start here</span>'
+    : ''
   return `<article${rolesAttr(moduleRoles)}>
-  <header><h4><a href="${escape(dir)}/">${escape(meta.title ?? dir)}</a></h4><span class="tag ${escape(status)}">${escape(status)}</span></header>
+  <header><h4><a href="${escape(dir)}/">${escape(meta.title ?? dir)}</a></h4><span class="tags">${startHere}<span class="tag ${escape(status)}">${escape(status)}</span></span></header>
   <p>${escape(pkg.description ?? '')}</p>
   <p class="meta">${meta.sessions
     ? `${meta.sessions} × 45 minutes`
@@ -100,8 +103,11 @@ function moduleCard({ dir, pkg, meta }) {
 function trackSections(tracks) {
   return tracks.map((track) => {
     const cards = modules.filter(module => trackOf(module) === track).sort(byTrackAndOrder).map(moduleCard)
+    const about = trackInfo(track)?.description
     return cards.length
-      ? `<div class="cards"><h3>${escape(track)}</h3>\n${cards.join('\n')}\n</div>`
+      ? `<div class="cards"><h3>${escape(track)}</h3>\n${about
+        ? `<p class="track-about">${escape(about)}</p>\n`
+        : ''}${cards.join('\n')}\n</div>`
       : ''
   }).join('\n')
 }
@@ -111,7 +117,7 @@ const ownTracks = [
 ].sort()
 const curriculum = `<section class="group" id="curriculum">
 <h2>The SRE curriculum</h2>
-<p>Google's site reliability engineering methodology, in 45-minute sessions.</p>
+<p>Google's site reliability engineering methodology, in 45-minute sessions. Start with the fundamentals, the basics everything else builds on; take the other tracks as your team needs them.</p>
 ${trackSections(CORE_TRACKS)}
 </section>
 ${ownTracks.length

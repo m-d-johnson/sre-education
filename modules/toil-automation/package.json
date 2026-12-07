@@ -3,8 +3,8 @@
   "description": "Recognising toil, measuring it, and automating it away without building something worse.",
   "private": true,
   "sreEducation": {
-    "track": "Foundations",
-    "order": 3,
+    "track": "Fundamentals",
+    "order": 4,
     "title": "Toil and automation",
     "status": "draft",
     "sessions": 2,

@@ -16,7 +16,7 @@ the SRE book (for session 2), and do one dry run. Check
 ## What the module is for
 
 **Audience:** software engineers and engineering managers. It follows "What SRE is" in the
-Foundations track, but doesn't depend on it.
+Fundamentals track, but doesn't depend on it.
 
 **By the end of the module, people should:**
 

@@ -1,12 +1,13 @@
 # SRE education
 
-A curriculum that teaches site reliability engineering (SRE) to a whole engineering
-organisation, following Google's SRE methodology. It's written for six audiences: VPs and
-senior leaders, engineering managers, SRE managers, software engineers, data engineers, and SREs
-and platform engineers. It has **15 modules** in four **tracks**, made of **32 sessions of 45 minutes**
-(about 24 hours in all). Each session is a [Slidev](https://sli.dev) deck with speaker notes,
-with a presenter guide per module and handouts such as worksheets. Alongside the decks are
-**35 AI skills** that help teams put the practice to work on their own services.
+A curriculum that teaches site reliability engineering (SRE) to a whole engineering organisation,
+following Google's SRE methodology. It's written for six audiences: VPs and senior leaders,
+engineering managers, SRE managers, software engineers, data engineers, and SREs and platform
+engineers. It has **15 modules** in six **tracks** (the SRE fundamentals, then five broad
+categories), made of **32 sessions of 45 minutes** (about 24 hours in all). Each session is a
+[Slidev](https://sli.dev) deck with speaker notes, with a presenter guide per module and handouts
+such as worksheets. Alongside the decks are **35 AI skills** that help teams put the practice to
+work on their own services.
 
 **Acme isn't Google, and neither is your organisation.** Every session says so: its scale, teams
 and needs differ from Google's, so the numbers and details will too, but the principles are the
@@ -46,10 +47,15 @@ and the decks and AI skills are published together as one site with each release
 
 | Track | Modules |
 | --- | --- |
-| Foundations | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Toil and automation](modules/toil-automation/) · [Working with the platform](modules/working-with-platform/) |
-| Observe and respond | [Monitoring and alerting](modules/monitoring-alerting/) · [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Postmortems](modules/postmortems/) |
-| Build and run reliably | [Releasing safely](modules/release-engineering/) · [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Production readiness](modules/production-readiness/) |
-| For specific roles | [Reliability for leaders](modules/reliability-for-leaders/) · [Reliability for data pipelines](modules/data-pipelines/) · [Practising SRE](modules/practising-sre/) |
+| **Fundamentals** (start here) | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Monitoring and alerting](modules/monitoring-alerting/) · [Toil and automation](modules/toil-automation/) · [Postmortems](modules/postmortems/) |
+| Observe and respond | [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) |
+| Change safely | [Releasing safely](modules/release-engineering/) · [Production readiness](modules/production-readiness/) |
+| Design for resilience | [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) |
+| Reliability by kind of system | [Reliability for data pipelines](modules/data-pipelines/) |
+| Roles and ways of working | [Reliability for leaders](modules/reliability-for-leaders/) · [Practising SRE](modules/practising-sre/) · [Working with the platform](modules/working-with-platform/) |
+
+**Fundamentals** is the basics of SRE, and where to start; the other tracks are broad categories
+to take as a team needs them.
 
 Every module is a **draft**: written, checked and built, but not yet dry-run with an audience,
 and with the organisation's own facts marked as gaps (`TODO (maintainers)`) until they're
@@ -484,7 +490,8 @@ module only one role takes (it has no "What this means for you" slide).
 
 ### Modules beyond the SRE core
 
-The core tracks (Foundations, Observe and respond, Build and run reliably, For specific roles) teach
+The core tracks (Fundamentals, Observe and respond, Change safely, Design for resilience,
+Reliability by kind of system, Roles and ways of working) teach
 Google's SRE methodology. An organisation can add its own modules alongside them: secure coding, a
 cloud platform, its incident tooling. Give such a module its own track name:
 

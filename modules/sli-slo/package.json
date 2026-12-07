@@ -3,7 +3,7 @@
   "description": "SLIs, SLOs and error budgets: what they are, why they matter, and how to set one up for a microservice.",
   "private": true,
   "sreEducation": {
-    "track": "Foundations",
+    "track": "Fundamentals",
     "order": 2,
     "title": "Service level objectives",
     "status": "draft",

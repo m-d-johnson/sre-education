@@ -3,8 +3,8 @@
   "description": "For the SREs and platform engineers who support every team: SRE as a practice, reviews, facilitation and influence.",
   "private": true,
   "sreEducation": {
-    "track": "For specific roles",
-    "order": 3,
+    "track": "Roles and ways of working",
+    "order": 2,
     "title": "Practising SRE",
     "status": "draft",
     "sessions": 4,

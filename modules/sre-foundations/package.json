@@ -3,7 +3,7 @@
   "description": "What site reliability engineering is, where it came from, and why \"100% reliable\" is the wrong goal.",
   "private": true,
   "sreEducation": {
-    "track": "Foundations",
+    "track": "Fundamentals",
     "order": 1,
     "title": "What SRE is",
     "status": "draft",

@@ -3,8 +3,8 @@
   "description": "What the platform and SRE teams offer, why each default exists, and how your feedback shapes it.",
   "private": true,
   "sreEducation": {
-    "track": "Foundations",
-    "order": 4,
+    "track": "Roles and ways of working",
+    "order": 3,
     "title": "Working with the platform",
     "status": "draft",
     "sessions": 1,

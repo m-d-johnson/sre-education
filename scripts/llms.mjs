@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { dirname, join, posix } from 'node:path'
 import { API_BASE } from './api/registry.mjs'
 import { deckMarkdown } from './deck-markdown.mjs'
-import { byTrackAndOrder, CORE_TRACKS, COURSE, ORGANISATION, walk, withoutComments } from './lib.mjs'
+import { byTrackAndOrder, CORE_TRACKS, COURSE, isFundamental, ORGANISATION, trackInfo, walk, withoutComments } from './lib.mjs'
 import { directoryMarkdown, illustrativeNote, mappingsMarkdown } from './org-views.mjs'
 import { escape, page, renderMarkdown } from './site-html.mjs'
 
@@ -107,7 +107,9 @@ export function publishForLanguageModels({ out, modules, skills, audiences, assi
 
 ${pkg.description ?? ''}
 
-${meta.track ?? 'Other'} · ${meta.sessions ?? sessions.length} × 45 minutes · ${meta.status ?? 'placeholder'}
+${meta.track ?? 'Other'}${isFundamental({ meta })
+  ? ' (the SRE fundamentals: start here)'
+  : ''} · ${meta.sessions ?? sessions.length} × 45 minutes · ${meta.status ?? 'placeholder'}
 
 ## Sessions
 
@@ -193,9 +195,13 @@ ${fullBody}`
 
 Every page here has a Markdown copy at its address plus \`.md\` (\`index.html.md\` for a folder), and the links below point at them. A session's copy holds the text of each slide and the presenter's speaker notes. [llms-full.txt](${url('llms-full.txt')}) has every session and skill in one file (about ${fullTokens} tokens). ${ORGANISATION} stands for the organisation using the course; examples marked illustrative are invented. The course teaches by persuasion, not mandate: SREs advise and review when asked.
 
-${tracks.map(track => `## Curriculum: ${track}
+${tracks.map(track => `## Curriculum: ${track}${trackInfo(track)?.fundamental
+  ? ' (start here)'
+  : ''}
 
-${moduleEntries.filter(entry => trackOf(entry) === track).flatMap(({ dir, meta, pkg, sessions }) => [
+${trackInfo(track)?.description
+  ? `${trackInfo(track).description}\n\n`
+  : ''}${moduleEntries.filter(entry => trackOf(entry) === track).flatMap(({ dir, meta, pkg, sessions }) => [
   `- [${meta.title ?? dir}](${url(`${dir}/index.html.md`)}): ${pkg.description ?? ''} ${meta.sessions ?? sessions.length} × 45 minutes, ${meta.status ?? 'placeholder'}.`,
   ...sessions.filter(s => s.markdown).map(s => `- [${meta.title ?? dir}, ${s.label.replace(/^Session (\d+):/, 'session $1:')}](${url(s.markdown)}): ${s.roles.length
     ? `for ${s.roles.join(', ')}`

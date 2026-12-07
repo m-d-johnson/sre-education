@@ -1,6 +1,6 @@
 # Monitoring and alerting
 
-The `monitoring-alerting` module of [SRE education](../../README.md), in the **Observe and respond**
+The `monitoring-alerting` module of [SRE education](../../README.md), in the **Fundamentals**
 track. See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been

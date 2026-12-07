@@ -3,8 +3,8 @@
   "description": "Forecasting demand, provisioning for it, and designing systems with real numbers.",
   "private": true,
   "sreEducation": {
-    "track": "Build and run reliably",
-    "order": 10,
+    "track": "Design for resilience",
+    "order": 2,
     "title": "Capacity planning",
     "status": "draft",
     "sessions": 2,

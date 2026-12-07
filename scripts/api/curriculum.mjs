@@ -1,6 +1,6 @@
 // The API's curriculum area: the modules and their sessions, the AI skills, and who each is for,
 // from each module's package.json, skills/README.md and audiences.json.
-import { readAudiences, readModules, readSkillsIndex, SKILL_STAGES } from '../lib.mjs'
+import { byTrackAndOrder, CORE_TRACKS, isFundamental, readAudiences, readModules, readSkillsIndex, SKILL_STAGES, trackInfo } from '../lib.mjs'
 import { collection } from './registry.mjs'
 
 /** `modules` are the ones the site publishes (build-site passes its list), so every channel agrees. */
@@ -30,6 +30,21 @@ export function curriculumArea({ skillsIndex, modules: published = readModules()
     },
   ])))
 
+  // Tracks: the core ones in curriculum order, then any of the organisation's own, by name.
+  const trackOf = module => module.meta.track ?? 'Other'
+  const trackId = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const trackRef = name => ({
+    id: trackId(name),
+    name,
+    href: `curriculum/tracks/${trackId(name)}.json`,
+  })
+  const trackNames = [
+    ...CORE_TRACKS.filter(name => modules.some(module => trackOf(module) === name)),
+    ...[
+      ...new Set(modules.map(trackOf)),
+    ].filter(name => !CORE_TRACKS.includes(name)).sort(),
+  ]
+
   return {
     id: 'curriculum',
     title: 'Curriculum',
@@ -39,11 +54,13 @@ export function curriculumArea({ skillsIndex, modules: published = readModules()
         name: 'modules',
         schema: 'Module',
         title: 'Modules',
-        description: 'A module: its track, status, description and sessions, with who each session is for.',
+        description: 'A module: its track (and whether it\'s one of the SRE fundamentals), status, description and sessions, with who each session is for.',
         items: () => modules.map(module => ({
           id: module.dir,
           name: module.meta.title ?? module.dir,
-          track: module.meta.track ?? 'Other',
+          track: trackOf(module),
+          trackRef: trackRef(trackOf(module)),
+          fundamental: isFundamental(module),
           status: module.meta.status ?? 'placeholder',
           description: module.pkg.description ?? '',
           url: `${module.dir}/`,
@@ -51,6 +68,27 @@ export function curriculumArea({ skillsIndex, modules: published = readModules()
         })),
         listOperationId: 'listModules',
         getOperationId: 'getModule',
+      }),
+      collection({
+        name: 'tracks',
+        schema: 'Track',
+        title: 'Tracks',
+        description: 'The curriculum\'s tracks, in order: the SRE fundamentals (where to start), then broad categories to take as needed, then any of the organisation\'s own.',
+        items: () => trackNames.map((name, index) => ({
+          id: trackId(name),
+          name,
+          description: trackInfo(name)?.description ?? '',
+          fundamental: trackInfo(name)?.fundamental ?? false,
+          core: CORE_TRACKS.includes(name),
+          order: index + 1,
+          modules: modules.filter(module => trackOf(module) === name).sort(byTrackAndOrder).map(module => ({
+            id: module.dir,
+            name: module.meta.title ?? module.dir,
+            href: `curriculum/modules/${module.dir}.json`,
+          })),
+        })),
+        listOperationId: 'listTracks',
+        getOperationId: 'getTrack',
       }),
       collection({
         name: 'skills',

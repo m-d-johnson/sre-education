@@ -1,10 +1,10 @@
 # The SRE education curriculum
 
-A framework for teaching site reliability engineering (SRE) across Acme's engineering
-organisation: VPs and senior leaders, engineering managers, software engineers, data engineers,
-and the SREs and platform engineers who support them. It is organised into **tracks**, each made
-of **modules**, each made of **45-minute sessions**. There are 15 modules and 32 sessions: about
-24 hours in all.
+A framework for teaching site reliability engineering (SRE) across Acme's engineering organisation:
+VPs and senior leaders, engineering managers, software engineers, data engineers, and the SREs and
+platform engineers who support them. It is organised into **tracks** (the SRE fundamentals first,
+then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 15
+modules and 32 sessions: about 24 hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -97,48 +97,70 @@ Rules of thumb:
 
 ## Tracks and modules
 
-### Foundations
+The first track, **Fundamentals**, is the basics of SRE: where to start. The other five are
+broad categories, to take as a team needs them. The track names and descriptions live in
+`TRACKS` in `scripts/lib.mjs`, which the site, the API (`curriculum/tracks`) and `llms.txt` read;
+a module's track is `"track"` under `"sreEducation"` in its `package.json`.
 
-What SRE is, and the ideas everything else builds on: risk, SLOs and toil.
+### Fundamentals
+
+**Start here.** The basics of Google's SRE methodology that everything else builds on: risk
+and error budgets, SLOs, monitoring and alerting, toil, and learning from failure. Ten sessions,
+7.5 hours. Each role's learning path below takes them at the depth its job needs.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
 | [What SRE is](modules/sre-foundations/) | 1. SRE in a nutshell<br>2. Embracing risk | 90 min | SRE book 1, Workbook 1, SRE book 3, SRE book A | draft |
 | [Service level objectives](modules/sli-slo/) | 1. What they are, and why<br>2. How to set one up | 90 min | SRE book 4, Workbook 2, Workbook 5 | draft |
+| [Monitoring and alerting](modules/monitoring-alerting/) | 1. What to monitor<br>2. Alerts that matter | 90 min | SRE book 6, Workbook 4, SRE book 10, Workbook 5 | draft |
 | [Toil and automation](modules/toil-automation/) | 1. Recognising toil<br>2. Automating it away | 90 min | SRE book 5, Workbook 6, SRE book 7, SRE book 9, Workbook 7 | draft |
-| [Working with the platform](modules/working-with-platform/) | 1. Paved roads | 45 min | SRE book 32, Workbook 18 | draft |
+| [Postmortems](modules/postmortems/) | 1. Blameless postmortems<br>2. From postmortem to change | 90 min | SRE book 15, SRE book D, Workbook 10, SRE book 16, Workbook C | draft |
 
 ### Observe and respond
 
-Knowing when users are hurting, and what to do about it: monitoring, on-call, incidents and postmortems.
+Being ready when users are hurting: on-call and managing incidents.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
-| [Monitoring and alerting](modules/monitoring-alerting/) | 1. What to monitor<br>2. Alerts that matter | 90 min | SRE book 6, Workbook 4, SRE book 10, Workbook 5 | draft |
 | [Being on-call](modules/on-call/) | 1. Sustainable on-call<br>2. Interrupts, playbooks and handovers | 90 min | SRE book 11, Workbook 8, SRE book 29, SRE book 28 | draft |
 | [Managing incidents](modules/incident-response/) | 1. Running an incident<br>2. Troubleshooting under pressure<br>3. Practising for incidents | 135 min | SRE book 14, SRE book C, Workbook 9, SRE book 12, SRE book 13, SRE book 28, SRE book 17 | draft |
-| [Postmortems](modules/postmortems/) | 1. Blameless postmortems<br>2. From postmortem to change | 90 min | SRE book 15, SRE book D, Workbook 10, SRE book 16, Workbook C | draft |
 
-### Build and run reliably
+### Change safely
 
-Changing and growing services without hurting users: releases, overload, capacity and production readiness.
+Shipping changes without hurting users: releases, rollouts and production readiness.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
 | [Releasing safely](modules/release-engineering/) | 1. Release engineering<br>2. Canaries and progressive rollouts | 90 min | SRE book 8, Workbook 14, Workbook 16, SRE book 27, SRE book E | draft |
-| [Handling overload](modules/overload/) | 1. Graceful degradation<br>2. Cascading failures | 90 min | SRE book 21, Workbook 11, SRE book 22, Workbook 17 | draft |
-| [Capacity planning](modules/capacity-planning/) | 1. Planning for demand<br>2. Designing for scale | 90 min | SRE book 1, Workbook 11, Workbook 12 | draft |
 | [Production readiness](modules/production-readiness/) | 1. What production-ready means<br>2. Running a readiness review | 90 min | SRE book 32, SRE book B, Workbook 18, SRE book 27 | draft |
 
-### For specific roles
+### Design for resilience
 
-Sessions for leaders, data engineers, and the SREs and platform engineers who support everyone else.
+Systems that degrade gracefully and grow with demand: overload, cascading failures and capacity.
+
+| Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
+| --- | --- | --- | --- | --- |
+| [Handling overload](modules/overload/) | 1. Graceful degradation<br>2. Cascading failures | 90 min | SRE book 21, Workbook 11, SRE book 22, Workbook 17 | draft |
+| [Capacity planning](modules/capacity-planning/) | 1. Planning for demand<br>2. Designing for scale | 90 min | SRE book 1, Workbook 11, Workbook 12 | draft |
+
+### Reliability by kind of system
+
+The practices applied to systems that aren't request and response services, such as data
+pipelines.
+
+| Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
+| --- | --- | --- | --- | --- |
+| [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | draft |
+
+### Roles and ways of working
+
+For leaders, for SREs and platform engineers, and for working with the platform.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
 | [Reliability for leaders](modules/reliability-for-leaders/) | 1. Reliability as a business decision<br>2. What we ask of teams, and why | 90 min | SRE book 3, SRE book 4, Workbook 21, SRE book 1, SRE book 14, SRE book 15, SRE book 11, SRE book 8 | draft |
-| [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | draft |
 | [Practising SRE](modules/practising-sre/) | 1. From DevOps to SRE<br>2. Reviewing SLOs and readiness<br>3. Facilitating learning<br>4. Influence and teaching | 180 min | Workbook 1, Workbook 20, Workbook 18, Workbook 2, Workbook A, SRE book 32, SRE book 15, SRE book 28, Workbook 9, Workbook 21, SRE book 31, Workbook 19 | draft |
+| [Working with the platform](modules/working-with-platform/) | 1. Paved roads | 45 min | SRE book 32, Workbook 18 | draft |
 
 ### Beyond the SRE core: your organisation's own modules
 

@@ -3,8 +3,8 @@
   "description": "What to measure, and how to page people only when users are hurting.",
   "private": true,
   "sreEducation": {
-    "track": "Observe and respond",
-    "order": 4,
+    "track": "Fundamentals",
+    "order": 3,
     "title": "Monitoring and alerting",
     "status": "draft",
     "sessions": 2,

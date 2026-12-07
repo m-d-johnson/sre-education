@@ -3,8 +3,8 @@
   "description": "What \"ready for production\" means, and how to review a service against it.",
   "private": true,
   "sreEducation": {
-    "track": "Build and run reliably",
-    "order": 11,
+    "track": "Change safely",
+    "order": 2,
     "title": "Production readiness",
     "status": "draft",
     "sessions": 2,
