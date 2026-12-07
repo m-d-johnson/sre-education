@@ -15,11 +15,11 @@
     "modules/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "node scripts/build-modules.mjs build",
     "check": "npm run lint && npm run lint:md && node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && node scripts/check-audiences.mjs && node scripts/check-sre-assignments.mjs && node scripts/check-api.mjs && node scripts/check-mcp.mjs && node scripts/check-fixtures.mjs && npm test && npm run check:skills && npm run check --workspaces --if-present",
     "test": "node --test --experimental-test-coverage --test-coverage-include=\"scripts/**\" --test-coverage-include=\"packages/**/*.{js,ts}\" --test-coverage-include=\"mcp/**\" --test-coverage-lines=84 --test-coverage-branches=85 --test-coverage-functions=88 \"tests/*.test.mjs\"",
     "test:quick": "node --test \"tests/*.test.mjs\"",
-    "build:site": "npm run build:site --workspaces --if-present && node scripts/build-site.mjs",
+    "build:site": "node scripts/build-modules.mjs site && node scripts/build-site.mjs",
     "serve:site": "node scripts/serve-site.mjs",
     "pdf": "node scripts/export-pdfs.mjs",
     "check:sessions": "node scripts/check-sessions.mjs",

@@ -388,6 +388,7 @@ Environment variables, all optional:
 | `HOST` | `npm run serve:site` | The interface to listen on (default `127.0.0.1`; the Docker image uses `0.0.0.0`) |
 | `SITE_DIR` | `npm run serve:site` | Serve another built site, such as an unzipped release |
 | `SRE_ASSIGNMENTS_FILE` | The build, `npm run check` | Read another assignments file instead of `sre-assignments.json` |
+| `BUILD_CONCURRENCY` | `npm run build`, `npm run build:site` | How many modules build at once (default: as many as the CPUs allow, and 1 GiB of memory each) |
 | `SRE_EDUCATION_VERSION` | `npm run build:site` | The release number shown on the index and written to `version.txt` (CI sets it) |
 | `SRE_EDUCATION_IN_CONTAINER` | Module previews | Set in the Docker image, so previews listen on every interface |
 | `SRE_API_BASE`, `SRE_API_TIMEOUT_MS` | The MCP server | Where the API is, and how long to wait: see [`mcp/README.md`](mcp/README.md#settings) |

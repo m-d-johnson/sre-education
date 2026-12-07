@@ -23,6 +23,7 @@ a presenter guide, and handouts. All decks share one theme.
 | `packages/slidev-theme-sre-education/` | The shared theme and **style guide** (its README): tokens, fonts, layouts, footer, utility classes, and the `Card`, `Callout`, `Activity`, `SreRef`, `Placeholder`, `OurCommitments`, `NotGoogle`, `QrCode`, `NameWheel` and `SreLogo` components |
 | `scripts/lib.mjs` | Shared helpers every script uses: modules, decks, slides, tokens, reporting. Read it before writing a script |
 | `scripts/module.mjs` | A module's `dev`, `build`, `site` and `check` commands; every module's npm scripts call it |
+| `scripts/build-modules.mjs` | `npm run build` and `npm run build:site` build the modules through it, several at once (as many as the CPUs and memory allow; `BUILD_CONCURRENCY` overrides). A module's own sessions build one at a time: Slidev shares `node_modules/.slidev/` between them, and parallel builds of one module fail intermittently |
 | `scripts/new-module.mjs`, `templates/module/` | `npm run new-module` creates a module on the session template |
 | `scripts/check-notes.mjs` | Checks a deck has one `# Title` heading and one speaker-notes comment per slide |
 | `scripts/build-site.mjs` | Assembles every module's `site/` into one site with an index page, filtered by role, and a "Find your SRE" tool |
@@ -513,6 +514,10 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
   dropped from the session's Markdown copy that language models read (`<module>/session-N/index.html.md`).
 - **`p` and `f` are not shortcuts in this Slidev version.** Presenter mode and fullscreen are
   toolbar buttons; presenter mode is also at `/#/presenter`.
+- **Don't build two sessions of one module at once.** Slidev writes a module's generated files to
+  its `node_modules/.slidev/`, and concurrent builds there intermittently fail with
+  `MISSING_EXPORT … import-glob`. `scripts/build-modules.mjs` builds modules in parallel and each
+  module's sessions in turn.
 - **Decks use `routerMode: hash`.** Build with `--base ./` to serve from any path. A build still
   has to be served over HTTP, not opened from disk.
 
