@@ -64,7 +64,8 @@ With only Docker installed: `docker compose run --rm --build dev` runs the check
 - **Never invent the organisation's facts:** no made-up policy, team, tool, number or incident.
   Mark the gap with `<Placeholder>` on the slide and `TODO (maintainers)` in the notes, and add
   it to [`TODO.md`](TODO.md).
-- **Google's SRE books are the reference.** Cite chapters with `<SreRef>`, and attribute
+- **Google's SRE books are the reference,** with *Building Secure and Reliable Systems* and
+  *Software Engineering at Google*. Cite chapters with `<SreRef>`, and attribute
   Google's numbers to Google.
 - **Use the theme:** `Card`, `Callout`, `Activity`, `Placeholder`, `SreRef`; theme colours, never
   raw ones; Carbon icons, never emoji.

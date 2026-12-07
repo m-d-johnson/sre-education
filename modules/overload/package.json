@@ -3,8 +3,8 @@
   "description": "Degrading gracefully under too much load, and stopping one failure from becoming many.",
   "private": true,
   "sreEducation": {
-    "track": "Build and run reliably",
-    "order": 9,
+    "track": "Design for resilience",
+    "order": 1,
     "title": "Handling overload",
     "status": "draft",
     "sessions": 2,

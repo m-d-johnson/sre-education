@@ -1,6 +1,6 @@
 # Toil and automation
 
-The `toil-automation` module of [SRE education](../../README.md), in the **Foundations** track.
+The `toil-automation` module of [SRE education](../../README.md), in the **Fundamentals** track.
 See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Both sessions are written and checked in a browser. They haven't been

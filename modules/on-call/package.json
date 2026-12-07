@@ -4,7 +4,7 @@
   "private": true,
   "sreEducation": {
     "track": "Observe and respond",
-    "order": 5,
+    "order": 1,
     "title": "Being on-call",
     "status": "draft",
     "sessions": 2,

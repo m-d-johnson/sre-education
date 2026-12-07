@@ -1,7 +1,7 @@
 # Working with the platform
 
-The `working-with-platform` module of [SRE education](../../README.md), in the **Foundations** track.
-See the [curriculum](../../CURRICULUM.md) for where it fits.
+The `working-with-platform` module of [SRE education](../../README.md), in the **Roles and ways of
+working** track. See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
 > dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see

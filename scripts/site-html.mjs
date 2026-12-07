@@ -51,6 +51,9 @@ const CSS = `
   .tag { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: .15rem .55rem; border-radius: 99px; white-space: nowrap; background: var(--sre-primary-soft); color: var(--sre-primary-strong); }
   .tag.placeholder { background: var(--sre-warn-soft); color: var(--sre-warn); }
   .tag.ready { background: var(--sre-ok-soft); color: var(--sre-ok); }
+  .tag.start-here { background: var(--sre-accent-soft); color: var(--sre-accent-ink); }
+  .tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem; }
+  .track-about { grid-column: 1 / -1; margin: 0 0 .2rem; color: var(--sre-muted); max-width: 48rem; }
   nav { display: flex; flex-direction: column; gap: .25rem; margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--sre-line); }
   a { color: var(--sre-primary); text-underline-offset: 3px; }
   nav a, .brand { text-decoration: none; }

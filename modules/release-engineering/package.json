@@ -3,8 +3,8 @@
   "description": "Building, configuring and rolling out changes so that releases are routine, not risky.",
   "private": true,
   "sreEducation": {
-    "track": "Build and run reliably",
-    "order": 8,
+    "track": "Change safely",
+    "order": 1,
     "title": "Releasing safely",
     "status": "draft",
     "sessions": 2,

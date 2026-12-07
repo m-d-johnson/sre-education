@@ -20,13 +20,49 @@ export const COURSE_TAGLINE = themeDefaults.courseTagline
 /** The organisation the curriculum is for ("Acme" in the generic version): the theme's default. */
 export const ORGANISATION = themeDefaults.organisation ?? 'Your organisation'
 
-/** The core SRE tracks, in order. Modules in any other track are an organisation's own. */
-export const CORE_TRACKS = [
-  'Foundations',
-  'Observe and respond',
-  'Build and run reliably',
-  'For specific roles',
-]
+/**
+ * The core SRE tracks, in order: the fundamentals everyone starts with, then broad categories
+ * people take as they need them. Modules in any other track are an organisation's own. The site,
+ * the API and llms.txt all read the names, descriptions and which track is the fundamentals here.
+ */
+export const TRACKS = [
+  {
+    name: 'Fundamentals',
+    fundamental: true,
+    description: 'The basics of Google\'s SRE methodology that everything else builds on: risk and error budgets, SLOs, monitoring and alerting, toil, and learning from failure.',
+  },
+  {
+    name: 'Observe and respond',
+    description: 'Being ready when users are hurting: on-call and managing incidents.',
+  },
+  {
+    name: 'Change safely',
+    description: 'Shipping changes without hurting users: releases, rollouts and production readiness.',
+  },
+  {
+    name: 'Design for resilience',
+    description: 'Systems that degrade gracefully and grow with demand: overload, cascading failures and capacity.',
+  },
+  {
+    name: 'Reliability by kind of system',
+    description: 'The practices applied to systems that aren\'t request and response services, such as data pipelines.',
+  },
+  {
+    name: 'Roles and ways of working',
+    description: 'For leaders, for SREs and platform engineers, and for working with the platform.',
+  },
+].map(track => ({ fundamental: false, ...track }))
+
+export const CORE_TRACKS = TRACKS.map(track => track.name)
+
+/** The SRE fundamentals: the basics of the methodology, and where to start. */
+export const FUNDAMENTALS_TRACK = TRACKS.find(track => track.fundamental).name
+
+/** The core track called `name`, or undefined for an organisation's own track. */
+export const trackInfo = name => TRACKS.find(track => track.name === name)
+
+/** Whether a module (from readModules()) is one of the SRE fundamentals. */
+export const isFundamental = module => module.meta.track === FUNDAMENTALS_TRACK
 
 /** Files git tracks (under `dir`, if given) that still exist. Exits with a usage error outside a git checkout. */
 export function gitFiles(dir = '.') {

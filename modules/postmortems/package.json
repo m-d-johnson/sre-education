@@ -3,8 +3,8 @@
   "description": "Learning from failure without blame, and turning what you learn into change.",
   "private": true,
   "sreEducation": {
-    "track": "Observe and respond",
-    "order": 7,
+    "track": "Fundamentals",
+    "order": 5,
     "title": "Postmortems",
     "status": "draft",
     "sessions": 2,

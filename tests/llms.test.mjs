@@ -34,6 +34,15 @@ describe('slideMarkdown', () => {
       '[SRE workbook, chapter 2: SLOs](https://sre.google/workbook/implementing-slos/)',
     )
     assert.equal(slideMarkdown('<SreRef ch="4" title="SLOs" book="sre-book" slug="service-level-objectives" />').split(',')[0], '[SRE book')
+    assert.equal(
+      slideMarkdown('<SreRef book="bsrs" ch="8" title="Design for Resilience" />'),
+      '[Building Secure and Reliable Systems, chapter 8: Design for Resilience](https://google.github.io/building-secure-and-reliable-systems/raw/ch08.html)',
+    )
+    assert.equal(
+      slideMarkdown('<SreRef book="swe-book" ch="24" title="Continuous Delivery" />'),
+      '[Software Engineering at Google, chapter 24: Continuous Delivery](https://abseil.io/resources/swe-book/html/ch24.html)',
+    )
+    assert.equal(slideMarkdown('<SreRef book="unknown" ch="1" title="Only the title" />'), 'Only the title')
   })
 
   it('uses the components\' own words for commitments and the NotGoogle line', () => {
@@ -153,7 +162,7 @@ describe('publishForLanguageModels', () => {
         pkg: { description: 'A module for the tests.' },
         meta: {
           title: 'Demo module',
-          track: 'Foundations',
+          track: 'Fundamentals',
           status: 'ready',
           links: [
             { path: 'session-1/', label: 'Session 1: Why' },
@@ -186,7 +195,7 @@ describe('publishForLanguageModels', () => {
     const read = path => readFileSync(join(out, path), 'utf8')
     assert.equal(read('llms.txt'), llms)
     assert.equal(read('llms-full.txt'), fullText)
-    assert.match(llms, /## Curriculum: Foundations\n\n- \[Demo module\]\(https:\/\/site\.example\.test\/demo-module\/index\.html\.md\): A module for the tests\. 2 × 45 minutes, ready\./)
+    assert.match(llms, /## Curriculum: Fundamentals \(start here\)\n\nThe basics[^\n]+\n\n- \[Demo module\]\(https:\/\/site\.example\.test\/demo-module\/index\.html\.md\): A module for the tests\. 2 × 45 minutes, ready\./)
     assert.match(llms, /\[Demo module, session 1: Why\]\(https:\/\/site\.example\.test\/demo-module\/session-1\/index\.html\.md\): for Engineers/)
     assert.doesNotMatch(llms, /session 2/, 'a session without a deck has no copy to link')
     assert.match(llms, /Illustrative data: Example Co is fictional/)

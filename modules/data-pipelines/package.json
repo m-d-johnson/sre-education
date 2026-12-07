@@ -3,8 +3,8 @@
   "description": "SLIs, SLOs and operations for data engineers: freshness, completeness and correctness, and keeping data safe.",
   "private": true,
   "sreEducation": {
-    "track": "For specific roles",
-    "order": 2,
+    "track": "Reliability by kind of system",
+    "order": 1,
     "title": "Reliability for data pipelines",
     "status": "draft",
     "sessions": 2,

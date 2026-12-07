@@ -1,7 +1,7 @@
 # Releasing safely
 
-The `release-engineering` module of [SRE education](../../README.md), in the **Build and run
-reliably** track. See the [curriculum](../../CURRICULUM.md) for where it fits.
+The `release-engineering` module of [SRE education](../../README.md), in the **Change safely**
+track. See the [curriculum](../../CURRICULUM.md) for where it fits.
 
 > **Status: draft.** Every session is written and checked in a browser. It hasn't been
 > dry-run or reviewed by an SRE yet, and some slides wait on Acme facts: see

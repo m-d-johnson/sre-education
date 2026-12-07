@@ -9,9 +9,10 @@ A curriculum for teaching site reliability engineering (SRE) across Acme's engin
 following Google's SRE methodology. The audiences are VPs and senior leaders, engineering managers,
 SRE managers, software engineers, data engineers, and SREs and platform engineers (many of whom came
 from DevOps and are new to the SRE methodology themselves). Each role has a learning path in
-`CURRICULUM.md`. It's made of **modules**, grouped into four **tracks**, and every module is made of
-**45-minute sessions**: [Slidev](https://sli.dev) decks with speaker notes, a presenter guide, and
-handouts. All decks share one theme.
+`CURRICULUM.md`. It's made of **modules**, grouped into six **tracks** (**Fundamentals**, the basics
+and where to start, then five broad categories, all listed in `TRACKS` in `scripts/lib.mjs`), and
+every module is made of **45-minute sessions**: [Slidev](https://sli.dev) decks with speaker notes,
+a presenter guide, and handouts. All decks share one theme.
 
 | File or folder | What it is |
 | --- | --- |
@@ -306,8 +307,13 @@ When writing one:
 
 ## Rules for every module
 
-1. **Google's SRE books are the reference.** Cite chapters with `<SreRef>`; the slug is the last
-   part of the chapter's URL on sre.google, and the table of contents is the place to check it.
+1. **Google's SRE books are the reference,** with *Building Secure and Reliable Systems* and
+   *Software Engineering at Google* where a session needs them (`CURRICULUM.md` lists all four).
+   Cite chapters with `<SreRef>`. For the SRE book and workbook the slug is the last part of the
+   chapter's URL on sre.google, and the table of contents is the place to check it; the other two
+   are addressed by chapter number (`<SreRef book="bsrs" ch="8" title="…" />`, `book="swe-book"`).
+   The books and their addresses live in the theme's `utils/books.js`; `npm run check` reports a
+   citation it can't link.
    Attribute Google's numbers to Google ("Google's SREs report…"), never present them as Acme's.
 2. **Sessions are 45 minutes,** on the template in
    [`CURRICULUM.md`](CURRICULUM.md#the-45-minute-session): cover, objectives, plan (with

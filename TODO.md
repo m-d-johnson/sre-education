@@ -8,21 +8,21 @@ detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
 
 | Module | Track | Sessions | Status | Next |
 | --- | --- | --- | --- | --- |
-| [What SRE is](modules/sre-foundations/) | Foundations | 2 | draft | Acme facts, dry run, review |
-| [Service level objectives](modules/sli-slo/) | Foundations | 2 | draft | Acme facts ([launch TODO](modules/sli-slo/LAUNCH-TODO.md)), dry run, review |
-| [Toil and automation](modules/toil-automation/) | Foundations | 2 | draft | Acme facts, dry run, review |
-| [Monitoring and alerting](modules/monitoring-alerting/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
+| [What SRE is](modules/sre-foundations/) | Fundamentals | 2 | draft | Acme facts, dry run, review |
+| [Service level objectives](modules/sli-slo/) | Fundamentals | 2 | draft | Acme facts ([launch TODO](modules/sli-slo/LAUNCH-TODO.md)), dry run, review |
+| [Monitoring and alerting](modules/monitoring-alerting/) | Fundamentals | 2 | draft | Acme facts, dry run, review |
+| [Toil and automation](modules/toil-automation/) | Fundamentals | 2 | draft | Acme facts, dry run, review |
+| [Postmortems](modules/postmortems/) | Fundamentals | 2 | draft | Acme facts, dry run, review |
 | [Being on-call](modules/on-call/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Managing incidents](modules/incident-response/) | Observe and respond | 3 | draft | Acme facts, dry run, review |
-| [Postmortems](modules/postmortems/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
-| [Releasing safely](modules/release-engineering/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
-| [Handling overload](modules/overload/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
-| [Capacity planning](modules/capacity-planning/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
-| [Production readiness](modules/production-readiness/) | Build and run reliably | 2 | draft | Acme facts, dry run, review |
-| [Working with the platform](modules/working-with-platform/) | Foundations | 1 | draft | Acme facts, dry run, review |
-| [Reliability for leaders](modules/reliability-for-leaders/) | For specific roles | 2 | draft | Acme facts, dry run, review |
-| [Reliability for data pipelines](modules/data-pipelines/) | For specific roles | 2 | draft | Acme facts, dry run, review |
-| [Practising SRE](modules/practising-sre/) | For specific roles | 4 | draft | Acme facts, dry run, review |
+| [Releasing safely](modules/release-engineering/) | Change safely | 2 | draft | Acme facts, dry run, review |
+| [Production readiness](modules/production-readiness/) | Change safely | 2 | draft | Acme facts, dry run, review |
+| [Handling overload](modules/overload/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
+| [Capacity planning](modules/capacity-planning/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
+| [Reliability for data pipelines](modules/data-pipelines/) | Reliability by kind of system | 2 | draft | Acme facts, dry run, review |
+| [Reliability for leaders](modules/reliability-for-leaders/) | Roles and ways of working | 2 | draft | Acme facts, dry run, review |
+| [Practising SRE](modules/practising-sre/) | Roles and ways of working | 4 | draft | Acme facts, dry run, review |
+| [Working with the platform](modules/working-with-platform/) | Roles and ways of working | 1 | draft | Acme facts, dry run, review |
 
 `draft` means written and checked in a browser, but not dry-run or reviewed. `placeholder`
 means an outline on the 45-minute template. See [`CURRICULUM.md`](CURRICULUM.md#module-status).

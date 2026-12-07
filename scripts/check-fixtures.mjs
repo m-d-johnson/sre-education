@@ -79,7 +79,7 @@ async function lintModule(what, options) {
   const files = moduleFiles({
     name: 'fixture-module',
     title: 'Fixture',
-    track: 'Foundations',
+    track: 'Fundamentals',
     sessions: 1,
     ...options,
   })

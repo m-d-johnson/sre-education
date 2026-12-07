@@ -7,10 +7,13 @@ import {
   asList,
   byTrackAndOrder,
   componentText,
+  CORE_TRACKS,
   deckSlides,
   frontmatterOf,
+  FUNDAMENTALS_TRACK,
   gitFiles,
   isFence,
+  isFundamental,
   notesText,
   personEntry,
   plural,
@@ -28,6 +31,8 @@ import {
   sreAssignmentsFile,
   sreAssignmentsFilesToCheck,
   toLf,
+  trackInfo,
+  TRACKS,
   visibleText,
   walk,
   withoutComments,
@@ -177,15 +182,15 @@ describe('byTrackAndOrder', () => {
     const sorted = [
       mod('Zebra track', 1),
       mod('Observe and respond', 2),
-      mod('Foundations', 5),
+      mod('Fundamentals', 5),
       mod('Alpha track', 1),
-      mod('Foundations', 1),
-      mod('Foundations', undefined),
+      mod('Fundamentals', 1),
+      mod('Fundamentals', undefined),
     ].sort(byTrackAndOrder).map(m => `${m.meta.track}:${m.meta.order}`)
     assert.deepEqual(sorted, [
-      'Foundations:1',
-      'Foundations:5',
-      'Foundations:undefined',
+      'Fundamentals:1',
+      'Fundamentals:5',
+      'Fundamentals:undefined',
       'Observe and respond:2',
       'Alpha track:1',
       'Zebra track:1',
@@ -453,5 +458,27 @@ describe('reporter', () => {
     report.done('Checked 2 files')
     assert.equal(process.exitCode, 1)
     assert.deepEqual(errors.mock.calls.map(call => call.arguments[0]), ['warn  a.md:1: just a warning', 'ERROR b.md:2: broken'])
+  })
+})
+
+describe('tracks', () => {
+  it('has exactly one fundamentals track, first, and a description for each', () => {
+    assert.equal(TRACKS.filter(track => track.fundamental).length, 1)
+    assert.equal(TRACKS[0].name, FUNDAMENTALS_TRACK)
+    assert.deepEqual(CORE_TRACKS, TRACKS.map(track => track.name))
+    for (const track of TRACKS)
+      assert.ok(track.description.length > 0, track.name)
+  })
+
+  it('knows a fundamental module and a core track by name', () => {
+    assert.equal(isFundamental({
+      meta: { track: FUNDAMENTALS_TRACK },
+    }), true)
+    assert.equal(isFundamental({
+      meta: { track: 'Change safely' },
+    }), false)
+    assert.equal(isFundamental({ meta: {} }), false)
+    assert.equal(trackInfo('Change safely').fundamental, false)
+    assert.equal(trackInfo('Our organisation'), undefined)
   })
 })

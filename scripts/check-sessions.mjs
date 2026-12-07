@@ -4,12 +4,14 @@
 //
 // Errors (exit 1): a plan over 45 minutes; a missing required slide; a part with no activity;
 // "Check yourself" without three questions; emoji, raw Tailwind colours or opacity utilities on
-// a slide; a Carbon icon that doesn't exist; an ok, warn or danger card without an icon.
+// a slide; a Carbon icon that doesn't exist; an ok, warn or danger card without an icon; an
+// <SreRef> to a book we don't cite, or without the chapter, slug or title its link needs.
 // Warnings: no prediction or vote in the hook; a part with a lot of activity time; mandate words
 // on slides or in notes (which may be fine in context: read them).
 // Sessions built from other files with `src:` (the SLO module) are checked through their imports.
 import { existsSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { sreRefProblems } from '../packages/slidev-theme-sre-education/utils/books.js'
 import { deckSlides, frontmatterOf, notesText, readModules, reporter, ROOT, sessionsOf, slideTitle, visibleText } from './lib.mjs'
 
 process.chdir(ROOT)
@@ -147,6 +149,13 @@ function checkSlide(slide, session, icons) {
   for (const [, name] of text.matchAll(/i-carbon-([a-z0-9-]+)/g)) {
     if (icons && !icons.has(name))
       report.error(at, `no Carbon icon called "${name}"`)
+  }
+  for (const [tag] of text.matchAll(/<SreRef\s[^>]*>/g)) {
+    const attrs = Object.fromEntries([
+      ...tag.matchAll(/([\w-]+)="([^"]*)"/g),
+    ].map(([, name, value]) => [name, value]))
+    for (const problem of sreRefProblems(attrs))
+      report.error(at, `<SreRef>: ${problem}`)
   }
   const words = new Set([
     ...`${text}\n${notesText(slide)}`.matchAll(MANDATE),

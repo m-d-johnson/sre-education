@@ -177,12 +177,14 @@
 
     "Module": {
       "type": "object",
-      "required": ["id", "name", "track", "status", "description", "url", "sessions"],
+      "required": ["id", "name", "track", "fundamental", "status", "description", "url", "sessions"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/Id" },
         "name": { "type": "string" },
-        "track": { "type": "string" },
+        "track": { "type": "string", "description": "The track's name: see curriculum/tracks." },
+        "trackRef": { "$ref": "#/$defs/Ref", "description": "The module's track." },
+        "fundamental": { "type": "boolean", "description": "Whether the module is one of the SRE fundamentals: the basics of the methodology, and where to start." },
         "status": { "type": "string", "enum": ["placeholder", "draft", "ready"] },
         "description": { "type": "string" },
         "url": { "type": "string", "description": "The module's pages, relative to the site's root." },
@@ -200,6 +202,21 @@
             }
           }
         }
+      }
+    },
+    "Track": {
+      "type": "object",
+      "description": "A group of modules. The fundamentals track holds the basics of the methodology, and is where to start; the other core tracks are broad categories taken as needed; any other track is the organisation's own.",
+      "required": ["id", "name", "description", "fundamental", "core", "order", "modules"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/Id" },
+        "name": { "type": "string" },
+        "description": { "type": "string", "description": "What the track covers. Empty for an organisation's own track." },
+        "fundamental": { "type": "boolean", "description": "Whether this is the SRE fundamentals: start here." },
+        "core": { "type": "boolean", "description": "Whether the track is part of the SRE curriculum (false for an organisation's own)." },
+        "order": { "type": "integer", "minimum": 1, "description": "Where the track comes in the curriculum: 1 is first." },
+        "modules": { "type": "array", "items": { "$ref": "#/$defs/Ref" }, "description": "The track's modules, in order." }
       }
     },
     "Skill": {

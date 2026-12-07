@@ -100,7 +100,7 @@ About 10 minutes: what this part covers.
 </Placeholder>
 
 <!--
-What to say. Cite Google's SRE books with <SreRef> where they're the source.
+What to say. Cite Google's books with <SreRef> where they're the source.
 -->
 
 ---
@@ -214,7 +214,7 @@ Ask each question, wait for answers, then reveal. A week later, send the questio
 
 # Further reading
 
-<Placeholder label="To add: sources, with SreRef for Google's SRE books" />
+<Placeholder label="To add: sources, with SreRef for Google's books" />
 
 <!--
 An appendix: share it in the follow-up email.

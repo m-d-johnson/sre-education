@@ -1,22 +1,23 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { bookRef } from '../utils/books.js'
 
-// A citation of Google's SRE books, the curriculum's reference methodology.
+// A citation of one of Google's books, the curriculum's references (utils/books.js lists them).
 //   <SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />
 //   <SreRef book="workbook" ch="2" slug="implementing-slos" title="Implementing SLOs" />
-// slug is the last part of the chapter's URL on sre.google.
-const props = defineProps<{ book: 'sre-book' | 'workbook', ch: string | number, slug: string, title: string }>()
+//   <SreRef book="bsrs" ch="8" title="Design for Resilience" />
+//   <SreRef book="swe-book" ch="24" title="Continuous Delivery" />
+// For the SRE book and workbook, slug is the last part of the chapter's URL on sre.google; the
+// other two books are addressed by chapter number, so they need no slug.
+const props = defineProps<{ book: 'sre-book' | 'workbook' | 'bsrs' | 'swe-book', ch: string | number, slug?: string, title: string }>()
 
-const href = computed(() => `https://sre.google/${props.book}/${props.slug}/`)
-const label = computed(() => props.book === 'sre-book'
-  ? 'SRE book'
-  : 'SRE workbook')
+const cite = computed(() => bookRef(props))
 </script>
 
 <template>
-  <a class="sre-ref" :href="href" target="_blank" rel="noopener">
+  <a class="sre-ref" :title="cite?.name" :href="cite?.href" target="_blank" rel="noopener">
     <span class="i-carbon-book book-icon" />
-    <span class="book">{{ label }} · ch. {{ ch }}</span>
+    <span class="book">{{ cite?.short ?? book }} · ch. {{ ch }}</span>
     <span class="title">{{ title }}</span>
   </a>
 </template>
