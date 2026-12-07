@@ -12,8 +12,10 @@ Decks draw on four of Google's books:
 - *Site Reliability Engineering* (the SRE book) and *The Site Reliability Workbook*, already cited
   throughout.
 - *Building Secure and Reliable Systems* (BSRS). Dependencies and journey SLOs, Disaster recovery
-  and resilience testing, and Security and reliability as one discipline cite it.
-- *Software Engineering at Google* (SWE at Google). The same three modules cite it.
+  and resilience testing, Security and reliability as one discipline, and Reliable code changes
+  cite it.
+- *Software Engineering at Google* (SWE at Google). The same four modules cite it; Reliable code
+  changes draws mainly on it.
 
 `<SreRef>` cites all four (`book="bsrs"` and `book="swe-book"`, by chapter number).
 
@@ -44,6 +46,10 @@ Topics taken from the table above, now modules. Ranks of the others are unchange
 - **Security and reliability as one discipline** (was rank 2): now
   [`modules/security-reliability/`](modules/security-reliability/), in the Design for resilience
   track, with *Software Engineering at Google* 8 and 9 added to its sources.
+- **Code review, testing and large-scale changes** (not ranked here; added in December 2026 to
+  cover *Software Engineering at Google*): now [`modules/code-changes/`](modules/code-changes/),
+  "Reliable code changes", in the Change safely track, from *Software Engineering at Google* 9, 11
+  to 14, 22 and 23, SRE book 17 and BSRS 13.
 
 ## Left out, and why
 
@@ -52,5 +58,5 @@ Topics taken from the table above, now modules. Ranks of the others are unchange
 
 ## Still to map
 
-- **SWE at Google** chapters for each topic above (for example, testing and code review for
-  topic 6).
+- **SWE at Google** chapters for each topic above. Code review, testing and large-scale changes
+  now have their own module; for topic 6, chapter 14's configuration testing is a candidate.

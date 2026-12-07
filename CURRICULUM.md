@@ -3,8 +3,8 @@
 A framework for teaching site reliability engineering (SRE) across Acme's engineering organisation:
 VPs and senior leaders, engineering managers, software engineers, data engineers, and the SREs and
 platform engineers who support them. It is organised into **tracks** (the SRE fundamentals first,
-then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 18
-modules and 38 sessions: about 28 and a half hours in all.
+then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 19
+modules and 40 sessions: about 30 hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -127,12 +127,14 @@ Being ready when users are hurting: on-call and managing incidents.
 
 ### Change safely
 
-Shipping changes without hurting users: releases, rollouts and production readiness.
+Shipping changes without hurting users: code review, testing and large-scale changes, releases,
+rollouts and production readiness.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
 | [Releasing safely](modules/release-engineering/) | 1. Release engineering<br>2. Canaries and progressive rollouts | 90 min | SRE book 8, Workbook 14, Workbook 16, SRE book 27, SRE book E | draft |
 | [Production readiness](modules/production-readiness/) | 1. What production-ready means<br>2. Running a readiness review | 90 min | SRE book 32, SRE book B, Workbook 18, SRE book 27 | draft |
+| [Reliable code changes](modules/code-changes/) | 1. Code review and tests<br>2. Continuous integration and large-scale changes | 90 min | SWE at Google 9, SWE at Google 11, SWE at Google 12, SWE at Google 13, SWE at Google 14, SRE book 17, SWE at Google 23, SWE at Google 22, BSRS 13 | draft |
 
 ### Design for resilience
 
@@ -185,10 +187,10 @@ which lists each role's sessions and AI skills; keep the two in step.
 | --- | --- | --- |
 | **VPs, directors and senior leaders** | Reliability for leaders (both sessions) · What SRE is (session 2, Embracing risk) · Working with the platform | 4 |
 | **Engineering managers** | What SRE is · Service level objectives · Working with the platform · Reliability for leaders · Being on-call (session 1) · Toil and automation (session 1) · Postmortems (session 2) · Production readiness (session 1) | 11 |
-| **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 10 |
+| **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) · Reliable code changes | 12 |
 | **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 9 |
 | **SRE managers** | Practising SRE · Reliability for leaders · What SRE is · Service level objectives · Being on-call · Toil and automation · Postmortems · Production readiness · Capacity planning (session 1) · Working with the platform | 20 |
-| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 38 |
+| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 40 |
 
 ### What each path covers
 
@@ -204,6 +206,7 @@ On-call or Service owner add-on below covers it for those who need it.
 | Postmortems | Overview | Yes | Yes | Yes | Yes |
 | Being on-call | Overview | Yes | Add-on | Add-on | Yes |
 | Releasing safely | Overview | Overview | Yes | Yes | Yes |
+| Code review, testing and large-scale changes | | | Yes | Add-on | Yes |
 | Toil and automation | Overview | Yes | Add-on | Add-on | Yes |
 | Overload and capacity | Overview | Overview | Add-on | Add-on | Yes |
 | Dependencies and journey SLOs | | Add-on | Add-on | Add-on | Yes |
@@ -217,7 +220,7 @@ Two add-ons, for any role:
 | Add-on | For | Modules | Sessions |
 | --- | --- | --- | --- |
 | **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) | 4 |
-| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Handling overload · Capacity planning · Dependencies and journey SLOs · Disaster recovery and resilience testing · Security and reliability as one discipline · Production readiness | 16 |
+| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Reliable code changes · Handling overload · Capacity planning · Dependencies and journey SLOs · Disaster recovery and resilience testing · Security and reliability as one discipline · Production readiness | 18 |
 
 ### Rolling it out
 
