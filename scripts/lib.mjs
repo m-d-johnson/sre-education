@@ -41,7 +41,7 @@ export const TRACKS = [
   },
   {
     name: 'Design for resilience',
-    description: 'Systems that degrade gracefully, grow with demand and recover: overload, cascading failures, capacity, availability across dependencies and user journeys, and disaster recovery and resilience testing.',
+    description: 'Systems that degrade gracefully, grow with demand, recover and resist attack: overload, cascading failures, capacity, availability across dependencies and user journeys, disaster recovery and resilience testing, and security and reliability as one discipline.',
   },
   {
     name: 'Reliability by kind of system',

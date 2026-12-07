@@ -22,6 +22,7 @@ in [`WISHLIST.md`](WISHLIST.md).
 | [Capacity planning](modules/capacity-planning/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
 | [Dependencies and journey SLOs](modules/dependencies-journeys/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
 | [Disaster recovery and resilience testing](modules/disaster-recovery/) | Design for resilience | 2 | draft | Acme facts, DORA check, dry run, review |
+| [Security and reliability as one discipline](modules/security-reliability/) | Design for resilience | 2 | draft | Acme facts, security review, dry run, review |
 | [Reliability for data pipelines](modules/data-pipelines/) | Reliability by kind of system | 2 | draft | Acme facts, dry run, review |
 | [Reliability for leaders](modules/reliability-for-leaders/) | Roles and ways of working | 2 | draft | Acme facts, dry run, review |
 | [Practising SRE](modules/practising-sre/) | Roles and ways of working | 4 | draft | Acme facts, dry run, review |
@@ -88,7 +89,13 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] Acme's business impact analysis, and any recovery time and recovery point objectives
       already set. *Used in: Disaster recovery and resilience testing (S1, slide 6).*
 - [ ] How emergency (break-glass) access works, if it can be described in a session. *Used in:
-      Disaster recovery and resilience testing (S1, slide 10).*
+      Disaster recovery and resilience testing (S1, slide 10); Security and reliability as one
+      discipline (S1, slide 18).*
+- [ ] How access to production works: who can access what, and whether temporary access or a
+      second approver exists for risky actions. *Used in: Security and reliability as one
+      discipline (S1, slide 9).*
+- [ ] How security reviews work, and who teams contact for a security design review. *Used in:
+      Security and reliability as one discipline (S2, slides 12 and 18).*
 - [ ] The launch process, if there is one. *Used in: Releasing safely (S2).*
 - [ ] The production readiness checklist, if there is one. *Used in: Production readiness (S1).*
 - [ ] Whether Pulumi is the standard for all infrastructure, or only some (the decks only claim
@@ -96,6 +103,14 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       (S1).*
 
 ### Processes and tools
+
+- [ ] How credentials and secrets are managed, where a team can see what its service's roles can
+      do, whether environments are separate accounts or projects, and how short-lived credentials
+      are issued, if they are. *Used in: Security and reliability as one discipline (S1, slides 10
+      and 13).*
+- [ ] Whether the platform offers shared frameworks or libraries that handle sign-in,
+      permissions and logging for services. *Used in: Security and reliability as one discipline
+      (S2, slides 7 and 18).*
 
 - [ ] The Acme AI skill: exact name, how to install or invoke it, a link, and whether it also
       advises on missing metrics. *Used in: SLO module (throughout); What SRE is (S1); Toil and
@@ -214,8 +229,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
      data engineers.
   4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
   5. Releasing safely, Handling overload, Capacity planning, Dependencies and journey SLOs,
-     Disaster recovery and resilience testing, and Production readiness, for the **Service owner**
-     add-on.
+     Disaster recovery and resilience testing, Security and reliability as one discipline, and
+     Production readiness, for the **Service owner** add-on.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
@@ -228,7 +243,10 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   recovery and resilience testing goes further on game days (introduced in Managing incidents,
   session 3) and restore drills (Reliability for data pipelines, session 2); Handling overload
   (session 2) and Dependencies and journey SLOs (session 1) both cover slow or failing
-  dependencies, the first for cascades, the second for availability.
+  dependencies, the first for cascades, the second for availability; Security and reliability as
+  one discipline takes only the compartments from *Building Secure and Reliable Systems* chapter 8,
+  leaving failure domains to Handling overload and recovery to Disaster recovery and resilience
+  testing.
 - [x] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services: the Dependencies and journey SLOs module, session 2.
 

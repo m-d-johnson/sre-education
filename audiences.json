@@ -229,6 +229,8 @@
         "dependencies-journeys/session-2",
         "disaster-recovery/session-1",
         "disaster-recovery/session-2",
+        "security-reliability/session-1",
+        "security-reliability/session-2",
         "production-readiness/session-1",
         "production-readiness/session-2"
       ]
