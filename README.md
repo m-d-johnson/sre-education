@@ -42,6 +42,7 @@ and the decks and AI skills are published together as one site with each release
 | Change or add material | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | Adopt it at your organisation | [`FORKING.md`](FORKING.md) |
 | Know what's left to do | [`TODO.md`](TODO.md), above all the organisation's facts and policies still to add |
+| See modules that could come next | [`WISHLIST.md`](WISHLIST.md): ranked topics, with the gap each fills and its sources |
 
 ## Modules
 
@@ -402,6 +403,7 @@ CI's settings (`VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `EXPORT_PDF
 ```text
 CURRICULUM.md             the framework: tracks, modules, sessions, learning paths
 TODO.md                   what's left: Acme facts and policies, modules to write, delivery
+WISHLIST.md               modules that could come next, ranked, with their sources
 modules/
   sli-slo/                one module: its decks, components, handouts and documents
   …                       one folder per module
