@@ -227,6 +227,8 @@
         "capacity-planning/session-2",
         "dependencies-journeys/session-1",
         "dependencies-journeys/session-2",
+        "disaster-recovery/session-1",
+        "disaster-recovery/session-2",
         "production-readiness/session-1",
         "production-readiness/session-2"
       ]

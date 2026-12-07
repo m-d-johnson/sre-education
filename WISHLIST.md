@@ -11,10 +11,12 @@ Decks draw on four of Google's books:
 
 - *Site Reliability Engineering* (the SRE book) and *The Site Reliability Workbook*, already cited
   throughout.
-- *Building Secure and Reliable Systems* (BSRS). First cited by Dependencies and journey SLOs.
-- *Software Engineering at Google* (SWE at Google). First cited by Dependencies and journey SLOs.
+- *Building Secure and Reliable Systems* (BSRS). Dependencies and journey SLOs, and Disaster
+  recovery and resilience testing, cite it.
+- *Software Engineering at Google* (SWE at Google). Dependencies and journey SLOs, and Disaster
+  recovery and resilience testing, cite it.
 
-`<SreRef>` cites all four (`book="bsrs"` and `book="swe-book"` by chapter number).
+`<SreRef>` cites all four (`book="bsrs"` and `book="swe-book"`, by chapter number).
 
 Google published a second edition of the SRE book in November 2026. Decks cite the first
 edition's chapters on sre.google, which still resolve. The second edition's chapter numbers
@@ -25,7 +27,6 @@ haven't been checked, so the chapter numbers below are the first edition's.
 | Rank | Topic | The gap it fills | Sources |
 | --- | --- | --- | --- |
 | 2 | Security and reliability as one discipline | Least privilege, designing for understandability, limiting blast radius. Covers the BSRS gap | BSRS 1, 4, 5, 6, 20 and 21 |
-| 3 | Disaster recovery and resilience testing | Designing for recovery, restore tests beyond data pipelines, planned failure tests. Incident practice is a role-play today | BSRS 8, 9 and 16 to 18; SRE book 17 and 26 |
 | 4 | Debugging with traces | Distributed tracing, OpenTelemetry, investigating with high-cardinality data. Monitoring and alerting stops at what to monitor and when to page | SRE book 6 and 12; Workbook 4; BSRS 15 |
 | 5 | Reliability of AI-powered features | SLIs for outputs that aren't deterministic, model and provider dependencies, AI in incident work | SRE book, second edition (chapters not yet checked) |
 | 6 | Configuration as a change | Config design, rolling out config safely, feature flag hygiene. Releasing safely cites Workbook 14 but only touches it | Workbook 14 and 15; SRE book 8 |
@@ -33,9 +34,15 @@ haven't been checked, so the chapter numbers below are the first edition's.
 
 ## Picked
 
-- **Dependencies and journey SLOs** (was rank 1): now the
-  [`dependencies-journeys`](modules/dependencies-journeys/) module, in `CURRICULUM.md` and
-  `TODO.md`.
+Topics taken from the table above, now modules. Ranks of the others are unchanged.
+
+- **Disaster recovery and resilience testing** (was rank 3): now
+  [`modules/disaster-recovery/`](modules/disaster-recovery/), in the Design for resilience track,
+  with the EU's Digital Operational Resilience Act (Regulation (EU) 2022/2554) added to its
+  sources.
+- **Dependencies and journey SLOs** (was rank 1): now
+  [`modules/dependencies-journeys/`](modules/dependencies-journeys/), in the Design for resilience
+  track.
 
 ## Left out, and why
 
