@@ -20,6 +20,7 @@ in [`WISHLIST.md`](WISHLIST.md).
 | [Production readiness](modules/production-readiness/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Handling overload](modules/overload/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
 | [Capacity planning](modules/capacity-planning/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
+| [Dependencies and journey SLOs](modules/dependencies-journeys/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
 | [Disaster recovery and resilience testing](modules/disaster-recovery/) | Design for resilience | 2 | draft | Acme facts, DORA check, dry run, review |
 | [Reliability for data pipelines](modules/data-pipelines/) | Reliability by kind of system | 2 | draft | Acme facts, dry run, review |
 | [Reliability for leaders](modules/reliability-for-leaders/) | Roles and ways of working | 2 | draft | Acme facts, dry run, review |
@@ -118,7 +119,16 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] Shared automation and infrastructure-as-code guides, and Pulumi conventions. *Used in:
       Toil and automation (S2, slides 10 and 16); Releasing safely (S1).*
 - [ ] When synthetic tests will run inside the Kubernetes clusters (until then, keep saying they
-      can't, without a date). *Used in: SLO module; Monitoring and alerting (S1).*
+      can't, without a date). *Used in: SLO module; Monitoring and alerting (S1); Dependencies and
+      journey SLOs (S2, slide 10).*
+- [ ] Whether synthetic probes from outside the clusters are an option for journeys today. *Used
+      in: Dependencies and journey SLOs (S2, slide 10).*
+- [ ] How teams measure outbound calls to third parties in Datadog, if there's a standard way.
+      *Used in: Dependencies and journey SLOs (S1, slide 12).*
+- [ ] Acme's agreed list of critical user journeys, if there is one (only "getting a quote" is
+      confirmed), and how teams agree ownership of a journey that crosses several teams, including
+      who pays for its probes and dashboards. *Used in: Dependencies and journey SLOs (S2, slides 6
+      and 12; presenter guide).*
 
 ### Real examples and data, to replace illustrative ones
 
@@ -143,6 +153,11 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] An Acme-like system, with real numbers if they can be shared, for the design examples.
       *Used in: Capacity planning (S2, slides 9 and 12).*
 
+- [ ] A real Acme journey's dependencies, to replace the illustrative quote dependencies
+      (pricing engine, vehicle and address lookups, marketing preferences, payment provider), and a
+      real journey SLI to replace the illustrative "get a quote" one (10 seconds). *Used in:
+      Dependencies and journey SLOs (S1, slide 10; S2, slide 9).*
+
 ### The platform team's commitments and ways of working
 
 - [ ] Confirm the wording of "How we'll work with you" (the theme's `OurCommitments` component):
@@ -155,7 +170,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       the platform; every module's follow-up.*
 - [ ] The platform services teams use, and which get their own published SLOs first (for
       example deployment, clusters, observability). *Used in: Working with the platform;
-      Practising SRE (S1); later as examples in the SLO module.*
+      Practising SRE (S1); Dependencies and journey SLOs (S1, questions slide); later as examples
+      in the SLO module.*
 - [ ] Shared review checklists for SLOs and readiness reviews. *Used in: Practising SRE (S2);
       Production readiness.*
 - [ ] What the platform team asks of leaders, and offers in return. *Used in: Reliability for
@@ -197,8 +213,9 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
      which complete the software engineers' path. Then **Reliability for data pipelines** for
      data engineers.
   4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
-  5. Releasing safely, Handling overload, Capacity planning, Disaster recovery and resilience
-     testing, and Production readiness, for the **Service owner** add-on.
+  5. Releasing safely, Handling overload, Capacity planning, Dependencies and journey SLOs,
+     Disaster recovery and resilience testing, and Production readiness, for the **Service owner**
+     add-on.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
@@ -209,9 +226,11 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   facilitating; Releasing safely (session 2) and Production readiness (session 1) both use a launch
   or readiness checklist; Handling overload and Capacity planning both cover load tests; Disaster
   recovery and resilience testing goes further on game days (introduced in Managing incidents,
-  session 3) and restore drills (Reliability for data pipelines, session 2).
-- [ ] **A journey-level SLO session** (customer journeys across several services), once teams
-      have SLOs on their own services.
+  session 3) and restore drills (Reliability for data pipelines, session 2); Handling overload
+  (session 2) and Dependencies and journey SLOs (session 1) both cover slow or failing
+  dependencies, the first for cascades, the second for availability.
+- [x] **A journey-level SLO session** (customer journeys across several services), once teams
+      have SLOs on their own services: the Dependencies and journey SLOs module, session 2.
 
 ## 3. Delivery
 
