@@ -2,7 +2,8 @@
 
 What's left before the SRE education curriculum can be delivered. This is the project-wide
 list. Each module's README has its own "Before it's ready" list, and the SLO module has a
-detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md).
+detailed [`LAUNCH-TODO.md`](modules/sli-slo/LAUNCH-TODO.md). New modules that could come next are
+in [`WISHLIST.md`](WISHLIST.md).
 
 ## Where things stand
 
