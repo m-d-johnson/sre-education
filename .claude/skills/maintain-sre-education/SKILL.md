@@ -80,7 +80,9 @@ The full rules are in `AGENTS.md`; these are the ones changes most often break:
 - **Never invent an Acme fact.** Use `<Placeholder label="To add: …">` on the slide,
   `TODO (maintainers): …` in the notes, and add the gap to section 1 of `TODO.md`. Illustrative
   examples are labelled "(illustrative)" and listed in `TODO.md` to replace.
-- **Google's numbers are Google's.** Cite with `<SreRef>`; check the slug on sre.google.
+- **Google's numbers are Google's.** Cite with `<SreRef>`; check the slug on sre.google. `book="bsrs"`
+  (*Building Secure and Reliable Systems*) and `book="swe-book"` (*Software Engineering at Google*)
+  take a chapter number and no slug.
 - **Don't write like a machine:** no predictions of how a room will react, no made-up effort
   figures, no slogan endings or "X, not Y" on every slide. See "Don't write like a machine" in
   `AGENTS.md`.

@@ -4,6 +4,7 @@
 // and Slidev's layout markup (divs, v-click, slots, line highlights) is dropped. build-site.mjs
 // publishes the result beside each deck as session-N/index.html.md (the llms.txt convention).
 import { readFileSync } from 'node:fs'
+import { bookRef } from '../packages/slidev-theme-sre-education/utils/books.js'
 import { componentText, deckSlides, frontmatterOf, notesText, removeAll, visibleText } from './lib.mjs'
 
 // The components' own text (OurCommitments, NotGoogle, Activity's labels), so the Markdown can't
@@ -68,10 +69,12 @@ function selfClosing(name, attrs) {
       return `\n*${/\bcompact\b/.test(attrs.raw ?? '')
         ? COMPONENTS.notGoogle.compact
         : COMPONENTS.notGoogle.full}*\n`
-    case 'SreRef':
-      return `[${attrs.book === 'workbook'
-        ? 'SRE workbook'
-        : 'SRE book'}, chapter ${attrs.ch}: ${attrs.title}](https://sre.google/${attrs.book}/${attrs.slug}/)`
+    case 'SreRef': {
+      const ref = bookRef(attrs)
+      return ref
+        ? `[${ref.name}, chapter ${attrs.ch}: ${attrs.title}](${ref.href})`
+        : `${attrs.title ?? ''}`
+    }
     case 'Placeholder':
       return `\n> **${attrs.label ?? 'To add'}**\n`
     case 'NameWheel':

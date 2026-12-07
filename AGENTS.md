@@ -306,8 +306,13 @@ When writing one:
 
 ## Rules for every module
 
-1. **Google's SRE books are the reference.** Cite chapters with `<SreRef>`; the slug is the last
-   part of the chapter's URL on sre.google, and the table of contents is the place to check it.
+1. **Google's SRE books are the reference,** with *Building Secure and Reliable Systems* and
+   *Software Engineering at Google* where a session needs them (`CURRICULUM.md` lists all four).
+   Cite chapters with `<SreRef>`. For the SRE book and workbook the slug is the last part of the
+   chapter's URL on sre.google, and the table of contents is the place to check it; the other two
+   are addressed by chapter number (`<SreRef book="bsrs" ch="8" title="…" />`, `book="swe-book"`).
+   The books and their addresses live in the theme's `utils/books.js`; `npm run check` reports a
+   citation it can't link.
    Attribute Google's numbers to Google ("Google's SREs report…"), never present them as Acme's.
 2. **Sessions are 45 minutes,** on the template in
    [`CURRICULUM.md`](CURRICULUM.md#the-45-minute-session): cover, objectives, plan (with

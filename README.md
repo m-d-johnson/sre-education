@@ -65,7 +65,8 @@ site's index page.
 - **Persuade, don't mandate.** The material is written for autonomous teams: it aims to keep
   them shipping fast, gives the reason for every default, and invites rather than requires.
   Every session shows "How we'll work with you" early.
-- **Google's SRE books are the reference,** cited chapter by chapter. Google's numbers are
+- **Google's SRE books are the reference,** with *Building Secure and Reliable Systems* and
+  *Software Engineering at Google*, cited chapter by chapter. Google's numbers are
   attributed to Google; the organisation's own facts are never invented.
 - **Accessible and inclusive.** WCAG 2.2 AA colours, checked for colour blindness; meaning never
   carried by colour alone; gender-neutral, plain English for people reading in a second
@@ -515,5 +516,7 @@ Don't restyle a deck: follow the style guide, and change the theme if something 
 ## Licence
 
 [MIT](LICENSE), copyright (c) 2026 Mike Johnson. The material cites and paraphrases Google's
-SRE books, which are free to read at [sre.google](https://sre.google/books/); the citations
-stay with it.
+SRE books, which are free to read at [sre.google](https://sre.google/books/), and its books
+[*Building Secure and Reliable Systems*](https://google.github.io/building-secure-and-reliable-systems/raw/toc.html)
+and [*Software Engineering at Google*](https://abseil.io/resources/swe-book/html/toc.html), also
+free online; the citations stay with it.

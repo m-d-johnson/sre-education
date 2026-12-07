@@ -34,6 +34,15 @@ describe('slideMarkdown', () => {
       '[SRE workbook, chapter 2: SLOs](https://sre.google/workbook/implementing-slos/)',
     )
     assert.equal(slideMarkdown('<SreRef ch="4" title="SLOs" book="sre-book" slug="service-level-objectives" />').split(',')[0], '[SRE book')
+    assert.equal(
+      slideMarkdown('<SreRef book="bsrs" ch="8" title="Design for Resilience" />'),
+      '[Building Secure and Reliable Systems, chapter 8: Design for Resilience](https://google.github.io/building-secure-and-reliable-systems/raw/ch08.html)',
+    )
+    assert.equal(
+      slideMarkdown('<SreRef book="swe-book" ch="24" title="Continuous Delivery" />'),
+      '[Software Engineering at Google, chapter 24: Continuous Delivery](https://abseil.io/resources/swe-book/html/ch24.html)',
+    )
+    assert.equal(slideMarkdown('<SreRef book="unknown" ch="1" title="Only the title" />'), 'Only the title')
   })
 
   it('uses the components\' own words for commitments and the NotGoogle line', () => {

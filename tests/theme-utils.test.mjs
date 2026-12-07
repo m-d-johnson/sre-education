@@ -1,6 +1,7 @@
 // The theme's plain-JavaScript and TypeScript helpers (packages/slidev-theme-sre-education/utils).
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import { bookRef, BOOKS, sreRefProblems } from '../packages/slidev-theme-sre-education/utils/books.js'
 import { randomIndex } from '../packages/slidev-theme-sre-education/utils/random-index.js'
 import { toneVars } from '../packages/slidev-theme-sre-education/utils/tone.ts'
 import { mod, parseEntries, shorten, spinTarget } from '../packages/slidev-theme-sre-education/utils/wheel-geometry.js'
@@ -81,5 +82,47 @@ describe('the name wheel', () => {
         }
       }
     }
+  })
+})
+
+describe('books', () => {
+  it('links the SRE books by slug and the others by padded chapter number', () => {
+    assert.equal(bookRef({ book: 'sre-book', ch: '5', slug: 'eliminating-toil' }).href, 'https://sre.google/sre-book/eliminating-toil/')
+    assert.equal(bookRef({ book: 'workbook', ch: 'A', slug: 'slo-document' }).href, 'https://sre.google/workbook/slo-document/')
+    assert.equal(bookRef({ book: 'bsrs', ch: 5 }).href, 'https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html')
+    assert.equal(bookRef({ book: 'swe-book', ch: '12' }).href, 'https://abseil.io/resources/swe-book/html/ch12.html')
+    assert.equal(bookRef({ book: 'nope', ch: '1' }), null)
+  })
+
+  it('gives every book a name, a short label and a table of contents', () => {
+    for (const book of Object.values(BOOKS)) {
+      assert.ok(book.name && book.short)
+      assert.match(book.toc, /^https:\/\//)
+    }
+  })
+
+  it('accepts complete citations', () => {
+    assert.deepEqual(sreRefProblems({
+      book: 'sre-book',
+      ch: '5',
+      slug: 'eliminating-toil',
+      title: 'Eliminating Toil',
+    }), [])
+    assert.deepEqual(sreRefProblems({
+      book: 'workbook',
+      ch: 'B',
+      slug: 'example-slo-document',
+      title: 'Example',
+    }), [])
+    assert.deepEqual(sreRefProblems({ book: 'bsrs', ch: '22', title: 'Conclusion' }), [])
+    assert.deepEqual(sreRefProblems({ book: 'swe-book', ch: '1', title: 'What Is Software Engineering?' }), [])
+  })
+
+  it('reports what a citation is missing', () => {
+    assert.match(sreRefProblems({ book: 'sre-bok', ch: '1', title: 'x' })[0], /unknown book "sre-bok"/)
+    assert.match(sreRefProblems({ book: 'sre-book', ch: '1', title: 'x' }).join(), /need a slug/)
+    assert.match(sreRefProblems({ book: 'bsrs', ch: '23', title: 'x' }).join(), /chapters 1 to 22, not 23/)
+    assert.match(sreRefProblems({ book: 'swe-book', ch: 'A', title: 'x' }).join(), /isn't a number/)
+    assert.match(sreRefProblems({ book: 'bsrs', ch: '1' }).join(), /no title/)
   })
 })

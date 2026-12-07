@@ -119,7 +119,7 @@ Rules:
 | `<Card title="…" icon="i-carbon-…" tone="…" eyebrow="…">` | Grids of two to six related ideas. Hairline box with a coloured top stripe |
 | `<Callout kind="note\|tip\|warn\|danger\|key" title="…">` | One highlighted point per slide: the key point, a tip, a caution (`warn`, yellow) or something bad (`danger`, red) |
 | `<blockquote>` | Spoken examples and quotations. Add `class="quote-muted"` for a "before" example |
-| `<SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />` | Citing Google's SRE books, on "Further reading" slides |
+| `<SreRef book="sre-book" ch="5" slug="eliminating-toil" title="Eliminating Toil" />` | Citing Google's books, on "Further reading" slides. `book` is `sre-book` or `workbook` (with `slug`, the last part of the chapter's URL on sre.google), or `bsrs` (*Building Secure and Reliable Systems*) or `swe-book` (*Software Engineering at Google*), which need only `ch`. `utils/books.js` holds the books and their addresses |
 | `<Placeholder label="To add: …">` | Content not written yet, or Acme facts still to come |
 | `<Activity minutes="2" kind="pairs\|solo\|room\|predict">` | A short in-session activity: what the room does, and for how long. At least one per part |
 | `<OurCommitments />`, `<OurCommitments compact />` | "How we'll work with you": the platform and SRE teams' commitments to teams. Early in every session: compact on the plan slide. The wording lives in the component only |

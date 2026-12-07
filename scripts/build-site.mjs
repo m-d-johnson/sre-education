@@ -11,6 +11,7 @@
 // SRE_EDUCATION_VERSION (set by CI on main) is shown on the index and written to version.txt.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
+import { BOOKS } from '../packages/slidev-theme-sre-education/utils/books.js'
 import { apiAreas } from './api/areas.mjs'
 import { API_BASE, API_VERSION, buildApi } from './api/registry.mjs'
 import { byTrackAndOrder, componentText, CORE_TRACKS, COURSE, COURSE_TAGLINE, ORGANISATION, readAudiences, readJson, readModules, readSkillsIndex, ROOT, SKILL_STAGES, THEME_DIR, usage, withoutComments } from './lib.mjs'
@@ -427,7 +428,7 @@ const footer = [
   '<a href="org/">Who\'s who</a>',
   '<a href="api/">API</a>',
   '<a href="llms.txt">llms.txt</a>',
-  'Reference: Google\'s <a href="https://sre.google/sre-book/table-of-contents/">SRE book</a> and <a href="https://sre.google/workbook/table-of-contents/">SRE workbook</a>',
+  `References: Google's ${Object.values(BOOKS).map(book => `<a href="${book.toc}">${escape(book.name)}</a>`).join(', ')}`,
 ].filter(Boolean).join(' · ')
 writeFileSync(join(OUT, 'index.html'), page({
   title: COURSE_TAGLINE,

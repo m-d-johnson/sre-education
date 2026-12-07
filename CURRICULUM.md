@@ -16,6 +16,15 @@ used reference for SRE:
 - [*The Site Reliability Workbook*](https://sre.google/workbook/table-of-contents/) (the
   "workbook"): how to put them into practice, with worked examples.
 
+Two more of Google's free books cover what those two leave out, and decks draw on them too:
+
+- [*Building Secure and Reliable Systems*](https://google.github.io/building-secure-and-reliable-systems/raw/toc.html)
+  (`bsrs`): designing for security and reliability together, from least privilege and
+  recovery to crisis management.
+- [*Software Engineering at Google*](https://abseil.io/resources/swe-book/html/toc.html)
+  (`swe-book`): the engineering practices around the code, such as testing, code review,
+  dependency management, large-scale changes and continuous delivery.
+
 Every session cites the chapters it draws on, on its "Further reading" slide (the `<SreRef>`
 component). Acme's own tools, policies and people sit on top of that: where Acme does
 something differently from Google, the slide says so. Acme facts come from the maintainers;

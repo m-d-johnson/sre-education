@@ -14,7 +14,8 @@ it. Work top to bottom: the early items affect everything after them.
 - [ ] **Check the licence.** This repository is under the MIT licence ([`LICENSE`](LICENSE)):
       keep its copyright notice in your fork, and add your own terms for your changes if you'll
       share it. The material cites Google's SRE books (free to read at
-      [sre.google](https://sre.google/books/)) and paraphrases them; keep the citations.
+      [sre.google](https://sre.google/books/)), *Building Secure and Reliable Systems* and
+      *Software Engineering at Google*, and paraphrases them; keep the citations.
 - [ ] **Read [`AGENTS.md`](AGENTS.md):** its rules apply to your changes too, and the
       `maintain-sre-education` skill helps if you use Claude Code.
 
