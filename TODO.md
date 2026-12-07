@@ -20,6 +20,7 @@ in [`WISHLIST.md`](WISHLIST.md).
 | [Production readiness](modules/production-readiness/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Handling overload](modules/overload/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
 | [Capacity planning](modules/capacity-planning/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
+| [Disaster recovery and resilience testing](modules/disaster-recovery/) | Design for resilience | 2 | draft | Acme facts, DORA check, dry run, review |
 | [Reliability for data pipelines](modules/data-pipelines/) | Reliability by kind of system | 2 | draft | Acme facts, dry run, review |
 | [Reliability for leaders](modules/reliability-for-leaders/) | Roles and ways of working | 2 | draft | Acme facts, dry run, review |
 | [Practising SRE](modules/practising-sre/) | Roles and ways of working | 4 | draft | Acme facts, dry run, review |
@@ -76,7 +77,17 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] Postmortem triggers and template, where actions are tracked, where postmortems
       are published, and any existing reading or review sessions. *Used in: Postmortems
       (S1, S2).*
-- [ ] Rules for testing in production. *Used in: Managing incidents (S3).*
+- [ ] Rules for testing in production. *Used in: Managing incidents (S3); Disaster recovery and
+      resilience testing (S2, slide 9).*
+- [ ] How Acme meets DORA (the EU's Digital Operational Resilience Act, Regulation (EU)
+      2022/2554): who owns the programme, which services support critical or important
+      functions, where response and recovery plans live, how a team's own tests feed the testing
+      programme, and how the UK business's own operational resilience rules compare. *Used in:
+      Disaster recovery and resilience testing (S1, slide 7; S2, slides 7 and 18).*
+- [ ] Acme's business impact analysis, and any recovery time and recovery point objectives
+      already set. *Used in: Disaster recovery and resilience testing (S1, slide 6).*
+- [ ] How emergency (break-glass) access works, if it can be described in a session. *Used in:
+      Disaster recovery and resilience testing (S1, slide 10).*
 - [ ] The launch process, if there is one. *Used in: Releasing safely (S2).*
 - [ ] The production readiness checklist, if there is one. *Used in: Production readiness (S1).*
 - [ ] Whether Pulumi is the standard for all infrastructure, or only some (the decks only claim
@@ -96,6 +107,10 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       Monitoring and alerting (S1).*
 - [ ] Debugging tools: Datadog APM, logs, and any others. *Used in: Managing incidents (S2).*
 - [ ] On-call tooling. *Used in: Being on-call (S1).*
+- [ ] Tools for injecting faults, if any. *Used in: Disaster recovery and resilience testing
+      (S2, slide 9).*
+- [ ] Whether Acme runs a cross-team disaster recovery exercise, who organises it, and how teams
+      join. *Used in: Disaster recovery and resilience testing (S2, slide 12).*
 - [ ] The incident channel and tooling. *Used in: Managing incidents (S1).*
 - [ ] Ticketing and request channels, and where ticket and page data can be found. *Used in:
       Toil and automation (S1, slides 9 and 16); Being on-call (S2).*
@@ -151,6 +166,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] Acme's main data consumers, and its data platform: warehouse, orchestrator, and where
       pipeline metrics live. *Used in: Reliability for data pipelines (S1).*
 - [ ] The backup and restore policy for data. *Used in: Reliability for data pipelines (S2).*
+- [ ] Backup tooling for services' datastores, and where teams can restore to (a scratch account
+      or environment). *Used in: Disaster recovery and resilience testing (S1, slide 13).*
 - [ ] Whether the Acme AI skill and the Backstage SLO generator support data SLOs
       (freshness, completeness). *Used in: Reliability for data pipelines (S1).*
 - [ ] Real Acme pipelines to replace the illustrative data SLI examples. *Used in:
@@ -180,8 +197,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
      which complete the software engineers' path. Then **Reliability for data pipelines** for
      data engineers.
   4. Being on-call and the rest of Managing incidents, for the **On-call** add-on.
-  5. Releasing safely, Handling overload, Capacity planning and Production readiness, for the
-     **Service owner** add-on.
+  5. Releasing safely, Handling overload, Capacity planning, Disaster recovery and resilience
+     testing, and Production readiness, for the **Service owner** add-on.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
@@ -190,7 +207,9 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   of repeating. Check for similar overlap as each new module is written. Known so far: Postmortems
   and Practising SRE (session 3) both cover postmortems, the first for writing them, the second for
   facilitating; Releasing safely (session 2) and Production readiness (session 1) both use a launch
-  or readiness checklist; Handling overload and Capacity planning both cover load tests.
+  or readiness checklist; Handling overload and Capacity planning both cover load tests; Disaster
+  recovery and resilience testing goes further on game days (introduced in Managing incidents,
+  session 3) and restore drills (Reliability for data pipelines, session 2).
 - [ ] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services.
 
