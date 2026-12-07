@@ -119,7 +119,9 @@
         "monitoring-alerting/session-2",
         "incident-response/session-1",
         "postmortems/session-1",
-        "release-engineering/session-1"
+        "release-engineering/session-1",
+        "code-changes/session-1",
+        "code-changes/session-2"
       ],
       "skills": [
         "sre-skills-setup",
@@ -221,6 +223,8 @@
         "toil-automation/session-2",
         "release-engineering/session-1",
         "release-engineering/session-2",
+        "code-changes/session-1",
+        "code-changes/session-2",
         "overload/session-1",
         "overload/session-2",
         "capacity-planning/session-1",
