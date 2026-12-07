@@ -37,7 +37,7 @@ export const TRACKS = [
   },
   {
     name: 'Change safely',
-    description: 'Shipping changes without hurting users: releases, rollouts and production readiness.',
+    description: 'Shipping changes without hurting users: code review, testing and large-scale changes, releases, rollouts and production readiness.',
   },
   {
     name: 'Design for resilience',

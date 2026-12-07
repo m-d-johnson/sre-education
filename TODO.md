@@ -19,6 +19,7 @@ in [`WISHLIST.md`](WISHLIST.md).
 | [Debugging with traces](modules/debugging-traces/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Releasing safely](modules/release-engineering/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Production readiness](modules/production-readiness/) | Change safely | 2 | draft | Acme facts, dry run, review |
+| [Reliable code changes](modules/code-changes/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Handling overload](modules/overload/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
 | [Capacity planning](modules/capacity-planning/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
 | [Dependencies and journey SLOs](modules/dependencies-journeys/) | Design for resilience | 2 | draft | Acme facts, dry run, review |
@@ -141,7 +142,15 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] The incident channel and tooling. *Used in: Managing incidents (S1).*
 - [ ] Ticketing and request channels, and where ticket and page data can be found. *Used in:
       Toil and automation (S1, slides 9 and 16); Being on-call (S2).*
-- [ ] CI/CD and deployment tooling. *Used in: Releasing safely (S1).*
+- [ ] CI/CD and deployment tooling. *Used in: Releasing safely (S1); Reliable code changes (S2,
+      slide 6: the CI system, and whether teams can run tests after merge as well as before).*
+- [ ] Code review conventions shared across teams, if any (approvals, code owners, review time).
+      *Used in: Reliable code changes (S1, slide 7).*
+- [ ] The environments teams can run integration and load tests in, and how to get one. *Used
+      in: Reliable code changes (S1, slide 13).*
+- [ ] How changes across many services or repositories are run (tools such as dependency update
+      bots, who opens them, how teams are told), if there's a shared way. *Used in: Reliable code
+      changes (S2, slides 12 and 13).*
 - [ ] Shared automation and infrastructure-as-code guides, and Pulumi conventions. *Used in:
       Toil and automation (S2, slides 10 and 16); Releasing safely (S1).*
 - [ ] When synthetic tests will run inside the Kubernetes clusters (until then, keep saying they
@@ -235,14 +244,14 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   1. **Practising SRE**, because the SREs and platform engineers go through the material first,
      and **Working with the platform**, which every role takes.
   2. **Reliability for leaders**, so leaders can sponsor the pilots.
-  3. Monitoring and alerting, then Managing incidents (session 1) and Postmortems (session 1),
-     which complete the software engineers' path. Then **Reliability for data pipelines** for
-     data engineers.
+  3. Monitoring and alerting, then Managing incidents (session 1), Postmortems (session 1) and
+     Reliable code changes, which complete the software engineers' path. Then **Reliability for
+     data pipelines** for data engineers.
   4. Being on-call, the rest of Managing incidents, and Debugging with traces, for the **On-call**
      add-on.
-  5. Releasing safely, Handling overload, Capacity planning, Dependencies and journey SLOs,
-     Disaster recovery and resilience testing, Security and reliability as one discipline, and
-     Production readiness, for the **Service owner** add-on.
+  5. Releasing safely, Reliable code changes, Handling overload, Capacity planning, Dependencies
+     and journey SLOs, Disaster recovery and resilience testing, Security and reliability as one
+     discipline, and Production readiness, for the **Service owner** add-on.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
@@ -258,8 +267,11 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   dependencies, the first for cascades, the second for availability; Security and reliability as
   one discipline takes only the compartments from *Building Secure and Reliable Systems* chapter 8,
   leaving failure domains to Handling overload and recovery to Disaster recovery and resilience
-  testing; Managing incidents (session 2, slide 13) introduces traces, metrics and logs, and
-  Debugging with traces goes deeper, leaving mitigation and incident roles to Managing incidents.
+  testing; Reliable code changes stops at the merge and leaves builds, rollouts and rollback to
+  Releasing safely, and its review slide covers what review gives the team, leaving writing for the
+  reader to Security and reliability as one discipline (session 2); Managing incidents (session 2,
+  slide 13) introduces traces, metrics and logs, and Debugging with traces goes deeper, leaving
+  mitigation and incident roles to Managing incidents.
 - [x] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services: the Dependencies and journey SLOs module, session 2.
 
