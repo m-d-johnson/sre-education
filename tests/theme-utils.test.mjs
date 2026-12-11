@@ -91,6 +91,7 @@ describe('books', () => {
     assert.equal(bookRef({ book: 'workbook', ch: 'A', slug: 'slo-document' }).href, 'https://sre.google/workbook/slo-document/')
     assert.equal(bookRef({ book: 'bsrs', ch: 5 }).href, 'https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html')
     assert.equal(bookRef({ book: 'swe-book', ch: '12' }).href, 'https://abseil.io/resources/swe-book/html/ch12.html')
+    assert.equal(bookRef({ book: 'sre-book-2e', ch: '20' }).href, 'https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/')
     assert.equal(bookRef({ book: 'nope', ch: '1' }), null)
   })
 
@@ -116,6 +117,7 @@ describe('books', () => {
     }), [])
     assert.deepEqual(sreRefProblems({ book: 'bsrs', ch: '22', title: 'Conclusion' }), [])
     assert.deepEqual(sreRefProblems({ book: 'swe-book', ch: '1', title: 'What Is Software Engineering?' }), [])
+    assert.deepEqual(sreRefProblems({ book: 'sre-book-2e', ch: '20', title: 'How SRE Supports AI' }), [])
   })
 
   it('reports what a citation is missing', () => {
@@ -123,6 +125,7 @@ describe('books', () => {
     assert.match(sreRefProblems({ book: 'sre-book', ch: '1', title: 'x' }).join(), /need a slug/)
     assert.match(sreRefProblems({ book: 'bsrs', ch: '23', title: 'x' }).join(), /chapters 1 to 22, not 23/)
     assert.match(sreRefProblems({ book: 'swe-book', ch: 'A', title: 'x' }).join(), /isn't a number/)
+    assert.match(sreRefProblems({ book: 'sre-book-2e', ch: '24', title: 'x' }).join(), /chapters 1 to 23, not 24/)
     assert.match(sreRefProblems({ book: 'bsrs', ch: '1' }).join(), /no title/)
   })
 })

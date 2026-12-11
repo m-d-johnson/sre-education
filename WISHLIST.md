@@ -12,22 +12,23 @@ Decks draw on four of Google's books:
 - *Site Reliability Engineering* (the SRE book) and *The Site Reliability Workbook*, already cited
   throughout.
 - *Building Secure and Reliable Systems* (BSRS). Dependencies and journey SLOs, Disaster recovery
-  and resilience testing, Security and reliability as one discipline, Reliable code changes and
-  Debugging with traces cite it.
-- *Software Engineering at Google* (SWE at Google). All of those except Debugging with traces cite
-  it; Reliable code changes draws mainly on it.
+  and resilience testing, Security and reliability as one discipline, Reliable code changes,
+  Debugging with traces and Reliability of AI features cite it.
+- *Software Engineering at Google* (SWE at Google). All of those except Debugging with traces and
+  Reliability of AI features cite it; Reliable code changes draws mainly on it.
 
 `<SreRef>` cites all four (`book="bsrs"` and `book="swe-book"`, by chapter number).
 
-Google published a second edition of the SRE book in November 2026. Decks cite the first
-edition's chapters on sre.google, which still resolve. The second edition's chapter numbers
-haven't been checked, so the chapter numbers below are the first edition's.
+Google published a second edition of the SRE book in 2026. It isn't free online. Decks cite the
+first edition's chapters on sre.google, which still resolve, and cite the second edition
+(`book="sre-book-2e"`, by chapter number, linking to O'Reilly) only for what's new in it:
+Reliability of AI features cites its chapter 20, and AI for SRE its chapter 21. The chapter
+numbers below are the first edition's.
 
 ## Ranked topics
 
 | Rank | Topic | The gap it fills | Sources |
 | --- | --- | --- | --- |
-| 5 | Reliability of AI-powered features | SLIs for outputs that aren't deterministic, model and provider dependencies. AI in incident work is now its own module, AI for SRE | SRE book, second edition (chapters not yet checked) |
 | 6 | Configuration as a change | Config design, rolling out config safely, feature flag hygiene. Releasing safely cites Workbook 14 but only touches it | Workbook 14 and 15; SRE book 8 |
 | 7 | Systems-theoretic hazard analysis (STAMP and STPA) | Google SRE's current approach to finding hazards before incidents. One advanced session for SREs | Falzone and Treynor Sloss, ["The Evolution of SRE at Google"](https://www.usenix.org/publications/loginonline/evolution-sre-google) (;login:, 2024); [STPA on sre.google](https://sre.google/resources/practices-and-processes/stpa/); SRE book 33 |
 
@@ -51,6 +52,10 @@ Topics taken from the table above, now modules. Ranks of the others are unchange
   to 14, 22 and 23, SRE book 17 and BSRS 13.
 - **Debugging with traces** (was rank 4): now [`modules/debugging-traces/`](modules/debugging-traces/),
   in the Observe and respond track, with OpenTelemetry's documentation added to its sources.
+- **Reliability of AI-powered features** (was rank 5): now [`modules/ai-features/`](modules/ai-features/),
+  "Reliability of AI features", in the Reliability by kind of system track, from chapter 20 of
+  the SRE book's second edition ("How SRE Supports AI"), with the OWASP Top 10 for LLM
+  Applications added to its sources. Using AI in incident work moved to its own module.
 - **AI in incident work** (split from rank 5): now [`modules/ai-for-sre/`](modules/ai-for-sre/),
   "AI for SRE", in the Observe and respond track, from chapter 21 of the SRE book's second edition,
   Google's published accounts of AI in its SRE work, and research on automation bias.

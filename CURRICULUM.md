@@ -3,8 +3,8 @@
 A framework for teaching site reliability engineering (SRE) across Acme's engineering organisation:
 VPs and senior leaders, engineering managers, software engineers, data engineers, and the SREs and
 platform engineers who support them. It is organised into **tracks** (the SRE fundamentals first,
-then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 21
-modules and 44 sessions: about 33 hours in all.
+then broad categories), each made of **modules**, each made of **45-minute sessions**. There are 22
+modules and 46 sessions: about 34 and a half hours in all.
 
 ## The reference methodology: Google SRE
 
@@ -24,6 +24,11 @@ Two more of Google's free books cover what those two leave out, and decks draw o
 - [*Software Engineering at Google*](https://abseil.io/resources/swe-book/html/toc.html)
   (`swe-book`): the engineering practices around the code, such as testing, code review,
   dependency management, large-scale changes and continuous delivery.
+
+Google published a [second edition of the SRE book](https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/)
+in 2026 (`sre-book-2e`). It isn't free online, so decks cite the first edition where it covers a
+topic, and the second edition, by chapter number, only for what's new in it, such as the
+reliability of AI features and AI for SRE. Decks paraphrase it and quote it only briefly.
 
 Every session cites the chapters it draws on, on its "Further reading" slide (the `<SreRef>`
 component). Acme's own tools, policies and people sit on top of that: where Acme does
@@ -156,11 +161,12 @@ resilience testing, and security and reliability as one discipline.
 ### Reliability by kind of system
 
 The practices applied to systems that aren't request and response services, such as data
-pipelines.
+pipelines and features built on AI models.
 
 | Module | Sessions (45 minutes each) | Total | Google SRE chapters | Status |
 | --- | --- | --- | --- | --- |
 | [Reliability for data pipelines](modules/data-pipelines/) | 1. SLIs for data<br>2. Running pipelines reliably | 90 min | SRE book 25, Workbook 13, SRE book 26 | draft |
+| [Reliability of AI features](modules/ai-features/) | 1. Measuring an AI feature<br>2. Changing and running an AI feature | 90 min | SRE book 2nd edition 20, Workbook 2, Workbook 16, SRE book 21, SRE book 22, BSRS 5, BSRS 15; OWASP Top 10 for LLM Applications | draft |
 
 ### Roles and ways of working
 
@@ -193,7 +199,7 @@ which lists each role's sessions and AI skills; keep the two in step.
 | **Software engineers** | What SRE is · Service level objectives · Working with the platform · Monitoring and alerting · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) · Reliable code changes | 12 |
 | **Data engineers** | What SRE is · Working with the platform · Service level objectives (session 1) · Reliability for data pipelines · Managing incidents (session 1) · Postmortems (session 1) · Releasing safely (session 1) | 9 |
 | **SRE managers** | Practising SRE · Reliability for leaders · What SRE is · Service level objectives · Being on-call · Toil and automation · Postmortems · Production readiness · Capacity planning (session 1) · Working with the platform | 20 |
-| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 44 |
+| **SREs and platform engineers** | Practising SRE first, then every other module. They go through the material before the teams they support | 46 |
 
 ### What each path covers
 
@@ -219,13 +225,14 @@ On-call or Service owner add-on below covers it for those who need it.
 | Disaster recovery and resilience testing | | | Add-on | Add-on | Yes |
 | Security and reliability | | | Add-on | Add-on | Yes |
 | Data integrity | | | | Yes | Yes |
+| Reliability of AI features | | | Add-on | Add-on | Yes |
 
 Two add-ons, for any role:
 
 | Add-on | For | Modules | Sessions |
 | --- | --- | --- | --- |
 | **On-call** | Anyone joining an on-call rotation | Being on-call · Managing incidents (sessions 2 and 3) · Debugging with traces · AI for SRE | 8 |
-| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Reliable code changes · Handling overload · Capacity planning · Dependencies and journey SLOs · Disaster recovery and resilience testing · Security and reliability as one discipline · Production readiness | 18 |
+| **Service owner** | Tech leads and engineers who own a service | Toil and automation · Releasing safely · Reliable code changes · Handling overload · Capacity planning · Dependencies and journey SLOs · Disaster recovery and resilience testing · Security and reliability as one discipline · Reliability of AI features · Production readiness | 20 |
 
 ### Rolling it out
 
