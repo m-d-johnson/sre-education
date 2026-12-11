@@ -7,6 +7,7 @@ import { bookRef } from '../utils/books.js'
 //   <SreRef book="workbook" ch="2" slug="implementing-slos" title="Implementing SLOs" />
 //   <SreRef book="bsrs" ch="8" title="Design for Resilience" />
 //   <SreRef book="swe-book" ch="24" title="Continuous Delivery" />
+//   <SreRef book="sre-book-2e" ch="20" title="How SRE Supports AI" />
 // For the SRE book and workbook, slug is the last part of the chapter's URL on sre.google; the
 // other two books are addressed by chapter number, so they need no slug.
 const props = defineProps<{ book: 'sre-book' | 'workbook' | 'bsrs' | 'swe-book' | 'sre-book-2e', ch: string | number, slug?: string, title: string }>()

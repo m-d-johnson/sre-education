@@ -239,6 +239,8 @@
         "disaster-recovery/session-2",
         "security-reliability/session-1",
         "security-reliability/session-2",
+        "ai-features/session-1",
+        "ai-features/session-2",
         "production-readiness/session-1",
         "production-readiness/session-2"
       ]

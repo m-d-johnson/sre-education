@@ -45,7 +45,7 @@ export const TRACKS = [
   },
   {
     name: 'Reliability by kind of system',
-    description: 'The practices applied to systems that aren\'t request and response services, such as data pipelines.',
+    description: 'The practices applied to systems that aren\'t request and response services, such as data pipelines and features built on AI models.',
   },
   {
     name: 'Roles and ways of working',

@@ -313,6 +313,8 @@ When writing one:
    Cite chapters with `<SreRef>`. For the SRE book and workbook the slug is the last part of the
    chapter's URL on sre.google, and the table of contents is the place to check it; the other two
    are addressed by chapter number (`<SreRef book="bsrs" ch="8" title="…" />`, `book="swe-book"`).
+   The SRE book's second edition (`book="sre-book-2e"`, by number) isn't free online: cite it only
+   for what the first edition lacks, paraphrase it, quote it briefly, and redraw nothing from it.
    The books and their addresses live in the theme's `utils/books.js`; `npm run check` reports a
    citation it can't link.
    Attribute Google's numbers to Google ("Google's SREs report…"), never present them as Acme's.

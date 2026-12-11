@@ -27,6 +27,7 @@ in [`WISHLIST.md`](WISHLIST.md).
 | [Disaster recovery and resilience testing](modules/disaster-recovery/) | Design for resilience | 2 | draft | Acme facts, DORA check, dry run, review |
 | [Security and reliability as one discipline](modules/security-reliability/) | Design for resilience | 2 | draft | Acme facts, security review, dry run, review |
 | [Reliability for data pipelines](modules/data-pipelines/) | Reliability by kind of system | 2 | draft | Acme facts, dry run, review |
+| [Reliability of AI features](modules/ai-features/) | Reliability by kind of system | 2 | draft | Acme facts, check against SRE book 2nd edition chapter 20, dry run, review |
 | [Reliability for leaders](modules/reliability-for-leaders/) | Roles and ways of working | 2 | draft | Acme facts, dry run, review |
 | [Practising SRE](modules/practising-sre/) | Roles and ways of working | 4 | draft | Acme facts, dry run, review |
 | [Working with the platform](modules/working-with-platform/) | Roles and ways of working | 1 | draft | Acme facts, dry run, review |
@@ -106,6 +107,13 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       discipline (S1, slide 9).*
 - [ ] How security reviews work, and who teams contact for a security design review. *Used in:
       Security and reliability as one discipline (S2, slides 12 and 18).*
+- [ ] Acme's policy on using AI models, including what data may be sent to a model provider, and
+      on recording prompts and answers in logs and traces (who can read them, how long they're
+      kept). *Used in: Reliability of AI features (S1, slide 13; S2, slide 13).*
+- [ ] Rules on storing real inputs for AI evaluation sets, and where teams keep them. *Used in:
+      Reliability of AI features (S2, slide 15).*
+- [ ] Whether the SLO policy says anything about AI features, and how the SLO generator would
+      handle a quality SLI. *Used in: Reliability of AI features (S1, slide 9).*
 - [ ] The launch process, if there is one. *Used in: Releasing safely (S2).*
 - [ ] The production readiness checklist, if there is one. *Used in: Production readiness (S1).*
 - [ ] Whether Pulumi is the standard for all infrastructure, or only some (the decks only claim
@@ -172,6 +180,12 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
       who pays for its probes and dashboards. *Used in: Dependencies and journey SLOs (S2, slides 6
       and 12; presenter guide).*
 
+- [ ] The AI models and providers Acme's features use: whether Acme calls hosted models, hosts
+      its own or both; which ones; their quotas and any contracted service levels; whether
+      features share provider accounts and quotas; how teams request more capacity; and how AI
+      costs are reported to teams. *Used in: Reliability of AI features (S1, slide 12; S2, slides
+      10 and 12).*
+
 ### Real examples and data, to replace illustrative ones
 
 - [ ] Real services, team tags and notification handles to replace `quote-api`, `team:quotes`
@@ -192,6 +206,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] A real transcript of the AI skill on a real service. *Used in: SLO module (slide 25).*
 - [ ] Real Acme examples for each kind of SLI, and a real pipeline for the good-and-valid example
       (now nightly renewal pricing, illustrative). *Used in: SLO module (slides 29 and 45).*
+- [ ] Acme's AI features and who owns each, to replace the illustrative claims assistant. *Used
+      in: Reliability of AI features (S1, slides 4, 7 and 10; S2, slides 4 and 7).*
 - [ ] An Acme-like system, with real numbers if they can be shared, for the design examples.
       *Used in: Capacity planning (S2, slides 9 and 12).*
 
@@ -258,7 +274,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
      the **On-call** add-on.
   5. Releasing safely, Reliable code changes, Handling overload, Capacity planning, Dependencies
      and journey SLOs, Disaster recovery and resilience testing, Security and reliability as one
-     discipline, and Production readiness, for the **Service owner** add-on.
+     discipline, Reliability of AI features, and Production readiness, for the **Service owner**
+     add-on.
 - [ ] **Each draft module:** fill its Acme facts (section 1), dry-run each session with a small
       audience and time it, have an SRE review it, then set its status to `ready`.
 - [ ] **The SLO module:** work through its [launch TODO](modules/sli-slo/LAUNCH-TODO.md).
@@ -280,7 +297,10 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   slide 13) introduces traces, metrics and logs, and Debugging with traces goes deeper, leaving
   mitigation and incident roles to Managing incidents; AI for SRE (session 1, slides 12 and 13)
   covers reviewing AI-drafted postmortems and leaves writing them to Postmortems, and its levels of
-  autonomy (session 2) are about who decides, next to the automation ladder in Toil and automation.
+  autonomy (session 2) are about who decides, next to the automation ladder in Toil and automation;
+  Reliability of AI features applies SLIs,
+  canaries, fallbacks and overload limits to AI features and points back to the modules that
+  teach them, and leaves using AI for SRE work to AI for SRE.
 - [x] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services: the Dependencies and journey SLOs module, session 2.
 
