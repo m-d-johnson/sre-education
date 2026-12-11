@@ -3,8 +3,8 @@
 A curriculum that teaches site reliability engineering (SRE) to a whole engineering organisation,
 following Google's SRE methodology. It's written for six audiences: VPs and senior leaders,
 engineering managers, SRE managers, software engineers, data engineers, and SREs and platform
-engineers. It has **20 modules** in six **tracks** (the SRE fundamentals, then five broad
-categories), made of **42 sessions of 45 minutes** (about 31 and a half hours in all). Each
+engineers. It has **21 modules** in six **tracks** (the SRE fundamentals, then five broad
+categories), made of **44 sessions of 45 minutes** (about 33 hours in all). Each
 session is a [Slidev](https://sli.dev) deck with speaker notes, with a presenter guide per
 module and handouts such as worksheets. Alongside the decks are **35 AI skills** that help
 teams put the practice to work on their own services.
@@ -20,7 +20,7 @@ what's left.
 
 ```mermaid
 flowchart LR
-  C["CURRICULUM.md<br/>tracks, sessions,<br/>learning paths"] --> M["20 modules<br/>42 sessions of 45 minutes"]
+  C["CURRICULUM.md<br/>tracks, sessions,<br/>learning paths"] --> M["21 modules<br/>44 sessions of 45 minutes"]
   T["Shared theme<br/>and style guide"] --> M
   M --> S["Combined site<br/>index, decks, skills"]
   K["35 AI skills<br/>for SRE practice"] --> S
@@ -49,7 +49,7 @@ and the decks and AI skills are published together as one site with each release
 | Track | Modules |
 | --- | --- |
 | **Fundamentals** (start here) | [What SRE is](modules/sre-foundations/) · [Service level objectives](modules/sli-slo/) · [Monitoring and alerting](modules/monitoring-alerting/) · [Toil and automation](modules/toil-automation/) · [Postmortems](modules/postmortems/) |
-| Observe and respond | [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Debugging with traces](modules/debugging-traces/) |
+| Observe and respond | [Being on-call](modules/on-call/) · [Managing incidents](modules/incident-response/) · [Debugging with traces](modules/debugging-traces/) · [AI for SRE](modules/ai-for-sre/) |
 | Change safely | [Releasing safely](modules/release-engineering/) · [Production readiness](modules/production-readiness/) · [Reliable code changes](modules/code-changes/) |
 | Design for resilience | [Handling overload](modules/overload/) · [Capacity planning](modules/capacity-planning/) · [Dependencies and journey SLOs](modules/dependencies-journeys/) · [Disaster recovery and resilience testing](modules/disaster-recovery/) · [Security and reliability as one discipline](modules/security-reliability/) |
 | Reliability by kind of system | [Reliability for data pipelines](modules/data-pipelines/) |
