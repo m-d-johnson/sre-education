@@ -27,7 +27,7 @@ haven't been checked, so the chapter numbers below are the first edition's.
 
 | Rank | Topic | The gap it fills | Sources |
 | --- | --- | --- | --- |
-| 5 | Reliability of AI-powered features | SLIs for outputs that aren't deterministic, model and provider dependencies, AI in incident work | SRE book, second edition (chapters not yet checked) |
+| 5 | Reliability of AI-powered features | SLIs for outputs that aren't deterministic, model and provider dependencies. AI in incident work is now its own module, AI for SRE | SRE book, second edition (chapters not yet checked) |
 | 6 | Configuration as a change | Config design, rolling out config safely, feature flag hygiene. Releasing safely cites Workbook 14 but only touches it | Workbook 14 and 15; SRE book 8 |
 | 7 | Systems-theoretic hazard analysis (STAMP and STPA) | Google SRE's current approach to finding hazards before incidents. One advanced session for SREs | Falzone and Treynor Sloss, ["The Evolution of SRE at Google"](https://www.usenix.org/publications/loginonline/evolution-sre-google) (;login:, 2024); [STPA on sre.google](https://sre.google/resources/practices-and-processes/stpa/); SRE book 33 |
 
@@ -51,6 +51,9 @@ Topics taken from the table above, now modules. Ranks of the others are unchange
   to 14, 22 and 23, SRE book 17 and BSRS 13.
 - **Debugging with traces** (was rank 4): now [`modules/debugging-traces/`](modules/debugging-traces/),
   in the Observe and respond track, with OpenTelemetry's documentation added to its sources.
+- **AI in incident work** (split from rank 5): now [`modules/ai-for-sre/`](modules/ai-for-sre/),
+  "AI for SRE", in the Observe and respond track, from chapter 21 of the SRE book's second edition,
+  Google's published accounts of AI in its SRE work, and research on automation bias.
 
 ## Left out, and why
 

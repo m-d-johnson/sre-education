@@ -4,6 +4,8 @@
 //   sre-book, workbook: sre.google, one page per chapter, addressed by the chapter's slug.
 //   bsrs: Building Secure and Reliable Systems, Google's HTML edition, addressed by number.
 //   swe-book: Software Engineering at Google, the HTML edition on abseil.io, addressed by number.
+//   sre-book-2e: the SRE book's second edition (O'Reilly, 2026), addressed by number. It isn't
+//     free online, so every chapter links to the book's page at O'Reilly.
 
 const pad = ch => String(ch).padStart(2, '0')
 
@@ -35,6 +37,13 @@ export const BOOKS = {
     toc: 'https://abseil.io/resources/swe-book/html/toc.html',
     chapter: ({ ch }) => `https://abseil.io/resources/swe-book/html/ch${pad(ch)}.html`,
     chapters: 26,
+  },
+  'sre-book-2e': {
+    name: 'SRE book, 2nd edition',
+    short: 'SRE book 2e',
+    toc: 'https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/',
+    chapter: () => 'https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/',
+    chapters: 23,
   },
 }
 

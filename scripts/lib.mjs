@@ -33,7 +33,7 @@ export const TRACKS = [
   },
   {
     name: 'Observe and respond',
-    description: 'Being ready when users are hurting: on-call, managing incidents, and debugging with traces.',
+    description: 'Being ready when users are hurting: on-call, managing incidents, debugging with traces, and using AI in incident work.',
   },
   {
     name: 'Change safely',

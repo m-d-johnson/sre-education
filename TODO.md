@@ -17,6 +17,7 @@ in [`WISHLIST.md`](WISHLIST.md).
 | [Being on-call](modules/on-call/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
 | [Managing incidents](modules/incident-response/) | Observe and respond | 3 | draft | Acme facts, dry run, review |
 | [Debugging with traces](modules/debugging-traces/) | Observe and respond | 2 | draft | Acme facts, dry run, review |
+| [AI for SRE](modules/ai-for-sre/) | Observe and respond | 2 | draft | Acme facts, check against SRE book 2nd edition chapter 21, dry run, review |
 | [Releasing safely](modules/release-engineering/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Production readiness](modules/production-readiness/) | Change safely | 2 | draft | Acme facts, dry run, review |
 | [Reliable code changes](modules/code-changes/) | Change safely | 2 | draft | Acme facts, dry run, review |
@@ -73,6 +74,10 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] What may be recorded in logs and traces (above all personal data), who can read them, and
       how long they're kept. *Used in: Debugging with traces (S1, slide 12; S2, slides 13 and
       18).*
+- [ ] What data may be sent to AI tools and providers (above all personal data and customer
+      details in logs, traces and incident chat). *Used in: AI for SRE (S1, slides 9 and 18).*
+- [ ] Whether any AI tool can change production today, who approves its actions, and Acme's
+      guidance on AI tools in production. *Used in: AI for SRE (S2, slides 10 and 15).*
 
 - [ ] The SLO policy on the Acme wiki: its link, and a check that the decks agree with it (error
       budget thresholds, alert thresholds, the 30-day window, monthly review, tags and naming).
@@ -135,6 +140,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 - [ ] Whether SLO alerts and dashboards link to example traces, and how teams get from one to the
       other. *Used in: Debugging with traces (S2, slide 9).*
 - [ ] On-call tooling. *Used in: Being on-call (S1).*
+- [ ] Which AI tools teams may use with incident data, beyond the Acme AI skill and the Datadog
+      MCP, and how a team gets access. *Used in: AI for SRE (S1, slides 9 and 15).*
 - [ ] Tools for injecting faults, if any. *Used in: Disaster recovery and resilience testing
       (S2, slide 9).*
 - [ ] Whether Acme runs a cross-team disaster recovery exercise, who organises it, and how teams
@@ -247,8 +254,8 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   3. Monitoring and alerting, then Managing incidents (session 1), Postmortems (session 1) and
      Reliable code changes, which complete the software engineers' path. Then **Reliability for
      data pipelines** for data engineers.
-  4. Being on-call, the rest of Managing incidents, and Debugging with traces, for the **On-call**
-     add-on.
+  4. Being on-call, the rest of Managing incidents, Debugging with traces, and AI for SRE, for
+     the **On-call** add-on.
   5. Releasing safely, Reliable code changes, Handling overload, Capacity planning, Dependencies
      and journey SLOs, Disaster recovery and resilience testing, Security and reliability as one
      discipline, and Production readiness, for the **Service owner** add-on.
@@ -271,7 +278,9 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
   Releasing safely, and its review slide covers what review gives the team, leaving writing for the
   reader to Security and reliability as one discipline (session 2); Managing incidents (session 2,
   slide 13) introduces traces, metrics and logs, and Debugging with traces goes deeper, leaving
-  mitigation and incident roles to Managing incidents.
+  mitigation and incident roles to Managing incidents; AI for SRE (session 1, slides 12 and 13)
+  covers reviewing AI-drafted postmortems and leaves writing them to Postmortems, and its levels of
+  autonomy (session 2) are about who decides, next to the automation ladder in Toil and automation.
 - [x] **A journey-level SLO session** (customer journeys across several services), once teams
       have SLOs on their own services: the Dependencies and journey SLOs module, session 2.
 

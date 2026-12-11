@@ -214,7 +214,9 @@
         "incident-response/session-2",
         "incident-response/session-3",
         "debugging-traces/session-1",
-        "debugging-traces/session-2"
+        "debugging-traces/session-2",
+        "ai-for-sre/session-1",
+        "ai-for-sre/session-2"
       ]
     },
     {

@@ -9,7 +9,7 @@ import { bookRef } from '../utils/books.js'
 //   <SreRef book="swe-book" ch="24" title="Continuous Delivery" />
 // For the SRE book and workbook, slug is the last part of the chapter's URL on sre.google; the
 // other two books are addressed by chapter number, so they need no slug.
-const props = defineProps<{ book: 'sre-book' | 'workbook' | 'bsrs' | 'swe-book', ch: string | number, slug?: string, title: string }>()
+const props = defineProps<{ book: 'sre-book' | 'workbook' | 'bsrs' | 'swe-book' | 'sre-book-2e', ch: string | number, slug?: string, title: string }>()
 
 const cite = computed(() => bookRef(props))
 </script>
