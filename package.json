@@ -1,0 +1,69 @@
+{
+  "name": "sre-education",
+  "description": "SRE education modules: talks, presenter guides and worksheets",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/m-d-johnson/sre-education"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "workspaces": [
+    "packages/*",
+    "modules/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build-modules.mjs build",
+    "check": "npm run lint && npm run lint:md && node scripts/check-contrast.mjs && node scripts/check-sessions.mjs && node scripts/check-language.mjs && node scripts/check-audiences.mjs && node scripts/check-sre-assignments.mjs && node scripts/check-api.mjs && node scripts/check-mcp.mjs && node scripts/check-fixtures.mjs && npm test && npm run check:skills && npm run check --workspaces --if-present",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=\"scripts/**\" --test-coverage-include=\"packages/**/*.{js,ts}\" --test-coverage-include=\"mcp/**\" --test-coverage-lines=84 --test-coverage-branches=85 --test-coverage-functions=88 \"tests/*.test.mjs\"",
+    "test:quick": "node --test \"tests/*.test.mjs\"",
+    "build:site": "node scripts/build-modules.mjs site && node scripts/build-site.mjs",
+    "serve:site": "node scripts/serve-site.mjs",
+    "pdf": "node scripts/export-pdfs.mjs",
+    "check:sessions": "node scripts/check-sessions.mjs",
+    "check:language": "node scripts/check-language.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "lint:md": "markdownlint-cli2",
+    "lint:skills": "markdownlint-cli2 --no-globs \"skills/**/*.md\"",
+    "check:skills": "node scripts/check-skills.mjs && npm run lint:skills",
+    "skills:install": "node scripts/install-skills.mjs",
+    "skills:sync": "node scripts/sync-skill-blocks.mjs",
+    "format:md": "markdownlint-cli2 --fix",
+    "format:skills": "markdownlint-cli2 --no-globs --fix \"skills/**/*.md\"",
+    "fork:status": "node scripts/fork-status.mjs",
+    "sre": "node scripts/sre.mjs",
+    "org": "node scripts/org.mjs",
+    "new-module": "node scripts/new-module.mjs",
+    "preview": "npm run build:site && npm run serve:site",
+    "lockfile": "node scripts/update-lockfile.mjs",
+    "skills:package": "node scripts/package-skills.mjs",
+    "check:api": "node scripts/check-api.mjs",
+    "check:mcp": "node scripts/check-mcp.mjs",
+    "semgrep": "docker run --rm -v \"$PWD:/src:ro\" -w /src semgrep/semgrep@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1 semgrep scan --metrics=off --config .semgrep/rules.yml --config p/javascript --config p/typescript --config p/nodejs --config p/github-actions --config p/dockerfile --config p/secrets --config p/owasp-top-ten",
+    "semgrep:test": "docker run --rm -v \"$PWD/.semgrep:/src\" -w /src semgrep/semgrep@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1 semgrep --test --metrics=off .",
+    "gitleaks": "docker run --rm -v \"$PWD:/repo\" -w /repo -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --no-banner",
+    "audit": "npm audit --package-lock-only --audit-level=high",
+    "mcp": "node mcp/sre-education.mjs",
+    "lint:workflows": "command -v actionlint > /dev/null && actionlint || echo \"actionlint isn't installed: brew install actionlint (or see github.com/rhysd/actionlint), then npm run lint:workflows\""
+  },
+  "overrides": {
+    "dompurify": "^3.4.17",
+    "image-size": "^2.0.3",
+    "micromark-extension-math": {
+      "katex": "^0.19.1"
+    }
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "10.0.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "eslint": "10.16.0",
+    "markdown-it": "15.0.3",
+    "markdownlint-cli2": "0.24.2",
+    "playwright-chromium": "1.65.2",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "slidev-theme-sre-education",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The shared Slidev theme for SRE education decks",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "slidev-theme",
+    "slidev"
+  ],
+  "engines": {
+    "slidev": ">=53.0.0"
+  },
+  "slidev": {
+    "defaults": {
+      "course": "SRE education",
+      "courseTagline": "A course in site reliability engineering",
+      "organisation": "Ámbar Island Biopark",
+      "fonts": {
+        "sans": "Inter Variable",
+        "mono": "JetBrains Mono Variable",
+        "provider": "none"
+      },
+      "transition": "slide-left",
+      "routerMode": "hash",
+      "mdc": true,
+      "htmlAttrs": {
+        "lang": "en-GB"
+      },
+      "qrCodes": true,
+      "siteUrl": "https://sre-education.vercel.app"
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "uqr": "^0.1.3"
+  },
+  "files": [
+    "components",
+    "global-bottom.vue",
+    "layouts",
+    "setup",
+    "styles",
+    "utils"
+  ]
+}

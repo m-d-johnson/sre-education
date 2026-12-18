@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sre-assignments.schema.json",
+  "title": "SRE assignments",
+  "description": "An organisation's departments, teams, people and services, and their SREs. Departments contain teams, teams contain people, and services belong to teams. Every SRE is a person in the SRE team (sreTeam). A service's SRE is its team's: the team's own \"sre\" if set, else its department's. npm run check validates the references; this schema helps editors.",
+  "type": "object",
+  "required": [
+    "sreTeam",
+    "departments",
+    "teams",
+    "services"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Lower case, digits and hyphens: how other entries refer to this one."
+    },
+    "sreRef": {
+      "description": "The id of one person in the SRE team, or a list of ids when more than one shares the work.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      ]
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "description": "Their job title."
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "A telephone number, in international format (+44 …)."
+        },
+        "contact": {
+          "type": "string",
+          "description": "Another way to reach them: a chat handle or channel."
+        },
+        "role": {
+          "type": "string",
+          "description": "Their role in the team, if it helps (for example, engineering manager)."
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "organisation": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "description": "Who the data describes.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "illustrative": {
+          "type": "boolean",
+          "description": "True when the data is fictional, for demonstration. Every API answer then says so, and the site shows a notice."
+        }
+      }
+    },
+    "sreTeam": {
+      "$ref": "#/$defs/id",
+      "description": "The team every SRE is in. Its people are the SREs that departments, teams and services name."
+    },
+    "departments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sre": {
+            "$ref": "#/$defs/sreRef",
+            "description": "The department's SRE: the default for its teams and services."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Where the department's teams ask SRE questions."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "teams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "department"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "department": {
+            "$ref": "#/$defs/id"
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/person"
+            },
+            "description": "The team's people. A person is in one team."
+          },
+          "sre": {
+            "$ref": "#/$defs/sreRef",
+            "description": "Only when it differs from the department's SRE. The team's services share it."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "team"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id",
+            "description": "The service's name as monitoring knows it (for example, its Datadog service tag)."
+          },
+          "name": {
+            "type": "string"
+          },
+          "team": {
+            "$ref": "#/$defs/id",
+            "description": "The team that owns it. The service's SRE is the team's."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "debugging-traces",
+  "description": "Following one request across services with distributed tracing and OpenTelemetry, and going from an SLO alert to a root cause.",
+  "private": true,
+  "sreEducation": {
+    "track": "Observe and respond",
+    "order": 3,
+    "title": "Debugging with traces",
+    "status": "draft",
+    "sessions": 2,
+    "links": [
+      {
+        "label": "Session 1: Following a request",
+        "path": "session-1/",
+        "deck": "session-1.md"
+      },
+      {
+        "label": "Session 2: From alert to root cause",
+        "path": "session-2/",
+        "deck": "session-2.md"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev:1": "node ../../scripts/module.mjs dev 1",
+    "dev:2": "node ../../scripts/module.mjs dev 2",
+    "build": "node ../../scripts/module.mjs build",
+    "build:site": "node ../../scripts/module.mjs site",
+    "check": "node ../../scripts/module.mjs check"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "slidev-theme-sre-education": "*"
+  }
+}

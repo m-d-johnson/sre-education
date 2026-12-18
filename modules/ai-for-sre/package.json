@@ -1,0 +1,38 @@
+{
+  "name": "ai-for-sre",
+  "description": "Using AI in incident work and on-call: where it helps, checking what it says, AI-drafted postmortems, automation bias, levels of autonomy and the guardrails an AI agent needs.",
+  "private": true,
+  "sreEducation": {
+    "track": "Observe and respond",
+    "order": 4,
+    "title": "AI for SRE",
+    "status": "draft",
+    "sessions": 2,
+    "links": [
+      {
+        "label": "Session 1: AI in incident work",
+        "path": "session-1/",
+        "deck": "session-1.md"
+      },
+      {
+        "label": "Session 2: How much to trust it",
+        "path": "session-2/",
+        "deck": "session-2.md"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev:1": "node ../../scripts/module.mjs dev 1",
+    "dev:2": "node ../../scripts/module.mjs dev 2",
+    "build": "node ../../scripts/module.mjs build",
+    "build:site": "node ../../scripts/module.mjs site",
+    "check": "node ../../scripts/module.mjs check"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "slidev-theme-sre-education": "*"
+  }
+}

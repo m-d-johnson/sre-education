@@ -1,0 +1,31 @@
+// Markdown lint for the documentation and the AI skills (npm run lint:md; npm run lint:skills
+// checks only skills/). Slide decks (a module's lower-case .md files) are Slidev, not plain
+// Markdown, so they're left to npm run check. templates/module/README.md is a template with
+// {{PLACEHOLDERS}} that aren't valid Markdown until new-module fills them.
+// The rules are markdownlint's defaults, with these changes:
+{
+  "config": {
+    "default": true,
+    // Lines up to 100 characters, like the rest of the repository. Tables and code are exempt.
+    "MD013": { "line_length": 100, "tables": false, "code_blocks": false, "headings": false },
+    // Inline HTML comments are used for checker exceptions (language-check: ignore).
+    "MD033": false,
+    // The same heading may appear in different sections (for example "Example" twice).
+    "MD024": { "siblings_only": true },
+    // Ordered lists number 1, 2, 3, so they read correctly as plain text too.
+    "MD029": { "style": "ordered" },
+    // Tables use one style: a space either side of every pipe. `npm run format:md` fixes it.
+    "MD060": { "style": "compact" }
+  },
+  "globs": [
+    "*.md",
+    ".claude/skills/**/*.md",
+    "mcp/*.md",
+    "modules/*/[A-Z]*.md",
+    "modules/*/public/*.md",
+    "packages/*/README.md",
+    "skills/**/*.md",
+    "templates/module/{AGENTS,PRESENTER-GUIDE}.md"
+  ],
+  "ignores": ["**/node_modules/**"]
+}

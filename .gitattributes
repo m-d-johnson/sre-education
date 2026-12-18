@@ -1,0 +1,7 @@
+# Every text file is LF, on every platform: the scripts and Slidev both expect it.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.pdf binary
+*.zip binary

@@ -1,0 +1,108 @@
+# Semgrep rules for this repository, run with the registry packs by .github/workflows/security.yml.
+# Each rule has a test in rules.test.mjs: `npm run semgrep:test` runs them (needs Docker or Semgrep).
+rules:
+  - id: sre-education.exec-with-shell
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      A shell runs this command, so a value in it can become a second command. Use
+      execFileSync(command, [args]) as scripts/lib.mjs does, with no shell.
+    metadata:
+      category: security
+      cwe: "CWE-78: OS Command Injection"
+    pattern-either:
+      - pattern: $CP.exec(...)
+      - pattern: $CP.execSync(...)
+      - pattern: exec(...)
+      - pattern: execSync(...)
+      - pattern: '$CP.$FN(..., {..., shell: true, ...})'
+      - pattern: '$FN(..., {..., shell: true, ...})'
+
+  - id: sre-education.dynamic-code
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Code built from a string runs with the script's own permissions. Use data and a lookup instead.
+    metadata:
+      category: security
+      cwe: "CWE-95: Eval Injection"
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+
+  - id: sre-education.html-from-unescaped-string
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      HTML is set from a string that isn't a plain literal. Escape every data value with the page's
+      esc() (see scripts/build-site.mjs), or set textContent instead.
+    metadata:
+      category: security
+      cwe: "CWE-79: Cross-site Scripting"
+    patterns:
+      - pattern-either:
+          - pattern: $EL.innerHTML = $X
+          - pattern: $EL.outerHTML = $X
+          - pattern: $EL.insertAdjacentHTML($POS, $X)
+          - pattern: document.write($X)
+      - pattern-not: $EL.innerHTML = "..."
+      - pattern-not: $EL.innerHTML = ""
+      - pattern-not-regex: esc\(
+
+  - id: sre-education.v-html
+    languages: [generic]
+    paths:
+      include: ["*.vue"]
+    severity: WARNING
+    message: >-
+      v-html puts a string into the page as HTML. Use it only for markup made in the component
+      (QrCode.vue's SVG), never for text from a deck, the data files or a URL.
+    metadata:
+      category: security
+      cwe: "CWE-79: Cross-site Scripting"
+    pattern-regex: \sv-html=
+
+  - id: sre-education.command-line-path-written-unchecked
+    mode: taint
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      A command-line argument or environment variable becomes a path that is written or deleted. Check
+      the resolved path is inside the folder it should be in, so a name such as ../../x can't leave it.
+    metadata:
+      category: security
+      cwe: "CWE-22: Path Traversal"
+    pattern-sources:
+      - pattern: process.argv
+      - pattern: process.env
+    pattern-sanitizers:
+      # A check that rejects bad input before the value is used: startsWith(...) or a regex test.
+      - by-side-effect: true
+        patterns:
+          - pattern-either:
+              - pattern: $X.startsWith(...)
+              - pattern: $RE.test($X)
+          - focus-metavariable: $X
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $FS.writeFileSync($P, ...)
+              - pattern: $FS.mkdirSync($P, ...)
+              - pattern: $FS.rmSync($P, ...)
+              - pattern: $FS.cpSync($P, ...)
+              - pattern: $FS.renameSync($P, ...)
+              - pattern: writeFileSync($P, ...)
+              - pattern: mkdirSync($P, ...)
+              - pattern: rmSync($P, ...)
+          - focus-metavariable: $P
+
+  - id: sre-education.tls-verification-off
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Certificate checks are turned off, so a connection can be read or changed on the way.
+    metadata:
+      category: security
+      cwe: "CWE-295: Improper Certificate Validation"
+    pattern-either:
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+      - pattern: $O.rejectUnauthorized = false
+      - pattern: '{..., rejectUnauthorized: false, ...}'

@@ -1,0 +1,32 @@
+{
+  "name": "working-with-platform",
+  "description": "What the platform and SRE teams offer, why each default exists, and how your feedback shapes it.",
+  "private": true,
+  "sreEducation": {
+    "track": "Roles and ways of working",
+    "order": 3,
+    "title": "Working with the platform",
+    "status": "draft",
+    "sessions": 1,
+    "links": [
+      {
+        "label": "Session 1: Paved roads",
+        "path": "session-1/",
+        "deck": "session-1.md"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev:1": "node ../../scripts/module.mjs dev 1",
+    "build": "node ../../scripts/module.mjs build",
+    "build:site": "node ../../scripts/module.mjs site",
+    "check": "node ../../scripts/module.mjs check"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.2.1",
+    "slidev-theme-sre-education": "*"
+  }
+}

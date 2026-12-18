@@ -1,0 +1,38 @@
+{
+  "name": "ai-features",
+  "description": "Measuring, launching and running features built on AI models: quality as part of reliability, model providers as dependencies, evaluations before launch, and degrading safely.",
+  "private": true,
+  "sreEducation": {
+    "track": "Reliability by kind of system",
+    "order": 2,
+    "title": "Reliability of AI features",
+    "status": "draft",
+    "sessions": 2,
+    "links": [
+      {
+        "label": "Session 1: Measuring an AI feature",
+        "path": "session-1/",
+        "deck": "session-1.md"
+      },
+      {
+        "label": "Session 2: Changing and running an AI feature",
+        "path": "session-2/",
+        "deck": "session-2.md"
+      }
+    ]
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev:1": "node ../../scripts/module.mjs dev 1",
+    "dev:2": "node ../../scripts/module.mjs dev 2",
+    "build": "node ../../scripts/module.mjs build",
+    "build:site": "node ../../scripts/module.mjs site",
+    "check": "node ../../scripts/module.mjs check"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "slidev-theme-sre-education": "*"
+  }
+}

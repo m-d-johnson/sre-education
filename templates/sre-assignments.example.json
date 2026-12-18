@@ -1,0 +1,66 @@
+{
+  "$schema": "../schemas/sre-assignments.schema.json",
+  "organisation": { "name": "A small example wildlife park", "illustrative": true },
+  "$comment": "Illustrative only: invented people, departments, teams and services, to show the shape of sre-assignments.json. Try it: npm run sre -- --file templates/sre-assignments.example.json service enclosure-gate-api",
+  "sreTeam": "sre",
+  "departments": [
+    { "id": "infrastructure", "name": "Infrastructure", "sre": "kenji-sato" },
+    { "id": "visitors", "name": "Visitors", "sre": "amara-okafor", "channel": "#sre-visitors" },
+    { "id": "animal-care", "name": "Animal care", "sre": "kenji-sato", "channel": "#sre-animal-care" },
+    { "id": "data", "name": "Data", "sre": ["lucia-fernandez", "kenji-sato"] }
+  ],
+  "teams": [
+    {
+      "id": "sre",
+      "name": "SRE",
+      "department": "infrastructure",
+      "people": [
+        { "id": "amara-okafor", "name": "Amara Okafor", "contact": "#sre-visitors" },
+        { "id": "kenji-sato", "name": "Kenji Sato", "contact": "#sre-animal-care" },
+        { "id": "lucia-fernandez", "name": "Lucía Fernández", "contact": "#sre-data" }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "Platform",
+      "department": "infrastructure",
+      "people": [
+        { "id": "tomasz-nowak", "name": "Tomasz Nowak", "role": "engineering manager" }
+      ]
+    },
+    {
+      "id": "bookings",
+      "name": "Bookings",
+      "department": "visitors",
+      "people": [
+        { "id": "priya-raman", "name": "Priya Raman", "role": "engineering manager" },
+        { "id": "joao-silva", "name": "João Silva" }
+      ]
+    },
+    {
+      "id": "keepers",
+      "name": "Keeper systems",
+      "department": "animal-care",
+      "people": [
+        { "id": "fatima-haddad", "name": "Fatima Haddad" }
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics engineering",
+      "department": "data",
+      "sre": "lucia-fernandez",
+      "people": [
+        { "id": "sam-oduya", "name": "Sam Oduya" }
+      ]
+    }
+  ],
+  "services": [
+    { "id": "kubernetes-platform", "team": "platform" },
+    { "id": "booking-api", "team": "bookings" },
+    { "id": "price-engine", "team": "bookings" },
+    { "id": "enclosure-gate-api", "team": "keepers" },
+    { "id": "keeper-rota", "team": "keepers", "notes": "Shares the booking store." },
+    { "id": "visitor-events-pipeline", "team": "analytics" }
+  ]
+}

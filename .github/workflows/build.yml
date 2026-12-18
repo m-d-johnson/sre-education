@@ -1,0 +1,417 @@
+# CI and CD for the SRE education decks.
+#
+# Every push and pull request: check the decks, build the combined site, and upload it as a
+# workflow artifact (download it from the run's page).
+#
+# Pushes to main, in addition: publish the site as a new GitHub Release, and deploy it to Vercel
+# if Vercel is set up (below).
+#
+# Versions: every release from main is numbered yyyymmddnn: the date in UTC, then a zero-padded
+# number that starts at 01 each day and goes up by one per release (scripts/next-version.mjs).
+# The version is the release's tag and title, and appears on the site's index page and in
+# site/version.txt. Runs on main never overlap (the concurrency group below), so two can't take
+# the same number. GitHub's /releases/latest always points at the newest.
+#
+# Settings, all optional, under Settings → Secrets and variables → Actions:
+#
+#   EXPORT_PDFS (variable)   "true" to export a PDF of every deck, link them from the site, and add
+#                            them to the run's artifacts and the release. Off by default: exporting
+#                            is slow and the site is smaller without them. PDFs are never committed:
+#                            pdf/ is in .gitignore. Locally, `npm run pdf` writes them to pdf/.
+#   CI_RUNNER (variable)     the runner label for every job here and in docker-full.yml and
+#                            security.yml; GitHub's ubuntu-latest if unset. Here it's the homelab
+#                            ARC scale set `sre-education-runners`: up to eight runners at once, on
+#                            a dedicated, tainted CI node, with docker-in-docker for the Docker
+#                            jobs, a network policy that allows only the public internet, and no
+#                            Kubernetes token in the pod. Pull requests from forks always use
+#                            ubuntu-latest, so code from outside the repository never runs there.
+#   VERCEL_TOKEN (secret),   deploy the built site to Vercel's production URL. VERCEL_ORG_ID and
+#   VERCEL_ORG_ID,           VERCEL_PROJECT_ID come from .vercel/project.json after `vercel link`.
+#   VERCEL_PROJECT_ID        Without the token, the deploy step is skipped.
+#     (variables)
+#   VERCEL_ANALYTICS         "true" to add Vercel Web Analytics to the pages uploaded to Vercel (the
+#     (variable)             project must have Web Analytics switched on). Only that copy gets the
+#                            script: site/, the release's zip and the Docker image never do, so
+#                            clones and forks stay free of it. Off by default.
+#   VERCEL_SPEED_INSIGHTS    "true" to add Vercel Speed Insights (real-user load times) the same way;
+#     (variable)             switch it on in the project's Speed Insights tab too. Off by default.
+#
+# Hosting somewhere else: add a deploy step to the publish job that uploads the downloaded site/
+# folder. It works at any path.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  EXPORT_PDFS: ${{ vars.EXPORT_PDFS == 'true' }}
+  ON_MAIN: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+
+jobs:
+  build:
+    name: Check and build the site
+    # A normal run takes a few minutes (longer with EXPORT_PDFS). Without a limit, a hung step
+    # holds a runner for GitHub's default of 6 hours.
+    timeout-minutes: 30
+    # Pull requests from forks run on GitHub's runners, never on a self-hosted one: their code is
+    # untrusted, and CI_RUNNER is on the homelab. Every other run, Dependabot's included, uses
+    # CI_RUNNER (Dependabot's new versions wait 7 days first: .github/dependabot.yml). Every job in
+    # build.yml, docker-full.yml and security.yml picks its runner with this same expression.
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      site_url: ${{ steps.site.outputs.url }}
+    steps:
+      # The stock ARC runner image is minimal; GitHub-hosted runners already have these.
+      - name: Prepare the runner
+        run: |
+          # A timeout and retries: a connection the mirror drops otherwise leaves apt waiting forever.
+          apt=(-o Acquire::http::Timeout=30 -o Acquire::Retries=3)
+          missing=()
+          for tool in git zip; do command -v "$tool" > /dev/null || missing+=("$tool"); done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get "${apt[@]}" update -qq && sudo apt-get "${apt[@]}" install -y -qq "${missing[@]}"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # The site's address (the theme's siteUrl), for the publish job's checks, which have no checkout.
+      - name: Read the site's address
+        id: site
+        run: |
+          url=$(node -p "require('./packages/slidev-theme-sre-education/package.json').slidev.defaults.siteUrl || ''")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+        env:
+          # playwright-chromium downloads Chromium on install. Only the PDF export uses it, and it
+          # installs Chromium with its system packages itself (below).
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Check the code, decks, theme and skills
+        run: npm run check
+
+      - name: Install Chromium for the PDF export
+        if: env.EXPORT_PDFS == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Export a PDF of every deck
+        if: env.EXPORT_PDFS == 'true'
+        run: npm run pdf -- --all
+
+      - name: Number this release
+        id: version
+        if: env.ON_MAIN == 'true'
+        run: |
+          set -o pipefail
+          version=$(git ls-remote --tags origin | node scripts/next-version.mjs)
+          [ -n "$version" ] || { echo "::error::No version number was worked out."; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "SRE_EDUCATION_VERSION=$version" >> "$GITHUB_ENV"
+          echo "Version: $version" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Build every module and the combined site
+        run: npm run build:site
+
+      - name: Upload the site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: site
+          retention-days: 30
+
+      # The skills as zips, for tools that take uploads (ChatGPT, Claude.ai).
+      - name: Package the skills
+        run: npm run skills:package
+      - name: Upload the skills
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skills
+          path: dist-skills/sre-skills.zip
+          retention-days: 30
+
+      - name: Upload the PDFs
+        if: env.EXPORT_PDFS == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pdf
+          path: pdf
+          retention-days: 30
+
+  docker:
+    name: Build, test and publish the Docker image
+    timeout-minutes: 15
+    # On CI_RUNNER, like the build job (forks on GitHub's runners); the homelab scale set has
+    # docker-in-docker for it. This job doesn't gate the release. On main it also publishes the image to
+    # ghcr.io/m-d-johnson/sre-education, tagged with the release number and latest, for the homelab.
+    # The image is the site the build job built (its artifact) in nginx: the Dockerfile's
+    # site-prebuilt target, so this job doesn't install the toolchain and build every deck again.
+    # docker-full.yml builds the whole Dockerfile from source when it changes, and weekly.
+    needs: build
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/sre-education
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - name: Check Docker is available
+        run: docker version --format 'Docker {{.Server.Version}} ({{.Server.Arch}})'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+      - name: Build the site image
+        run: |
+          docker build --target site-prebuilt --build-context prebuilt=site -t sre-education:ci \
+            --label org.opencontainers.image.source="https://github.com/${{ github.repository }}" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.version="$VERSION" .
+      - name: Serve it and check it answers
+        run: |
+          docker rm -f site > /dev/null 2>&1 || true
+          docker run -d --name site -p 8080:8080 sre-education:ci
+          for _ in $(seq 1 20); do
+            curl -fsS -o /dev/null http://localhost:8080/ && break
+            sleep 1
+          done
+          curl -fsS http://localhost:8080/ | grep -q "AI skills for SRE practice"
+          curl -fsS -o /dev/null http://localhost:8080/sli-slo/session-1/
+          curl -fsS -o /dev/null http://localhost:8080/skills/
+          curl -fsSI http://localhost:8080/ | grep -qi "cache-control: no-store"
+          curl -fsS http://localhost:8080/health | grep -q ok
+          echo "The site image serves the index, a deck, the skills page and /health." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Show the container's log if it failed
+        if: failure()
+        run: docker logs site || true
+      - name: Publish the image
+        if: env.ON_MAIN == 'true' && env.VERSION != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Like the release: a re-run of an older run, or one main has moved past, mustn't tag an
+          # older build as latest.
+          # git, not gh: the homelab runner image has no gh. The checkout's credentials reach origin.
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          [ -n "$head" ] || { echo "::error::Couldn't read main's newest commit."; exit 1; }
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::notice::main has moved on to ${head::7}; not publishing an image of ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for tag in "$VERSION" latest; do
+            docker tag sre-education:ci "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
+          echo "Published $IMAGE:$VERSION (and latest)." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Publish the release
+    timeout-minutes: 15
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    permissions:
+      contents: write
+    # Tokens are given only to the steps that use them, not to the whole job.
+    env:
+      GH_REPO: ${{ github.repository }}
+      HAS_VERCEL: ${{ secrets.VERCEL_TOKEN != '' }}
+      SITE_URL: ${{ needs.build.outputs.site_url }}
+    steps:
+      - name: Prepare the runner
+        run: |
+          apt=(-o Acquire::http::Timeout=30 -o Acquire::Retries=3)
+          command -v zip > /dev/null || { sudo apt-get "${apt[@]}" update -qq && sudo apt-get "${apt[@]}" install -y -qq zip; }
+          if ! command -v gh > /dev/null; then
+            curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+              | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg status=none
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+              | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+            sudo apt-get "${apt[@]}" update -qq && sudo apt-get "${apt[@]}" install -y -qq gh
+          fi
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: skills
+          path: .
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: env.EXPORT_PDFS == 'true'
+        with:
+          name: pdf
+          path: pdf
+
+      # A re-run of an older run must never publish older code as the latest release, or deploy
+      # it over a newer site: only the commit that is main's head now is released.
+      - name: Check this is still the newest commit on main
+        id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [ "$head" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::main has moved on to ${head::7}; not releasing or deploying ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Bundle the site and the PDFs
+        if: steps.newest.outputs.current == 'true'
+        run: |
+          rm -f sre-education-site.zip sre-education-pdfs.zip
+          (cd site && zip -qr ../sre-education-site.zip .)
+          if [ -d pdf ]; then (cd pdf && zip -qr ../sre-education-pdfs.zip .); fi
+          ls -lh sre-education-*.zip
+
+      - name: Publish the release
+        if: steps.newest.outputs.current == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "::error::Release $VERSION already exists (another run took the number). Push again, or run the workflow on main, to number a new one."
+            exit 1
+          fi
+          notes="Version $VERSION: the build of main from ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC')).
+
+          - **sre-skills.zip**: every AI skill, one folder each, to upload to ChatGPT or Claude.ai (Claude Code and Copilot install them from the repository's plugin marketplace).
+          - **sre-education-site.zip**: the whole site. Unzip it and serve it from any static host or path, or locally with \`SITE_DIR=<folder> npm run serve:site\` from a checkout (or any static server)."
+          if [ -f sre-education-pdfs.zip ]; then
+            notes="$notes
+          - **sre-education-pdfs.zip**: a PDF of every deck."
+          fi
+          gh release create "$VERSION" sre-education-*.zip sre-skills.zip --target "$GITHUB_SHA" \
+            --title "$VERSION" --notes "$notes" --latest
+          echo "Released: $VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.HAS_VERCEL == 'true' && steps.newest.outputs.current == 'true'
+        with:
+          node-version: 22
+
+      # This job has only the downloaded artifacts, not the repository. Fetch the one script the
+      # deploy step needs, into its own folder so the downloaded site/ is left alone.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_VERCEL == 'true' && (vars.VERCEL_ANALYTICS == 'true' || vars.VERCEL_SPEED_INSIGHTS == 'true') && steps.newest.outputs.current == 'true'
+        with:
+          path: ci-src
+          sparse-checkout: scripts/inject-vercel-analytics.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      # Vercel serves the site exactly as built here: it's uploaded as prebuilt static output
+      # (Build Output API v3), so Vercel runs no build of its own.
+      # --archive=tgz uploads the site as one archive. Uploaded file by file (about 3,000 files, most
+      # of them new each release), the second deploy of a day passed the free plan's 5,000 a day,
+      # and every deploy then failed with "api-upload-free".
+      # Non-fatal: the release above is already published; the next deploy catches up.
+      - name: Deploy to Vercel
+        id: deploy
+        if: env.HAS_VERCEL == 'true' && steps.newest.outputs.current == 'true'
+        continue-on-error: true
+        # The CLI reads the token from the environment, so it never appears on a command line.
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_ANALYTICS: ${{ vars.VERCEL_ANALYTICS }}
+          VERCEL_SPEED_INSIGHTS: ${{ vars.VERCEL_SPEED_INSIGHTS }}
+        run: |
+          rm -rf .vercel/output
+          mkdir -p .vercel/output
+          cp -R site .vercel/output/static
+          # Web Analytics and Speed Insights go into this copy only, never into site/ (see the
+          # header comment).
+          flags=()
+          [ "$VERCEL_ANALYTICS" = "true" ] && flags+=(--web-analytics)
+          [ "$VERCEL_SPEED_INSIGHTS" = "true" ] && flags+=(--speed-insights)
+          if [ "${#flags[@]}" -gt 0 ]; then
+            node ci-src/scripts/inject-vercel-analytics.mjs .vercel/output/static "${flags[@]}"
+          fi
+          # Prebuilt output ignores vercel.json's headers, so they go in the Build Output API's
+          # config, as docker/nginx.conf.template does for the image: nosniff everywhere; the API, llms.txt
+          # and the Markdown copies readable from any origin; the API's files with their own
+          # content types; and a missing API address answered with problem details (JSON);
+          # and the decks' hashed assets (a name that changes with the content) cached for a year.
+          # Only this Vercel deploy gets that last one: the image and the local server don't.
+          cat > .vercel/output/config.json <<'JSON'
+          {
+            "version": 3,
+            "routes": [
+              { "src": "^/(.*)$", "headers": { "X-Content-Type-Options": "nosniff" }, "continue": true },
+              { "src": "^/(.+/)?assets/([^/]+/)*[^/]+-[A-Za-z0-9_-]{8}\\.[A-Za-z0-9]+$", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "continue": true },
+              { "src": "^/api/(.*)\\.yaml$", "headers": { "Content-Type": "application/yaml; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.mmd$", "headers": { "Content-Type": "text/plain; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.excalidraw$", "headers": { "Content-Type": "application/json; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.vcf$", "headers": { "Content-Type": "text/vcard; charset=utf-8" }, "continue": true },
+              { "src": "^/api/(.*)\\.csv$", "headers": { "Content-Type": "text/csv; charset=utf-8" }, "continue": true },
+              { "src": "^/(.*)\\.md$", "headers": { "Content-Type": "text/markdown; charset=utf-8" }, "continue": true },
+              { "src": "^/(api/.*|llms(-full)?\\.txt|.*\\.md)$", "headers": { "Access-Control-Allow-Origin": "*" }, "continue": true },
+              { "handle": "filesystem" },
+              { "handle": "miss" },
+              { "src": "^/api/(.*)$", "dest": "/api/v1/errors/not-found.json", "status": 404, "check": true,
+                "headers": { "Content-Type": "application/problem+json; charset=utf-8", "Access-Control-Allow-Origin": "*" } }
+            ]
+          }
+          JSON
+          du -sh .vercel/output/static
+          npx --yes vercel@68.0.0 deploy --prebuilt --prod --archive=tgz > vercel-url.txt
+          echo "Deployed: $(cat vercel-url.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # continue-on-error above keeps the release green, so say plainly when the deploy failed.
+      - name: Report a failed deploy
+        if: steps.deploy.outcome == 'failure'
+        run: echo "::warning::The Vercel deploy failed; the release is published. See the Deploy to Vercel step." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Check the routes did what they should, on the production address (Vercel can protect a
+      # deployment's own URL): CORS, a JSON 404 for a missing API address, and content types.
+      # Warnings, not failures: the release is already out.
+      - name: Check the deployed site
+        if: steps.deploy.outcome == 'success' && env.SITE_URL != ''
+        env:
+          VERCEL_SPEED_INSIGHTS: ${{ vars.VERCEL_SPEED_INSIGHTS }}
+        run: |
+          failed=0
+          check() {
+            if ! curl -sS -o /dev/null -D - "$SITE_URL$1" | tr -d '\r' | grep -qi "$2"; then
+              echo "::warning::Vercel: $1 should have '$2'"
+              failed=1
+            fi
+          }
+          check /api/v1/index.json 'access-control-allow-origin: \*'
+          check /api/v1/org/services/no-such-service.json '^HTTP/[0-9.]* 404'
+          check /api/v1/org/services/no-such-service.json 'content-type: application/problem+json'
+          check /api/v1/openapi.yaml 'content-type: application/yaml'
+          check /llms.txt 'access-control-allow-origin: \*'
+          check /sli-slo/session-1/index.html.md 'access-control-allow-origin: \*'
+          check / 'x-content-type-options: nosniff'
+          asset=$(curl -sS "$SITE_URL/sli-slo/session-1/" | grep -o 'assets/[^"]*\.js' | head -1)
+          check "/sli-slo/session-1/${asset:-assets/missing.js}" 'cache-control: public, max-age=31536000, immutable'
+          check /sli-slo/session-1/ 'cache-control: public, max-age=0, must-revalidate'
+          if [ "$VERCEL_SPEED_INSIGHTS" = "true" ]; then
+            check /_vercel/speed-insights/script.js '^HTTP/[0-9.]* 200'
+          fi
+          [ "$failed" = 0 ] && echo "The deployed site's routes behave as expected." | tee -a "$GITHUB_STEP_SUMMARY"
+          true
