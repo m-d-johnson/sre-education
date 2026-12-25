@@ -327,8 +327,9 @@ slide numbers are the session deck's (the SLO module's are its source deck's).
 
 - [ ] **Move the repository** from the personal GitHub account to Ámbar's organisation, if it
       should live there.
-- [ ] **Upgrade Slidev deliberately.** `@slidev/cli` is pinned to 53.2.1 in every module. To
-      upgrade, change every module together, regenerate the lockfile from clean manifests
+- [ ] **Upgrade Slidev deliberately.** `@slidev/cli` and `@slidev/addon-comark` are pinned to
+      53.5.1 in every module. To upgrade, change every module together, regenerate the lockfile
+      from clean manifests
       (see [`AGENTS.md`](AGENTS.md#tooling-gotchas)), rebuild every module and re-check the
       slides.
 
