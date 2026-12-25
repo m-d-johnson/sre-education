@@ -527,8 +527,8 @@ on the rest. The checker can't judge context, so these rules are yours to keep:
 
 ## Tooling gotchas
 
-- **Slidev is pinned** (`@slidev/cli` 53.2.1 in every module). Upgrade all modules together, on
-  purpose, and re-check the slides.
+- **Slidev is pinned** (`@slidev/cli` and `@slidev/addon-comark` 53.5.1 in every module; since 53.5,
+  `mdc: true` needs the addon). Upgrade all modules together, on purpose, and re-check the slides.
 - **Never regenerate `package-lock.json` on macOS with `node_modules` present.** npm then drops the
   other platforms' optional packages (such as `@rolldown/binding-linux-x64-gnu`), and CI's `npm ci`
   fails on Linux. Use `npm run lockfile` (`scripts/update-lockfile.mjs`): it resolves the lockfile
