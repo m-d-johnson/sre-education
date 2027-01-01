@@ -33,8 +33,8 @@
     "check": "node ../../scripts/module.mjs check"
   },
   "dependencies": {
-    "@slidev/addon-comark": "^53.5.1",
-    "@slidev/cli": "^53.5.1",
+    "@slidev/addon-comark": "^53.5.2",
+    "@slidev/cli": "^53.5.2",
     "slidev-theme-sre-education": "*"
   }
 }
